@@ -29,6 +29,7 @@ export function keyHaruValida(env = process.env, config = null) {
 export function configPadrao(env = process.env) {
   return {
     prefixo: '.',
+    multiprefix: [],
     dono: jidDeNumero(env.DONO_BOT || ''),
     donoLid: null,
     donoExtras: [],
@@ -140,6 +141,7 @@ export function carregarConfig(caminho, env = process.env) {
       grupos: salvo.grupos && typeof salvo.grupos === 'object' ? salvo.grupos : {},
     };
     if (typeof config.prefixo !== 'string' || !config.prefixo) config.prefixo = '.';
+    config.multiprefix = Array.isArray(salvo.multiprefix) ? salvo.multiprefix.filter((x) => typeof x === 'string' && x).slice(0, 20) : [];
     for (const chatId of Object.keys(config.grupos)) garantirGrupo(config, chatId);
     return config;
   } catch {

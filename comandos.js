@@ -16,7 +16,7 @@ const REGISTRO = [
   ['ping', 'ping', 'geral'], ['dono', 'dono', 'geral'],
   ['status', 'status', 'geral'], ['humor', 'status', 'geral'],
   ['quantoscomandos', 'quantoscomandos', 'geral'], ['novidades', 'novidades', 'geral'],
-  ['prefixo', 'prefixo', 'geral'], ['setprefix', 'setprefix', 'geral'],
+  ['prefixo', 'prefixo', 'geral'], ['setprefix', 'setprefix', 'geral'], ['multiprefix', 'multiprefix', 'geral'],
   ['atualizar', 'atualizar', 'geral'], ['update', 'atualizar', 'geral'],
   ['reiniciar', 'reiniciar', 'geral'], ['restart', 'reiniciar', 'geral'],
   ['diagnostico', 'diagnostico', 'geral'], ['voz', 'voz', 'geral'],

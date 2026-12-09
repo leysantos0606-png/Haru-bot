@@ -417,7 +417,23 @@ export const manipuladores = {
   async novidades(ctx) {
     await ctx.responder('🔴⚫ *Novidades do Haru*\n• Atualizar, reiniciar, desligar e ligar pelo WhatsApp: .atualizar, .reiniciar, .botoff e .boton\n• Certidão de casamento virtual com fotos e nomes reais: .casamento @pessoa\n• Vigilância com ocorrências e resumo por nome do grupo\n• Jogos contra mim e contra minha irmã Sants (com permissão)\n• Proteções anti-*, adm, figurinhas, brincadeiras e aluguel');
   },
-  async prefixo(ctx) { await ctx.responder(`👁️ Meu prefixo é ${prefixo()}`); },
+  async prefixo(ctx) {
+    const extras = (CONFIG.multiprefix || []).length ? ` · multiprefix: ${CONFIG.multiprefix.join(' ')}` : '';
+    await ctx.responder(`👁️ Meu prefixo é ${prefixo()}${extras}`);
+  },
+  async multiprefix(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    if (!ctx.args.length) {
+      await ctx.responder(`👁️ Multiprefix: ${(CONFIG.multiprefix || []).join(' ') || 'desligado'}. Use ${prefixo()}multiprefix . ! # / ou ${prefixo()}multiprefix off.`);
+      return;
+    }
+    if (normalizarTexto(ctx.args[0]) === 'off') CONFIG.multiprefix = [];
+    else CONFIG.multiprefix = [...new Set(ctx.args.map((x) => String(x).slice(0, 3)).filter(Boolean))].slice(0, 20);
+    salvar(true);
+    await ctx.responder(CONFIG.multiprefix.length
+      ? `👁️ Multiprefix ligado: ${CONFIG.multiprefix.join(' ')}`
+      : '👁️ Multiprefix desligado.');
+  },
   async setprefix(ctx) {
     if (!await exigirDonoSub(ctx)) return;
     const novo = String(ctx.args[0] || '').slice(0, 3);
@@ -1943,8 +1959,10 @@ export function interpretarNaturalHaru(textoOriginal) {
   return null;
 }
 function interpretarComando(texto, conversando = false) {
-  const p = prefixo();
-  if (texto.startsWith(p)) {
+  const prefixos = [...new Set([prefixo(), ...(CONFIG.multiprefix || [])])]
+    .sort((a, b) => b.length - a.length);
+  const p = prefixos.find((x) => texto.startsWith(x));
+  if (p) {
     const partes = texto.slice(p.length).trim().split(/\s+/).filter(Boolean);
     if (!partes.length) return null;
     return { comando: normalizarComando(partes[0]), args: partes.slice(1) };
