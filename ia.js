@@ -61,6 +61,7 @@ export function nomeProvedorIA(env = process.env) {
 }
 
 /** Voz masculina própria do Haru, configurável por HARU_VOZ no .env. */
+export const VOZES_HARU = ['Charon','Fenrir','Orus','Algenib','Alnilam','Gacrux','Puck','Iapetus','Umbriel','Algieba','Enceladus','Schedar','Achird','Zubenelgenubi','Sadaltager','Rasalgethi'];
 export function vozHaru(env = process.env) {
   return String(env.HARU_VOZ || 'Charon').trim() || 'Charon';
 }

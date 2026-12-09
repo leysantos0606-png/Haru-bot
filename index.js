@@ -31,7 +31,7 @@ import {
 import { carregarConfig, salvarConfig, garantirGrupo, PROTECOES, keyHaruValida } from './config.js';
 import {
   carregarArquivoEnv, iaConfigurada, nomeProvedorIA, vozHaru,
-  responderComIA, transcreverAudioIA, gerarAudioHaru,
+  responderComIA, transcreverAudioIA, gerarAudioHaru, VOZES_HARU,
 } from './ia.js';
 import {
   textoMenu, textoMenuAdm, textoMenuDono, textoMenuBrincadeiras,
@@ -256,11 +256,11 @@ function mensagemCitada(ctx) {
 }
 
 /** Responde em áudio tentando 3x; nunca cai pra texto se a voz falhar. */
-async function enviarAudio(ctx, texto) {
+async function enviarAudio(ctx, texto, voz = null) {
   const limpo = String(texto || '').replace(/[👁️🔴⚫👑💎👻🎮🏆💀🎉🔥🌤️❄️🎯❌⭕✊✋✌️]/g, '').slice(0, 400).trim();
   for (let tentativa = 0; tentativa < 3; tentativa++) {
     try {
-      const gerado = await gerarAudioHaru(limpo || 'Tô aqui. De olho.');
+      const gerado = await gerarAudioHaru(limpo || 'Tô aqui. De olho.', { voz });
       let audio = gerado.audio;
       let mimetype = gerado.mimetype;
       try {
@@ -488,12 +488,18 @@ export const manipuladores = {
     ].join('\n'));
   },
   async voz(ctx) {
-    const texto = ctx.argTexto || (ctx.papel === 'dono'
+    const pedido = String(ctx.args[0] || '').trim();
+    if (normalizarTexto(pedido) === 'lista') {
+      await ctx.responder(textoQuadroTematico('VOZES DO HARU', VOZES_HARU.map((v) => `🎙️ ${prefixo()}voz ${v.toLowerCase()}`)));
+      return;
+    }
+    const vozTeste = VOZES_HARU.find((v) => normalizarTexto(v) === normalizarTexto(pedido)) || null;
+    const texto = (vozTeste ? ctx.args.slice(1).join(' ') : ctx.argTexto) || (ctx.papel === 'dono'
       ? 'Fala, mestre. Tô de olho em tudo.'
       : ctx.papel === 'subdona'
         ? 'Fala, chefinha. Tô vigiando aqui.'
         : 'Eu sou o Haru. Tô de olho em você.');
-    await enviarAudio(ctx, texto);
+    await enviarAudio(ctx, texto, vozTeste);
   },
   async ia(ctx) {
     if (normalizarTexto(ctx.args[0] || '') === 'status') {
