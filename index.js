@@ -1922,7 +1922,8 @@ async function metadadosGrupo(sock, chatId) {
     return cache.meta;
   }
   try {
-    const meta = await sock.groupMetadata(chatId);
+    const meta = await Promise.race([sock.groupMetadata(chatId), new Promise((r) => setTimeout(() => r(null), 3000))]);
+    if (!meta) return null;
     metaCache.set(chatId, { meta, quando: Date.now() });
     return meta;
   } catch { return null; }
@@ -1997,11 +1998,17 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   const citadaAutor = contexto.participant || null;
   const grupo = ehGrupo ? garantirGrupo(CONFIG, chatId) : null;
 
+  const conversandoCedo = !ehGrupo || chamouHaru(texto, ehGrupo)
+    || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
+    || (citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid)));
+  const interpretadoCedo = interpretarComando(texto, conversandoCedo);
+  const comandoRapido = ['conversarirma', 'atualizar', 'update', 'reiniciar', 'restart', 'boton', 'ligar', 'botoff', 'desligar', 'statusbot', 'ping', 'menu', 'setprefix', 'multiprefix', 'prefixo']
+    .includes(interpretadoCedo?.comando || '');
   let participantes = [];
   let participantesDetalhes = [];
   let admins = [];
   let botAdmin = false;
-  if (ehGrupo) {
+  if (ehGrupo && !comandoRapido) {
     const meta = await metadadosGrupo(sock, chatId);
     if (meta) {
       grupo.nome = meta.subject || grupo.nome;
@@ -2046,10 +2053,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     }
   }
 
-  const conversandoComHaru = !ehGrupo || chamouHaru(texto, ehGrupo)
-    || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
-    || (citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid)));
-  const interpretado = interpretarComando(texto, conversandoComHaru);
+  const interpretado = interpretadoCedo;
   const comando = interpretado?.comando || '';
   ctx.comando = comando;
   ctx.args = interpretado?.args || [];
