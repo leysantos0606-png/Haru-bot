@@ -1912,7 +1912,15 @@ async function processarMensagemIrmaNoGrupo(ctx) {
 // ---------------------------------------------------------------------------
 async function metadadosGrupo(sock, chatId) {
   const cache = metaCache.get(chatId);
-  if (cache && Date.now() - cache.quando < 60000) return cache.meta;
+  if (cache) {
+    if (Date.now() - cache.quando > 10 * 60000 && !cache.atualizando) {
+      cache.atualizando = true;
+      sock.groupMetadata(chatId)
+        .then((meta) => metaCache.set(chatId, { meta, quando: Date.now() }))
+        .catch(() => { cache.atualizando = false; });
+    }
+    return cache.meta;
+  }
   try {
     const meta = await sock.groupMetadata(chatId);
     metaCache.set(chatId, { meta, quando: Date.now() });
@@ -2254,13 +2262,13 @@ async function iniciar() {
         if (chaves.length) sock.readMessages(chaves).catch(() => {});
       }
       if (type !== 'notify') return;
-      for (const msg of messages) {
+      await Promise.all(messages.map(async (msg) => {
         try {
           await processarMensagem(sock, msg, sock.user?.id, sock.user?.lid);
         } catch (erro) {
           console.error('Erro ao processar mensagem:', erro.message);
         }
-      }
+      }));
     });
     sock.ev.on('group-participants.update', async (evento) => {
       try {
