@@ -64,6 +64,7 @@ import {
   converterParaFigurinha, figurinhaParaGif, buscarGifCategoria,
 } from './utilidades.js';
 import { renderizarCertidaoCasamento, resolverNomeCertidao } from './certidao.js';
+import { textoPainelHaru } from './painel.js';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -2112,8 +2113,8 @@ async function iniciar() {
   const indiceCodigo = args.indexOf('--codigo');
   let numeroPareamento = indiceCodigo >= 0 ? digitos(args[indiceCodigo + 1] || '') : '';
   const interativo = process.stdin.isTTY && !state.creds.registered && indiceCodigo < 0;
+  console.log(`\n${textoPainelHaru({ prefixo: prefixo(), totalComandos: contarComandosHaru().total, opcoesConexao: interativo })}`);
   if (interativo) {
-    console.log('\n🔴⚫ HARU-BOT 👁️\n1 - QR Code\n2 - Código de pareamento');
     const escolha = await perguntar('Escolhe (1/2): ');
     if (escolha === '2') numeroPareamento = digitos(await perguntar('Número com DDI+DDD: '));
   }

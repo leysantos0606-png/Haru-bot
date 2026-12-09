@@ -23,6 +23,7 @@ import {
   podeDesafiarIrma, criarDesafioIrma, mensagemDesafioIrma, processarMensagemIrma,
 } from './jogos.js';
 import { manipuladores } from './index.js';
+import { textoPainelHaru } from './painel.js';
 import {
   resolverNomeCertidao, svgCertidaoCasamento, renderizarCertidaoCasamento,
 } from './certidao.js';
@@ -65,6 +66,12 @@ teste('atualizar/reiniciar/ligar/desligar registrados', () => {
   assert.match(textoMenuDono('.'), /\.reiniciar/);
   assert.match(textoMenuDono('.'), /\.botoff/);
   assert.match(textoMenuDono('.'), /\.boton/);
+});
+teste('painel inicial vermelho/preto com opções de conexão', () => {
+  const painel = textoPainelHaru({ prefixo: '.', totalComandos: 353, opcoesConexao: true });
+  assert.match(painel, /HARU-BOT/);
+  assert.match(painel, /QR Code/);
+  assert.match(painel, /Código de pareamento/);
 });
 teste('foto de menu aprovada preservada', () => {
   const dir = path.dirname(fileURLToPath(import.meta.url));
