@@ -496,6 +496,12 @@ export const manipuladores = {
     await enviarAudio(ctx, texto);
   },
   async ia(ctx) {
+    if (normalizarTexto(ctx.args[0] || '') === 'status') {
+      await ctx.responder(nomeProvedorIA()
+        ? `👁️ IA ligada: ${nomeProvedorIA()} · voz ${vozHaru()}`
+        : '👁️ IA sem chave no .env. Preenche GEMINI_API_KEY e reinicia.');
+      return;
+    }
     if (!await exigirAdmin(ctx)) return;
     await alternarToggle(ctx, 'ia', 'IA do grupo');
   },
