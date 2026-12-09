@@ -123,6 +123,9 @@ teste('prompt: respeito a dono/subdona, irmã, nome secreto', () => {
   assert.match(prompt, /Haruki/);
   assert.match(prompt, /Neneca/);
   assert.match(prompt, /irmã/i);
+  assert.match(prompt, /mistura do Andarilho com o Xiao/i);
+  assert.match(prompt, /língua afiada/i);
+  assert.match(prompt, /dever silencioso de guardião/i);
   assert.ok(!/\bLucas\b/.test(prompt.replace(/nunca revele[^.]*Lucas/i, '')) || /secreto/.test(prompt));
   assert.match(fraseSemIA('dono'), /mestre/i);
   assert.match(fraseSemIA('subdona'), /chefinha/i);

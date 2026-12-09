@@ -18,7 +18,7 @@
 - 🚨 **Insulto e racismo** — ocorrência com número da pessoa e motivo
 - 🥊 **Separação de briga** — avisa primeiro e só intervém depois, diferenciando briga de brincadeira
 - 🛡️ **Proteções de grupo** — anti-link, anti-spam, anti-palavrão, anti-roubo e muito mais
-- 🔴 **Personalidade própria** — rebelde e arrogante com os outros, respeitoso com o dono e a subdona
+- 🔴 **Personalidade própria** — mistura do Andarilho com o Xiao: sarcasmo afiado e provocador com dever silencioso de guardião; respeitoso com o dono e a subdona
 - 🎙️ **Voz** — transcreve áudio e responde em áudio
 - 👻 **Irmão da Sants** — conversa, trabalha e joga com ela somente com permissão do dono ou da subdona
 - 🎮 **Jogos contra o Haru** — velha, jokenpô, forca e adivinhar número
