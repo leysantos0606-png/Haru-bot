@@ -98,6 +98,7 @@ teste('personalidade própria, sem agir igual à Sants', () => {
   assert.match(prompt, /NÃO fala igual à Sants/);
   assert.match(prompt, /seco, reservado, direto e cortante/);
   assert.match(prompt, /Se ele mandar, você obedece/);
+  assert.match(montarPromptHaru({ papel: 'membro' }), /bem mais escroto, debochado, egoísta, zueiro e travesso/);
 });
 teste('frases próprias quando a irmã entra e sai', () => {
   assert.match(fraseIrmaEntra(), /irmã|Sants/);
