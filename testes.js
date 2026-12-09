@@ -24,6 +24,7 @@ import {
 } from './jogos.js';
 import { manipuladores } from './index.js';
 import { textoPainelHaru } from './painel.js';
+import { textoQrCompacto } from './qr.js';
 import {
   resolverNomeCertidao, svgCertidaoCasamento, renderizarCertidaoCasamento,
 } from './certidao.js';
@@ -72,6 +73,11 @@ teste('painel inicial vermelho/preto com opções de conexão', () => {
   assert.match(painel, /HARU-BOT/);
   assert.match(painel, /QR Code/);
   assert.match(painel, /Código de pareamento/);
+});
+teste('QR compacto não tampa a tela do Termux', () => {
+  const linhas = textoQrCompacto('2@exemplo-de-qr-do-whatsapp-com-texto-longo-pra-testar-tamanho,1234567890').split('\n');
+  assert.ok(linhas.length <= 30, `linhas ${linhas.length}`);
+  assert.ok(Math.max(...linhas.map((l) => [...l].length)) <= 30);
 });
 teste('foto de menu aprovada preservada', () => {
   const dir = path.dirname(fileURLToPath(import.meta.url));

@@ -67,6 +67,7 @@ import { renderizarCertidaoCasamento, resolverNomeCertidao } from './certidao.js
 import { textoPainelHaru } from './painel.js';
 import qrcode from 'qrcode-terminal';
 import pino from 'pino';
+import { textoQrCompacto } from './qr.js';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -2137,7 +2138,7 @@ async function iniciar() {
       const { connection, lastDisconnect, qr } = update;
       if (qr && !numeroPareamento && !state.creds.registered) {
         console.log('\n👁️ Escaneia o QR Code com o WhatsApp do Haru:');
-        qrcode.generate(qr, { small: true });
+        try { console.log(textoQrCompacto(qr)); } catch { qrcode.generate(qr, { small: true }); }
       }
       if (qr && numeroPareamento && !state.creds.registered) {
         try {
