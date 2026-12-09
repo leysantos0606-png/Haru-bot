@@ -430,7 +430,7 @@ export const manipuladores = {
     if (!await exigirDonoSub(ctx)) return;
     if (atualizandoHaru) { await ctx.responder('👁️ Já estou atualizando. Espera terminar e reiniciar.'); return; }
     atualizandoHaru = true;
-    await ctx.responder('👁️ Atualizando pelo GitHub...');
+    await ctx.responder(textoQuadroTematico('ATUALIZANDO', ['🩸 Baixando a versão nova...']));
     try {
       let stdout;
       try {
@@ -446,11 +446,11 @@ export const manipuladores = {
       }
       await execFileAsync('npm', ['install', '--omit=optional'], { cwd: __dirname, timeout: 300000 });
       salvar(true);
-      await ctx.responder(`✅ Atualizado!\n${String(stdout || '').trim().slice(0, 500)}\nReiniciando...`);
+      await ctx.responder(textoQuadroTematico('ATUALIZADO', ['🦇 Versão nova instalada.', '🌑 Reiniciando...']));
       setTimeout(() => process.exit(75), 1000);
     } catch (erro) {
       atualizandoHaru = false;
-      await ctx.responder(`⚠️ Não consegui atualizar pelo GitHub agora: ${String(erro.message || erro).slice(0, 300)}`);
+      await ctx.responder(textoQuadroTematico('ATUALIZAÇÃO FALHOU', ['⚠️ Não consegui atualizar agora.']));
     }
   },
   async reiniciar(ctx) {

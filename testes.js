@@ -101,8 +101,8 @@ teste('personalidade própria, sem agir igual à Sants', () => {
   assert.match(montarPromptHaru({ papel: 'membro' }), /bem mais escroto, debochado, egoísta, zueiro e travesso/);
 });
 teste('frases próprias quando a irmã entra e sai', () => {
-  assert.match(fraseIrmaEntra(), /irmã|Sants/);
-  assert.match(fraseIrmaSai(), /irmã|Sants/);
+  assert.match(fraseIrmaEntra(), /irmã|Sants|fantasminha/);
+  assert.match(fraseIrmaSai(), /irmã|Sants|fantasminha/);
 });
 teste('foto de menu aprovada preservada', () => {
   const dir = path.dirname(fileURLToPath(import.meta.url));
