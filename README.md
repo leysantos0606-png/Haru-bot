@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="menu.jpg" width="420" alt="Haru-Bot">
+<img src="IMG-20261209-WA0652.jpg" width="420" alt="Haru-Bot">
 
 # 🔴 Haru-Bot ⚫
 
