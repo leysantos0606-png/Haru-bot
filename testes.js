@@ -93,6 +93,12 @@ teste('menu principal temático sem slogan', () => {
   assert.match(menu, /🩸 \*HARU-BOT\* 🦇/);
   assert.doesNotMatch(menu, /Irmão da Sants|Ela diverte|Sem RPG|sem Gold|sem download/);
 });
+teste('personalidade própria, sem agir igual à Sants', () => {
+  const prompt = montarPromptHaru({ papel: 'dono' });
+  assert.match(prompt, /NÃO fala igual à Sants/);
+  assert.match(prompt, /seco, reservado, direto e cortante/);
+  assert.match(prompt, /Se ele mandar, você obedece/);
+});
 teste('foto de menu aprovada preservada', () => {
   const dir = path.dirname(fileURLToPath(import.meta.url));
   assert.ok(fs.statSync(path.join(dir, 'menu.jpg')).size > 50000);
