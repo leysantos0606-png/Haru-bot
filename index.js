@@ -31,7 +31,7 @@ import {
 import { carregarConfig, salvarConfig, garantirGrupo, PROTECOES, keyHaruValida } from './config.js';
 import {
   carregarArquivoEnv, iaConfigurada, nomeProvedorIA, vozHaru,
-  responderComIA, transcreverAudioIA, gerarAudioHaru, VOZES_HARU,
+  responderComIA, transcreverAudioIA, gerarAudioHaru,
 } from './ia.js';
 import {
   textoMenu, textoMenuAdm, textoMenuDono, textoMenuBrincadeiras,
@@ -488,18 +488,12 @@ export const manipuladores = {
     ].join('\n'));
   },
   async voz(ctx) {
-    const pedido = String(ctx.args[0] || '').trim();
-    if (normalizarTexto(pedido) === 'lista') {
-      await ctx.responder(textoQuadroTematico('VOZES DO HARU', VOZES_HARU.map((v) => `🎙️ ${prefixo()}voz ${v.toLowerCase()}`)));
-      return;
-    }
-    const vozTeste = VOZES_HARU.find((v) => normalizarTexto(v) === normalizarTexto(pedido)) || null;
-    const texto = (vozTeste ? ctx.args.slice(1).join(' ') : ctx.argTexto) || (ctx.papel === 'dono'
+    const texto = ctx.argTexto || (ctx.papel === 'dono'
       ? 'Fala, mestre. Tô de olho em tudo.'
       : ctx.papel === 'subdona'
         ? 'Fala, chefinha. Tô vigiando aqui.'
         : 'Eu sou o Haru. Tô de olho em você.');
-    await enviarAudio(ctx, texto, vozTeste);
+    await enviarAudio(ctx, texto);
   },
   async ia(ctx) {
     if (normalizarTexto(ctx.args[0] || '') === 'status') {

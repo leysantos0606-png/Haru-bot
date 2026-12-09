@@ -60,10 +60,9 @@ export function nomeProvedorIA(env = process.env) {
   return null;
 }
 
-/** Voz masculina própria do Haru, configurável por HARU_VOZ no .env. */
-export const VOZES_HARU = ['Charon','Fenrir','Orus','Algenib','Alnilam','Gacrux','Puck','Iapetus','Umbriel','Algieba','Enceladus','Schedar','Achird','Zubenelgenubi','Sadaltager','Rasalgethi'];
-export function vozHaru(env = process.env) {
-  return String(env.HARU_VOZ || 'Charon').trim() || 'Charon';
+/** Voz oficial do Haru: só Puck. */
+export function vozHaru() {
+  return 'Puck';
 }
 
 export function limparRespostaIA(texto) {
@@ -268,7 +267,7 @@ function pcmParaWav(pcm, taxa = 24000) {
   return Buffer.concat([cabecalho, pcm]);
 }
 
-/** Voz do Haru pelo Gemini TTS (masculina, configurável por HARU_VOZ). */
+/** Voz do Haru pelo Gemini TTS (masculina, voz oficial Puck). */
 export async function gerarAudioHaru(texto, { voz = null, env = process.env, fetchImpl = fetch } = {}) {
   const chave = chaveGemini(env);
   if (!chave) throw new Error('Gemini não configurado para voz');
