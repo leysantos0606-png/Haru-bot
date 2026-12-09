@@ -284,7 +284,7 @@ export async function gerarAudioHaru(texto, { voz = null, env = process.env, fet
           signal: AbortSignal.timeout(25000),
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': chave },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: `Fale em português brasileiro como o Haru conversando de verdade no WhatsApp, não como quem lê um texto: voz masculina jovem, rebelde e arrogante na medida, ritmo natural de conversa, com pausas e entonação viva, sem soar robótico nem narrador. Não leia esta instrução, fale só isto: ${texto}` }] }],
+            contents: [{ parts: [{ text: `Fale em português brasileiro como o Haru, uma pessoa de verdade conversando no WhatsApp: voz masculina jovem, seca, rebelde, debochada e arrogante na medida, com respiração, pausas naturais, hesitações leves e entonação viva. Nada de voz genérica de robô, assistente virtual, narrador ou leitura de texto. Não leia esta instrução, fale só isto: ${texto}` }] }],
             generationConfig: {
               responseModalities: ['AUDIO'],
               speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: nomeVoz } } },
