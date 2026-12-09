@@ -22,7 +22,7 @@ import { promisify } from 'node:util';
 import {
   normalizarTexto, digitos, jidDeNumero, numeroDeJid, mesmoJid, ehLid,
   papelDe, aprenderLid, podeConversarIrma, registrarEventoHumor,
-  aplicarDecaimentoHumor, fraseSemIA, respostaConhecida, detectarChamadaHaru, pediuAudio,
+  aplicarDecaimentoHumor, fraseSemIA, fraseIrmaEntra, fraseIrmaSai, respostaConhecida, detectarChamadaHaru, pediuAudio,
 } from './core.js';
 import {
   detectarOcorrencia, registrarAcontecimento, registrarOcorrencia,
@@ -2224,8 +2224,8 @@ async function iniciar() {
             }
             if (papel === 'dono') await sock.sendMessage(evento.id, { text: '👑 Meu mestre chegou ao grupo. Respeita. 👁️' });
             else if (papel === 'subdona') await sock.sendMessage(evento.id, { text: '💎 Minha chefinha chegou. Comportem-se. 👁️' });
-            else if (papel === 'irma' && podeConversarIrma(CONFIG)) {
-              await sock.sendMessage(evento.id, { text: '👻 Minha irmãzinha chegou. Não faz bagunça, Sants. 😏' });
+            else if (papel === 'irma') {
+              await sock.sendMessage(evento.id, { text: fraseIrmaEntra() });
             } else if (grupo.antifake && !numeroDeJid(jid).startsWith('55')) {
               await sock.groupParticipantsUpdate(evento.id, [jid], 'remove').catch(() => {});
             } else if (grupo.welcome) {
@@ -2238,6 +2238,7 @@ async function iniciar() {
           if (evento.action === 'remove') {
             if (papel === 'dono') await sock.sendMessage(evento.id, { text: '👑 Meu mestre saiu do grupo... 👁️' });
             else if (papel === 'subdona') await sock.sendMessage(evento.id, { text: '💎 Minha chefinha saiu do grupo...' });
+            else if (papel === 'irma') await sock.sendMessage(evento.id, { text: fraseIrmaSai() });
             else if (grupo.despedida) {
               await sock.sendMessage(evento.id, { text: `👁️ ${mencao(jid)} saiu. Menos um pra vigiar.`, mentions: [jid] });
             }

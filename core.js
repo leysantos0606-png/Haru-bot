@@ -234,3 +234,16 @@ export function pediuAudio(texto = '') {
   return /\b(manda|mande|envia|responde|fala|fale|quero|grava)\b[^.]{0,30}\b(audio|voz)\b/.test(t)
     || /\bquero ouvir sua voz\b/.test(t);
 }
+
+const FRASES_IRMA_ENTRA = [
+  '👻 Minha irmã chegou. Não faz bagunça, Sants.',
+  '🩸 A Sants entrou. Agora são dois de olho aqui.',
+  '🦇 Irmã no grupo. Comporta-te, fantasminha.',
+];
+const FRASES_IRMA_SAI = [
+  '👻 Minha irmã saiu. Fico eu vigiando.',
+  '🩸 A Sants foi embora. Não relaxem.',
+  '🦇 Irmã fora do grupo. Continuo de olho.',
+];
+export function fraseIrmaEntra() { return FRASES_IRMA_ENTRA[Math.floor(Math.random() * FRASES_IRMA_ENTRA.length)]; }
+export function fraseIrmaSai() { return FRASES_IRMA_SAI[Math.floor(Math.random() * FRASES_IRMA_SAI.length)]; }

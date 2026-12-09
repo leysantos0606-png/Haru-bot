@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   papelDe, aprenderLid, podeConversarIrma, registrarEventoHumor,
-  aplicarDecaimentoHumor, montarPromptHaru, fraseSemIA, respostaConhecida,
+  aplicarDecaimentoHumor, montarPromptHaru, fraseSemIA, fraseIrmaEntra, fraseIrmaSai, respostaConhecida,
 } from './core.js';
 import {
   detectarOcorrencia, registrarOcorrencia, registrarAcontecimento,
@@ -98,6 +98,10 @@ teste('personalidade própria, sem agir igual à Sants', () => {
   assert.match(prompt, /NÃO fala igual à Sants/);
   assert.match(prompt, /seco, reservado, direto e cortante/);
   assert.match(prompt, /Se ele mandar, você obedece/);
+});
+teste('frases próprias quando a irmã entra e sai', () => {
+  assert.match(fraseIrmaEntra(), /irmã|Sants/);
+  assert.match(fraseIrmaSai(), /irmã|Sants/);
 });
 teste('foto de menu aprovada preservada', () => {
   const dir = path.dirname(fileURLToPath(import.meta.url));
