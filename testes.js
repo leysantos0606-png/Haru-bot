@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   papelDe, aprenderLid, podeConversarIrma, registrarEventoHumor,
-  aplicarDecaimentoHumor, montarPromptHaru, fraseSemIA,
+  aplicarDecaimentoHumor, montarPromptHaru, fraseSemIA, respostaConhecida,
 } from './core.js';
 import {
   detectarOcorrencia, registrarOcorrencia, registrarAcontecimento,
@@ -83,6 +83,10 @@ teste('quadro temático vermelho/preto do dono', () => {
   const quadro = textoQuadroTematico('DONO DO HARU-BOT', ['👑 Dono: @Haruki']);
   assert.match(quadro, /🔴⚫/);
   assert.match(quadro, /DONO DO HARU-BOT/);
+});
+teste('sem IA ele sabe quem é a irmã', () => {
+  assert.match(respostaConhecida('Quem e a sua irmã', 'dono'), /Sants/);
+  assert.match(respostaConhecida('quem é seu dono'), /Haruki/);
 });
 teste('foto de menu aprovada preservada', () => {
   const dir = path.dirname(fileURLToPath(import.meta.url));

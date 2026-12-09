@@ -22,7 +22,7 @@ import { promisify } from 'node:util';
 import {
   normalizarTexto, digitos, jidDeNumero, numeroDeJid, mesmoJid, ehLid,
   papelDe, aprenderLid, podeConversarIrma, registrarEventoHumor,
-  aplicarDecaimentoHumor, fraseSemIA, detectarChamadaHaru, pediuAudio,
+  aplicarDecaimentoHumor, fraseSemIA, respostaConhecida, detectarChamadaHaru, pediuAudio,
 } from './core.js';
 import {
   detectarOcorrencia, registrarAcontecimento, registrarOcorrencia,
@@ -1718,7 +1718,8 @@ async function conversar(ctx, texto, { audio = false } = {}) {
     contextoMedidor = ` Contexto: o último medidor foi ${medidor.rotulo} de ${mencao(medidor.alvo)} = ${medidor.pct}%. A porcentagem é da pessoa medida, nunca sua.`;
     ultimoMedidor.delete(ctx.chatId);
   }
-  const resposta = await responderComIA({
+  const conhecida = respostaConhecida(texto, ctx.papel);
+  const resposta = conhecida ? { texto: conhecida } : await responderComIA({
     texto: texto + contextoMedidor,
     papel: ctx.papel,
     humor: CONFIG.humor,

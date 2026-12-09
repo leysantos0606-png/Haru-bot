@@ -12,10 +12,8 @@ function quadro(titulo, corpo) {
 
 export function textoQuadroTematico(titulo, linhas = []) {
   return [
-    '┏╾═╼🔴╾═╼👁️╾═╼⚫╾═╼┓',
-    `┃ 🔴⚫ *${titulo}* 👁️`,
+    `🔴⚫ *${titulo}* 👁️`,
     ...linhas.map((linha) => `┃ ${linha}`),
-    '┗╾═╼⚫╾═╼👁️╾═╼🔴╾═╼┛',
   ].join('\n');
 }
 
