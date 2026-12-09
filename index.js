@@ -2002,7 +2002,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
     || (citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid)));
   const interpretadoCedo = interpretarComando(texto, conversandoCedo);
-  const comandoRapido = ['conversarirma', 'atualizar', 'update', 'reiniciar', 'restart', 'boton', 'ligar', 'botoff', 'desligar', 'statusbot', 'ping', 'menu', 'setprefix', 'multiprefix', 'prefixo']
+  const comandoRapido = papel === 'irma' || ['conversarirma', 'atualizar', 'update', 'reiniciar', 'restart', 'boton', 'ligar', 'botoff', 'desligar', 'statusbot', 'ping', 'menu', 'setprefix', 'multiprefix', 'prefixo']
     .includes(interpretadoCedo?.comando || '');
   let participantes = [];
   let participantesDetalhes = [];
@@ -2070,7 +2070,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     if (!comando && (chamouHaru(texto, ehGrupo) || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid)) || (citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid))))) {
       CONFIG.humor = registrarEventoHumor(CONFIG.humor, 8, 'minha irmã apareceu');
       salvar();
-      await new Promise((r) => setTimeout(r, 10000 + Math.random() * 10000));
+      await new Promise((r) => setTimeout(r, 5000 + Math.random() * 5000));
       await conversar(ctx, texto);
       return;
     }
