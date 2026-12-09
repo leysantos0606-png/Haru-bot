@@ -103,6 +103,7 @@ const ultimoMedidor = new Map();
 const nomesRecentes = new Map();
 let baileys = null;
 let sockAtual = null;
+let atualizandoHaru = false;
 let ultimoAgendamento = '';
 
 const FRASES = [
@@ -410,7 +411,7 @@ export const manipuladores = {
     await ctx.responder(`👁️ Tenho ${c.total} comandos, ${quemTexto(ctx)}: ${c.principais} principais/apelidos, ${c.medidores} medidores, ${c.acoes} ações e ${c.ranks} rankings. Sem RPG, sem Gold, sem download.`);
   },
   async novidades(ctx) {
-    await ctx.responder('🔴⚫ *Novidades do Haru*\n• Certidão de casamento virtual com fotos e nomes reais: .casamento @pessoa\n• Vigilância com ocorrências e resumo por nome do grupo\n• Jogos contra mim e contra minha irmã Sants (com permissão)\n• Proteções anti-*, adm, figurinhas, brincadeiras e aluguel\n_Sem RPG, sem Gold, sem download._');
+    await ctx.responder('🔴⚫ *Novidades do Haru*\n• Atualizar, reiniciar, desligar e ligar pelo WhatsApp: .atualizar, .reiniciar, .botoff e .boton\n• Certidão de casamento virtual com fotos e nomes reais: .casamento @pessoa\n• Vigilância com ocorrências e resumo por nome do grupo\n• Jogos contra mim e contra minha irmã Sants (com permissão)\n• Proteções anti-*, adm, figurinhas, brincadeiras e aluguel\n_Sem RPG, sem Gold, sem download._');
   },
   async prefixo(ctx) { await ctx.responder(`👁️ Meu prefixo é ${prefixo()}`); },
   async setprefix(ctx) {
@@ -421,11 +422,44 @@ export const manipuladores = {
     salvar(true);
     await ctx.responder(`👁️ Prefixo agora é ${novo}`);
   },
+  async atualizar(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    if (atualizandoHaru) { await ctx.responder('👁️ Já estou atualizando. Espera terminar e reiniciar.'); return; }
+    atualizandoHaru = true;
+    await ctx.responder('👁️ Atualizando pelo GitHub...');
+    try {
+      let stdout;
+      try {
+        ({ stdout } = await execFileAsync('git', ['pull'], { cwd: __dirname, timeout: 120000 }));
+      } catch {
+        // Primeira vez: liga a pasta ao GitHub do Haru sem apagar
+        // config.json, .env nem a sessão auth/.
+        await execFileAsync('git', ['init'], { cwd: __dirname, timeout: 60000 });
+        await execFileAsync('git', ['remote', 'remove', 'origin'], { cwd: __dirname, timeout: 30000 }).catch(() => {});
+        await execFileAsync('git', ['remote', 'add', 'origin', 'https://github.com/leysantos0606-png/Haru-bot.git'], { cwd: __dirname, timeout: 30000 });
+        await execFileAsync('git', ['fetch', 'origin', 'main'], { cwd: __dirname, timeout: 120000 });
+        ({ stdout } = await execFileAsync('git', ['reset', '--hard', 'origin/main'], { cwd: __dirname, timeout: 60000 }));
+      }
+      await execFileAsync('npm', ['install', '--omit=optional'], { cwd: __dirname, timeout: 300000 });
+      salvar(true);
+      await ctx.responder(`✅ Atualizado!\n${String(stdout || '').trim().slice(0, 500)}\nReiniciando...`);
+      setTimeout(() => process.exit(75), 1000);
+    } catch (erro) {
+      atualizandoHaru = false;
+      await ctx.responder(`⚠️ Não consegui atualizar pelo GitHub agora: ${String(erro.message || erro).slice(0, 300)}`);
+    }
+  },
   async reiniciar(ctx) {
     if (!await exigirDonoSub(ctx)) return;
     await ctx.responder('👁️ Reiniciando. Já volto de olho aberto.');
     salvar(true);
-    setTimeout(() => process.exit(0), 500);
+    setTimeout(() => process.exit(75), 500);
+  },
+  async statusbot(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    await ctx.responder(CONFIG.botDesligado
+      ? `👁️ Estou desligado. Só volto com ${prefixo()}boton do mestre ou da chefinha.`
+      : '👁️ Estou ligado, de olho aberto.');
   },
   async diagnostico(ctx) {
     if (!await exigirDonoSub(ctx)) return;
@@ -454,7 +488,7 @@ export const manipuladores = {
     if (!await exigirDonoSub(ctx)) return;
     CONFIG.botDesligado = true;
     salvar(true);
-    await ctx.responder('👁️ Desligado. Só volto com boton do mestre ou da chefinha.');
+    await ctx.responder(`👁️ Desligado. Só volto com ${prefixo()}boton do mestre ou da chefinha.`);
   },
   async boton(ctx) {
     if (!await exigirDonoSub(ctx)) return;
@@ -1930,7 +1964,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   ctx.argTexto = ctx.args.join(' ');
 
   // Bot desligado: só dono/subdona religam.
-  if (CONFIG.botDesligado && !(ehDonoOuSub(ctx) && comando === 'boton')) return;
+  if (CONFIG.botDesligado && !(ehDonoOuSub(ctx) && ['boton', 'ligar', 'statusbot'].includes(comando))) return;
   if (CONFIG.bloqueados.some((j) => mesmoJid(j, remetente)) && !protegido(ctx, remetente)) return;
 
   // Irmã: jogo em andamento tem prioridade; sem permissão, não conversa.

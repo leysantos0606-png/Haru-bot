@@ -16,7 +16,7 @@ import {
 } from './vigia.js';
 import { configPadrao, garantirGrupo, carregarConfig, salvarConfig, keyHaruValida } from './config.js';
 import { contarComandosHaru, COMANDOS_PRINCIPAIS, comandoConhecido } from './comandos.js';
-import { textoMenu, textoMenuAdm, textoMenuBrincadeiras } from './menus.js';
+import { textoMenu, textoMenuAdm, textoMenuBrincadeiras, textoMenuDono } from './menus.js';
 import {
   criarVelha, jogadaVelhaContraHaru, criarJokenpo, rodadaJokenpoContraHaru,
   criarForca, chuteForcaContraHaru, criarAdivinhar, chuteAdivinharContraHaru,
@@ -41,9 +41,9 @@ teste('Key de ativação barra instalação nova sem senha', () => {
 });
 
 // Contagem e registro
-teste('contagem cerca de metade da Sants (320-350)', () => {
+teste('contagem cerca de metade da Sants (320-360)', () => {
   const c = contarComandosHaru();
-  assert.ok(c.total >= 320 && c.total <= 350, `total ${c.total}`);
+  assert.ok(c.total >= 320 && c.total <= 360, `total ${c.total}`);
   console.log('   ', c);
 });
 teste('todo comando principal tem handler', () => {
@@ -56,6 +56,15 @@ teste('sem RPG/Gold/download nos comandos e menus', () => {
     assert.ok(!/rpg|gold|download|play|yt|tiktok|instagram/.test(nome), nome);
   }
   assert.ok(!/menurpg|menugold|menudownload/.test(textoMenu('#') + textoMenuAdm('#') + textoMenuBrincadeiras('.')));
+});
+teste('atualizar/reiniciar/ligar/desligar registrados', () => {
+  for (const nome of ['atualizar', 'update', 'reiniciar', 'restart', 'botoff', 'desligar', 'boton', 'ligar', 'statusbot']) {
+    assert.equal(comandoConhecido(nome), true, nome);
+  }
+  assert.match(textoMenuDono('.'), /\.atualizar/);
+  assert.match(textoMenuDono('.'), /\.reiniciar/);
+  assert.match(textoMenuDono('.'), /\.botoff/);
+  assert.match(textoMenuDono('.'), /\.boton/);
 });
 teste('foto de menu aprovada preservada', () => {
   const dir = path.dirname(fileURLToPath(import.meta.url));
