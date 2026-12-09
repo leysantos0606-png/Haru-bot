@@ -1906,21 +1906,50 @@ async function metadadosGrupo(sock, chatId) {
 function chamouHaru(texto, ehGrupoMsg) {
   return detectarChamadaHaru({ texto, ehGrupo: ehGrupoMsg }).chamar;
 }
-function interpretarComando(texto) {
+export function interpretarNaturalHaru(textoOriginal) {
+  let texto = String(textoOriginal || '').replace(/@\d{5,20}\b/g, ' ').replace(/\s+/g, ' ').trim();
+  texto = texto.replace(/^(haru[,! ]*)?(por favor[, ]*)?/i, '').trim();
+  const t = normalizarTexto(texto);
+  const desligar = /\b(desliga|desligar|desativa|desativar|para|parar|proibe|proibir|bloqueia|bloquear|off|nao)\b/.test(t);
+  const ligar = /\b(liga|ligar|ativa|ativar|permite|permitir|libera|liberar|on)\b/.test(t);
+  if (/\b(conversar|conversa|falar|fala|trabalhar|jogar)\b.*\b(irma|sants)\b|\b(irma|sants)\b.*\b(conversar|conversa|falar|fala)\b/.test(t)) {
+    return { comando: 'conversarirma', args: [desligar ? 'off' : 'on'] };
+  }
+  if (/\b(repassa|repassar|avisa|avisar|conta|contar)\b.*\b(irma|sants)\b/.test(t)) {
+    return { comando: 'conversarirma', args: ['on'] };
+  }
+  if (/\b(vigia|vigiar|olhando|de olho)\b/.test(t) && !/\b(ocorrencias|resumo)\b/.test(t)) {
+    return { comando: 'vigia', args: [desligar ? 'off' : 'on'] };
+  }
+  if (/\bfecha(r)?\b.*\bgrupo\b/.test(t)) return { comando: 'fechargp', args: [] };
+  if (/\babre(r)?\b.*\bgrupo\b/.test(t)) return { comando: 'abrirgp', args: [] };
+  const verbos = { banir: 'kick', bane: 'kick', expulsar: 'kick', mutar: 'mute', muta: 'mute', desmutar: 'unmute', promover: 'promover', rebaixar: 'rebaixar', advertir: 'adverter' };
+  const partes = texto.split(/\s+/).filter(Boolean);
+  if (!partes.length) return null;
+  let primeira = normalizarComando(partes[0]);
+  if (['manda', 'mostra', 'mostrar', 'quero', 'faz', 'fazer', 'usa', 'usar'].includes(primeira) && partes[1]) {
+    partes.shift();
+    primeira = normalizarComando(partes[0]);
+  }
+  if ((ligar || desligar) && partes[1]) {
+    const resto = partes.slice(1).filter((x) => !['o', 'a', 'os', 'as', 'um', 'uma'].includes(normalizarTexto(x)));
+    const alvo = normalizarComando(resto[0] || '');
+    if (comandoConhecido(alvo)) return { comando: alvo, args: [desligar ? 'off' : 'on', ...resto.slice(1)] };
+  }
+  if (verbos[primeira] && comandoConhecido(verbos[primeira])) {
+    return { comando: verbos[primeira], args: partes.slice(1) };
+  }
+  if (comandoConhecido(primeira)) return { comando: primeira, args: partes.slice(1) };
+  return null;
+}
+function interpretarComando(texto, conversando = false) {
   const p = prefixo();
   if (texto.startsWith(p)) {
     const partes = texto.slice(p.length).trim().split(/\s+/).filter(Boolean);
     if (!partes.length) return null;
     return { comando: normalizarComando(partes[0]), args: partes.slice(1) };
   }
-  const semPrefixo = {
-    seradm: 'seradm', sermbro: 'sermembro', sermembro: 'sermembro',
-    menu: 'menu', ping: 'ping',
-  };
-  const primeira = normalizarTexto(texto).trim().split(/\s+/)[0];
-  if (semPrefixo[primeira] && texto.trim().split(/\s+/).length === 1) {
-    return { comando: semPrefixo[primeira], args: [] };
-  }
+  if (conversando) return interpretarNaturalHaru(texto);
   return null;
 }
 export async function processarMensagem(sock, msg, botJid, botLid) {
@@ -1991,7 +2020,10 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     }
   }
 
-  const interpretado = interpretarComando(texto);
+  const conversandoComHaru = !ehGrupo || chamouHaru(texto, ehGrupo)
+    || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
+    || (citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid)));
+  const interpretado = interpretarComando(texto, conversandoComHaru);
   const comando = interpretado?.comando || '';
   ctx.comando = comando;
   ctx.args = interpretado?.args || [];
@@ -2083,7 +2115,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
         await enviarAudio(ctx, 'Não entendi o que você falou. Manda o áudio de novo pra mim?');
         return;
       }
-      const comandoAudio = interpretarComando(transcricao);
+      const comandoAudio = interpretarComando(transcricao, true);
       if (comandoAudio && comandoConhecido(comandoAudio.comando)) {
         ctx.comando = comandoAudio.comando;
         ctx.args = comandoAudio.args;
@@ -2093,6 +2125,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
         if (registro && manipuladores[registro.handler]) await manipuladores[registro.handler](ctx);
         else if (MEDIDORES[comandoAudio.comando]) await executarMedidor(ctx, comandoAudio.comando);
         else if (ACOES[comandoAudio.comando]) await executarAcao(ctx, comandoAudio.comando);
+        else if (RANKS[comandoAudio.comando]) await executarRank(ctx, comandoAudio.comando);
         return;
       }
       await conversar(ctx, transcricao, { audio: true });

@@ -22,7 +22,7 @@ import {
   criarForca, chuteForcaContraHaru, criarAdivinhar, chuteAdivinharContraHaru,
   podeDesafiarIrma, criarDesafioIrma, mensagemDesafioIrma, processarMensagemIrma,
 } from './jogos.js';
-import { manipuladores } from './index.js';
+import { manipuladores, interpretarNaturalHaru } from './index.js';
 import { textoPainelHaru } from './painel.js';
 import { textoQrCompacto } from './qr.js';
 import {
@@ -103,6 +103,14 @@ teste('personalidade própria, sem agir igual à Sants', () => {
 teste('frases próprias quando a irmã entra e sai', () => {
   assert.match(fraseIrmaEntra(), /irmã|Sants|fantasminha/);
   assert.match(fraseIrmaSai(), /irmã|Sants|fantasminha/);
+});
+teste('todos os comandos conversando com ele', () => {
+  assert.deepEqual(interpretarNaturalHaru('Haru, menu'), { comando: 'menu', args: [] });
+  assert.deepEqual(interpretarNaturalHaru('liga o antilink'), { comando: 'antilink', args: ['on'] });
+  assert.deepEqual(interpretarNaturalHaru('desliga a vigia'), { comando: 'vigia', args: ['off'] });
+  assert.deepEqual(interpretarNaturalHaru('pode conversar com sua irmã'), { comando: 'conversarirma', args: ['on'] });
+  assert.deepEqual(interpretarNaturalHaru('não conversa com a Sants'), { comando: 'conversarirma', args: ['off'] });
+  assert.deepEqual(interpretarNaturalHaru('fecha o grupo'), { comando: 'fechargp', args: [] });
 });
 teste('foto de menu aprovada preservada', () => {
   const dir = path.dirname(fileURLToPath(import.meta.url));
