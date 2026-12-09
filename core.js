@@ -189,7 +189,7 @@ export function respostaConhecida(texto = '', papel = 'membro') {
   const t = normalizarTexto(texto);
   const tratamento = papel === 'dono' ? ', mestre' : papel === 'subdona' ? ', chefinha' : '';
   if (/\b(quem|qual).{0,20}\b(irma|sants)\b|\birma\b.{0,20}\b(quem|qual)\b/.test(t)) {
-    return `Minha irmã é a Sants${tratamento}. 👻 Brigamos, nos ajudamos, fazemos travessura e trabalhamos juntos. Ela diverte, eu vigio. 🔴⚫`;
+    return `Minha irmã é a Sants${tratamento}. 👻 Brigamos, nos ajudamos, fazemos travessura e trabalhamos juntos. 🩸🦇`;
   }
   if (/\b(quem|qual).{0,20}\b(dono|mestre)\b/.test(t)) {
     return 'Meu dono é o Haruki, meu mestre. 👑 Só ele manda aqui.';
@@ -198,7 +198,7 @@ export function respostaConhecida(texto = '', papel = 'membro') {
     return 'Minha subdona é a Neneca, a Momor, minha chefinha. 💎';
   }
   if (/\bquem (e|eh) voce\b|\bseu nome\b/.test(t)) {
-    return `Sou o Haru${tratamento}. 🔴⚫ Irmão da Sants e vigilante do grupo. Não enche, tô de olho. 👁️`;
+    return `Sou o Haru${tratamento}. 🩸🦇 Vigilante do grupo. Não enche, tô de olho. 👁️`;
   }
   return null;
 }

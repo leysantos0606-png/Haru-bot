@@ -81,12 +81,17 @@ teste('QR compacto não tampa a tela do Termux', () => {
 });
 teste('quadro temático vermelho/preto do dono', () => {
   const quadro = textoQuadroTematico('DONO DO HARU-BOT', ['👑 Dono: @Haruki']);
-  assert.match(quadro, /🔴⚫/);
+  assert.match(quadro, /🩸/);
   assert.match(quadro, /DONO DO HARU-BOT/);
 });
 teste('sem IA ele sabe quem é a irmã', () => {
   assert.match(respostaConhecida('Quem e a sua irmã', 'dono'), /Sants/);
   assert.match(respostaConhecida('quem é seu dono'), /Haruki/);
+});
+teste('menu principal temático sem slogan', () => {
+  const menu = textoMenu('.');
+  assert.match(menu, /🩸 \*HARU-BOT\* 🦇/);
+  assert.doesNotMatch(menu, /Irmão da Sants|Ela diverte|Sem RPG|sem Gold|sem download/);
 });
 teste('foto de menu aprovada preservada', () => {
   const dir = path.dirname(fileURLToPath(import.meta.url));

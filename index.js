@@ -412,10 +412,10 @@ export const manipuladores = {
   },
   async quantoscomandos(ctx) {
     const c = contarComandosHaru();
-    await ctx.responder(`👁️ Tenho ${c.total} comandos, ${quemTexto(ctx)}: ${c.principais} principais/apelidos, ${c.medidores} medidores, ${c.acoes} ações e ${c.ranks} rankings. Sem RPG, sem Gold, sem download.`);
+    await ctx.responder(`👁️ Tenho ${c.total} comandos, ${quemTexto(ctx)}: ${c.principais} principais/apelidos, ${c.medidores} medidores, ${c.acoes} ações e ${c.ranks} rankings.`);
   },
   async novidades(ctx) {
-    await ctx.responder('🔴⚫ *Novidades do Haru*\n• Atualizar, reiniciar, desligar e ligar pelo WhatsApp: .atualizar, .reiniciar, .botoff e .boton\n• Certidão de casamento virtual com fotos e nomes reais: .casamento @pessoa\n• Vigilância com ocorrências e resumo por nome do grupo\n• Jogos contra mim e contra minha irmã Sants (com permissão)\n• Proteções anti-*, adm, figurinhas, brincadeiras e aluguel\n_Sem RPG, sem Gold, sem download._');
+    await ctx.responder('🔴⚫ *Novidades do Haru*\n• Atualizar, reiniciar, desligar e ligar pelo WhatsApp: .atualizar, .reiniciar, .botoff e .boton\n• Certidão de casamento virtual com fotos e nomes reais: .casamento @pessoa\n• Vigilância com ocorrências e resumo por nome do grupo\n• Jogos contra mim e contra minha irmã Sants (com permissão)\n• Proteções anti-*, adm, figurinhas, brincadeiras e aluguel');
   },
   async prefixo(ctx) { await ctx.responder(`👁️ Meu prefixo é ${prefixo()}`); },
   async setprefix(ctx) {
