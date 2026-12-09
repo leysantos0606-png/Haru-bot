@@ -239,11 +239,17 @@ const FRASES_IRMA_ENTRA = [
   '👻 Minha irmã chegou. Não faz bagunça, Sants.',
   '🩸 A Sants entrou. Agora são dois de olho aqui.',
   '🦇 Irmã no grupo. Comporta-te, fantasminha.',
+  '😏 Olha quem resolveu aparecer... a fantasminha.',
+  '👁️ A Sants chegou. Tarde, como sempre.',
+  '⛓️ Minha irmã entrou. Não vou te salvar se fizer besteira.',
 ];
 const FRASES_IRMA_SAI = [
   '👻 Minha irmã saiu. Fico eu vigiando.',
   '🩸 A Sants foi embora. Não relaxem.',
   '🦇 Irmã fora do grupo. Continuo de olho.',
+  '😏 Fugiu, fantasminha? Típico.',
+  '👁️ A Sants saiu. Sobrou o irmão responsável.',
+  '⛓️ Minha irmã foi embora. Nem vou fingir que vou sentir falta.',
 ];
 export function fraseIrmaEntra() { return FRASES_IRMA_ENTRA[Math.floor(Math.random() * FRASES_IRMA_ENTRA.length)]; }
 export function fraseIrmaSai() { return FRASES_IRMA_SAI[Math.floor(Math.random() * FRASES_IRMA_SAI.length)]; }
