@@ -1995,12 +1995,14 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   const texto = extrairTexto(msg);
   const contexto = contextoMensagem(msg);
   const mencionados = contexto.mentionedJid || [];
-  const citadaAutor = contexto.participant || null;
+  const citadaAutor = contexto.participant || contexto.participantAlt || null;
+  const citadaAutorAlt = contexto.participantAlt || null;
+  const citouBot = [citadaAutor, citadaAutorAlt].some((j) => j && (mesmoJid(j, botJid) || mesmoJid(j, botLid)));
   const grupo = ehGrupo ? garantirGrupo(CONFIG, chatId) : null;
 
-  const conversandoCedo = !ehGrupo || papel === 'dono' || papel === 'subdona' || chamouHaru(texto, ehGrupo)
+  const conversandoCedo = !ehGrupo || chamouHaru(texto, ehGrupo)
     || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
-    || (citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid)));
+    || citouBot;
   const interpretadoCedo = interpretarComando(texto, conversandoCedo);
   const comandoRapido = papel === 'irma' || ['conversarirma', 'atualizar', 'update', 'reiniciar', 'restart', 'boton', 'ligar', 'botoff', 'desligar', 'statusbot', 'ping', 'menu', 'setprefix', 'multiprefix', 'prefixo']
     .includes(interpretadoCedo?.comando || '');
@@ -2067,7 +2069,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   if (papel === 'irma') {
     if (await processarMensagemIrmaNoGrupo(ctx)) return;
     if (!podeConversarIrma(CONFIG)) return;
-    if (!comando && (chamouHaru(texto, ehGrupo) || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid)) || (citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid))))) {
+    if (!comando && (chamouHaru(texto, ehGrupo) || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid)) || citouBot)) {
       CONFIG.humor = registrarEventoHumor(CONFIG.humor, 8, 'minha irmã apareceu');
       salvar();
       await new Promise((r) => setTimeout(r, 5000 + Math.random() * 5000));
@@ -2137,7 +2139,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   if (tipoMidia(msg) === 'audio') {
     const chamado = !ehGrupo || chamouHaru(texto, ehGrupo)
       || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
-      || citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid));
+      || citouBot;
     if (!chamado && !ehDonoOuSub(ctx)) return;
     try {
       const buffer = await baixarMidia(sock, msg);
@@ -2175,7 +2177,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
 
   const chamado = !ehGrupo || chamouHaru(texto, ehGrupo)
     || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
-    || (citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid)));
+    || citouBot;
   if (texto && chamado && grupo?.ia !== false) {
     if (ehGrupo && temPalavrao(texto) && !ehDonoOuSub(ctx)) {
       CONFIG.humor = registrarEventoHumor(CONFIG.humor, -30, 'me xingaram');
