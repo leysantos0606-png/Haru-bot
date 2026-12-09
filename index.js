@@ -2135,7 +2135,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
 
   // Áudio: transcreve e responde em áudio.
   if (tipoMidia(msg) === 'audio') {
-    const chamado = !ehGrupo || (ehDonoOuSub(ctx) && !(citadaAutor && papelDe(CONFIG, citadaAutor) === 'irma')) || chamouHaru(texto, ehGrupo)
+    const chamado = !ehGrupo || chamouHaru(texto, ehGrupo)
       || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
       || citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid));
     if (!chamado && !ehDonoOuSub(ctx)) return;
@@ -2173,7 +2173,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     return;
   }
 
-  const chamado = !ehGrupo || (ehDonoOuSub(ctx) && !(citadaAutor && papelDe(CONFIG, citadaAutor) === 'irma')) || chamouHaru(texto, ehGrupo)
+  const chamado = !ehGrupo || chamouHaru(texto, ehGrupo)
     || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
     || (citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid)));
   if (texto && chamado && grupo?.ia !== false) {
