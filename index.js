@@ -1998,7 +1998,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   const citadaAutor = contexto.participant || null;
   const grupo = ehGrupo ? garantirGrupo(CONFIG, chatId) : null;
 
-  const conversandoCedo = !ehGrupo || chamouHaru(texto, ehGrupo)
+  const conversandoCedo = !ehGrupo || papel === 'dono' || papel === 'subdona' || chamouHaru(texto, ehGrupo)
     || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
     || (citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid)));
   const interpretadoCedo = interpretarComando(texto, conversandoCedo);
@@ -2172,7 +2172,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     return;
   }
 
-  const chamado = !ehGrupo || chamouHaru(texto, ehGrupo)
+  const chamado = !ehGrupo || ehDonoOuSub(ctx) || chamouHaru(texto, ehGrupo)
     || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
     || (citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid)));
   if (texto && chamado && grupo?.ia !== false) {
