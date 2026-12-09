@@ -36,7 +36,7 @@ import {
 import {
   textoMenu, textoMenuAdm, textoMenuDono, textoMenuBrincadeiras,
   textoMenuFigurinhas, textoMenuUtilidades, textoMenuAluguel,
-  textoMenuAniversario, textoDono, textoStatus, textoRegras,
+  textoMenuAniversario, textoDono, textoStatus, textoRegras, textoQuadroTematico,
 } from './menus.js';
 import {
   COMANDOS_PRINCIPAIS, TEMAS_FIG, CATEGORIAS_GIF_ACAO, contarComandosHaru,
@@ -506,7 +506,11 @@ export const manipuladores = {
     if (!CONFIG.dono && ctx.ehGrupo) { await ctx.responder('👁️ Primeiro dono só no privado comigo.'); return; }
     CONFIG.dono = alvo;
     salvar(true);
-    await ctx.responder(`👑 Dono registrado: ${mencao(alvo)}. Haruki, meu mestre.`, { mentions: [alvo] });
+    await ctx.responder(textoQuadroTematico('DONO DO HARU-BOT', [
+      `👑 Dono: ${mencao(alvo)}`,
+      '⚫ Haruki, meu mestre.',
+      '👁️ Eu vigio. Só ele manda aqui.',
+    ]), { mentions: [alvo] });
   },
   async adddono(ctx) {
     if (ctx.papel !== 'dono') { await ctx.responder('👁️ Só o mestre adiciona outro número dele.'); return; }
@@ -529,7 +533,11 @@ export const manipuladores = {
     if (!alvo) { await ctx.responder(`👁️ Use ${prefixo()}addsubdona @pessoa ou número.`); return; }
     if (!CONFIG.subdonas.some((j) => mesmoJid(j, alvo))) CONFIG.subdonas.push(alvo);
     salvar(true);
-    await ctx.responder(`💎 Subdona registrada: ${mencao(alvo)}. Minha chefinha.`, { mentions: [alvo] });
+    await ctx.responder(textoQuadroTematico('SUBDONA DO HARU-BOT', [
+      `💎 Subdona: ${mencao(alvo)}`,
+      '🔴 Minha chefinha.',
+      '👁️ Com ela eu não sou escroto.',
+    ]), { mentions: [alvo] });
   },
   async delsubdona(ctx) {
     if (ctx.papel !== 'dono') { await ctx.responder('👁️ Só o mestre mexe nisso.'); return; }
@@ -613,7 +621,11 @@ export const manipuladores = {
     if (!alvo) { await ctx.responder(`👁️ Use ${prefixo()}setsants <número> ou marque ela.`); return; }
     CONFIG.sants = alvo;
     salvar(true);
-    await ctx.responder(`👻 Irmã registrada: ${mencao(alvo)}. Agora eu sei quem é a Sants.`, { mentions: [alvo] });
+    await ctx.responder(textoQuadroTematico('IRMÃ REGISTRADA', [
+      `👻 Sants: ${mencao(alvo)}`,
+      '🔴⚫ Brigamos, nos ajudamos',
+      'e trabalhamos juntos.',
+    ]), { mentions: [alvo] });
   },
   async bloquear(ctx) {
     if (!await exigirDonoSub(ctx)) return;

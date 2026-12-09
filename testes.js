@@ -16,7 +16,7 @@ import {
 } from './vigia.js';
 import { configPadrao, garantirGrupo, carregarConfig, salvarConfig, keyHaruValida } from './config.js';
 import { contarComandosHaru, COMANDOS_PRINCIPAIS, comandoConhecido } from './comandos.js';
-import { textoMenu, textoMenuAdm, textoMenuBrincadeiras, textoMenuDono } from './menus.js';
+import { textoMenu, textoMenuAdm, textoMenuBrincadeiras, textoMenuDono, textoQuadroTematico } from './menus.js';
 import {
   criarVelha, jogadaVelhaContraHaru, criarJokenpo, rodadaJokenpoContraHaru,
   criarForca, chuteForcaContraHaru, criarAdivinhar, chuteAdivinharContraHaru,
@@ -78,6 +78,11 @@ teste('QR compacto não tampa a tela do Termux', () => {
   const linhas = textoQrCompacto('2@exemplo-de-qr-do-whatsapp-com-texto-longo-pra-testar-tamanho,1234567890').split('\n');
   assert.ok(linhas.length <= 30, `linhas ${linhas.length}`);
   assert.ok(Math.max(...linhas.map((l) => [...l].length)) <= 30);
+});
+teste('quadro temático vermelho/preto do dono', () => {
+  const quadro = textoQuadroTematico('DONO DO HARU-BOT', ['👑 Dono: @Haruki']);
+  assert.match(quadro, /🔴⚫/);
+  assert.match(quadro, /DONO DO HARU-BOT/);
 });
 teste('foto de menu aprovada preservada', () => {
   const dir = path.dirname(fileURLToPath(import.meta.url));

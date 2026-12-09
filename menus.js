@@ -10,6 +10,15 @@ function quadro(titulo, corpo) {
   return `🔴⚫ *${titulo}* 👁️\n${corpo}\n_Não enche. Tô de olho._`;
 }
 
+export function textoQuadroTematico(titulo, linhas = []) {
+  return [
+    '┏╾═╼🔴╾═╼👁️╾═╼⚫╾═╼┓',
+    `┃ 🔴⚫ *${titulo}* 👁️`,
+    ...linhas.map((linha) => `┃ ${linha}`),
+    '┗╾═╼⚫╾═╼👁️╾═╼🔴╾═╼┛',
+  ].join('\n');
+}
+
 export function textoMenu(prefixo = '.') {
   const p = prefixo;
   const c = contarComandosHaru();
