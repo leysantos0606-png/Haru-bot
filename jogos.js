@@ -64,7 +64,7 @@ export function melhorJogadaGenerica(casas, simbolo) {
 
 function quem(papel, jid) {
   if (papel === 'dono') return 'mestre';
-  if (papel === 'subdona') return 'chefinha';
+  if (papel === 'subdona') return 'mãe';
   if (papel === 'irma') return 'irmãzinha';
   return jid ? `@${String(jid).split('@')[0]}` : 'você';
 }

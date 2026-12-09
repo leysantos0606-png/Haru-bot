@@ -95,7 +95,7 @@ export function textoDono() {
     '🩸 *QUEM MANDA NO HARU* 🦇',
     '',
     '👑 Dono: *Haruki*, meu mestre.',
-    '💎 Subdona: *Neneca* (Momor), minha chefinha.',
+    '💎 Subdona: *Neneca* (Momor), minha mãe.',
     '👻 Irmã: *Sants*.',
   ].join('\n');
 }

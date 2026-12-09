@@ -1,7 +1,7 @@
 /**
  * Haru-Bot — irmão masculino da Sants, tema oposto vermelho/preto.
  * Vigilância de grupo, personalidade rebelde/arrogante (nunca com o
- * dono Haruki/mestre nem com a subdona Neneca/Momor/chefinha),
+ * dono Haruki/mestre nem com a subdona Neneca/Momor/mãe),
  * sentimentos/humor, conversa por áudio e cerca de metade dos
  * comandos da Sants: sem RPG, sem Gold, sem downloads.
  *
@@ -112,7 +112,7 @@ let ultimoAgendamento = '';
 
 const FRASES = [
   'Quem vigia não dorme.', 'O olho vermelho nunca pisca.',
-  'Minha irmã diverte. Eu registro.', 'Respeita o mestre e a chefinha.',
+  'Minha irmã diverte. Eu registro.', 'Respeita o mestre e a mãe.',
 ];
 const CURIOSIDADES = [
   'Polvos têm três corações.', 'O mel não estraga: já acharam mel comestível em tumbas egípcias.',
@@ -218,7 +218,7 @@ async function obterFotoPerfil(ctx, jid) {
 }
 function quemTexto(ctx, jid = ctx.remetente, papel = ctx.papel) {
   if (papel === 'dono' && jid === ctx.remetente) return 'mestre';
-  if (papel === 'subdona' && jid === ctx.remetente) return 'chefinha';
+  if (papel === 'subdona' && jid === ctx.remetente) return 'mãe';
   return mencao(jid);
 }
 async function obterFotoMenu() {
@@ -299,8 +299,8 @@ function ehDonoOuSub(ctx) { return ctx.papel === 'dono' || ctx.papel === 'subdon
 async function exigirDonoSub(ctx) {
   if (ehDonoOuSub(ctx)) return true;
   await ctx.responder(ctx.papel === 'irma'
-    ? '👁️ Isso é só pro mestre e pra chefinha, irmãzinha.'
-    : '👁️ Isso é só pro mestre e pra chefinha. Não enche.');
+    ? '👁️ Isso é só pro mestre e pra mãe, irmãzinha.'
+    : '👁️ Isso é só pro mestre e pra mãe. Não enche.');
   return false;
 }
 async function exigirGrupo(ctx) {
@@ -311,7 +311,7 @@ async function exigirGrupo(ctx) {
 async function exigirAdmin(ctx) {
   if (!await exigirGrupo(ctx)) return false;
   if (ehDonoOuSub(ctx) || ctx.ehAdminRemetente) return true;
-  await ctx.responder('👁️ Só admin, mestre ou chefinha mexem nisso.');
+  await ctx.responder('👁️ Só admin, mestre ou mãe mexem nisso.');
   return false;
 }
 function protegido(ctx, jid) {
@@ -489,7 +489,7 @@ export const manipuladores = {
   async statusbot(ctx) {
     if (!await exigirDonoSub(ctx)) return;
     await ctx.responder(CONFIG.botDesligado
-      ? `👁️ Estou desligado. Só volto com ${prefixo()}boton do mestre ou da chefinha.`
+      ? `👁️ Estou desligado. Só volto com ${prefixo()}boton do mestre ou da mãe.`
       : '👁️ Estou ligado, de olho aberto.');
   },
   async diagnostico(ctx) {
@@ -507,7 +507,7 @@ export const manipuladores = {
     const texto = ctx.argTexto || (ctx.papel === 'dono'
       ? 'Fala, mestre. Tô de olho em tudo.'
       : ctx.papel === 'subdona'
-        ? 'Fala, chefinha. Tô vigiando aqui.'
+        ? 'Fala, mãe. Tô vigiando aqui.'
         : 'Eu sou o Haru. Tô de olho em você.');
     await enviarAudio(ctx, texto);
   },
@@ -525,7 +525,7 @@ export const manipuladores = {
     if (!await exigirDonoSub(ctx)) return;
     CONFIG.botDesligado = true;
     salvar(true);
-    await ctx.responder(`👁️ Desligado. Só volto com ${prefixo()}boton do mestre ou da chefinha.`);
+    await ctx.responder(`👁️ Desligado. Só volto com ${prefixo()}boton do mestre ou da mãe.`);
   },
   async boton(ctx) {
     if (!await exigirDonoSub(ctx)) return;
@@ -568,7 +568,7 @@ export const manipuladores = {
     salvar(true);
     await ctx.responder(textoQuadroTematico('SUBDONA DO HARU-BOT', [
       `💎 Subdona: ${mencao(alvo)}`,
-      '🔴 Minha chefinha.',
+      '🔴 Minha mãe.',
       '👁️ Com ela eu não sou escroto.',
     ]), { mentions: [alvo] });
   },
@@ -663,7 +663,7 @@ export const manipuladores = {
   async bloquear(ctx) {
     if (!await exigirDonoSub(ctx)) return;
     const alvo = alvoDaMensagem(ctx);
-    if (!alvo || protegido(ctx, alvo)) { await ctx.responder('👁️ Não bloqueio mestre, chefinha nem minha irmã.'); return; }
+    if (!alvo || protegido(ctx, alvo)) { await ctx.responder('👁️ Não bloqueio mestre, mãe nem minha irmã.'); return; }
     if (!CONFIG.bloqueados.some((j) => mesmoJid(j, alvo))) CONFIG.bloqueados.push(alvo);
     salvar(true);
     await ctx.responder(`🚫 ${mencao(alvo)} bloqueado. Ignoro em todo lugar.`, { mentions: [alvo] });
@@ -755,9 +755,9 @@ export const manipuladores = {
     if (!await exigirAdmin(ctx)) return;
     const alvo = alvoDaMensagem(ctx);
     if (!alvo) { await ctx.responder(`👁️ Marca quem vai sair: ${prefixo()}kick @pessoa`); return; }
-    if (protegido(ctx, alvo)) { await ctx.responder('👁️ Não vou expulsar mestre, chefinha nem minha irmã. Nem tenta.'); return; }
+    if (protegido(ctx, alvo)) { await ctx.responder('👁️ Não vou expulsar mestre, mãe nem minha irmã. Nem tenta.'); return; }
     if (ctx.admins?.some((j) => mesmoJid(j, alvo)) && !ehDonoOuSub(ctx)) {
-      await ctx.responder('👁️ Admin só o mestre ou a chefinha mandam expulsar.'); return;
+      await ctx.responder('👁️ Admin só o mestre ou a mãe mandam expulsar.'); return;
     }
     const ok = await expulsar(ctx, alvo, 'expulso por comando');
     if (ok) {
@@ -772,7 +772,7 @@ export const manipuladores = {
     if (!await exigirAdmin(ctx)) return;
     const alvo = alvoDaMensagem(ctx) || ctx.remetente;
     if (protegido(ctx, alvo) && papelDe(CONFIG, alvo) === 'irma' && !podeConversarIrma(CONFIG)) {
-      await ctx.responder('👁️ Minha irmã só mexe aqui se mestre/chefinha liberar a conversa.'); return;
+      await ctx.responder('👁️ Minha irmã só mexe aqui se mestre/mãe liberar a conversa.'); return;
     }
     try {
       await ctx.sock.groupParticipantsUpdate(ctx.chatId, [alvo], 'promote');
@@ -782,7 +782,7 @@ export const manipuladores = {
   async rebaixar(ctx) {
     if (!await exigirAdmin(ctx)) return;
     const alvo = alvoDaMensagem(ctx);
-    if (!alvo || protegido(ctx, alvo)) { await ctx.responder('👁️ Não rebaixo mestre, chefinha nem minha irmã.'); return; }
+    if (!alvo || protegido(ctx, alvo)) { await ctx.responder('👁️ Não rebaixo mestre, mãe nem minha irmã.'); return; }
     try {
       await ctx.sock.groupParticipantsUpdate(ctx.chatId, [alvo], 'demote');
       await ctx.responder(`🛡️ ${mencao(alvo)} rebaixado.`, { mentions: [alvo] });
@@ -791,7 +791,7 @@ export const manipuladores = {
   async mute(ctx) {
     if (!await exigirAdmin(ctx)) return;
     const alvo = alvoDaMensagem(ctx);
-    if (!alvo || protegido(ctx, alvo)) { await ctx.responder('👁️ Não muto mestre, chefinha nem minha irmã.'); return; }
+    if (!alvo || protegido(ctx, alvo)) { await ctx.responder('👁️ Não muto mestre, mãe nem minha irmã.'); return; }
     if (!ctx.grupo.mutes.includes(alvo)) ctx.grupo.mutes.push(alvo);
     salvar(true);
     await ctx.responder(`🔇 ${mencao(alvo)} mutado. Mensagem dele some.`, { mentions: [alvo] });
@@ -806,7 +806,7 @@ export const manipuladores = {
   async advertir(ctx) {
     if (!await exigirAdmin(ctx)) return;
     const alvo = alvoDaMensagem(ctx);
-    if (!alvo || protegido(ctx, alvo)) { await ctx.responder('👁️ Não advirto mestre, chefinha nem minha irmã.'); return; }
+    if (!alvo || protegido(ctx, alvo)) { await ctx.responder('👁️ Não advirto mestre, mãe nem minha irmã.'); return; }
     await advertirPessoa(ctx, alvo, ctx.args.slice(1).join(' '));
   },
   async advertencias(ctx) {
@@ -831,7 +831,7 @@ export const manipuladores = {
         : '👁️ Lista negra vazia.', { mentions: ctx.grupo.blacklist });
       return;
     }
-    if (protegido(ctx, alvo)) { await ctx.responder('👁️ Não coloco mestre, chefinha nem minha irmã na lista negra.'); return; }
+    if (protegido(ctx, alvo)) { await ctx.responder('👁️ Não coloco mestre, mãe nem minha irmã na lista negra.'); return; }
     if (!ctx.grupo.blacklist.some((j) => mesmoJid(j, alvo))) ctx.grupo.blacklist.push(alvo);
     salvar(true);
     await ctx.responder(`🚫 ${mencao(alvo)} na lista negra. Se voltar, sai.`, { mentions: [alvo] });
@@ -1378,7 +1378,7 @@ export const manipuladores = {
       return;
     }
     if (normalizarTexto(ctx.args[0] || '') === 'sants') {
-      await ctx.responder('👁️ Forca com minha irmã é pelo desafiarirma, com permissão do mestre/chefinha.');
+      await ctx.responder('👁️ Forca com minha irmã é pelo desafiarirma, com permissão do mestre/mãe.');
       return;
     }
     const palavra = PALAVRAS_FORCA[Math.floor(Math.random() * PALAVRAS_FORCA.length)];
@@ -1401,7 +1401,7 @@ export const manipuladores = {
   async velha(ctx) {
     const alvoTexto = normalizarTexto(ctx.args[0] || '');
     if (alvoTexto === 'sants') {
-      await ctx.responder('👁️ Velha com minha irmã é pelo desafiarirma, com permissão do mestre/chefinha.');
+      await ctx.responder('👁️ Velha com minha irmã é pelo desafiarirma, com permissão do mestre/mãe.');
       return;
     }
     if (alvoTexto === 'haru' || alvoTexto === 'bot' || alvoTexto === 'voce' || !alvoTexto) {
@@ -1430,7 +1430,7 @@ export const manipuladores = {
       return;
     }
     if (alvoTexto === 'sants') {
-      await ctx.responder('👁️ Jokenpô com minha irmã é pelo desafiarirma, com permissão do mestre/chefinha.');
+      await ctx.responder('👁️ Jokenpô com minha irmã é pelo desafiarirma, com permissão do mestre/mãe.');
       return;
     }
     const jogada = ['pedra', 'papel', 'tesoura'].includes(alvoTexto) ? alvoTexto : null;
@@ -1457,7 +1457,7 @@ export const manipuladores = {
   async adivinhar(ctx) {
     const alvoTexto = normalizarTexto(ctx.args[0] || '');
     if (alvoTexto === 'sants') {
-      await ctx.responder('👁️ Adivinhar com minha irmã é pelo desafiarirma, com permissão do mestre/chefinha.');
+      await ctx.responder('👁️ Adivinhar com minha irmã é pelo desafiarirma, com permissão do mestre/mãe.');
       return;
     }
     jogosNumero.set(ctx.chatId, criarAdivinhar(ctx.remetente, ctx.papel));
@@ -1555,7 +1555,7 @@ export const manipuladores = {
 async function executarMedidor(ctx, nome) {
   const alvo = alvoDaMensagem(ctx) || ctx.remetente;
   if (papelDe(CONFIG, alvo) === 'irma' && !podeConversarIrma(CONFIG)) {
-    await ctx.responder('👁️ Não meço minha irmã sem permissão do mestre/chefinha.');
+    await ctx.responder('👁️ Não meço minha irmã sem permissão do mestre/mãe.');
     return;
   }
   const pct = Math.floor(Math.random() * 101);
@@ -1568,7 +1568,7 @@ async function executarAcao(ctx, nome) {
   const alvo = alvoDaMensagem(ctx);
   if (!alvo) { await ctx.responder(`👁️ Marca alguém: ${prefixo()}${nome} @pessoa`); return; }
   if (papelDe(CONFIG, alvo) === 'irma' && !podeConversarIrma(CONFIG)) {
-    await ctx.responder('👁️ Com minha irmã só se mestre/chefinha liberar.');
+    await ctx.responder('👁️ Com minha irmã só se mestre/mãe liberar.');
     return;
   }
   const texto = `👁️ ${mencao(ctx.remetente)} ${typeof acao === 'string' ? acao : acao.texto} ${mencao(alvo)}`;
@@ -2287,7 +2287,7 @@ async function iniciar() {
               continue;
             }
             if (papel === 'dono') await sock.sendMessage(evento.id, { text: '👑 Meu mestre chegou ao grupo. Respeita. 👁️' });
-            else if (papel === 'subdona') await sock.sendMessage(evento.id, { text: '💎 Minha chefinha chegou. Comportem-se. 👁️' });
+            else if (papel === 'subdona') await sock.sendMessage(evento.id, { text: '💎 Minha mãe chegou. Comportem-se. 👁️' });
             else if (papel === 'irma') {
               await sock.sendMessage(evento.id, { text: fraseIrmaEntra() });
             } else if (grupo.antifake && !numeroDeJid(jid).startsWith('55')) {
@@ -2301,7 +2301,7 @@ async function iniciar() {
           }
           if (evento.action === 'remove') {
             if (papel === 'dono') await sock.sendMessage(evento.id, { text: '👑 Meu mestre saiu do grupo... 👁️' });
-            else if (papel === 'subdona') await sock.sendMessage(evento.id, { text: '💎 Minha chefinha saiu do grupo...' });
+            else if (papel === 'subdona') await sock.sendMessage(evento.id, { text: '💎 Minha mãe saiu do grupo...' });
             else if (papel === 'irma') await sock.sendMessage(evento.id, { text: fraseIrmaSai() });
             else if (grupo.despedida) {
               await sock.sendMessage(evento.id, { text: `👁️ ${mencao(jid)} saiu. Menos um pra vigiar.`, mentions: [jid] });
