@@ -2127,7 +2127,9 @@ async function iniciar() {
   const args = process.argv.slice(2);
   const indiceCodigo = args.indexOf('--codigo');
   let numeroPareamento = indiceCodigo >= 0 ? digitos(args[indiceCodigo + 1] || '') : '';
-  const interativo = process.stdin.isTTY && !state.creds.registered && indiceCodigo < 0;
+  // Quem pareia por QR fica com registered:false; sessão válida tem creds.me.
+  const temSessao = Boolean(state.creds.me || state.creds.registered);
+  const interativo = process.stdin.isTTY && !temSessao && indiceCodigo < 0;
   console.log(`\n${textoPainelHaru({ prefixo: prefixo(), totalComandos: contarComandosHaru().total, opcoesConexao: interativo })}`);
   if (interativo) {
     const escolha = await perguntar('Escolhe (1/2): ');
@@ -2148,11 +2150,11 @@ async function iniciar() {
     sock.ev.on('creds.update', saveCreds);
     sock.ev.on('connection.update', async (update) => {
       const { connection, lastDisconnect, qr } = update;
-      if (qr && !numeroPareamento && !state.creds.registered) {
+      if (qr && !numeroPareamento && !temSessao) {
         console.log('\n👁️ Escaneia o QR Code com o WhatsApp do Haru:');
         try { console.log(textoQrCompacto(qr)); } catch { qrcode.generate(qr, { small: true }); }
       }
-      if (qr && numeroPareamento && !state.creds.registered) {
+      if (qr && numeroPareamento && !temSessao) {
         try {
           const codigo = await sock.requestPairingCode(numeroPareamento);
           console.log(`👁️ Código de pareamento do Haru: ${codigo}`);
