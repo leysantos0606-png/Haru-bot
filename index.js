@@ -1756,7 +1756,7 @@ async function conversar(ctx, texto, { audio = false } = {}) {
     { role: 'assistant', content: final },
   ].slice(-30);
   salvar();
-  if (audio || pediuAudio(texto)) await enviarAudio(ctx, final);
+  if (audio) await enviarAudio(ctx, final);
   else await ctx.responder(final);
 }
 async function jogadaSolta(ctx) {
