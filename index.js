@@ -65,6 +65,8 @@ import {
 } from './utilidades.js';
 import { renderizarCertidaoCasamento, resolverNomeCertidao } from './certidao.js';
 import { textoPainelHaru } from './painel.js';
+import qrcode from 'qrcode-terminal';
+import pino from 'pino';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -2124,7 +2126,8 @@ async function iniciar() {
     const sock = makeWASocket({
       version,
       auth: state,
-      printQRInTerminal: !numeroPareamento,
+      printQRInTerminal: false,
+      logger: pino({ level: 'silent' }),
       browser: ['Haru-Bot', 'Chrome', '1.0'],
       markOnlineOnConnect: false,
     });
@@ -2132,6 +2135,10 @@ async function iniciar() {
     sock.ev.on('creds.update', saveCreds);
     sock.ev.on('connection.update', async (update) => {
       const { connection, lastDisconnect, qr } = update;
+      if (qr && !numeroPareamento && !state.creds.registered) {
+        console.log('\n👁️ Escaneia o QR Code com o WhatsApp do Haru:');
+        qrcode.generate(qr, { small: true });
+      }
       if (qr && numeroPareamento && !state.creds.registered) {
         try {
           const codigo = await sock.requestPairingCode(numeroPareamento);

@@ -1,6 +1,6 @@
 /**
  * Painel inicial do Haru no terminal (npm start), vermelho/preto.
- * Estreito pra caber no Termux sem quebrar as linhas.
+ * Letras em ASCII simples pra fonte do Termux não quebrar o desenho.
  */
 export function textoPainelHaru({ prefixo = '.', totalComandos = 0, opcoesConexao = false } = {}) {
   const vermelho = '\x1b[38;2;255;45;45m';
@@ -10,12 +10,12 @@ export function textoPainelHaru({ prefixo = '.', totalComandos = 0, opcoesConexa
   const reset = '\x1b[0m';
   const linhas = [
     `${vermelhoEscuro}╔══════════════════════════════╗${reset}`,
-    `${vermelhoEscuro}║${reset}  ${vermelho}██╗  ██╗ █████╗ ██████╗ ██╗   ██╗${reset}`,
-    `${vermelhoEscuro}║${reset}  ${vermelho}██║  ██║██╔══██╗██╔══██╗██║   ██║${reset}`,
-    `${vermelhoEscuro}║${reset}  ${branco}███████║███████║██████╔╝██║   ██║${reset}`,
-    `${vermelhoEscuro}║${reset}  ${branco}██╔══██║██╔══██║██╔══██╗██║   ██║${reset}`,
-    `${vermelhoEscuro}║${reset}  ${vermelho}██║  ██║██║  ██║██║  ██║╚██████╔╝${reset}`,
-    `${vermelhoEscuro}║${reset}  ${vermelho}╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝${reset}`,
+    `${vermelhoEscuro}║${reset}  ${vermelho}#   #  ###  ####  #   #${reset}`,
+    `${vermelhoEscuro}║${reset}  ${vermelho}#   # #   # #   # #   #${reset}`,
+    `${vermelhoEscuro}║${reset}  ${branco}##### ##### ####  #   #${reset}`,
+    `${vermelhoEscuro}║${reset}  ${branco}#   # #   # #  #  #   #${reset}`,
+    `${vermelhoEscuro}║${reset}  ${vermelho}#   # #   # #   #  ###${reset}`,
+    `${vermelhoEscuro}║${reset}`,
     `${vermelhoEscuro}║${reset}  ${branco}🔴⚫ HARU-BOT 👁️${reset}`,
     `${vermelhoEscuro}║${reset}  ${cinza}Irmão vigilante da Sants${reset}`,
     `${vermelhoEscuro}║${reset}  ${cinza}Prefixo: ${prefixo} · Comandos: ${totalComandos}${reset}`,
