@@ -1,0 +1,7 @@
+node_modules/
+auth/
+config.json
+.env
+tmp/
+stickers/
+*.log

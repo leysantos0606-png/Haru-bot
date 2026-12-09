@@ -1,0 +1,2242 @@
+/**
+ * Haru-Bot — irmão masculino da Sants, tema oposto vermelho/preto.
+ * Vigilância de grupo, personalidade rebelde/arrogante (nunca com o
+ * dono Haruki/mestre nem com a subdona Neneca/Momor/chefinha),
+ * sentimentos/humor, conversa por áudio e cerca de metade dos
+ * comandos da Sants: sem RPG, sem Gold, sem downloads.
+ *
+ * Uso:
+ *   npm install
+ *   npm start                 (QR Code)
+ *   node index.js --codigo 55DDDNUMERO   (código de pareamento)
+ * Config local em config.json e chaves no .env — nada disso vai
+ * para zip/Git. Auth própria na pasta auth/.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import readline from 'node:readline';
+import { fileURLToPath } from 'node:url';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+
+import {
+  normalizarTexto, digitos, jidDeNumero, numeroDeJid, mesmoJid, ehLid,
+  papelDe, aprenderLid, podeConversarIrma, registrarEventoHumor,
+  aplicarDecaimentoHumor, fraseSemIA, detectarChamadaHaru, pediuAudio,
+} from './core.js';
+import {
+  detectarOcorrencia, registrarAcontecimento, registrarOcorrencia,
+  resumirGrupo, avaliarBriga, decisaoIntervencaoBriga, temPalavrao,
+} from './vigia.js';
+import { carregarConfig, salvarConfig, garantirGrupo, PROTECOES, keyHaruValida } from './config.js';
+import {
+  carregarArquivoEnv, iaConfigurada, nomeProvedorIA, vozHaru,
+  responderComIA, transcreverAudioIA, gerarAudioHaru,
+} from './ia.js';
+import {
+  textoMenu, textoMenuAdm, textoMenuDono, textoMenuBrincadeiras,
+  textoMenuFigurinhas, textoMenuUtilidades, textoMenuAluguel,
+  textoMenuAniversario, textoDono, textoStatus, textoRegras,
+} from './menus.js';
+import {
+  COMANDOS_PRINCIPAIS, TEMAS_FIG, CATEGORIAS_GIF_ACAO, contarComandosHaru,
+  normalizarComando, comandoConhecido, sugerirComando,
+} from './comandos.js';
+import {
+  MEDIDORES, ACOES, RANKS, PIADAS, CANTADAS, FRASES_VIDENTE, EU_NUNCA,
+  PALAVRAS_FORCA, PALAVRAS_ANAGRAMA, PERGUNTAS_QUIZ, fraseShip, embaralhar,
+} from './dados.js';
+import {
+  criarVelha, jogadaVelhaContraHaru, tabuleiroVelha, criarJokenpo,
+  rodadaJokenpoContraHaru, resultadoJokenpo, EMOJI_JKP, criarForca,
+  chuteForcaContraHaru, textoForcaHaru, criarAdivinhar,
+  chuteAdivinharContraHaru, JOGOS_IRMA, podeDesafiarIrma,
+  criarDesafioIrma, mensagemDesafioIrma, processarMensagemIrma,
+  INTERVALO_JOGADA_IRMA_MS,
+} from './jogos.js';
+import {
+  statusAluguel, adicionarDiasAluguel, textoStatusAluguel,
+  listarAlugueis, textoListaAlugueis, podeUsarGrupo,
+} from './aluguel.js';
+import {
+  calcularExpressao, traduzirTexto, climaCidade, buscarCep, buscarDdd,
+  cotacaoMoeda, buscarWikipedia, buscarAnime, buscarFutebol,
+  converterParaFigurinha, figurinhaParaGif, buscarGifCategoria,
+} from './utilidades.js';
+import { renderizarCertidaoCasamento, resolverNomeCertidao } from './certidao.js';
+
+const execFileAsync = promisify(execFile);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CAMINHO_CONFIG = process.env.HARU_CONFIG || path.join(__dirname, 'config.json');
+const PASTA_AUTH = process.env.HARU_AUTH || path.join(__dirname, 'auth');
+const INICIO = Date.now();
+carregarArquivoEnv(path.join(__dirname, '.env'));
+
+let CONFIG = carregarConfig(CAMINHO_CONFIG);
+let ultimoSave = 0;
+function salvar(forcado = false) {
+  const agora = Date.now();
+  if (!forcado && agora - ultimoSave < 5000) return;
+  ultimoSave = agora;
+  salvarConfig(CAMINHO_CONFIG, CONFIG);
+}
+function prefixo() { return CONFIG.prefixo || '.'; }
+
+// Estado em memória (jogos, spam, cache p/ antidelete, fila da irmã).
+const jogosVelha = new Map();
+const jogosJokenpo = new Map();
+const jogosForca = new Map();
+const jogosNumero = new Map();
+const jogosAnagrama = new Map();
+const jogosCaca = new Map();
+const jogosMemoria = new Map();
+const jogosQuiz = new Map();
+const jogosAdedonha = new Map();
+const recentesGrupo = new Map();
+const historicoSpam = new Map();
+const cacheMensagens = new Map();
+const metaCache = new Map();
+const desafioIrmaPorGrupo = new Map();
+const ultimoFimJogoIrma = new Map();
+const pendenteBlacklist = new Map();
+const ultimoMedidor = new Map();
+const nomesRecentes = new Map();
+let baileys = null;
+let sockAtual = null;
+let ultimoAgendamento = '';
+
+const FRASES = [
+  'Quem vigia não dorme.', 'O olho vermelho nunca pisca.',
+  'Minha irmã diverte. Eu registro.', 'Respeita o mestre e a chefinha.',
+];
+const CURIOSIDADES = [
+  'Polvos têm três corações.', 'O mel não estraga: já acharam mel comestível em tumbas egípcias.',
+  'Bananas são levemente radioativas.', 'O coração de uma baleia-azul pesa cerca de 180 kg.',
+  'Existem mais árvores na Terra do que estrelas na Via Láctea.',
+];
+const VERDADES = ['Qual foi sua maior vergonha no grupo?', 'Quem você stalkeia em silêncio?', 'Qual mentira você mais conta?', 'O que você faria com um dia invisível?'];
+const DESAFIOS = ['Manda um áudio cantando 10 segundos.', 'Troca sua foto por 1 hora por algo vermelho.', 'Elogia a pessoa acima de você.', 'Fica 10 minutos sem usar emoji.'];
+const VERSICULOS = [
+  '“O Senhor é o meu pastor; nada me faltará.” — Salmos 23:1',
+  '“Sê forte e corajoso.” — Josué 1:9',
+  '“O amor é paciente, o amor é bondoso.” — 1 Coríntios 13:4',
+  '“Em tudo dai graças.” — 1 Tessalonicenses 5:18',
+];
+
+function desembrulhar(mensagem) {
+  let m = mensagem || {};
+  for (let i = 0; i < 4; i++) {
+    const inner = m.ephemeralMessage?.message || m.viewOnceMessage?.message
+      || m.viewOnceMessageV2?.message || m.documentWithCaptionMessage?.message;
+    if (!inner) break;
+    m = inner;
+  }
+  return m;
+}
+function extrairTexto(msg) {
+  const m = desembrulhar(msg?.message);
+  return String(
+    m.conversation || m.extendedTextMessage?.text || m.imageMessage?.caption
+    || m.videoMessage?.caption || m.documentMessage?.caption || '',
+  ).trim();
+}
+function contextoMensagem(msg) {
+  const m = desembrulhar(msg?.message);
+  return m.extendedTextMessage?.contextInfo || m.imageMessage?.contextInfo
+    || m.videoMessage?.contextInfo || m.stickerMessage?.contextInfo
+    || m.audioMessage?.contextInfo || m.documentMessage?.contextInfo || {};
+}
+function tipoMidia(msg) {
+  const m = desembrulhar(msg?.message);
+  if (m.imageMessage) return 'imagem';
+  if (m.videoMessage) return 'video';
+  if (m.audioMessage) return 'audio';
+  if (m.stickerMessage) return 'figurinha';
+  if (m.documentMessage) return 'documento';
+  if (m.contactMessage || m.contactsArrayMessage) return 'contato';
+  if (m.locationMessage || m.liveLocationMessage) return 'localizacao';
+  if (m.productMessage || m.catalogMessage) return 'catalogo';
+  if (m.groupStatusMentionMessage || m.statusMentionMessage) return 'status';
+  return null;
+}
+function alvoDaMensagem(ctx) {
+  const mencionados = (ctx.mencionados || []).filter((j) => !mesmoJid(j, ctx.botJid) && !mesmoJid(j, ctx.botLid));
+  if (mencionados.length) return mencionados[0];
+  if (ctx.citadaAutor && ctx.citadaAutor !== ctx.remetente) return ctx.citadaAutor;
+  const numero = digitos(ctx.args?.[0] || '');
+  if (numero.length >= 10) return jidDeNumero(numero);
+  return null;
+}
+function mencao(jid) { return `@${numeroDeJid(jid)}`; }
+function registrarNomeRecente(chatId, jid, nome) {
+  const limpo = String(nome || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (!chatId || !jid || !limpo) return;
+  if (!nomesRecentes.has(chatId)) nomesRecentes.set(chatId, new Map());
+  const mapa = nomesRecentes.get(chatId);
+  mapa.set(jid, limpo);
+  // Evita crescimento sem limite em grupos muito ativos.
+  while (mapa.size > 500) mapa.delete(mapa.keys().next().value);
+}
+function nomeConhecidoPorPapel(jid) {
+  const papel = papelDe(CONFIG, jid);
+  if (papel === 'dono') return 'Haruki';
+  if (papel === 'subdona') return 'Neneca';
+  if (papel === 'irma') return 'Sants';
+  return '';
+}
+async function obterFotoPerfil(ctx, jid) {
+  if (!ctx.sock?.profilePictureUrl || !jid) return null;
+  const participante = (ctx.participantesDetalhes || []).find((p) => [p?.id, p?.lid, p?.phoneNumber]
+    .filter(Boolean).some((id) => mesmoJid(id, jid) || id === jid));
+  const candidatos = [...new Set([
+    jid,
+    participante?.phoneNumber,
+    participante?.id,
+    participante?.lid,
+  ].filter(Boolean))];
+  for (const candidato of candidatos) {
+    try {
+      const url = await Promise.race([
+        ctx.sock.profilePictureUrl(candidato, 'image'),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 5000)),
+      ]);
+      if (!url) continue;
+      const resposta = await fetch(url, { signal: AbortSignal.timeout(8000) });
+      if (!resposta.ok) continue;
+      const tamanho = Number(resposta.headers.get('content-length') || 0);
+      if (tamanho > 3 * 1024 * 1024) continue;
+      const foto = Buffer.from(await resposta.arrayBuffer());
+      if (foto.length && foto.length <= 3 * 1024 * 1024) return foto;
+    } catch {}
+  }
+  return null;
+}
+function quemTexto(ctx, jid = ctx.remetente, papel = ctx.papel) {
+  if (papel === 'dono' && jid === ctx.remetente) return 'mestre';
+  if (papel === 'subdona' && jid === ctx.remetente) return 'chefinha';
+  return mencao(jid);
+}
+async function obterFotoMenu() {
+  try {
+    const caminho = path.join(__dirname, 'menu.jpg');
+    if (fs.existsSync(caminho)) return fs.readFileSync(caminho);
+  } catch {}
+  try {
+    const mod = await import('./menu-image.js');
+    if (typeof mod.default === 'string' && mod.default.length > 1000) {
+      return Buffer.from(mod.default, 'base64');
+    }
+  } catch {}
+  return null;
+}
+async function baixarMidia(sock, msg) {
+  if (!baileys?.downloadMediaMessage) throw new Error('Baileys não carregado');
+  return baileys.downloadMediaMessage(msg, 'buffer', {}, {
+    logger: undefined,
+    reuploadRequest: sock.updateMediaMessage,
+  });
+}
+function mensagemCitada(ctx) {
+  const citada = ctx.contexto?.quotedMessage;
+  if (!citada) return null;
+  return {
+    key: {
+      remoteJid: ctx.chatId,
+      id: ctx.contexto.stanzaId,
+      participant: ctx.contexto.participant,
+      fromMe: false,
+    },
+    message: citada,
+  };
+}
+
+/** Responde em áudio tentando 3x; nunca cai pra texto se a voz falhar. */
+async function enviarAudio(ctx, texto) {
+  const limpo = String(texto || '').replace(/[👁️🔴⚫👑💎👻🎮🏆💀🎉🔥🌤️❄️🎯❌⭕✊✋✌️]/g, '').slice(0, 400).trim();
+  for (let tentativa = 0; tentativa < 3; tentativa++) {
+    try {
+      const gerado = await gerarAudioHaru(limpo || 'Tô aqui. De olho.');
+      let audio = gerado.audio;
+      let mimetype = gerado.mimetype;
+      try {
+        const tmp = path.join(__dirname, 'tmp');
+        fs.mkdirSync(tmp, { recursive: true });
+        const wav = path.join(tmp, `haru-${Date.now()}.wav`);
+        const ogg = path.join(tmp, `haru-${Date.now()}.ogg`);
+        fs.writeFileSync(wav, audio);
+        await execFileAsync('ffmpeg', ['-y', '-i', wav, '-c:a', 'libopus', '-b:a', '32k', ogg], { timeout: 30000 });
+        audio = fs.readFileSync(ogg);
+        mimetype = 'audio/ogg; codecs=opus';
+        fs.rmSync(wav, { force: true });
+        fs.rmSync(ogg, { force: true });
+      } catch {}
+      await ctx.sock.sendMessage(ctx.chatId, { audio, mimetype, ptt: true }, { quoted: ctx.msg });
+      return true;
+    } catch {}
+  }
+  // Último recurso: áudio curto pedindo pra repetir, se der.
+  try {
+    const gerado = await gerarAudioHaru('Não consegui falar agora. Manda de novo pra mim?');
+    await ctx.sock.sendMessage(ctx.chatId, { audio: gerado.audio, mimetype: gerado.mimetype, ptt: true }, { quoted: ctx.msg });
+    return true;
+  } catch {
+    try {
+      await ctx.sock.sendMessage(ctx.chatId, { react: { text: '❌', key: ctx.msg.key } });
+    } catch {}
+    return false;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Guardas e ações de moderação
+// ---------------------------------------------------------------------------
+function ehDonoOuSub(ctx) { return ctx.papel === 'dono' || ctx.papel === 'subdona'; }
+async function exigirDonoSub(ctx) {
+  if (ehDonoOuSub(ctx)) return true;
+  await ctx.responder(ctx.papel === 'irma'
+    ? '👁️ Isso é só pro mestre e pra chefinha, irmãzinha.'
+    : '👁️ Isso é só pro mestre e pra chefinha. Não enche.');
+  return false;
+}
+async function exigirGrupo(ctx) {
+  if (ctx.ehGrupo) return true;
+  await ctx.responder('👁️ Isso é comando de grupo.');
+  return false;
+}
+async function exigirAdmin(ctx) {
+  if (!await exigirGrupo(ctx)) return false;
+  if (ehDonoOuSub(ctx) || ctx.ehAdminRemetente) return true;
+  await ctx.responder('👁️ Só admin, mestre ou chefinha mexem nisso.');
+  return false;
+}
+function protegido(ctx, jid) {
+  const papel = papelDe(CONFIG, jid);
+  return papel === 'dono' || papel === 'subdona' || papel === 'irma'
+    || mesmoJid(jid, ctx.botJid) || mesmoJid(jid, ctx.botLid);
+}
+async function apagarMensagem(ctx, msg = ctx.msg) {
+  try {
+    await ctx.sock.sendMessage(ctx.chatId, {
+      delete: { remoteJid: ctx.chatId, fromMe: false, id: msg.key.id, participant: msg.key.participant || ctx.remetente },
+    });
+    return true;
+  } catch { return false; }
+}
+async function expulsar(ctx, alvo, motivo = '') {
+  if (protegido(ctx, alvo)) return false;
+  try {
+    await ctx.sock.groupParticipantsUpdate(ctx.chatId, [alvo], 'remove');
+    if (ctx.grupo && !ctx.grupo.blacklist.some((j) => mesmoJid(j, alvo))) {
+      ctx.grupo.blacklist.push(alvo);
+      salvar(true);
+    }
+    registrarAcontecimento(ctx.grupo, {
+      tipo: 'expulsao', texto: `Expulso ${mencao(alvo)}${motivo ? `: ${motivo}` : ''}`,
+      numero: numeroDeJid(alvo),
+    });
+    salvar();
+    return true;
+  } catch { return false; }
+}
+async function advertirPessoa(ctx, alvo, motivo = '') {
+  const grupo = ctx.grupo;
+  grupo.advertencias[alvo] = (grupo.advertencias[alvo] || 0) + 1;
+  const total = grupo.advertencias[alvo];
+  salvar(true);
+  if (total >= 3) {
+    const ok = await expulsar(ctx, alvo, motivo || '3 advertências');
+    await ctx.responder(ok
+      ? `🚫 ${mencao(alvo)} juntou 3 advertências e foi expulso. Eu avisei. 👁️`
+      : `⚠️ ${mencao(alvo)} juntou 3 advertências, mas não consegui expulsar (preciso ser admin).`, { mentions: [alvo] });
+    return total;
+  }
+  await ctx.responder(`⚠️ Advertência ${total}/3 pra ${mencao(alvo)}${motivo ? `: ${motivo}` : ''}. Na terceira, rua. 👁️`, { mentions: [alvo] });
+  return total;
+}
+async function alternarToggle(ctx, chave, rotulo) {
+  const arg = normalizarTexto(ctx.args[0] || '');
+  if (arg === 'on' || arg === 'ligar') ctx.grupo[chave] = true;
+  else if (arg === 'off' || arg === 'desligar') ctx.grupo[chave] = false;
+  else if (!arg) {
+    await ctx.responder(`👁️ ${rotulo}: ${ctx.grupo[chave] ? 'ligado' : 'desligado'}. Use ${prefixo()}${ctx.comando} on/off.`);
+    return;
+  } else {
+    await ctx.responder(`👁️ Use ${prefixo()}${ctx.comando} on ou off.`);
+    return;
+  }
+  garantirGrupo(CONFIG, ctx.chatId);
+  salvar(true);
+  await ctx.responder(`👁️ ${rotulo} ${ctx.grupo[chave] ? 'ligado' : 'desligado'}.`);
+}
+function estatistica(tipo, jid, delta = 1) {
+  CONFIG.estatisticas[tipo] = CONFIG.estatisticas[tipo] || {};
+  CONFIG.estatisticas[tipo][jid] = (CONFIG.estatisticas[tipo][jid] || 0) + delta;
+  salvar();
+}
+function textoRank(titulo, entradas) {
+  if (!entradas.length) return `🏆 *${titulo}*\nNinguém pontuou ainda.`;
+  return `🏆 *${titulo}*\n${entradas.slice(0, 10).map(([jid, pts], i) => `${i + 1}. ${mencao(jid)} — ${pts}`).join('\n')}`;
+}
+
+// ---------------------------------------------------------------------------
+// Handlers dos comandos principais
+// ---------------------------------------------------------------------------
+export const manipuladores = {
+  async menu(ctx) {
+    const foto = await obterFotoMenu();
+    const texto = textoMenu(prefixo());
+    if (foto) await ctx.sock.sendMessage(ctx.chatId, { image: foto, caption: texto }, { quoted: ctx.msg });
+    else await ctx.responder(texto);
+  },
+  async menuadm(ctx) { await ctx.responder(textoMenuAdm(prefixo())); },
+  async menudono(ctx) { await ctx.responder(textoMenuDono(prefixo())); },
+  async menubrincadeiras(ctx) { await ctx.responder(textoMenuBrincadeiras(prefixo())); },
+  async menufig(ctx) { await ctx.responder(textoMenuFigurinhas(prefixo())); },
+  async menuutilidades(ctx) { await ctx.responder(textoMenuUtilidades(prefixo())); },
+  async menualuguel(ctx) { await ctx.responder(textoMenuAluguel(prefixo())); },
+  async menuaniversario(ctx) { await ctx.responder(textoMenuAniversario(prefixo())); },
+  async ping(ctx) { await ctx.responder(`👁️ Pong. Tô vivo e de olho, ${quemTexto(ctx)}.`); },
+  async dono(ctx) { await ctx.responder(textoDono()); },
+  async status(ctx) {
+    await ctx.responder(textoStatus({
+      prefixo: prefixo(), humor: CONFIG.humor, conversarIrma: podeConversarIrma(CONFIG),
+      ia: nomeProvedorIA(), voz: vozHaru(),
+      gruposVigiados: Object.values(CONFIG.grupos).filter((g) => g.vigia).length,
+      uptimeMs: Date.now() - INICIO,
+    }));
+  },
+  async quantoscomandos(ctx) {
+    const c = contarComandosHaru();
+    await ctx.responder(`👁️ Tenho ${c.total} comandos, ${quemTexto(ctx)}: ${c.principais} principais/apelidos, ${c.medidores} medidores, ${c.acoes} ações e ${c.ranks} rankings. Sem RPG, sem Gold, sem download.`);
+  },
+  async novidades(ctx) {
+    await ctx.responder('🔴⚫ *Novidades do Haru*\n• Certidão de casamento virtual com fotos e nomes reais: .casamento @pessoa\n• Vigilância com ocorrências e resumo por nome do grupo\n• Jogos contra mim e contra minha irmã Sants (com permissão)\n• Proteções anti-*, adm, figurinhas, brincadeiras e aluguel\n_Sem RPG, sem Gold, sem download._');
+  },
+  async prefixo(ctx) { await ctx.responder(`👁️ Meu prefixo é ${prefixo()}`); },
+  async setprefix(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    const novo = String(ctx.args[0] || '').slice(0, 3);
+    if (!novo) { await ctx.responder(`👁️ Use ${prefixo()}setprefix <símbolo>`); return; }
+    CONFIG.prefixo = novo;
+    salvar(true);
+    await ctx.responder(`👁️ Prefixo agora é ${novo}`);
+  },
+  async reiniciar(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    await ctx.responder('👁️ Reiniciando. Já volto de olho aberto.');
+    salvar(true);
+    setTimeout(() => process.exit(0), 500);
+  },
+  async diagnostico(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    const memoria = Math.round(process.memoryUsage().rss / 1048576);
+    await ctx.responder([
+      '🔴⚫ *Diagnóstico do Haru*',
+      `Node ${process.version} · memória ${memoria} MB`,
+      `IA: ${nomeProvedorIA() || 'sem chave'} · voz: ${vozHaru()}`,
+      `Grupos conhecidos: ${Object.keys(CONFIG.grupos).length}`,
+      `Conversa com a irmã: ${podeConversarIrma(CONFIG) ? 'permitida' : 'bloqueada'} · Sants configurada: ${CONFIG.sants || CONFIG.santsLid ? 'sim' : 'não'}`,
+    ].join('\n'));
+  },
+  async voz(ctx) {
+    const texto = ctx.argTexto || (ctx.papel === 'dono'
+      ? 'Fala, mestre. Tô de olho em tudo.'
+      : ctx.papel === 'subdona'
+        ? 'Fala, chefinha. Tô vigiando aqui.'
+        : 'Eu sou o Haru. Tô de olho em você.');
+    await enviarAudio(ctx, texto);
+  },
+  async ia(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    await alternarToggle(ctx, 'ia', 'IA do grupo');
+  },
+  async botoff(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    CONFIG.botDesligado = true;
+    salvar(true);
+    await ctx.responder('👁️ Desligado. Só volto com boton do mestre ou da chefinha.');
+  },
+  async boton(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    CONFIG.botDesligado = false;
+    salvar(true);
+    await ctx.responder('👁️ Ligado. Olho aberto de novo.');
+  },
+  async setdono(ctx) {
+    const alvo = alvoDaMensagem(ctx) || ctx.remetente;
+    if (CONFIG.dono && ctx.papel !== 'dono') { await ctx.responder('👁️ Já tenho dono. Só ele troca isso.'); return; }
+    if (!CONFIG.dono && ctx.ehGrupo) { await ctx.responder('👁️ Primeiro dono só no privado comigo.'); return; }
+    CONFIG.dono = alvo;
+    salvar(true);
+    await ctx.responder(`👑 Dono registrado: ${mencao(alvo)}. Haruki, meu mestre.`, { mentions: [alvo] });
+  },
+  async adddono(ctx) {
+    if (ctx.papel !== 'dono') { await ctx.responder('👁️ Só o mestre adiciona outro número dele.'); return; }
+    const alvo = alvoDaMensagem(ctx);
+    if (!alvo) { await ctx.responder(`👁️ Use ${prefixo()}adddono @pessoa ou número.`); return; }
+    if (!CONFIG.donoExtras.some((j) => mesmoJid(j, alvo))) CONFIG.donoExtras.push(alvo);
+    salvar(true);
+    await ctx.responder(`👑 Outro número do mestre registrado: ${mencao(alvo)}`, { mentions: [alvo] });
+  },
+  async deldono(ctx) {
+    if (ctx.papel !== 'dono') { await ctx.responder('👁️ Só o mestre mexe nisso.'); return; }
+    const alvo = alvoDaMensagem(ctx);
+    CONFIG.donoExtras = CONFIG.donoExtras.filter((j) => !mesmoJid(j, alvo));
+    salvar(true);
+    await ctx.responder('👁️ Número extra do mestre removido.');
+  },
+  async addsubdona(ctx) {
+    if (ctx.papel !== 'dono') { await ctx.responder('👁️ Só o mestre escolhe a subdona.'); return; }
+    const alvo = alvoDaMensagem(ctx);
+    if (!alvo) { await ctx.responder(`👁️ Use ${prefixo()}addsubdona @pessoa ou número.`); return; }
+    if (!CONFIG.subdonas.some((j) => mesmoJid(j, alvo))) CONFIG.subdonas.push(alvo);
+    salvar(true);
+    await ctx.responder(`💎 Subdona registrada: ${mencao(alvo)}. Minha chefinha.`, { mentions: [alvo] });
+  },
+  async delsubdona(ctx) {
+    if (ctx.papel !== 'dono') { await ctx.responder('👁️ Só o mestre mexe nisso.'); return; }
+    const alvo = alvoDaMensagem(ctx);
+    CONFIG.subdonas = CONFIG.subdonas.filter((j) => !mesmoJid(j, alvo));
+    salvar(true);
+    await ctx.responder('👁️ Subdona removida.');
+  },
+  async subdonas(ctx) {
+    await ctx.responder(CONFIG.subdonas.length
+      ? `💎 Subdona(s): ${CONFIG.subdonas.map(mencao).join(', ')}`
+      : '👁️ Nenhuma subdona registrada ainda.', { mentions: CONFIG.subdonas });
+  },
+
+  // Vigilância
+  async vigia(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    await alternarToggle(ctx, 'vigia', 'Vigilância');
+  },
+  async regras(ctx) {
+    if (!await exigirGrupo(ctx)) return;
+    const sub = normalizarTexto(ctx.args[0] || '');
+    if (sub === 'add' || sub === 'adicionar') {
+      if (!await exigirAdmin(ctx)) return;
+      const regra = ctx.args.slice(1).join(' ').trim();
+      if (!regra) { await ctx.responder(`👁️ Use ${prefixo()}regras add <regra>`); return; }
+      ctx.grupo.regras.push(regra.slice(0, 200));
+      salvar(true);
+      await ctx.responder(`👁️ Regra registrada: ${regra}`);
+      return;
+    }
+    if (sub === 'del' || sub === 'apagar' || sub === 'limpar') {
+      if (!await exigirAdmin(ctx)) return;
+      if (sub === 'limpar') ctx.grupo.regras = [];
+      else {
+        const indice = Number(ctx.args[1]) - 1;
+        if (indice >= 0 && indice < ctx.grupo.regras.length) ctx.grupo.regras.splice(indice, 1);
+      }
+      salvar(true);
+      await ctx.responder('👁️ Regras atualizadas.');
+      return;
+    }
+    await ctx.responder(textoRegras(ctx.grupo.regras, prefixo()));
+  },
+  async ocorrencias(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    if (ctx.argTexto) { await ctx.responder(resumirGrupo(CONFIG.grupos, ctx.argTexto)); return; }
+    if (!ctx.ehGrupo) { await ctx.responder(`👁️ Fala o nome do grupo: ${prefixo()}ocorrencias <nome>`); return; }
+    await ctx.responder(resumirGrupo(CONFIG.grupos, ctx.grupo.nome || ctx.chatId));
+  },
+  async resumo(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    const nome = ctx.argTexto || (ctx.ehGrupo ? ctx.grupo.nome : '');
+    if (!nome) { await ctx.responder(`👁️ Fala o nome do grupo: ${prefixo()}resumo <nome>`); return; }
+    await ctx.responder(resumirGrupo(CONFIG.grupos, nome));
+  },
+  async conversarirma(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    const arg = normalizarTexto(ctx.args[0] || '');
+    if (arg === 'on' || arg === 'ligar') CONFIG.conversarIrma = true;
+    else if (arg === 'off' || arg === 'desligar') CONFIG.conversarIrma = false;
+    else {
+      await ctx.responder(`👁️ Conversa com minha irmã Sants: ${podeConversarIrma(CONFIG) ? 'permitida' : 'bloqueada'}. Use ${prefixo()}conversarirma on/off.`);
+      return;
+    }
+    salvar(true);
+    await ctx.responder(podeConversarIrma(CONFIG)
+      ? '👁️ Permitido. Posso conversar, jogar e trabalhar com minha irmãzinha.'
+      : '👁️ Bloqueado. Não falo com minha irmã até liberarem.');
+  },
+  async setsants(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    if (normalizarTexto(ctx.args[0] || '') === 'off') {
+      CONFIG.sants = null;
+      CONFIG.santsLid = null;
+      salvar(true);
+      await ctx.responder('👁️ Número da Sants apagado.');
+      return;
+    }
+    const alvo = alvoDaMensagem(ctx);
+    if (!alvo) { await ctx.responder(`👁️ Use ${prefixo()}setsants <número> ou marque ela.`); return; }
+    CONFIG.sants = alvo;
+    salvar(true);
+    await ctx.responder(`👻 Irmã registrada: ${mencao(alvo)}. Agora eu sei quem é a Sants.`, { mentions: [alvo] });
+  },
+  async bloquear(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    const alvo = alvoDaMensagem(ctx);
+    if (!alvo || protegido(ctx, alvo)) { await ctx.responder('👁️ Não bloqueio mestre, chefinha nem minha irmã.'); return; }
+    if (!CONFIG.bloqueados.some((j) => mesmoJid(j, alvo))) CONFIG.bloqueados.push(alvo);
+    salvar(true);
+    await ctx.responder(`🚫 ${mencao(alvo)} bloqueado. Ignoro em todo lugar.`, { mentions: [alvo] });
+  },
+  async desbloquear(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    const alvo = alvoDaMensagem(ctx);
+    CONFIG.bloqueados = CONFIG.bloqueados.filter((j) => !mesmoJid(j, alvo));
+    salvar(true);
+    await ctx.responder('👁️ Desbloqueado.');
+  },
+  async listabloqueados(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    await ctx.responder(CONFIG.bloqueados.length
+      ? `🚫 Bloqueados: ${CONFIG.bloqueados.map(mencao).join(', ')}`
+      : '👁️ Ninguém bloqueado.', { mentions: CONFIG.bloqueados });
+  },
+  async soadm(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    await alternarToggle(ctx, 'soAdm', 'Só adm');
+  },
+  async mural(ctx) {
+    if (!await exigirGrupo(ctx)) return;
+    const sub = normalizarTexto(ctx.args[0] || '');
+    const mural = ctx.grupo.mural;
+    if (sub === 'on' || sub === 'off') {
+      if (!await exigirAdmin(ctx)) return;
+      mural.ativo = sub === 'on';
+      if (mural.ativo && !mural.inicio) mural.inicio = Date.now();
+      salvar(true);
+      await ctx.responder(`🫣 Mural ${mural.ativo ? 'ligado: tô guardando os momentos' : 'desligado'}.`);
+      return;
+    }
+    if (sub === 'limpar') {
+      if (!await exigirAdmin(ctx)) return;
+      mural.momentos = [];
+      mural.inicio = Date.now();
+      salvar(true);
+      await ctx.responder('🫣 Mural limpo.');
+      return;
+    }
+    if (sub === 'agora' || !sub) {
+      const semana = mural.momentos.filter((m) => Date.now() - m.data <= 7 * 24 * 3600000);
+      await ctx.responder(semana.length
+        ? `🫣 *MURAL DA VERGONHA*\n${semana.slice(-20).map((m) => `• [${m.tipo}] ${mencao(m.autor)}: ${m.texto}`).join('\n')}`
+        : '🫣 Mural vazio. Ninguém passou vergonha... ainda.',
+      { mentions: [...new Set(semana.map((m) => m.autor))] });
+      if (sub === 'agora') { mural.momentos = []; mural.inicio = Date.now(); salvar(true); }
+      return;
+    }
+    await ctx.responder(`👁️ Use ${prefixo()}mural on/off/agora/limpar.`);
+  },
+  async desafiarirma(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    if (!await exigirGrupo(ctx)) return;
+    const tipo = normalizarTexto(ctx.args[0] || '');
+    if (!JOGOS_IRMA.includes(tipo)) {
+      await ctx.responder(`👁️ Use ${prefixo()}desafiarirma <velha|jokenpo|forca|adivinhar>`);
+      return;
+    }
+    if (desafioIrmaPorGrupo.has(ctx.chatId)) { await ctx.responder('👁️ Já tô jogando com minha irmã aqui. Espera acabar.'); return; }
+    const pode = podeDesafiarIrma(CONFIG, Date.now(), ultimoFimJogoIrma.get(ctx.chatId) || 0);
+    if (!pode.ok) { await ctx.responder(`👁️ Não posso desafiar minha irmã: ${pode.motivo}.`); return; }
+    const estado = criarDesafioIrma(tipo);
+    desafioIrmaPorGrupo.set(ctx.chatId, estado);
+    await ctx.sock.sendMessage(ctx.chatId, {
+      text: `👁️ Ei, irmãzinha ${mencao(CONFIG.sants || CONFIG.santsLid)}, bora jogar ${tipo}? Não foge. 😏`,
+      mentions: [CONFIG.sants || CONFIG.santsLid].filter(Boolean),
+    });
+    await new Promise((r) => setTimeout(r, INTERVALO_JOGADA_IRMA_MS));
+    await ctx.sock.sendMessage(ctx.chatId, { text: mensagemDesafioIrma(tipo) });
+  },
+  async jogosirma(ctx) {
+    const estado = desafioIrmaPorGrupo.get(ctx.chatId);
+    if (normalizarTexto(ctx.args[0] || '') === 'cancelar') {
+      if (!await exigirDonoSub(ctx)) return;
+      desafioIrmaPorGrupo.delete(ctx.chatId);
+      ultimoFimJogoIrma.set(ctx.chatId, Date.now());
+      await ctx.responder('👁️ Partida com minha irmã cancelada.');
+      return;
+    }
+    await ctx.responder(estado
+      ? `👁️ Tô jogando ${estado.tipo} com minha irmã. Jogadas: ${estado.jogadas}.`
+      : '👁️ Nenhuma partida com minha irmã rolando aqui.');
+  },
+
+  // Adm / grupo
+  async kick(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const alvo = alvoDaMensagem(ctx);
+    if (!alvo) { await ctx.responder(`👁️ Marca quem vai sair: ${prefixo()}kick @pessoa`); return; }
+    if (protegido(ctx, alvo)) { await ctx.responder('👁️ Não vou expulsar mestre, chefinha nem minha irmã. Nem tenta.'); return; }
+    if (ctx.admins?.some((j) => mesmoJid(j, alvo)) && !ehDonoOuSub(ctx)) {
+      await ctx.responder('👁️ Admin só o mestre ou a chefinha mandam expulsar.'); return;
+    }
+    const ok = await expulsar(ctx, alvo, 'expulso por comando');
+    if (ok) {
+      pendenteBlacklist.set(ctx.chatId, { alvo, por: ctx.remetente, expira: Date.now() + 120000 });
+      await ctx.responder(`🚫 ${mencao(alvo)} expulso. ${ctx.papel === 'dono' ? 'Mestre' : mencao(ctx.remetente)}, coloco na lista negra? Responde sim ou não.`,
+        { mentions: [alvo, ctx.remetente] });
+    } else {
+      await ctx.responder('👁️ Não consegui expulsar. Provavelmente preciso ser admin do grupo.');
+    }
+  },
+  async promover(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const alvo = alvoDaMensagem(ctx) || ctx.remetente;
+    if (protegido(ctx, alvo) && papelDe(CONFIG, alvo) === 'irma' && !podeConversarIrma(CONFIG)) {
+      await ctx.responder('👁️ Minha irmã só mexe aqui se mestre/chefinha liberar a conversa.'); return;
+    }
+    try {
+      await ctx.sock.groupParticipantsUpdate(ctx.chatId, [alvo], 'promote');
+      await ctx.responder(`🛡️ ${mencao(alvo)} agora é admin. Não abusa, tô de olho.`, { mentions: [alvo] });
+    } catch { await ctx.responder('👁️ Não consegui promover. Preciso ser admin.'); }
+  },
+  async rebaixar(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const alvo = alvoDaMensagem(ctx);
+    if (!alvo || protegido(ctx, alvo)) { await ctx.responder('👁️ Não rebaixo mestre, chefinha nem minha irmã.'); return; }
+    try {
+      await ctx.sock.groupParticipantsUpdate(ctx.chatId, [alvo], 'demote');
+      await ctx.responder(`🛡️ ${mencao(alvo)} rebaixado.`, { mentions: [alvo] });
+    } catch { await ctx.responder('👁️ Não consegui rebaixar. Preciso ser admin.'); }
+  },
+  async mute(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const alvo = alvoDaMensagem(ctx);
+    if (!alvo || protegido(ctx, alvo)) { await ctx.responder('👁️ Não muto mestre, chefinha nem minha irmã.'); return; }
+    if (!ctx.grupo.mutes.includes(alvo)) ctx.grupo.mutes.push(alvo);
+    salvar(true);
+    await ctx.responder(`🔇 ${mencao(alvo)} mutado. Mensagem dele some.`, { mentions: [alvo] });
+  },
+  async unmute(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const alvo = alvoDaMensagem(ctx);
+    ctx.grupo.mutes = ctx.grupo.mutes.filter((j) => !mesmoJid(j, alvo));
+    salvar(true);
+    await ctx.responder(`🔊 ${alvo ? mencao(alvo) : 'Ele'} desmutado.`, { mentions: alvo ? [alvo] : [] });
+  },
+  async advertir(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const alvo = alvoDaMensagem(ctx);
+    if (!alvo || protegido(ctx, alvo)) { await ctx.responder('👁️ Não advirto mestre, chefinha nem minha irmã.'); return; }
+    await advertirPessoa(ctx, alvo, ctx.args.slice(1).join(' '));
+  },
+  async advertencias(ctx) {
+    if (!await exigirGrupo(ctx)) return;
+    const alvo = alvoDaMensagem(ctx) || ctx.remetente;
+    await ctx.responder(`⚠️ ${mencao(alvo)} tem ${ctx.grupo.advertencias[alvo] || 0}/3 advertência(s).`, { mentions: [alvo] });
+  },
+  async limparadv(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const alvo = alvoDaMensagem(ctx);
+    if (alvo) delete ctx.grupo.advertencias[alvo];
+    else ctx.grupo.advertencias = {};
+    salvar(true);
+    await ctx.responder('👁️ Advertências limpas.');
+  },
+  async blacklist(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const alvo = alvoDaMensagem(ctx);
+    if (!alvo) {
+      await ctx.responder(ctx.grupo.blacklist.length
+        ? `🚫 *Lista negra*\n${ctx.grupo.blacklist.map((j, i) => `${i + 1}. ${mencao(j)}`).join('\n')}`
+        : '👁️ Lista negra vazia.', { mentions: ctx.grupo.blacklist });
+      return;
+    }
+    if (protegido(ctx, alvo)) { await ctx.responder('👁️ Não coloco mestre, chefinha nem minha irmã na lista negra.'); return; }
+    if (!ctx.grupo.blacklist.some((j) => mesmoJid(j, alvo))) ctx.grupo.blacklist.push(alvo);
+    salvar(true);
+    await ctx.responder(`🚫 ${mencao(alvo)} na lista negra. Se voltar, sai.`, { mentions: [alvo] });
+  },
+  async unblacklist(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const arg = String(ctx.args[0] || '').trim();
+    if (!arg && !ctx.mencionados?.length && !ctx.citadaAutor) {
+      await ctx.responder(ctx.grupo.blacklist.length
+        ? `🚫 *Lista negra* — tire com ${prefixo()}unblacklist <posição ou número>\n${ctx.grupo.blacklist.map((j, i) => `${i + 1}. ${mencao(j)}`).join('\n')}`
+        : '👁️ Lista negra vazia.', { mentions: ctx.grupo.blacklist });
+      return;
+    }
+    let alvo = null;
+    if (/^\d{1,3}$/.test(arg)) alvo = ctx.grupo.blacklist[Number(arg) - 1] || null;
+    if (!alvo) {
+      const candidato = alvoDaMensagem(ctx);
+      alvo = ctx.grupo.blacklist.find((j) => mesmoJid(j, candidato)
+        || numeroDeJid(j).endsWith(digitos(arg).slice(-8))) || candidato;
+    }
+    const antes = ctx.grupo.blacklist.length;
+    ctx.grupo.blacklist = ctx.grupo.blacklist.filter((j) => !mesmoJid(j, alvo));
+    salvar(true);
+    await ctx.responder(ctx.grupo.blacklist.length < antes
+      ? `👁️ ${mencao(alvo)} saiu da lista negra.`
+      : '👁️ Não achei essa pessoa na lista negra.', { mentions: alvo ? [alvo] : [] });
+  },
+  async todos(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const participantes = ctx.participantes || [];
+    await ctx.responder(`${ctx.argTexto || '👁️ Todo mundo olhando pra cá.'}\n${participantes.map((j) => mencao(j)).join(' ')}`,
+      { mentions: participantes });
+  },
+  async hidetag(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    await ctx.responder(ctx.argTexto || '👁️ Atenção.', { mentions: ctx.participantes || [] });
+  },
+  async fechargp(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    try {
+      await ctx.sock.groupSettingUpdate(ctx.chatId, 'announcement');
+      await ctx.responder('🔴 Grupo fechado. Só admin fala. Eu continuo de olho.');
+    } catch { await ctx.responder('👁️ Não consegui fechar. Preciso ser admin.'); }
+  },
+  async abrirgp(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    try {
+      await ctx.sock.groupSettingUpdate(ctx.chatId, 'not_announcement');
+      await ctx.responder('👁️ Grupo aberto. Comportem-se.');
+    } catch { await ctx.responder('👁️ Não consegui abrir. Preciso ser admin.'); }
+  },
+  async 'tempo-pg'(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const sub = normalizarTexto(ctx.args[0] || '');
+    if (sub === 'off' || sub === 'desligar') {
+      ctx.grupo.fecharEm = null;
+      ctx.grupo.abrirEm = null;
+      salvar(true);
+      await ctx.responder('👁️ Agendamento de fechar/abrir cancelado.');
+      return;
+    }
+    const hora = String(ctx.args[1] || '').match(/^(\d{1,2}):(\d{2})$/);
+    if (!['fechar', 'abrir'].includes(sub) || !hora) {
+      await ctx.responder(`👁️ Use ${prefixo()}tempo-pg fechar 21:00, ${prefixo()}tempo-pg abrir 06:00 ou ${prefixo()}tempo-pg off.`);
+      return;
+    }
+    const valor = `${String(Number(hora[1]) % 24).padStart(2, '0')}:${hora[2]}`;
+    if (sub === 'fechar') ctx.grupo.fecharEm = valor;
+    else ctx.grupo.abrirEm = valor;
+    salvar(true);
+    await ctx.responder(`👁️ Grupo vai ${sub} todo dia às ${valor} (Brasília).`);
+  },
+  async setnome(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    if (!ctx.argTexto) { await ctx.responder(`👁️ Use ${prefixo()}setnome <nome>`); return; }
+    try {
+      await ctx.sock.groupUpdateSubject(ctx.chatId, ctx.argTexto.slice(0, 100));
+      ctx.grupo.nome = ctx.argTexto.slice(0, 100);
+      salvar(true);
+      await ctx.responder('👁️ Nome do grupo trocado.');
+    } catch { await ctx.responder('👁️ Não consegui trocar. Preciso ser admin.'); }
+  },
+  async setdesc(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    try {
+      await ctx.sock.groupUpdateDescription(ctx.chatId, ctx.argTexto.slice(0, 500));
+      await ctx.responder('👁️ Descrição trocada.');
+    } catch { await ctx.responder('👁️ Não consegui trocar. Preciso ser admin.'); }
+  },
+  async link(ctx) {
+    if (!await exigirGrupo(ctx)) return;
+    try {
+      const codigo = await ctx.sock.groupInviteCode(ctx.chatId);
+      await ctx.responder(`🔗 https://chat.whatsapp.com/${codigo}`);
+    } catch { await ctx.responder('👁️ Não consegui pegar o link. Preciso ser admin.'); }
+  },
+  async revogarlink(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    try {
+      await ctx.sock.groupRevokeInvite(ctx.chatId);
+      await ctx.responder('👁️ Link revogado. O antigo morreu.');
+    } catch { await ctx.responder('👁️ Não consegui revogar. Preciso ser admin.'); }
+  },
+  async membros(ctx) {
+    if (!await exigirGrupo(ctx)) return;
+    const participantes = ctx.participantes || [];
+    await ctx.responder(`👁️ ${participantes.length} membro(s):\n${participantes.map(mencao).join(' ')}`,
+      { mentions: participantes });
+  },
+  async adms(ctx) {
+    if (!await exigirGrupo(ctx)) return;
+    const admins = ctx.admins || [];
+    await ctx.responder(admins.length
+      ? `🛡️ Admins: ${admins.map(mencao).join(', ')}`
+      : '👁️ Não achei admin aqui.', { mentions: admins });
+  },
+  async infogrupo(ctx) {
+    if (!await exigirGrupo(ctx)) return;
+    await ctx.responder([
+      `🔴⚫ *${ctx.grupo.nome || 'Grupo'}*`,
+      `Membros: ${(ctx.participantes || []).length} · Admins: ${(ctx.admins || []).length}`,
+      `Vigilância: ${ctx.grupo.vigia ? 'ligada' : 'desligada'} · Ocorrências: ${ctx.grupo.ocorrencias.length}`,
+      `Regras: ${ctx.grupo.regras.length} · Lista negra: ${ctx.grupo.blacklist.length}`,
+      `Aluguel: ${textoStatusAluguel(ctx.grupo.aluguel, { obrigatorio: CONFIG.aluguelObrigatorio, prefixo: prefixo() })}`,
+    ].join('\n'));
+  },
+  async delete(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const citada = mensagemCitada(ctx);
+    if (!citada) { await ctx.responder('👁️ Responde a mensagem que quer apagar.'); return; }
+    const ok = await apagarMensagem(ctx, citada);
+    if (!ok) await ctx.responder('👁️ Não consegui apagar. Preciso ser admin.');
+  },
+  async seradm(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    if (!await exigirGrupo(ctx)) return;
+    try {
+      await ctx.sock.groupParticipantsUpdate(ctx.chatId, [ctx.remetente], 'promote');
+      await ctx.responder(`🛡️ Pronto, ${quemTexto(ctx)}. Admin de novo.`);
+    } catch { await ctx.responder('👁️ Não consegui. Preciso ser admin do grupo.'); }
+  },
+  async sermembro(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    if (!await exigirGrupo(ctx)) return;
+    try {
+      await ctx.sock.groupParticipantsUpdate(ctx.chatId, [ctx.remetente], 'demote');
+      await ctx.responder(`👁️ Pronto, ${quemTexto(ctx)}. Membro comum.`);
+    } catch { await ctx.responder('👁️ Não consegui. Preciso ser admin do grupo.'); }
+  },
+  async welcome(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    await alternarToggle(ctx, 'welcome', 'Bem-vindo');
+  },
+  async despedida(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    await alternarToggle(ctx, 'despedida', 'Despedida');
+  },
+  async apresentar(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const arg = normalizarTexto(ctx.args[0] || '');
+    if (arg === 'on') {
+      ctx.grupo.welcome = true;
+      ctx.grupo.welcomeTexto = '👁️ Bem-vindo, @user. Se apresenta: foto, nome, idade e cidade. Tô de olho.';
+    } else if (arg === 'off') ctx.grupo.welcome = false;
+    else { await ctx.responder(`👁️ Use ${prefixo()}apresentar on/off.`); return; }
+    salvar(true);
+    await ctx.responder(`👁️ Apresentação ${ctx.grupo.welcome ? 'ligada' : 'desligada'}.`);
+  },
+
+  // Proteções
+  async protecao(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const nome = ctx.comando === 'xingamentos' ? 'antipalavrao' : ctx.comando;
+    if (!PROTECOES.includes(nome)) { await ctx.responder('👁️ Proteção desconhecida.'); return; }
+    const arg = normalizarTexto(ctx.args[0] || '');
+    if (arg === 'on') ctx.grupo[nome] = true;
+    else if (arg === 'off') ctx.grupo[nome] = false;
+    else if (!arg) {
+      await ctx.responder(`👁️ ${nome}: ${ctx.grupo[nome] ? 'ligada' : 'desligada'}. Use ${prefixo()}${nome} on/off.`);
+      return;
+    } else { await ctx.responder(`👁️ Use ${prefixo()}${nome} on ou off.`); return; }
+    ctx.grupo.protecoes = PROTECOES.filter((p) => ctx.grupo[p]);
+    salvar(true);
+    await ctx.responder(`🛡️ ${nome} ${ctx.grupo[nome] ? 'ligada' : 'desligada'}.`);
+  },
+  async protecoes(ctx) {
+    if (!await exigirGrupo(ctx)) return;
+    const ativas = PROTECOES.filter((p) => ctx.grupo[p]);
+    await ctx.responder(`🛡️ *Proteções*\nAtivas: ${ativas.length ? ativas.join(', ') : 'nenhuma'}\nTodas: ${PROTECOES.join(', ')}`);
+  },
+  async limite(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const valor = Number(ctx.args[0]);
+    if (!Number.isFinite(valor) || valor < 0) {
+      await ctx.responder(`👁️ Limite atual: ${ctx.grupo.limiteCaracteres || 'sem limite'}. Use ${prefixo()}limite <número> (0 desliga).`);
+      return;
+    }
+    ctx.grupo.limiteCaracteres = Math.floor(valor);
+    salvar(true);
+    await ctx.responder(`👁️ Limite de caracteres: ${ctx.grupo.limiteCaracteres || 'desligado'}.`);
+  },
+
+  // Aluguel
+  async aluguel(ctx) {
+    if (!await exigirGrupo(ctx)) return;
+    await ctx.responder(`🔴⚫ *Aluguel*\n${textoStatusAluguel(ctx.grupo.aluguel, { obrigatorio: CONFIG.aluguelObrigatorio, prefixo: prefixo() })}`);
+  },
+  async aluguelmodo(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    const arg = normalizarTexto(ctx.args[0] || '');
+    if (arg === 'on') CONFIG.aluguelObrigatorio = true;
+    else if (arg === 'off') CONFIG.aluguelObrigatorio = false;
+    else { await ctx.responder(`👁️ Modo aluguel: ${CONFIG.aluguelObrigatorio ? 'ligado' : 'desligado'}.`); return; }
+    salvar(true);
+    await ctx.responder(`👁️ Modo aluguel ${CONFIG.aluguelObrigatorio ? 'ligado' : 'desligado'}.`);
+  },
+  async alugar(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    if (!await exigirGrupo(ctx)) return;
+    const dias = Number(ctx.args[0]);
+    if (!Number.isFinite(dias) || dias < 1 || dias > 365) { await ctx.responder(`👁️ Use ${prefixo()}alugar <1-365 dias>`); return; }
+    ctx.grupo.aluguel = adicionarDiasAluguel(ctx.grupo.aluguel, dias);
+    salvar(true);
+    await ctx.responder(`👁️ Aluguel registrado. ${textoStatusAluguel(ctx.grupo.aluguel, { obrigatorio: CONFIG.aluguelObrigatorio, prefixo: prefixo() })}`);
+  },
+  async renovar(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    if (!await exigirGrupo(ctx)) return;
+    const dias = Number(ctx.args[0]);
+    if (!Number.isFinite(dias) || dias < 1 || dias > 365) { await ctx.responder(`👁️ Use ${prefixo()}renovar <dias>`); return; }
+    ctx.grupo.aluguel = adicionarDiasAluguel(ctx.grupo.aluguel, dias);
+    salvar(true);
+    await ctx.responder(`👁️ Renovado. ${textoStatusAluguel(ctx.grupo.aluguel, { obrigatorio: CONFIG.aluguelObrigatorio, prefixo: prefixo() })}`);
+  },
+  async cancelaraluguel(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    if (!await exigirGrupo(ctx)) return;
+    ctx.grupo.aluguel = null;
+    salvar(true);
+    await ctx.responder('👁️ Aluguel cancelado.');
+  },
+  async grupolivre(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    if (!await exigirGrupo(ctx)) return;
+    ctx.grupo.aluguel = { vitalicio: true, venceEm: null };
+    salvar(true);
+    await ctx.responder('👁️ Grupo livre pra sempre. Sem aluguel.');
+  },
+  async listaaluguel(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    await ctx.responder(textoListaAlugueis(listarAlugueis(CONFIG.grupos)));
+  },
+
+  // Utilidades
+  async calculadora(ctx) {
+    const resultado = calcularExpressao(ctx.argTexto);
+    await ctx.responder(resultado === null
+      ? `👁️ Use ${prefixo()}calculadora 12³ ou 2+3*4`
+      : `🧮 ${ctx.argTexto} = *${resultado}*`);
+  },
+  async traduzir(ctx) {
+    const partes = ctx.argTexto.split(/\s+/);
+    const idioma = partes[0] || '';
+    const texto = partes.slice(1).join(' ');
+    if (!idioma || !texto) { await ctx.responder(`👁️ Use ${prefixo()}traduzir inglês bom dia`); return; }
+    const resultado = await traduzirTexto(texto, idioma).catch(() => null);
+    await ctx.responder(resultado ? `🌐 ${resultado}` : '👁️ Não consegui traduzir agora.');
+  },
+  async clima(ctx) {
+    if (!ctx.argTexto) { await ctx.responder(`👁️ Use ${prefixo()}clima <cidade>`); return; }
+    const resultado = await climaCidade(ctx.argTexto).catch(() => null);
+    await ctx.responder(resultado || '👁️ Não achei essa cidade.');
+  },
+  async cep(ctx) {
+    const r = await buscarCep(ctx.argTexto).catch(() => null);
+    await ctx.responder(r
+      ? `📍 ${r.cep}: ${r.logradouro}${r.bairro ? `, ${r.bairro}` : ''} — ${r.cidade}/${r.uf}`
+      : `👁️ Use ${prefixo()}cep 01310100`);
+  },
+  async ddd(ctx) {
+    const r = await buscarDdd(ctx.argTexto).catch(() => null);
+    await ctx.responder(r
+      ? `📞 DDD ${r.ddd} (${r.estado}): ${r.cidades.slice(0, 30).join(', ')}`
+      : `👁️ Use ${prefixo()}ddd 31`);
+  },
+  async hora(ctx) {
+    await ctx.responder(`🕐 ${new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' })} (Brasília)`);
+  },
+  async data(ctx) {
+    await ctx.responder(`📅 ${new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}`);
+  },
+  async cotacao(ctx) {
+    const r = await cotacaoMoeda(ctx.argTexto || 'USD').catch(() => null);
+    await ctx.responder(r
+      ? `💱 ${r.nome} (${r.codigo}): compra R$ ${Number(r.compra).toFixed(2)} · venda R$ ${Number(r.venda).toFixed(2)}`
+      : '👁️ Não consegui cotar agora. Tenta USD, EUR, BTC.');
+  },
+  async wiki(ctx) {
+    if (!ctx.argTexto) { await ctx.responder(`👁️ Use ${prefixo()}wiki <assunto>`); return; }
+    const r = await buscarWikipedia(ctx.argTexto).catch(() => null);
+    await ctx.responder(r ? `📚 *${r.titulo}*\n${r.resumo}\n${r.url}` : '👁️ Não achei nada disso.');
+  },
+  async anime(ctx) {
+    if (!ctx.argTexto) { await ctx.responder(`👁️ Use ${prefixo()}anime <nome>`); return; }
+    const r = await buscarAnime(ctx.argTexto).catch(() => null);
+    if (!r) { await ctx.responder('👁️ Não achei esse anime.'); return; }
+    const texto = `🎌 *${r.titulo}*${r.ano ? ` (${r.ano})` : ''}${r.nota ? ` · nota ${r.nota}` : ''}${r.episodios ? ` · ${r.episodios} eps` : ''}\n${r.sinopse || ''}`;
+    const imagem = r.imagem;
+    if (imagem) await ctx.sock.sendMessage(ctx.chatId, { image: { url: imagem }, caption: texto }, { quoted: ctx.msg });
+    else await ctx.responder(texto);
+  },
+  async futebol(ctx) {
+    if (!ctx.argTexto) { await ctx.responder(`👁️ Use ${prefixo()}futebol <time>`); return; }
+    const r = await buscarFutebol(ctx.argTexto).catch(() => null);
+    await ctx.responder(r
+      ? `⚽ *${r.nome}*${r.liga ? ` — ${r.liga}` : ''}${r.estadio ? `\nEstádio: ${r.estadio}` : ''}${r.proximo ? `\nPróximo: ${r.proximo}` : ''}`
+      : '👁️ Não achei esse time.');
+  },
+  async conselhobiblico(ctx) {
+    await ctx.responder(`📖 ${VERSICULOS[Math.floor(Math.random() * VERSICULOS.length)]}`);
+  },
+  async frase(ctx) { await ctx.responder(`👁️ ${FRASES[Math.floor(Math.random() * FRASES.length)]}`); },
+  async piada(ctx) { await ctx.responder(`😏 ${PIADAS[Math.floor(Math.random() * PIADAS.length)]}`); },
+  async curiosidade(ctx) { await ctx.responder(`👁️ ${CURIOSIDADES[Math.floor(Math.random() * CURIOSIDADES.length)]}`); },
+  async sorteio(ctx) {
+    const participantes = ctx.participantes?.length ? ctx.participantes : [ctx.remetente];
+    const ganhador = participantes[Math.floor(Math.random() * participantes.length)];
+    await ctx.responder(`🎲 Sorteado: ${mencao(ganhador)}`, { mentions: [ganhador] });
+  },
+  async escolher(ctx) {
+    const opcoes = ctx.argTexto.split(/\s+ou\s+|,/i).map((s) => s.trim()).filter(Boolean);
+    if (opcoes.length < 2) { await ctx.responder(`👁️ Use ${prefixo()}escolher pizza ou lanche`); return; }
+    await ctx.responder(`👁️ Escolho: *${opcoes[Math.floor(Math.random() * opcoes.length)]}*`);
+  },
+  async dado(ctx) { await ctx.responder(`🎲 Caiu *${Math.floor(Math.random() * 6) + 1}*`); },
+  async caraoucoroa(ctx) { await ctx.responder(`🪙 ${Math.random() < 0.5 ? 'Cara' : 'Coroa'}`); },
+  async chance(ctx) {
+    if (!ctx.argTexto) { await ctx.responder(`👁️ Use ${prefixo()}chance <pergunta>`); return; }
+    const pct = Math.floor(Math.random() * 101);
+    const frase = pct >= 80 ? 'Bem provável.' : pct >= 50 ? 'Pode ser.' : pct >= 25 ? 'Difícil.' : 'Quase nada.';
+    await ctx.responder(`👁️ ${pct}% — ${frase}`);
+  },
+  async bola(ctx) {
+    const respostas = ['Os sinais dizem que sim.', 'Não conte com isso.', 'Pergunta de novo depois.', 'Muito provável.', 'Minha resposta é não.', 'Tudo indica que sim.'];
+    await ctx.responder(`🔮 ${respostas[Math.floor(Math.random() * respostas.length)]}`);
+  },
+  async vidente(ctx) { await ctx.responder(`🔮 ${FRASES_VIDENTE[Math.floor(Math.random() * FRASES_VIDENTE.length)]}`); },
+  async cantada(ctx) {
+    const alvo = alvoDaMensagem(ctx);
+    await ctx.responder(`${alvo ? `${mencao(alvo)}, ` : ''}${CANTADAS[Math.floor(Math.random() * CANTADAS.length)]}`,
+      { mentions: alvo ? [alvo] : [] });
+  },
+  async eununca(ctx) { await ctx.responder(`🙊 Eu nunca ${EU_NUNCA[Math.floor(Math.random() * EU_NUNCA.length)]}`); },
+  async morte(ctx) {
+    const alvo = alvoDaMensagem(ctx) || ctx.remetente;
+    const anos = Math.floor(Math.random() * 70) + 1;
+    await ctx.responder(`💀 ${mencao(alvo)} tem mais ${anos} ano(s) de sorte. Aproveita.`, { mentions: [alvo] });
+  },
+  async detector(ctx) {
+    if (!ctx.argTexto) { await ctx.responder(`👁️ Use ${prefixo()}detector <frase>`); return; }
+    await ctx.responder(`👁️ Detector: *${Math.random() < 0.5 ? 'VERDADE' : 'MENTIRA'}*`);
+  },
+  async ausentar(ctx) {
+    if (!await exigirGrupo(ctx)) return;
+    ctx.grupo.ausentes[ctx.remetente] = { motivo: ctx.argTexto.slice(0, 100), desde: Date.now() };
+    salvar(true);
+    await ctx.responder(`👁️ Anotado. ${mencao(ctx.remetente)} ausente${ctx.argTexto ? `: ${ctx.argTexto}` : ''}.`, { mentions: [ctx.remetente] });
+  },
+  async voltar(ctx) {
+    if (!await exigirGrupo(ctx)) return;
+    delete ctx.grupo.ausentes[ctx.remetente];
+    salvar(true);
+    await ctx.responder(`👁️ Voltou, ${mencao(ctx.remetente)}. Senti sua falta. Mentira.`, { mentions: [ctx.remetente] });
+  },
+  async meuaniversario(ctx) {
+    const m = ctx.argTexto.match(/^(\d{1,2})[/-](\d{1,2})$/);
+    if (!m || Number(m[1]) > 31 || Number(m[2]) > 12) { await ctx.responder(`👁️ Use ${prefixo()}meuaniversario DD/MM`); return; }
+    CONFIG.aniversarios[ctx.remetente] = `${String(m[1]).padStart(2, '0')}/${String(m[2]).padStart(2, '0')}`;
+    salvar(true);
+    await ctx.responder(`🎂 Aniversário registrado: ${CONFIG.aniversarios[ctx.remetente]}`);
+  },
+  async aniversarios(ctx) {
+    const lista = Object.entries(CONFIG.aniversarios);
+    await ctx.responder(lista.length
+      ? `🎂 *Aniversários*\n${lista.map(([jid, data]) => `${mencao(jid)} — ${data}`).join('\n')}`
+      : '👁️ Ninguém registrou aniversário.', { mentions: lista.map(([jid]) => jid) });
+  },
+  async excluiraniversario(ctx) {
+    delete CONFIG.aniversarios[ctx.remetente];
+    salvar(true);
+    await ctx.responder('👁️ Aniversário apagado.');
+  },
+  async meuniver(ctx) {
+    await ctx.responder(CONFIG.aniversarios[ctx.remetente]
+      ? `🎂 Seu aniversário: ${CONFIG.aniversarios[ctx.remetente]}`
+      : `👁️ Você não registrou. Use ${prefixo()}meuaniversario DD/MM`);
+  },
+
+  // Figurinhas
+  async figurinha(ctx) {
+    const citada = mensagemCitada(ctx);
+    const fonte = citada || (['imagem', 'video'].includes(ctx.tipoMidia) ? ctx.msg : null);
+    if (!fonte) { await ctx.responder(`👁️ Responde uma foto/vídeo com ${prefixo()}figurinha.`); return; }
+    try {
+      const buffer = await baixarMidia(ctx.sock, fonte);
+      const tipo = tipoMidia(fonte) === 'video' ? 'video' : 'imagem';
+      const sticker = await converterParaFigurinha(buffer, tipo === 'video' ? 'video/mp4' : 'image/jpeg');
+      await ctx.sock.sendMessage(ctx.chatId, { sticker }, { quoted: ctx.msg });
+    } catch { await ctx.responder('👁️ Não consegui fazer a figurinha.'); }
+  },
+  async fig(ctx) {
+    const tema = normalizarTexto(ctx.args[0] || '').replace(/[^a-z0-9_-]/g, '');
+    if (!tema) { await ctx.responder(`👁️ Use ${prefixo()}fig <tema>`); return; }
+    const pasta = path.join(__dirname, 'stickers', tema);
+    const arquivos = fs.existsSync(pasta) ? fs.readdirSync(pasta).filter((f) => f.endsWith('.webp')) : [];
+    if (!arquivos.length) { await ctx.responder(`👁️ Nenhuma figurinha salva no tema ${tema}.`); return; }
+    const arquivo = arquivos[Math.floor(Math.random() * arquivos.length)];
+    await ctx.sock.sendMessage(ctx.chatId, { sticker: fs.readFileSync(path.join(pasta, arquivo)) }, { quoted: ctx.msg });
+  },
+  async take(ctx) {
+    const citada = mensagemCitada(ctx);
+    if (!citada || tipoMidia(citada) !== 'figurinha') { await ctx.responder('👁️ Responde uma figurinha pra renomear.'); return; }
+    try {
+      const buffer = await baixarMidia(ctx.sock, citada);
+      await ctx.sock.sendMessage(ctx.chatId, { sticker: buffer }, { quoted: ctx.msg });
+      await ctx.responder(`👁️ Figurinha de ${ctx.argTexto || 'Haru-Bot'}.`);
+    } catch { await ctx.responder('👁️ Não consegui pegar a figurinha.'); }
+  },
+  async togif(ctx) {
+    const citada = mensagemCitada(ctx);
+    if (!citada || tipoMidia(citada) !== 'figurinha') { await ctx.responder('👁️ Responde uma figurinha animada.'); return; }
+    try {
+      const buffer = await baixarMidia(ctx.sock, citada);
+      const gif = await figurinhaParaGif(buffer);
+      await ctx.sock.sendMessage(ctx.chatId, { video: gif, gifPlayback: true, caption: '👁️' }, { quoted: ctx.msg });
+    } catch { await ctx.responder('👁️ Não consegui converter.'); }
+  },
+  async addsticker(ctx) {
+    const tema = normalizarTexto(ctx.args[0] || '').replace(/[^a-z0-9_-]/g, '');
+    const citada = mensagemCitada(ctx);
+    if (!tema || !citada || tipoMidia(citada) !== 'figurinha') {
+      await ctx.responder(`👁️ Responde uma figurinha com ${prefixo()}addsticker <tema>`); return;
+    }
+    try {
+      const buffer = await baixarMidia(ctx.sock, citada);
+      const pasta = path.join(__dirname, 'stickers', tema);
+      fs.mkdirSync(pasta, { recursive: true });
+      fs.writeFileSync(path.join(pasta, `${Date.now()}.webp`), buffer);
+      await ctx.responder(`👁️ Salva no tema ${tema}.`);
+    } catch { await ctx.responder('👁️ Não consegui salvar.'); }
+  },
+  async figs(ctx) {
+    const raiz = path.join(__dirname, 'stickers');
+    const temas = fs.existsSync(raiz) ? fs.readdirSync(raiz) : [];
+    await ctx.responder(temas.length
+      ? `👁️ Temas salvos: ${temas.map((t) => `${t} (${fs.readdirSync(path.join(raiz, t)).length})`).join(', ')}`
+      : '👁️ Nenhum tema salvo ainda.');
+  },
+  async delfig(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const tema = normalizarTexto(ctx.args[0] || '').replace(/[^a-z0-9_-]/g, '');
+    const pasta = path.join(__dirname, 'stickers', tema);
+    if (!tema || !fs.existsSync(pasta)) { await ctx.responder('👁️ Tema não encontrado.'); return; }
+    fs.rmSync(pasta, { recursive: true, force: true });
+    await ctx.responder(`👁️ Tema ${tema} apagado.`);
+  },
+  async figauto(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    await alternarToggle(ctx, 'autofigu', 'Figurinha automática');
+  },
+  async figtema(ctx) {
+    const quantidade = Math.min(10, Math.max(1, Number(ctx.args[0]) || 1));
+    const categoria = TEMAS_FIG[ctx.comando] || 'happy';
+    let enviadas = 0;
+    for (let i = 0; i < quantidade; i++) {
+      try {
+        const url = await buscarGifCategoria(categoria);
+        if (!url) break;
+        const resposta = await fetch(url);
+        const buffer = Buffer.from(await resposta.arrayBuffer());
+        const sticker = await converterParaFigurinha(buffer, 'image/gif');
+        await ctx.sock.sendMessage(ctx.chatId, { sticker }, { quoted: ctx.msg });
+        enviadas += 1;
+      } catch { break; }
+    }
+    if (!enviadas) await ctx.responder('👁️ Não achei figurinha desse tema agora.');
+  },
+
+  // Brincadeiras / jogos
+  async ship(ctx) {
+    const mencionados = ctx.mencionados || [];
+    const a = mencionados[0] || ctx.remetente;
+    const b = mencionados[1] || alvoDaMensagem(ctx) || ctx.remetente;
+    if (a === b) { await ctx.responder(`👁️ Marca duas pessoas: ${prefixo()}ship @a @b`); return; }
+    const pct = Math.floor(Math.random() * 101);
+    await ctx.responder(`💘 ${mencao(a)} + ${mencao(b)} = *${pct}%*\n${fraseShip(pct)}`, { mentions: [a, b] });
+  },
+  async casamento(ctx) {
+    const mencionados = (ctx.mencionados || []).filter((j) => !mesmoJid(j, ctx.botJid) && !mesmoJid(j, ctx.botLid));
+    let alvo = mencionados[0] || null;
+    if (!alvo && ctx.citadaAutor && !mesmoJid(ctx.citadaAutor, ctx.remetente)) alvo = ctx.citadaAutor;
+    if (!alvo) {
+      const numero = digitos(ctx.args?.[0] || '');
+      if (numero.length >= 10) alvo = jidDeNumero(numero);
+    }
+    if (!alvo || mesmoJid(alvo, ctx.remetente)) {
+      await ctx.responder(`👁️ Marca a pessoa ou responde a mensagem dela: ${prefixo()}casamento @pessoa`);
+      return;
+    }
+
+    const nomeA = resolverNomeCertidao({
+      jid: ctx.remetente,
+      candidatos: [ctx.nomeRemetente, nomeConhecidoPorPapel(ctx.remetente)],
+      participantes: ctx.participantesDetalhes,
+      recentes: ctx.nomesRecentes,
+    });
+    const nomeB = resolverNomeCertidao({
+      jid: alvo,
+      candidatos: [nomeConhecidoPorPapel(alvo)],
+      participantes: ctx.participantesDetalhes,
+      recentes: ctx.nomesRecentes,
+    });
+    const [fotoA, fotoB] = await Promise.all([
+      obterFotoPerfil(ctx, ctx.remetente),
+      obterFotoPerfil(ctx, alvo),
+    ]);
+    try {
+      const imagem = await renderizarCertidaoCasamento({ nomeA, nomeB, fotoA, fotoB });
+      await ctx.sock.sendMessage(ctx.chatId, {
+        image: imagem,
+        caption: `🔴⚫💍 *CASAMENTO VIRTUAL*\n${mencao(ctx.remetente)} + ${mencao(alvo)}\nCertidão assinada pelo Haru-Bot. Tô de olho nessa união. 👁️`,
+        mentions: [ctx.remetente, alvo],
+      }, { quoted: ctx.msg });
+    } catch {
+      await ctx.responder('👁️ Não consegui gerar a certidão agora. Tenta de novo daqui a pouco.');
+    }
+  },
+  async forca(ctx) {
+    const chave = ctx.chatId;
+    if (normalizarTexto(ctx.args[0] || '') === 'haru') {
+      const palavra = PALAVRAS_FORCA[Math.floor(Math.random() * PALAVRAS_FORCA.length)];
+      jogosForca.set(chave, { contraHaru: true, jogo: criarForca(palavra, ctx.remetente, ctx.papel) });
+      await ctx.responder(`👁️ Forca contra mim, ${quemTexto(ctx)}. Adivinha meu segredo.\n\n${textoForcaHaru(jogosForca.get(chave).jogo)}\n_Manda uma letra._`);
+      return;
+    }
+    if (normalizarTexto(ctx.args[0] || '') === 'sants') {
+      await ctx.responder('👁️ Forca com minha irmã é pelo desafiarirma, com permissão do mestre/chefinha.');
+      return;
+    }
+    const palavra = PALAVRAS_FORCA[Math.floor(Math.random() * PALAVRAS_FORCA.length)];
+    jogosForca.set(chave, { contraHaru: false, jogo: criarForca(palavra, ctx.remetente, ctx.papel) });
+    await ctx.responder(`🎯 *Forca do grupo*\n${textoForcaHaru(jogosForca.get(chave).jogo)}\n_Quem quiser chuta com ${prefixo()}chute <letra> ou só a letra._`);
+  },
+  async chute(ctx) {
+    const estado = jogosForca.get(ctx.chatId);
+    if (!estado) { await ctx.responder(`👁️ Nenhuma forca rolando. Começa com ${prefixo()}forca`); return; }
+    if (estado.contraHaru && estado.jogo.jogador !== ctx.remetente) {
+      await ctx.responder('👁️ Essa forca é contra mim e de outra pessoa. Não mete o bedelho.'); return;
+    }
+    const resultado = chuteForcaContraHaru(estado.jogo, ctx.args[0] || '');
+    if (resultado.fim) {
+      jogosForca.delete(ctx.chatId);
+      if (resultado.resultado === 'jogador') estatistica('forca', ctx.remetente);
+    }
+    await ctx.responder(resultado.texto);
+  },
+  async velha(ctx) {
+    const alvoTexto = normalizarTexto(ctx.args[0] || '');
+    if (alvoTexto === 'sants') {
+      await ctx.responder('👁️ Velha com minha irmã é pelo desafiarirma, com permissão do mestre/chefinha.');
+      return;
+    }
+    if (alvoTexto === 'haru' || alvoTexto === 'bot' || alvoTexto === 'voce' || !alvoTexto) {
+      jogosVelha.set(ctx.chatId, criarVelha(ctx.remetente, ctx.papel));
+      await ctx.responder(`🔴⚫ *JOGO DA VELHA contra o Haru*\nVocê é ❌, eu sou ⭕.\n\n${tabuleiroVelha(Array(9).fill(null))}\n_Manda um número de 1 a 9, ${quemTexto(ctx)}._`);
+      return;
+    }
+    const alvo = alvoDaMensagem(ctx);
+    if (!alvo) { await ctx.responder(`👁️ Use ${prefixo()}velha haru ou ${prefixo()}velha @pessoa`); return; }
+    jogosVelha.set(ctx.chatId, { casas: Array(9).fill(null), jogador: ctx.remetente, oponente: alvo, vez: ctx.remetente, papel: ctx.papel });
+    await ctx.responder(`🔴⚫ *JOGO DA VELHA*\n${mencao(ctx.remetente)} ❌ x ${mencao(alvo)} ⭕\n\n${tabuleiroVelha(Array(9).fill(null))}\n_${mencao(ctx.remetente)} começa: manda 1-9._`,
+      { mentions: [ctx.remetente, alvo] });
+  },
+  async jogada(ctx) {
+    await ctx.responder(`👁️ Na velha é só mandar o número de 1 a 9. Começa com ${prefixo()}velha haru`);
+  },
+  async resetvelha(ctx) {
+    jogosVelha.delete(ctx.chatId);
+    await ctx.responder('👁️ Velha resetada.');
+  },
+  async jokenpo(ctx) {
+    const alvoTexto = normalizarTexto(ctx.args[0] || '');
+    if (alvoTexto === 'haru' || alvoTexto === 'bot' || alvoTexto === 'voce') {
+      jogosJokenpo.set(ctx.chatId, criarJokenpo(ctx.remetente, ctx.papel));
+      await ctx.responder(`👁️ Jokenpô contra mim, ${quemTexto(ctx)}. Até 3 vitórias.\n_Manda pedra, papel ou tesoura._`);
+      return;
+    }
+    if (alvoTexto === 'sants') {
+      await ctx.responder('👁️ Jokenpô com minha irmã é pelo desafiarirma, com permissão do mestre/chefinha.');
+      return;
+    }
+    const jogada = ['pedra', 'papel', 'tesoura'].includes(alvoTexto) ? alvoTexto : null;
+    const partida = jogosJokenpo.get(ctx.chatId);
+    if (jogada && partida && partida.jogador === ctx.remetente) {
+      const resultado = rodadaJokenpoContraHaru(partida, jogada);
+      if (resultado.fim) {
+        jogosJokenpo.delete(ctx.chatId);
+        if (resultado.resultado === 'jogador') estatistica('jokenpo', ctx.remetente);
+        else estatistica('jokenpoHaru', ctx.remetente);
+      }
+      await ctx.responder(resultado.texto);
+      return;
+    }
+    if (jogada) {
+      const opcoes = ['pedra', 'papel', 'tesoura'];
+      const minha = opcoes[Math.floor(Math.random() * 3)];
+      const r = resultadoJokenpo(jogada, minha);
+      await ctx.responder(`👁️ Você ${EMOJI_JKP[jogada]} ${jogada} | Haru ${EMOJI_JKP[minha]} ${minha} — ${r === 'empate' ? 'empate' : r === 'a' ? 'você ganhou' : 'eu ganhei'}.`);
+      return;
+    }
+    await ctx.responder(`👁️ Use ${prefixo()}jokenpo haru ou ${prefixo()}jokenpo pedra`);
+  },
+  async adivinhar(ctx) {
+    const alvoTexto = normalizarTexto(ctx.args[0] || '');
+    if (alvoTexto === 'sants') {
+      await ctx.responder('👁️ Adivinhar com minha irmã é pelo desafiarirma, com permissão do mestre/chefinha.');
+      return;
+    }
+    jogosNumero.set(ctx.chatId, criarAdivinhar(ctx.remetente, ctx.papel));
+    await ctx.responder(`👁️ Pensei num número de 1 a 100, ${quemTexto(ctx)}. Tem 7 tentativas.\n_Manda o número._`);
+  },
+  async anagrama(ctx) {
+    const palavra = PALAVRAS_ANAGRAMA[Math.floor(Math.random() * PALAVRAS_ANAGRAMA.length)];
+    jogosAnagrama.set(ctx.chatId, { palavra: normalizarTexto(palavra), inicio: Date.now() });
+    await ctx.responder(`🔀 *Anagrama*: ${embaralhar(palavra).toUpperCase()}\n_Quem descobrir manda a palavra._`);
+  },
+  async cacapalavras(ctx) {
+    const palavra = PALAVRAS_ANAGRAMA[Math.floor(Math.random() * PALAVRAS_ANAGRAMA.length)].toUpperCase();
+    const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const linhas = [];
+    const linhaAlvo = Math.floor(Math.random() * 8);
+    const coluna = Math.floor(Math.random() * Math.max(1, 9 - palavra.length));
+    for (let i = 0; i < 8; i++) {
+      let linha = '';
+      for (let j = 0; j < 8; j++) {
+        linha += i === linhaAlvo && j >= coluna && j < coluna + palavra.length
+          ? palavra[j - coluna]
+          : letras[Math.floor(Math.random() * letras.length)];
+      }
+      linhas.push(linha.split('').join(' '));
+    }
+    jogosCaca.set(ctx.chatId, { palavra: normalizarTexto(palavra), inicio: Date.now() });
+    await ctx.responder(`🔎 *Caça-palavras* — ache a palavra escondida:\n\`\`\`\n${linhas.join('\n')}\n\`\`\`\n_Manda a palavra quando achar._`);
+  },
+  async memoria(ctx) {
+    const emojis = ['🔴', '⚫', '👁️', '🌙', '🔥', '💀', '🦇', '🕯️'];
+    const sequencia = Array.from({ length: 5 }, () => emojis[Math.floor(Math.random() * emojis.length)]);
+    jogosMemoria.set(ctx.chatId, { sequencia, jogador: ctx.remetente, expira: Date.now() + 60000 });
+    await ctx.responder(`🧠 *Memória*: ${sequencia.join(' ')}\n_Repete a sequência separada por espaço._`);
+  },
+  async quiz(ctx) {
+    const pergunta = PERGUNTAS_QUIZ[Math.floor(Math.random() * PERGUNTAS_QUIZ.length)];
+    jogosQuiz.set(ctx.chatId, { ...pergunta, jogador: ctx.remetente });
+    await ctx.responder(`❓ *Quiz*\n${pergunta.pergunta}\n${pergunta.opcoes.map((o, i) => `${i + 1}. ${o}`).join('\n')}\n_Responde o número._`);
+  },
+  async rankativo(ctx) {
+    const entradas = Object.entries(ctx.grupo?.atividade || {}).sort((a, b) => b[1] - a[1]);
+    await ctx.responder(textoRank('Mais ativos', entradas), { mentions: entradas.slice(0, 10).map(([j]) => j) });
+  },
+  async rankinativo(ctx) {
+    const atividade = ctx.grupo?.atividade || {};
+    const entradas = (ctx.participantes || []).map((j) => [j, atividade[j] || 0]).sort((a, b) => a[1] - b[1]);
+    await ctx.responder(textoRank('Menos ativos', entradas), { mentions: entradas.slice(0, 10).map(([j]) => j) });
+  },
+  async rankjkp(ctx) {
+    const entradas = Object.entries(CONFIG.estatisticas.jokenpo || {}).sort((a, b) => b[1] - a[1]);
+    await ctx.responder(textoRank('Vitórias no jokenpô contra o Haru', entradas), { mentions: entradas.slice(0, 10).map(([j]) => j) });
+  },
+  async rankforca(ctx) {
+    const entradas = Object.entries(CONFIG.estatisticas.forca || {}).sort((a, b) => b[1] - a[1]);
+    await ctx.responder(textoRank('Vitórias na forca', entradas), { mentions: entradas.slice(0, 10).map(([j]) => j) });
+  },
+  async rankvelha(ctx) {
+    const entradas = Object.entries(CONFIG.estatisticas.velha || {}).sort((a, b) => b[1] - a[1]);
+    await ctx.responder(textoRank('Vitórias na velha', entradas), { mentions: entradas.slice(0, 10).map(([j]) => j) });
+  },
+  async verdade(ctx) { await ctx.responder(`👁️ Verdade: ${VERDADES[Math.floor(Math.random() * VERDADES.length)]}`); },
+  async desafio(ctx) { await ctx.responder(`👁️ Desafio: ${DESAFIOS[Math.floor(Math.random() * DESAFIOS.length)]}`); },
+  async adedonha(ctx) {
+    const letras = 'ABCDEFGHIJKLMNOPRSTUV';
+    const letra = letras[Math.floor(Math.random() * letras.length)];
+    jogosAdedonha.set(ctx.chatId, { letra, jogador: ctx.remetente, respostas: {} });
+    await ctx.responder(`🔤 *Adedonha* — letra *${letra}*\nManda: nome, animal, fruta, objeto (separado por vírgula).`);
+  },
+  async stop(ctx) {
+    const jogo = jogosAdedonha.get(ctx.chatId);
+    if (!jogo) { await ctx.responder(`👁️ Nenhuma adedonha rolando. Começa com ${prefixo()}adedonha`); return; }
+    jogosAdedonha.delete(ctx.chatId);
+    await ctx.responder('🛑 STOP! Adedonha encerrada.');
+  },
+  async roleta(ctx) {
+    const alvo = alvoDaMensagem(ctx) || ctx.remetente;
+    const morreu = Math.random() < 1 / 6;
+    await ctx.responder(morreu
+      ? `💀 BANG! ${mencao(alvo)} perdeu na roleta.`
+      : `👁️ Clique. ${mencao(alvo)} sobreviveu... dessa vez.`, { mentions: [alvo] });
+  },
+  async numero(ctx) {
+    const max = Math.min(1000000, Math.max(2, Number(ctx.args[0]) || 100));
+    await ctx.responder(`🎲 Número sorteado: *${Math.floor(Math.random() * max) + 1}* (1-${max})`);
+  },
+  async sorte(ctx) {
+    const pct = Math.floor(Math.random() * 101);
+    await ctx.responder(`🍀 Sua sorte hoje, ${quemTexto(ctx)}: *${pct}%*`);
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Medidores, ações e rankings
+// ---------------------------------------------------------------------------
+async function executarMedidor(ctx, nome) {
+  const alvo = alvoDaMensagem(ctx) || ctx.remetente;
+  if (papelDe(CONFIG, alvo) === 'irma' && !podeConversarIrma(CONFIG)) {
+    await ctx.responder('👁️ Não meço minha irmã sem permissão do mestre/chefinha.');
+    return;
+  }
+  const pct = Math.floor(Math.random() * 101);
+  const rotulo = typeof MEDIDORES[nome] === 'string' ? MEDIDORES[nome] : nome;
+  ultimoMedidor.set(ctx.chatId, { alvo, nome, rotulo, pct, quando: Date.now() });
+  await ctx.responder(`📊 *${rotulo}* de ${mencao(alvo)}: *${pct}%*`, { mentions: [alvo] });
+}
+async function executarAcao(ctx, nome) {
+  const acao = ACOES[nome];
+  const alvo = alvoDaMensagem(ctx);
+  if (!alvo) { await ctx.responder(`👁️ Marca alguém: ${prefixo()}${nome} @pessoa`); return; }
+  if (papelDe(CONFIG, alvo) === 'irma' && !podeConversarIrma(CONFIG)) {
+    await ctx.responder('👁️ Com minha irmã só se mestre/chefinha liberar.');
+    return;
+  }
+  const texto = `👁️ ${mencao(ctx.remetente)} ${typeof acao === 'string' ? acao : acao.texto} ${mencao(alvo)}`;
+  const categoria = CATEGORIAS_GIF_ACAO[nome];
+  if (categoria) {
+    try {
+      const url = await buscarGifCategoria(categoria);
+      if (url) {
+        await ctx.sock.sendMessage(ctx.chatId, {
+          video: { url }, gifPlayback: true, caption: texto, mentions: [ctx.remetente, alvo],
+        }, { quoted: ctx.msg });
+        return;
+      }
+    } catch {}
+  }
+  await ctx.responder(texto, { mentions: [ctx.remetente, alvo] });
+}
+async function executarRank(ctx, nome) {
+  const rotulo = typeof RANKS[nome] === 'string' ? RANKS[nome] : nome;
+  const participantes = ctx.participantes?.length ? ctx.participantes : [ctx.remetente];
+  const entradas = participantes
+    .map((jid) => [jid, Math.floor(Math.random() * 101)])
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+  await ctx.responder(
+    `🏆 *Top ${rotulo}*\n${entradas.map(([jid, pct], i) => `${i + 1}. ${mencao(jid)} — ${pct}%`).join('\n')}`,
+    { mentions: entradas.map(([jid]) => jid) },
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Proteções anti-* e vigilância
+// ---------------------------------------------------------------------------
+function detectarTrava(msg, texto) {
+  const m = desembrulhar(msg.message);
+  const invisiveis = (String(texto).match(/[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]/g) || []).length;
+  if (texto.length > 3000) return 'texto gigante (trava)';
+  if (invisiveis > 100) return 'trava invisível';
+  if ((texto.match(/\n/g) || []).length > 200) return 'texto com linhas demais (trava)';
+  if ((texto.match(/@\d{5,}/g) || []).length > 20) return 'marcação em massa (trava)';
+  if (m.groupStatusMentionMessage || m.statusMentionMessage) return 'marcação de status';
+  const doc = m.documentMessage;
+  if (doc && Number(doc.fileLength || 0) > 20 * 1024 * 1024) return 'documento gigante (trava)';
+  const fig = m.stickerMessage;
+  if (fig && Number(fig.fileLength || 0) > 1024 * 1024) return 'figurinha gigante (trava)';
+  const loc = m.locationMessage || m.liveLocationMessage;
+  if (loc && (!Number.isFinite(Number(loc.degreesLatitude)) || Math.abs(Number(loc.degreesLatitude)) > 90)) return 'localização inválida (trava)';
+  return null;
+}
+async function avisarIrma(ctx, ocorrencia) {
+  if (!podeConversarIrma(CONFIG) || !(CONFIG.sants || CONFIG.santsLid)) return false;
+  const agora = Date.now();
+  if (agora - (ctx.grupo.ultimaNotificacaoIrma || 0) < 60000) return false;
+  ctx.grupo.ultimaNotificacaoIrma = agora;
+  salvar(true);
+  const alvoJid = jidDeNumero(ocorrencia.numero);
+  await ctx.sock.sendMessage(ctx.chatId, {
+    text: `👁️ Ei, irmãzinha ${mencao(CONFIG.sants || CONFIG.santsLid)}, vi isso aqui: ${mencao(alvoJid)} (${ocorrencia.numero}) — ${ocorrencia.motivo}. Decide aí: ban, mute ou advertência.\n[HARU-ALERTA] numero=${ocorrencia.numero} motivo=${ocorrencia.motivo}`,
+    mentions: [CONFIG.sants || CONFIG.santsLid, alvoJid].filter(Boolean),
+  });
+  return true;
+}
+async function aplicarProtecoes(ctx) {
+  const grupo = ctx.grupo;
+  const p = grupo;
+  const texto = ctx.texto || '';
+  const limpo = texto.replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]/g, '');
+  const isento = protegido(ctx, ctx.remetente) || ctx.ehAdminRemetente;
+  let motivo = null;
+  let advertencia = false;
+
+  if (p.antitrava) motivo = detectarTrava(ctx.msg, texto);
+  if (!motivo && p.antistatus && tipoMidia(ctx.msg) === 'status') motivo = 'marcação de status';
+  if (!motivo && p.antilink && /(https?:\/\/|www\.|chat\.whatsapp\.com)/i.test(limpo)) motivo = 'link';
+  if (!motivo && p.antilinkgp && /chat\.whatsapp\.com/i.test(limpo)) motivo = 'link de grupo';
+  if (!motivo && p.antilink2 && /(\.com|\.net|\.org|\.br)\b/i.test(limpo)) motivo = 'link disfarçado';
+  if (!motivo && p.antipay && /(meu pix|chave pix|pix\s*[:=]|\bpix\b.*\d{8,})/i.test(limpo)) motivo = 'pagamento/pix';
+  if (!motivo && p.antifantasma && texto && !limpo.trim()) motivo = 'mensagem fantasma/invisível';
+  if (!motivo && grupo.limiteCaracteres > 0 && texto.length > grupo.limiteCaracteres) motivo = 'limite de caracteres';
+  const midia = tipoMidia(ctx.msg);
+  const mapaMidia = {
+    video: 'antivideo', imagem: 'antiimg', audio: 'antiaudio', documento: 'antidoc',
+    contato: 'antictt', figurinha: 'antisticker', catalogo: 'anticatalogo', localizacao: 'antiloc',
+  };
+  if (!motivo && midia && mapaMidia[midia] && p[mapaMidia[midia]]) motivo = `mídia proibida (${midia})`;
+  if (!motivo && p.antipalavrao && temPalavrao(texto)) { motivo = 'xingamento'; advertencia = true; }
+  if (!motivo && p.antispam) {
+    const chave = `${ctx.chatId}:${ctx.remetente}`;
+    const agora = Date.now();
+    const lista = (historicoSpam.get(chave) || []).filter((t) => agora - t < 8000);
+    lista.push(agora);
+    historicoSpam.set(chave, lista);
+    if (lista.length >= 5) { motivo = 'spam (5 mensagens em 8s)'; advertencia = true; historicoSpam.set(chave, []); }
+  }
+  if (!motivo) return false;
+
+  const ocorrencia = { numero: numeroDeJid(ctx.remetente), motivo: `quebrou proteção: ${motivo}`, tipo: 'protecao' };
+  registrarOcorrencia(grupo, ocorrencia);
+  registrarAcontecimento(grupo, { tipo: 'protecao', texto: `${mencao(ctx.remetente)}: ${motivo}`, numero: ocorrencia.numero });
+  salvar();
+  if (isento) return false;
+  await apagarMensagem(ctx);
+  if (advertencia) {
+    await advertirPessoa(ctx, ctx.remetente, motivo);
+  } else {
+    const ok = await expulsar(ctx, ctx.remetente, motivo);
+    await ctx.responder(ok
+      ? `🚫 ${mencao(ctx.remetente)} expulso e na lista negra: ${motivo}. 👁️`
+      : `👁️ ${mencao(ctx.remetente)} quebrou proteção (${motivo}), mas não consegui expulsar. Preciso ser admin.`,
+    { mentions: [ctx.remetente] });
+  }
+  await avisarIrma(ctx, ocorrencia).catch(() => {});
+  return true;
+}
+async function vigiarMensagem(ctx) {
+  const grupo = ctx.grupo;
+  if (!grupo.vigia || !ctx.texto) return;
+  const recentes = recentesGrupo.get(ctx.chatId) || [];
+  recentes.push({ autor: ctx.remetente, remetente: ctx.remetente, texto: ctx.texto, quando: Date.now() });
+  while (recentes.length > 30) recentes.shift();
+  recentesGrupo.set(ctx.chatId, recentes);
+
+  if (grupo.mural.ativo && (temPalavrao(ctx.texto) || /kkk|vergonha|briga|treta/i.test(ctx.texto))) {
+    grupo.mural.momentos.push({
+      autor: ctx.remetente, texto: ctx.texto.slice(0, 200),
+      tipo: temPalavrao(ctx.texto) ? 'xingamento' : 'momento', data: Date.now(),
+    });
+    if (grupo.mural.momentos.length > 100) grupo.mural.momentos.shift();
+    salvar();
+  }
+
+  const ocorrencia = detectarOcorrencia(ctx.texto, {
+    regras: grupo.regras,
+    protecoes: PROTECOES.filter((nome) => grupo[nome]),
+  });
+  if (ocorrencia && !protegido(ctx, ctx.remetente)) {
+    const registro = { ...ocorrencia, numero: numeroDeJid(ctx.remetente) };
+    registrarOcorrencia(grupo, registro);
+    registrarAcontecimento(grupo, {
+      tipo: ocorrencia.tipo, texto: `${mencao(ctx.remetente)}: ${ocorrencia.motivo}`,
+      numero: registro.numero,
+    });
+    salvar(true);
+    await avisarIrma(ctx, registro).catch(() => {});
+  }
+
+  const briga = avaliarBriga(recentes);
+  const decisao = decisaoIntervencaoBriga(grupo, briga);
+  if (decisao === 'avisar') {
+    grupo.ultimoAvisoBriga = Date.now();
+    salvar(true);
+    await ctx.responder('👁️ Ei. Para com essa briga. Tô registrando tudo e, se continuar, intervenho.');
+  } else if (decisao === 'intervir') {
+    grupo.ultimaIntervencaoBriga = Date.now();
+    grupo.ultimoAvisoBriga = 0;
+    salvar(true);
+    let fechou = false;
+    if (ctx.botAdmin) {
+      try {
+        await ctx.sock.groupSettingUpdate(ctx.chatId, 'announcement');
+        fechou = true;
+      } catch {}
+    }
+    await ctx.responder(fechou
+      ? '🔴 Chega. Fechei o grupo pra separar a briga. Esfriem a cabeça.'
+      : '🔴 Chega de briga. Não consegui fechar (preciso ser admin), mas tá tudo registrado.');
+    if (!fechou) {
+      await avisarIrma(ctx, { numero: numeroDeJid(ctx.remetente), motivo: 'briga no grupo sem parar' }).catch(() => {});
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Conversa (texto e áudio) e jogadas soltas
+// ---------------------------------------------------------------------------
+async function conversar(ctx, texto, { audio = false } = {}) {
+  const medidor = ultimoMedidor.get(ctx.chatId);
+  let contextoMedidor = '';
+  if (medidor && Date.now() - medidor.quando < 10 * 60000 && /%|porcent|resultado|medidor/i.test(texto)) {
+    contextoMedidor = ` Contexto: o último medidor foi ${medidor.rotulo} de ${mencao(medidor.alvo)} = ${medidor.pct}%. A porcentagem é da pessoa medida, nunca sua.`;
+    ultimoMedidor.delete(ctx.chatId);
+  }
+  const resposta = await responderComIA({
+    texto: texto + contextoMedidor,
+    papel: ctx.papel,
+    humor: CONFIG.humor,
+    ehGrupo: ctx.ehGrupo, prefixo: prefixo(),
+    historico: CONFIG.historicoIA[ctx.chatId] || [],
+  }).catch(() => null);
+  const final = resposta?.texto || fraseSemIA(ctx.papel, CONFIG.humor);
+  CONFIG.historicoIA[ctx.chatId] = [
+    ...(CONFIG.historicoIA[ctx.chatId] || []),
+    { role: 'user', content: texto },
+    { role: 'assistant', content: final },
+  ].slice(-30);
+  salvar();
+  if (audio || pediuAudio(texto)) await enviarAudio(ctx, final);
+  else await ctx.responder(final);
+}
+async function jogadaSolta(ctx) {
+  const t = normalizarTexto(ctx.texto).trim();
+  if (t === 'desistir') {
+    const tinha = jogosVelha.delete(ctx.chatId) || jogosJokenpo.delete(ctx.chatId)
+      || jogosForca.delete(ctx.chatId) || jogosNumero.delete(ctx.chatId);
+    if (tinha) { await ctx.responder('👁️ Desistiu. Anotado.'); return true; }
+    return false;
+  }
+  const velha = jogosVelha.get(ctx.chatId);
+  if (velha && /^[1-9]$/.test(t)) {
+    if (velha.oponente) {
+      if (ctx.remetente !== velha.vez) return true;
+      const pos = Number(t) - 1;
+      if (velha.casas[pos]) { await ctx.responder('👁️ Casa ocupada.'); return true; }
+      velha.casas[pos] = ctx.remetente === velha.jogador ? 'X' : 'O';
+      const linhas = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      const venceu = linhas.some((l) => l.every((i) => velha.casas[i] === velha.casas[pos]));
+      const empate = velha.casas.every(Boolean);
+      if (venceu || empate) {
+        jogosVelha.delete(ctx.chatId);
+        if (venceu) estatistica('velha', ctx.remetente);
+        await ctx.responder(`🔴⚫ *JOGO DA VELHA*\n\n${tabuleiroVelha(velha.casas)}\n\n${venceu ? `🏆 ${mencao(ctx.remetente)} venceu!` : '🤝 Empate.'}`,
+          { mentions: [ctx.remetente] });
+      } else {
+        velha.vez = velha.vez === velha.jogador ? velha.oponente : velha.jogador;
+        await ctx.responder(`🔴⚫ *JOGO DA VELHA*\n\n${tabuleiroVelha(velha.casas)}\n\nVez de ${mencao(velha.vez)}.`,
+          { mentions: [velha.vez] });
+      }
+      return true;
+    }
+    if (velha.jogador !== ctx.remetente) return false;
+    const resultado = jogadaVelhaContraHaru(velha, Number(t));
+    if (resultado.fim) {
+      jogosVelha.delete(ctx.chatId);
+      if (resultado.resultado === 'jogador') estatistica('velha', ctx.remetente);
+    }
+    await ctx.responder(resultado.texto, { mentions: [ctx.remetente] });
+    return true;
+  }
+  const partida = jogosJokenpo.get(ctx.chatId);
+  if (partida && partida.jogador === ctx.remetente && ['pedra', 'papel', 'tesoura'].includes(t)) {
+    const resultado = rodadaJokenpoContraHaru(partida, t);
+    if (resultado.fim) {
+      jogosJokenpo.delete(ctx.chatId);
+      if (resultado.resultado === 'jogador') estatistica('jokenpo', ctx.remetente);
+    }
+    await ctx.responder(resultado.texto);
+    return true;
+  }
+  const forca = jogosForca.get(ctx.chatId);
+  if (forca && /^[a-z]$/.test(t) && (!forca.contraHaru || forca.jogo.jogador === ctx.remetente)) {
+    const resultado = chuteForcaContraHaru(forca.jogo, t);
+    if (resultado.fim) {
+      jogosForca.delete(ctx.chatId);
+      if (resultado.resultado === 'jogador') estatistica('forca', ctx.remetente);
+    }
+    await ctx.responder(resultado.texto);
+    return true;
+  }
+  const numero = jogosNumero.get(ctx.chatId);
+  if (numero && numero.jogador === ctx.remetente && /^\d{1,3}$/.test(t)) {
+    const resultado = chuteAdivinharContraHaru(numero, Number(t));
+    if (resultado.fim) jogosNumero.delete(ctx.chatId);
+    await ctx.responder(resultado.texto);
+    return true;
+  }
+  const anagrama = jogosAnagrama.get(ctx.chatId);
+  if (anagrama && t === anagrama.palavra) {
+    jogosAnagrama.delete(ctx.chatId);
+    estatistica('anagrama', ctx.remetente);
+    await ctx.responder(`🎉 ${mencao(ctx.remetente)} acertou o anagrama: *${anagrama.palavra.toUpperCase()}*`, { mentions: [ctx.remetente] });
+    return true;
+  }
+  const caca = jogosCaca.get(ctx.chatId);
+  if (caca && t === caca.palavra) {
+    jogosCaca.delete(ctx.chatId);
+    await ctx.responder(`🎉 ${mencao(ctx.remetente)} achou: *${caca.palavra.toUpperCase()}*`, { mentions: [ctx.remetente] });
+    return true;
+  }
+  const memoria = jogosMemoria.get(ctx.chatId);
+  if (memoria && memoria.jogador === ctx.remetente && Date.now() < memoria.expira) {
+    const tentativa = ctx.texto.trim().split(/\s+/);
+    if (tentativa.length === memoria.sequencia.length) {
+      const certo = tentativa.every((e, i) => e === memoria.sequencia[i]);
+      jogosMemoria.delete(ctx.chatId);
+      await ctx.responder(certo ? '🧠 Memória perfeita. Respeitei.' : `👁️ Errou. Era: ${memoria.sequencia.join(' ')}`);
+      return true;
+    }
+  }
+  const quiz = jogosQuiz.get(ctx.chatId);
+  if (quiz && /^[1-4]$/.test(t)) {
+    jogosQuiz.delete(ctx.chatId);
+    const certo = Number(t) - 1 === quiz.resposta;
+    if (certo) estatistica('quiz', ctx.remetente);
+    await ctx.responder(certo
+      ? `🎉 Certo, ${mencao(ctx.remetente)}!`
+      : `👁️ Errado. Era *${quiz.opcoes[quiz.resposta]}*.`, { mentions: [ctx.remetente] });
+    return true;
+  }
+  const adedonha = jogosAdedonha.get(ctx.chatId);
+  if (adedonha && ctx.texto.includes(',')) {
+    const respostas = ctx.texto.split(',').map((s) => s.trim()).filter(Boolean);
+    const validas = respostas.filter((r) => normalizarTexto(r).startsWith(adedonha.letra.toLowerCase()));
+    jogosAdedonha.delete(ctx.chatId);
+    await ctx.responder(`🔤 Adedonha letra ${adedonha.letra}: ${validas.length}/${respostas.length} válidas. ${validas.length >= 3 ? 'Boa.' : 'Fraco.'}`);
+    return true;
+  }
+  return false;
+}
+async function processarMensagemIrmaNoGrupo(ctx) {
+  const estado = desafioIrmaPorGrupo.get(ctx.chatId);
+  if (!estado || ctx.papel !== 'irma') return false;
+  if (!podeConversarIrma(CONFIG)) {
+    desafioIrmaPorGrupo.delete(ctx.chatId);
+    return true;
+  }
+  const resultado = processarMensagemIrma(estado, ctx.texto, Date.now(), ctx.msg.key.id);
+  if (resultado.acao === 'enviar') {
+    await new Promise((r) => setTimeout(r, resultado.esperaMs || INTERVALO_JOGADA_IRMA_MS));
+    if (desafioIrmaPorGrupo.get(ctx.chatId) === estado) {
+      await ctx.sock.sendMessage(ctx.chatId, { text: resultado.texto });
+    }
+    return true;
+  }
+  if (resultado.acao === 'fim') {
+    desafioIrmaPorGrupo.delete(ctx.chatId);
+    ultimoFimJogoIrma.set(ctx.chatId, Date.now());
+    if (resultado.texto) {
+      await ctx.sock.sendMessage(ctx.chatId, {
+        text: resultado.texto,
+        mentions: [CONFIG.sants || CONFIG.santsLid].filter(Boolean),
+      });
+    }
+    return true;
+  }
+  return false;
+}
+
+// ---------------------------------------------------------------------------
+// Pipeline de mensagens
+// ---------------------------------------------------------------------------
+async function metadadosGrupo(sock, chatId) {
+  const cache = metaCache.get(chatId);
+  if (cache && Date.now() - cache.quando < 60000) return cache.meta;
+  try {
+    const meta = await sock.groupMetadata(chatId);
+    metaCache.set(chatId, { meta, quando: Date.now() });
+    return meta;
+  } catch { return null; }
+}
+function chamouHaru(texto, ehGrupoMsg) {
+  return detectarChamadaHaru({ texto, ehGrupo: ehGrupoMsg }).chamar;
+}
+function interpretarComando(texto) {
+  const p = prefixo();
+  if (texto.startsWith(p)) {
+    const partes = texto.slice(p.length).trim().split(/\s+/).filter(Boolean);
+    if (!partes.length) return null;
+    return { comando: normalizarComando(partes[0]), args: partes.slice(1) };
+  }
+  const semPrefixo = {
+    seradm: 'seradm', sermbro: 'sermembro', sermembro: 'sermembro',
+    menu: 'menu', ping: 'ping',
+  };
+  const primeira = normalizarTexto(texto).trim().split(/\s+/)[0];
+  if (semPrefixo[primeira] && texto.trim().split(/\s+/).length === 1) {
+    return { comando: semPrefixo[primeira], args: [] };
+  }
+  return null;
+}
+export async function processarMensagem(sock, msg, botJid, botLid) {
+  if (!msg?.message || msg.key.fromMe) return;
+  const chatId = msg.key.remoteJid;
+  if (!chatId || chatId === 'status@broadcast') return;
+  const ehGrupo = chatId.endsWith('@g.us');
+  const remetente = ehGrupo ? (msg.key.participant || '') : chatId;
+  if (!remetente) return;
+
+  // Aprende LID de dono/subdona/irmã quando a mensagem traz os dois.
+  const remetentePn = msg.key.participantAlt || msg.key.remoteJidAlt
+    || msg.key.participantPn || msg.key.senderPn || null;
+  const papel = papelDe(CONFIG, remetente, remetentePn);
+  if (ehLid(remetente) && papel !== 'membro' && aprenderLid(CONFIG, papel, remetente)) salvar(true);
+  const texto = extrairTexto(msg);
+  const contexto = contextoMensagem(msg);
+  const mencionados = contexto.mentionedJid || [];
+  const citadaAutor = contexto.participant || null;
+  const grupo = ehGrupo ? garantirGrupo(CONFIG, chatId) : null;
+
+  let participantes = [];
+  let participantesDetalhes = [];
+  let admins = [];
+  let botAdmin = false;
+  if (ehGrupo) {
+    const meta = await metadadosGrupo(sock, chatId);
+    if (meta) {
+      grupo.nome = meta.subject || grupo.nome;
+      participantesDetalhes = meta.participants || [];
+      participantes = participantesDetalhes.map((p) => p.id);
+      admins = participantesDetalhes.filter((p) => p.admin).map((p) => p.id);
+      botAdmin = admins.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid));
+    }
+  }
+  const nomeRemetente = String(msg.pushName || msg.notify || '').trim();
+  registrarNomeRecente(chatId, remetente, nomeRemetente);
+  if (remetentePn) registrarNomeRecente(chatId, remetentePn, nomeRemetente);
+  const ehAdminRemetente = admins.some((j) => mesmoJid(j, remetente));
+
+  const ctx = {
+    sock, msg, chatId, remetente, papel, ehGrupo, grupo, texto, contexto,
+    mencionados, citadaAutor, botJid, botLid, participantes, participantesDetalhes, admins,
+    nomeRemetente, nomesRecentes: nomesRecentes.get(chatId) || new Map(),
+    botAdmin, ehAdminRemetente, tipoMidia: tipoMidia(msg),
+    comando: '', args: [], argTexto: '',
+    responder: async (resposta, opcoes = {}) => sock.sendMessage(
+      chatId, { text: String(resposta), mentions: opcoes.mentions || [] }, { quoted: msg },
+    ),
+  };
+
+  if (ehGrupo) {
+    grupo.atividade[remetente] = (grupo.atividade[remetente] || 0) + 1;
+    if (grupo.blacklist.some((j) => mesmoJid(j, remetente)) && !protegido(ctx, remetente)) {
+      await expulsar(ctx, remetente, 'lista negra');
+      return;
+    }
+    if (grupo.mutes.some((j) => mesmoJid(j, remetente)) && !protegido(ctx, remetente)) {
+      await apagarMensagem(ctx);
+      return;
+    }
+    if (grupo.ausentes[remetente] && mencionados.length) {
+      const ausente = mencionados.find((j) => grupo.ausentes[j]);
+      if (ausente) {
+        await ctx.responder(`👁️ ${mencao(ausente)} tá ausente${grupo.ausentes[ausente].motivo ? `: ${grupo.ausentes[ausente].motivo}` : ''}.`,
+          { mentions: [ausente] });
+      }
+    }
+  }
+
+  const interpretado = interpretarComando(texto);
+  const comando = interpretado?.comando || '';
+  ctx.comando = comando;
+  ctx.args = interpretado?.args || [];
+  ctx.argTexto = ctx.args.join(' ');
+
+  // Bot desligado: só dono/subdona religam.
+  if (CONFIG.botDesligado && !(ehDonoOuSub(ctx) && comando === 'boton')) return;
+  if (CONFIG.bloqueados.some((j) => mesmoJid(j, remetente)) && !protegido(ctx, remetente)) return;
+
+  // Irmã: jogo em andamento tem prioridade; sem permissão, não conversa.
+  if (papel === 'irma') {
+    if (await processarMensagemIrmaNoGrupo(ctx)) return;
+    if (!podeConversarIrma(CONFIG)) return;
+    if (!comando && (chamouHaru(texto, ehGrupo) || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid)))) {
+      CONFIG.humor = registrarEventoHumor(CONFIG.humor, 8, 'minha irmã apareceu');
+      salvar();
+      await conversar(ctx, texto);
+      return;
+    }
+    if (!comando) return;
+  }
+
+  if (ehGrupo) {
+    if (grupo.soAdm && !ehAdminRemetente && !ehDonoOuSub(ctx)) {
+      await vigiarMensagem(ctx).catch(() => {});
+      return;
+    }
+    if (!podeUsarGrupo({ obrigatorio: CONFIG.aluguelObrigatorio, aluguel: grupo.aluguel, souDonoOuSub: ehDonoOuSub(ctx), comando }) && !['aluguel', 'dono', 'menualuguel'].includes(comando)) {
+      if (comando) await ctx.responder(`👁️ Grupo sem aluguel ativo. ${textoStatusAluguel(grupo.aluguel, { obrigatorio: CONFIG.aluguelObrigatorio, prefixo: prefixo() })}`);
+      return;
+    }
+    const puniu = await aplicarProtecoes(ctx).catch(() => false);
+    if (puniu) return;
+    await vigiarMensagem(ctx).catch(() => {});
+  }
+
+  // Resposta sim/não da lista negra após kick.
+  if (ehGrupo && !comando) {
+    const pendente = pendenteBlacklist.get(chatId);
+    if (pendente && Date.now() < pendente.expira && mesmoJid(remetente, pendente.por)) {
+      const resposta = normalizarTexto(texto).trim();
+      if (['sim', 's'].includes(resposta)) {
+        pendenteBlacklist.delete(chatId);
+        if (!grupo.blacklist.some((j) => mesmoJid(j, pendente.alvo))) grupo.blacklist.push(pendente.alvo);
+        salvar(true);
+        await ctx.responder(`🚫 ${mencao(pendente.alvo)} na lista negra.`, { mentions: [pendente.alvo] });
+        return;
+      }
+      if (['nao', 'n'].includes(resposta)) {
+        pendenteBlacklist.delete(chatId);
+        await ctx.responder('👁️ Beleza, fora da lista negra.');
+        return;
+      }
+    }
+  }
+
+  if (comando) {
+    if (ehGrupo && grupo.brincadeiras === false
+      && (MEDIDORES[comando] || ACOES[comando] || COMANDOS_PRINCIPAIS[comando]?.categoria === 'brincadeiras')) {
+      return;
+    }
+    if (MEDIDORES[comando]) { await executarMedidor(ctx, comando); return; }
+    if (ACOES[comando]) { await executarAcao(ctx, comando); return; }
+    if (RANKS[comando]) { await executarRank(ctx, comando); return; }
+    const registro = COMANDOS_PRINCIPAIS[comando];
+    if (registro && manipuladores[registro.handler]) {
+      await manipuladores[registro.handler](ctx);
+      return;
+    }
+    const sugestao = sugerirComando(comando);
+    await ctx.responder(sugestao
+      ? `👁️ Comando errado. Quis dizer ${prefixo()}${sugestao}?`
+      : `👁️ Não conheço ${prefixo()}${comando}. Olha o ${prefixo()}menu.`);
+    return;
+  }
+
+  if (await jogadaSolta(ctx).catch(() => false)) return;
+
+  // Áudio: transcreve e responde em áudio.
+  if (tipoMidia(msg) === 'audio') {
+    const chamado = !ehGrupo || chamouHaru(texto, ehGrupo)
+      || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
+      || citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid));
+    if (!chamado && !ehDonoOuSub(ctx)) return;
+    try {
+      const buffer = await baixarMidia(sock, msg);
+      const transcricao = await transcreverAudioIA(buffer, desembrulhar(msg.message).audioMessage?.mimetype);
+      if (!transcricao || transcricao.includes('[inaudível]')) {
+        await enviarAudio(ctx, 'Não entendi o que você falou. Manda o áudio de novo pra mim?');
+        return;
+      }
+      const comandoAudio = interpretarComando(transcricao);
+      if (comandoAudio && comandoConhecido(comandoAudio.comando)) {
+        ctx.comando = comandoAudio.comando;
+        ctx.args = comandoAudio.args;
+        ctx.argTexto = comandoAudio.args.join(' ');
+        ctx.texto = transcricao;
+        const registro = COMANDOS_PRINCIPAIS[comandoAudio.comando];
+        if (registro && manipuladores[registro.handler]) await manipuladores[registro.handler](ctx);
+        else if (MEDIDORES[comandoAudio.comando]) await executarMedidor(ctx, comandoAudio.comando);
+        else if (ACOES[comandoAudio.comando]) await executarAcao(ctx, comandoAudio.comando);
+        return;
+      }
+      await conversar(ctx, transcricao, { audio: true });
+    } catch {
+      await enviarAudio(ctx, 'Não entendi o que você falou. Manda o áudio de novo pra mim?');
+    }
+    return;
+  }
+
+  // Figurinha automática só conversando com ele.
+  if (ehGrupo && grupo.autofigu && ['imagem', 'video'].includes(tipoMidia(msg))
+    && (chamouHaru(texto, ehGrupo) || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid)))) {
+    await manipuladores.figurinha(ctx).catch(() => {});
+    return;
+  }
+
+  const chamado = !ehGrupo || chamouHaru(texto, ehGrupo)
+    || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
+    || (citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid)));
+  if (texto && chamado && grupo?.ia !== false) {
+    if (ehGrupo && temPalavrao(texto) && !ehDonoOuSub(ctx)) {
+      CONFIG.humor = registrarEventoHumor(CONFIG.humor, -30, 'me xingaram');
+    } else if (/obrigado|valeu|boa,? haru/i.test(texto)) {
+      CONFIG.humor = registrarEventoHumor(CONFIG.humor, 20, 'me elogiaram');
+    }
+    salvar();
+    await conversar(ctx, texto);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Conexão Baileys (QR ou código), reconexão com backoff
+// ---------------------------------------------------------------------------
+function perguntar(pergunta) {
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  return new Promise((resolve) => rl.question(pergunta, (resposta) => { rl.close(); resolve(resposta.trim()); }));
+}
+async function iniciar() {
+  if (!keyHaruValida(process.env, CONFIG)) {
+    console.log('\n🔑 Haru-Bot precisa da Key de ativação.');
+    console.log('Coloque no arquivo .env: HARU_KEY=sua-key');
+    console.log('Pegue a Key com o dono do Haru.\n');
+    process.exit(1);
+  }
+  baileys = await import('@whiskeysockets/baileys');
+  const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } = baileys;
+  const { state, saveCreds } = await useMultiFileAuthState(PASTA_AUTH);
+  const { version } = await fetchLatestBaileysVersion().catch(() => ({ version: undefined }));
+
+  const args = process.argv.slice(2);
+  const indiceCodigo = args.indexOf('--codigo');
+  let numeroPareamento = indiceCodigo >= 0 ? digitos(args[indiceCodigo + 1] || '') : '';
+  const interativo = process.stdin.isTTY && !state.creds.registered && indiceCodigo < 0;
+  if (interativo) {
+    console.log('\n🔴⚫ HARU-BOT 👁️\n1 - QR Code\n2 - Código de pareamento');
+    const escolha = await perguntar('Escolhe (1/2): ');
+    if (escolha === '2') numeroPareamento = digitos(await perguntar('Número com DDI+DDD: '));
+  }
+
+  let tentativas = 0;
+  const conectar = () => {
+    const sock = makeWASocket({
+      version,
+      auth: state,
+      printQRInTerminal: !numeroPareamento,
+      browser: ['Haru-Bot', 'Chrome', '1.0'],
+      markOnlineOnConnect: false,
+    });
+    sockAtual = sock;
+    sock.ev.on('creds.update', saveCreds);
+    sock.ev.on('connection.update', async (update) => {
+      const { connection, lastDisconnect, qr } = update;
+      if (qr && numeroPareamento && !state.creds.registered) {
+        try {
+          const codigo = await sock.requestPairingCode(numeroPareamento);
+          console.log(`👁️ Código de pareamento do Haru: ${codigo}`);
+        } catch (erro) { console.error('Falha no código de pareamento:', erro.message); }
+      }
+      if (connection === 'open') {
+        tentativas = 0;
+        console.log('🔴⚫ Haru-Bot conectado. Olho aberto.');
+        salvar(true);
+      }
+      if (connection === 'close') {
+        const codigo = lastDisconnect?.error?.output?.statusCode;
+        if (codigo === DisconnectReason.loggedOut) {
+          console.error('Sessão desconectada (logged out). Apague a pasta auth/ só se for parear de novo.');
+          return;
+        }
+        tentativas += 1;
+        const espera = Math.min(60000, 2000 * 2 ** tentativas);
+        console.log(`Conexão caiu. Reconectando em ${Math.round(espera / 1000)}s...`);
+        setTimeout(conectar, espera);
+      }
+    });
+    sock.ev.on('messages.upsert', async ({ messages, type }) => {
+      if (type !== 'notify') return;
+      for (const msg of messages) {
+        try {
+          await processarMensagem(sock, msg, sock.user?.id, sock.user?.lid);
+        } catch (erro) {
+          console.error('Erro ao processar mensagem:', erro.message);
+        }
+      }
+    });
+    sock.ev.on('group-participants.update', async (evento) => {
+      try {
+        const grupo = garantirGrupo(CONFIG, evento.id);
+        for (const participante of evento.participants || []) {
+          const jid = typeof participante === 'string' ? participante : participante.id;
+          const papel = papelDe(CONFIG, jid);
+          if (evento.action === 'add') {
+            if (grupo.blacklist.some((j) => mesmoJid(j, jid)) && papel === 'membro') {
+              await sock.groupParticipantsUpdate(evento.id, [jid], 'remove').catch(() => {});
+              continue;
+            }
+            if (papel === 'dono') await sock.sendMessage(evento.id, { text: '👑 Meu mestre chegou ao grupo. Respeita. 👁️' });
+            else if (papel === 'subdona') await sock.sendMessage(evento.id, { text: '💎 Minha chefinha chegou. Comportem-se. 👁️' });
+            else if (papel === 'irma' && podeConversarIrma(CONFIG)) {
+              await sock.sendMessage(evento.id, { text: '👻 Minha irmãzinha chegou. Não faz bagunça, Sants. 😏' });
+            } else if (grupo.antifake && !numeroDeJid(jid).startsWith('55')) {
+              await sock.groupParticipantsUpdate(evento.id, [jid], 'remove').catch(() => {});
+            } else if (grupo.welcome) {
+              await sock.sendMessage(evento.id, {
+                text: (grupo.welcomeTexto || '👁️ Bem-vindo, @user. Tô de olho.').replace('@user', mencao(jid)),
+                mentions: [jid],
+              });
+            }
+          }
+          if (evento.action === 'remove') {
+            if (papel === 'dono') await sock.sendMessage(evento.id, { text: '👑 Meu mestre saiu do grupo... 👁️' });
+            else if (papel === 'subdona') await sock.sendMessage(evento.id, { text: '💎 Minha chefinha saiu do grupo...' });
+            else if (grupo.despedida) {
+              await sock.sendMessage(evento.id, { text: `👁️ ${mencao(jid)} saiu. Menos um pra vigiar.`, mentions: [jid] });
+            }
+          }
+          if (grupo.antiroubo && ['promote', 'demote'].includes(evento.action)
+            && evento.author && papelDe(CONFIG, evento.author) === 'membro') {
+            // Desfaz mudança de admin feita por quem não é dono/subdona/irmã.
+            await sock.groupParticipantsUpdate(evento.id, [jid], evento.action === 'promote' ? 'demote' : 'promote').catch(() => {});
+          }
+        }
+        metaCache.delete(evento.id);
+        salvar();
+      } catch (erro) {
+        console.error('Erro em group-participants.update:', erro.message);
+      }
+    });
+    sock.ev.on('messages.update', async (updates) => {
+      for (const update of updates) {
+        const chatId = update.key?.remoteJid;
+        if (!chatId?.endsWith('@g.us')) continue;
+        const grupo = garantirGrupo(CONFIG, chatId);
+        if (!grupo.antidelete) continue;
+        const apagada = update.update?.message === null || update.update?.messageStubType;
+        if (!apagada) continue;
+        const original = cacheMensagens.get(update.key.id);
+        if (original?.texto) {
+          await sock.sendMessage(chatId, {
+            text: `👁️ ${mencao(original.remetente)} apagou: "${original.texto}"`,
+            mentions: [original.remetente],
+          }).catch(() => {});
+        }
+      }
+    });
+    // Cache p/ antidelete + humor decaindo + agendamentos.
+    const originalProcessar = processarMensagem;
+    sock.ev.on('messages.upsert', ({ messages }) => {
+      for (const msg of messages) {
+        const texto = extrairTexto(msg);
+        if (texto && msg.key.id) {
+          cacheMensagens.set(msg.key.id, {
+            texto, remetente: msg.key.participant || msg.key.remoteJid, quando: Date.now(),
+          });
+          if (cacheMensagens.size > 500) cacheMensagens.delete(cacheMensagens.keys().next().value);
+        }
+      }
+    });
+    void originalProcessar;
+    return sock;
+  };
+  conectar();
+
+  setInterval(() => {
+    CONFIG.humor = aplicarDecaimentoHumor(CONFIG.humor);
+    salvar();
+    const agora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+    const hhmm = `${String(agora.getHours()).padStart(2, '0')}:${String(agora.getMinutes()).padStart(2, '0')}`;
+    if (sockAtual && ultimoAgendamento !== hhmm) {
+      ultimoAgendamento = hhmm;
+      for (const [chatId, grupo] of Object.entries(CONFIG.grupos)) {
+        if (grupo.fecharEm === hhmm) {
+          sockAtual.groupSettingUpdate(chatId, 'announcement')
+            .then(() => sockAtual.sendMessage(chatId, { text: '🔴 Grupo fechado pelo horário. Boa noite. Eu continuo de olho.' }))
+            .catch(() => {});
+        }
+        if (grupo.abrirEm === hhmm) {
+          sockAtual.groupSettingUpdate(chatId, 'not_announcement')
+            .then(() => sockAtual.sendMessage(chatId, { text: '👁️ Grupo aberto pelo horário. Bom dia. Comportem-se.' }))
+            .catch(() => {});
+        }
+      }
+    }
+  }, 60000);
+}
+
+const ehPrincipal = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (ehPrincipal) {
+  iniciar().catch((erro) => {
+    console.error('Falha ao iniciar o Haru-Bot:', erro.message);
+    process.exit(1);
+  });
+}
+
+export { CONFIG, salvar };

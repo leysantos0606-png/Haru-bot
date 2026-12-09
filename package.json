@@ -1,0 +1,21 @@
+{
+  "name": "haru-bot",
+  "version": "1.0.0",
+  "description": "Haru-Bot — irmão masculino da Sants, vigilância de grupo, tema vermelho/preto. Sem RPG, sem Gold, sem downloads.",
+  "type": "module",
+  "main": "index.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "sh start.sh",
+    "test": "node testes.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.1.0",
+    "pino": "^9.3.2",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.35.6"
+  },
+  "license": "MIT"
+}
