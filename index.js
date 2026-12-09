@@ -2067,7 +2067,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   if (papel === 'irma') {
     if (await processarMensagemIrmaNoGrupo(ctx)) return;
     if (!podeConversarIrma(CONFIG)) return;
-    if (!comando && (chamouHaru(texto, ehGrupo) || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid)))) {
+    if (!comando && (chamouHaru(texto, ehGrupo) || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid)) || (citadaAutor && (mesmoJid(citadaAutor, botJid) || mesmoJid(citadaAutor, botLid))))) {
       CONFIG.humor = registrarEventoHumor(CONFIG.humor, 8, 'minha irmã apareceu');
       salvar();
       await conversar(ctx, texto);
