@@ -22,6 +22,7 @@ const REGISTRO = [
   ['diagnostico', 'diagnostico', 'geral'], ['voz', 'voz', 'geral'],
   ['ia', 'ia', 'geral'], ['botoff', 'botoff', 'geral'], ['desligar', 'botoff', 'geral'],
   ['boton', 'boton', 'geral'], ['ligar', 'boton', 'geral'], ['statusbot', 'statusbot', 'geral'],
+  ['visualizar', 'visualizar', 'geral'],
   ['setdono', 'setdono', 'geral'], ['adddono', 'adddono', 'geral'],
   ['deldono', 'deldono', 'geral'], ['addsubdona', 'addsubdona', 'geral'],
   ['delsubdona', 'delsubdona', 'geral'], ['subdonas', 'subdonas', 'geral'],

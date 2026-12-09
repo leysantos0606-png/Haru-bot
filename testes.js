@@ -60,7 +60,7 @@ teste('sem RPG/Gold/download nos comandos e menus', () => {
   assert.ok(!/menurpg|menugold|menudownload/.test(textoMenu('#') + textoMenuAdm('#') + textoMenuBrincadeiras('.')));
 });
 teste('atualizar/reiniciar/ligar/desligar registrados', () => {
-  for (const nome of ['atualizar', 'update', 'reiniciar', 'restart', 'botoff', 'desligar', 'boton', 'ligar', 'statusbot']) {
+  for (const nome of ['atualizar', 'update', 'reiniciar', 'restart', 'botoff', 'desligar', 'boton', 'ligar', 'statusbot', 'visualizar']) {
     assert.equal(comandoConhecido(nome), true, nome);
   }
   assert.match(textoMenuDono('.'), /\.atualizar/);

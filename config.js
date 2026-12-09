@@ -39,6 +39,7 @@ export function configPadrao(env = process.env) {
     // Conversa com a irmã só se dono ou subdona deixar. Padrão: desligado.
     conversarIrma: false,
     botDesligado: false,
+    autoVisualizar: true,
     aluguelObrigatorio: false,
     bloqueados: [],
     aniversarios: {},
@@ -123,6 +124,7 @@ export function carregarConfig(caminho, env = process.env) {
       sants: salvo.sants || padrao.sants,
       conversarIrma: salvo.conversarIrma === true,
       botDesligado: salvo.botDesligado === true,
+      autoVisualizar: salvo.autoVisualizar !== false,
       aluguelObrigatorio: salvo.aluguelObrigatorio === true,
       bloqueados: Array.isArray(salvo.bloqueados) ? salvo.bloqueados : [],
       aniversarios: salvo.aniversarios && typeof salvo.aniversarios === 'object' ? salvo.aniversarios : {},

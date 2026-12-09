@@ -459,6 +459,17 @@ export const manipuladores = {
     salvar(true);
     setTimeout(() => process.exit(75), 500);
   },
+  async visualizar(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    const arg = normalizarTexto(ctx.args[0] || '');
+    if (arg === 'on' || arg === 'ligar') CONFIG.autoVisualizar = true;
+    else if (arg === 'off' || arg === 'desligar') CONFIG.autoVisualizar = false;
+    else if (arg) { await ctx.responder(`👁️ Use ${prefixo()}visualizar on/off`); return; }
+    salvar(true);
+    await ctx.responder(CONFIG.autoVisualizar
+      ? '👁️ Visualizar ligado. Marco mensagens e status como vistos.'
+      : '👁️ Visualizar desligado.');
+  },
   async statusbot(ctx) {
     if (!await exigirDonoSub(ctx)) return;
     await ctx.responder(CONFIG.botDesligado
@@ -2179,6 +2190,12 @@ async function iniciar() {
       }
     });
     sock.ev.on('messages.upsert', async ({ messages, type }) => {
+      if (CONFIG.autoVisualizar && !CONFIG.botDesligado) {
+        const chaves = (messages || [])
+          .filter((m) => m?.message && !m.key.fromMe && m.key.remoteJid)
+          .map((m) => m.key);
+        if (chaves.length) sock.readMessages(chaves).catch(() => {});
+      }
       if (type !== 'notify') return;
       for (const msg of messages) {
         try {
