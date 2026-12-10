@@ -880,6 +880,13 @@ export const manipuladores = {
       await ctx.responder('🔴 Grupo fechado. Só admin fala. Eu continuo de olho.');
     } catch { await ctx.responder('👁️ Não consegui fechar. Preciso ser admin.'); }
   },
+  async soadmadicionar(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    try {
+      await ctx.sock.groupMemberAddMode(ctx.chatId, 'admin_add');
+      await ctx.responder('👁️ Pronto. Agora só admin adiciona pessoas.');
+    } catch { await ctx.responder('👁️ Não consegui. Preciso ser admin.'); }
+  },
   async abrirgp(ctx) {
     if (!await exigirAdmin(ctx)) return;
     try {
@@ -1951,6 +1958,7 @@ export function interpretarNaturalHaru(textoOriginal) {
   if (/\b(vigia|vigiar|olhando|de olho)\b/.test(t) && !/\b(ocorrencias|resumo)\b/.test(t)) {
     return { comando: 'vigia', args: [desligar ? 'off' : 'on'] };
   }
+  if (/\bso\b.*\badm/.test(t) && /adicionar/.test(t)) return { comando: 'soadmadicionar', args: [] };
   if (/\bfecha(r)?\b.*\bgrupo\b/.test(t)) return { comando: 'fechargp', args: [] };
   if (/\babre(r)?\b.*\bgrupo\b/.test(t)) return { comando: 'abrirgp', args: [] };
   const verbos = { banir: 'kick', bane: 'kick', expulsar: 'kick', mutar: 'mute', muta: 'mute', desmutar: 'unmute', promover: 'promover', rebaixar: 'rebaixar', advertir: 'adverter' };

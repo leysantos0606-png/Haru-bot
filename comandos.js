@@ -44,7 +44,7 @@ const REGISTRO = [
   ['advertencias', 'advertencias', 'adm'], ['limparadv', 'limparadv', 'adm'],
   ['blacklist', 'blacklist', 'adm'], ['unblacklist', 'unblacklist', 'adm'],
   ['todos', 'todos', 'adm'], ['hidetag', 'hidetag', 'adm'],
-  ['fechargp', 'fechargp', 'adm'], ['fechar', 'fechargp', 'adm'],
+  ['fechargp', 'fechargp', 'adm'], ['soadmadicionar', 'soadmadicionar', 'adm'], ['fechar', 'fechargp', 'adm'],
   ['abrirgp', 'abrirgp', 'adm'], ['abrir', 'abrirgp', 'adm'],
   ['tempo-pg', 'tempo-pg', 'adm'], ['setnome', 'setnome', 'adm'],
   ['setdesc', 'setdesc', 'adm'], ['link', 'link', 'adm'],
