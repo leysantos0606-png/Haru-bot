@@ -452,6 +452,16 @@ teste('resumo agrupado por pessoa+tipo sem lista gigante', () => {
   const resumo = resumirGrupo(cfg.grupos, 'new order');
   assert.match(resumo, /\+5511999999999.*insulto 13x/);
   assert.equal((resumo.match(/5511999999999/g) || []).length, 1);
+  assert.match(resumo, /RESUMO DO GRUPO/);
+  const cfgLid = configPadrao();
+  const grupoLid = garantirGrupo(cfgLid, 'g3@g.us');
+  grupoLid.nome = 'New order';
+  for (let i = 0; i < 3; i++) {
+    registrarOcorrencia(grupoLid, { tipo: 'insulto', motivo: 'insulto: "corno"', trecho: 'corno', numero: '236799481901172' });
+  }
+  const resumoLid = resumirGrupo(cfgLid.grupos, 'new order');
+  assert.doesNotMatch(resumoLid, /236799481901172/, 'sem LID gigante no resumo');
+  assert.match(resumoLid, /pessoa sem número — insulto 3x/);
 });
 {
   // Cobertura: ping interno da Sants no PV -> pong, sem conversa.
@@ -645,12 +655,35 @@ teste('ficha, silêncio e relatório: helpers puros', () => {
   assert.equal(deveEnviarRelatorio({ ativo: true, ultimoEnvio: '' }, Date.UTC(2026, 11, 10, 10, 59)), null, 'antes das 8h não manda');
   assert.equal(deveEnviarRelatorio({ ativo: true, ultimoEnvio: '2026-12-10' }, Date.UTC(2026, 11, 10, 15, 0)), null, '1x/dia');
   assert.equal(deveEnviarRelatorio({ ativo: false, ultimoEnvio: '' }, Date.UTC(2026, 11, 10, 15, 0)), null, 'desligado não manda');
-  assert.match(montarRelatorioNoite({}, Date.now(), 'mãe'), /Relatório da noite\*, mãe/);
+  assert.match(montarRelatorioNoite({}, Date.now(), 'mãe'), /RELATÓRIO DA NOITE/);
+  assert.match(montarRelatorioNoite({}, Date.now(), 'mãe'), /Mãe, últimas 24h/);
   assert.match(montarRelatorioNoite({}, Date.now(), 'mestre'), /Noite quieta/);
   const rel = montarRelatorioNoite({
     'g@g.us': { nome: 'Poing', ocorrencias: [{ quando: Date.now(), tipo: 'spam', numero: '5533333333333' }] },
   }, Date.now(), 'mestre');
-  assert.match(rel, /"Poing": 1 \(1 spam\)/);
+  assert.match(rel, /\*Poing\* — 1/);
+  assert.match(rel, /↳ 1 spam/);
+  assert.match(rel, /\+5533333333333 · 1x/);
+  // LID antigo gravado como número nunca aparece: vira pessoa(s) sem número.
+  const relLid = montarRelatorioNoite({
+    'g@g.us': { nome: 'New order', ocorrencias: [
+      ...Array.from({ length: 7 }, () => ({ quando: Date.now(), tipo: 'insulto', numero: '236799481901172' })),
+      ...Array.from({ length: 4 }, () => ({ quando: Date.now(), tipo: 'insulto', numero: '52369106722830' })),
+    ] },
+  }, Date.now(), 'mestre');
+  assert.doesNotMatch(relLid, /236799481901172|52369106722830/, 'sem LID gigante no relatório');
+  assert.match(relLid, /2 pessoas sem número · 11x/);
+  assert.ok(relLid.split('\n').every((l) => l.length <= 48), 'linhas curtas no relatório');
+  // Nome conhecido aparece no lugar do número.
+  const relNome = montarRelatorioNoite({
+    'g@g.us': { nome: 'Poing', ocorrencias: [{ quando: Date.now(), tipo: 'insulto', numero: '236799481901172', nome: 'Fulano' }] },
+  }, Date.now(), 'mestre');
+  assert.match(relNome, /Fulano · 1x/);
+  assert.doesNotMatch(relNome, /236799481901172/);
+  // Ficha com alvo só-LID: sem @ gigante.
+  const fichaLid = montarFicha({ mencaoAlvo: '@236799481901172', numero: '', ocorrencias: [] });
+  assert.doesNotMatch(fichaLid, /236799481901172/, 'sem LID gigante na ficha');
+  assert.match(fichaLid, /pessoa sem número/);
   assert.equal(comandoConhecido('ficha'), true);
   assert.equal(comandoConhecido('silencio'), true);
   assert.equal(comandoConhecido('relatorio'), true);
@@ -728,7 +761,7 @@ teste('ficha, silêncio e relatório: helpers puros', () => {
     key: { remoteJid: '5511111111111@s.whatsapp.net', id: 'rel1' },
     message: { conversation: '.relatorio agora' },
   }, 'bot@s.whatsapp.net', 'bot@lid');
-  assert.ok(enviados.some((e) => /Relatório da noite\*, mestre/.test(e.text || '')), 'relatório agora no PV');
+  assert.ok(enviados.some((e) => /RELATÓRIO DA NOITE/.test(e.text || '') && /Mestre, últimas 24h/.test(e.text || '')), 'relatório agora no PV');
   await processarMensagem(sock, {
     key: { remoteJid: '5522222222222@s.whatsapp.net', id: 'rel2' },
     message: { conversation: '.relatorio off' },

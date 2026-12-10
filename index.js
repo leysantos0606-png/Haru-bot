@@ -31,6 +31,7 @@ import {
   detectarOcorrencia, registrarAcontecimento, registrarOcorrencia,
   resumirGrupo, avaliarBriga, decisaoIntervencaoBriga, temPalavrao,
   parseDuracaoSilencio, silencioAtivo, montarFicha, montarRelatorioNoite, deveEnviarRelatorio,
+  rotuloPessoa,
 } from './vigia.js';
 import { carregarConfig, salvarConfig, garantirGrupo, PROTECOES, keyHaruValida } from './config.js';
 import {
@@ -226,8 +227,10 @@ async function obterFotoPerfil(ctx, jid) {
 function numeroRealRemetente(ctx) {
   const part = participanteDe(ctx, ctx.remetente);
   const candidatos = [ctx.remetentePn, part?.phoneNumber, part?.id, ctx.remetente].filter(Boolean);
-  const pn = candidatos.find((j) => !ehLid(j));
-  return pn ? numeroDeJid(pn) : numeroDeJid(ctx.remetente);
+  const pn = candidatos.find((j) => String(j).endsWith('@s.whatsapp.net'));
+  // Sem número real fica vazio: LID gravado como "número" vira
+  // aquele número gigante feio no resumo/relatório.
+  return pn ? numeroDeJid(pn) : '';
 }
 function participanteDe(ctx, jid) {
   if (!jid) return null;
@@ -868,12 +871,15 @@ export const manipuladores = {
       pnJid ? ctx.grupo.advertencias[pnJid] || 0 : 0,
       advertenciaCompartilhadaDe(numero),
     );
+    const lidAlvo = ehLid(alvo) ? numeroDeJid(alvo) : '';
     await ctx.responder(montarFicha({
       mencaoAlvo: mencao(alvo),
       numero,
+      nome: nomeConhecidoPorPapel(alvo, null, ctx)
+        || ctx.nomesRecentes?.get(alvo) || (pnJid ? ctx.nomesRecentes?.get(pnJid) : '') || '',
       papelAlvo: papelDoAlvo(ctx, alvo),
       advertencias,
-      ocorrencias: numero ? ctx.grupo.ocorrencias.filter((o) => o.numero === numero) : [],
+      ocorrencias: ctx.grupo.ocorrencias.filter((o) => (numero && o.numero === numero) || (lidAlvo && o.numero === lidAlvo)),
       naBlacklist: ctx.grupo.blacklist.some((j) => mesmoJid(j, alvo))
         || (numero && (garantirSyncIrmaos().blacklistCompartilhada || []).includes(numero)),
       mutado: ctx.grupo.mutes.some((j) => mesmoJid(j, alvo)),
@@ -2135,6 +2141,7 @@ async function chamarIrmaSePedidoDela(ctx, chamado) {
 }
 
 async function avisarIrma(ctx, ocorrencia) {
+  if (!ocorrencia?.numero) return false;
   if (!podeConversarIrma(CONFIG) || !(CONFIG.sants || CONFIG.santsLid)) return false;
   const agora = Date.now();
   ctx.grupo.ultimaNotificacaoIrma = agora;
@@ -2180,9 +2187,9 @@ async function aplicarProtecoes(ctx) {
   }
   if (!motivo) return false;
 
-  const ocorrencia = { numero: numeroRealRemetente(ctx), motivo: `quebrou proteção: ${motivo}`, tipo: 'protecao' };
+  const ocorrencia = { numero: numeroRealRemetente(ctx), nome: ctx.nomeRemetente || '', motivo: `quebrou proteção: ${motivo}`, tipo: 'protecao' };
   registrarOcorrencia(grupo, ocorrencia);
-  registrarAcontecimento(grupo, { tipo: 'protecao', texto: `${mencao(ctx.remetente)}: ${motivo}`, numero: ocorrencia.numero });
+  registrarAcontecimento(grupo, { tipo: 'protecao', texto: `${rotuloPessoa(ocorrencia)}: ${motivo}`, numero: ocorrencia.numero, nome: ocorrencia.nome });
   salvar();
   if (isento) return false;
   await apagarMensagem(ctx);
@@ -2218,23 +2225,23 @@ async function vigiarMensagem(ctx) {
   const agoraSpam = Date.now();
   const doAutor = recentes.filter((r) => r.autor === ctx.remetente && agoraSpam - r.quando < 5000);
   if (doAutor.length >= 5 && !protegido(ctx, ctx.remetente)) {
-    const registroSpam = { tipo: 'spam', motivo: 'spam (5 mensagens em 5s)', numero: numeroRealRemetente(ctx) };
+    const registroSpam = { tipo: 'spam', motivo: 'spam (5 mensagens em 5s)', numero: numeroRealRemetente(ctx), nome: ctx.nomeRemetente || '' };
     registrarOcorrencia(grupo, registroSpam);
     salvar(true);
     await avisarIrma(ctx, registroSpam).catch(() => {});
     await avisarPvDonoSub(ctx.sock, `spam:${ctx.chatId}`,
-      `👁️ {tratamento}, spam pesado no grupo "${grupo.nome || 'sem nome'}": +${registroSpam.numero} mandou 5 mensagens em 5 segundos. Já avisei a Sants.`).catch(() => {});
+      `👁️ {tratamento}, spam pesado no grupo "${grupo.nome || 'sem nome'}": ${rotuloPessoa(registroSpam)} mandou 5 mensagens em 5 segundos. Já avisei a Sants.`).catch(() => {});
   }
   const ocorrencia = detectarOcorrencia(ctx.texto, {
     regras: grupo.regras,
     protecoes: PROTECOES.filter((nome) => grupo[nome]),
   });
   if (ocorrencia && !protegido(ctx, ctx.remetente)) {
-    const registro = { ...ocorrencia, numero: numeroRealRemetente(ctx) };
+    const registro = { ...ocorrencia, numero: numeroRealRemetente(ctx), nome: ctx.nomeRemetente || '' };
     registrarOcorrencia(grupo, registro);
     registrarAcontecimento(grupo, {
-      tipo: ocorrencia.tipo, texto: `${mencao(ctx.remetente)}: ${ocorrencia.motivo}`,
-      numero: registro.numero,
+      tipo: ocorrencia.tipo, texto: `${rotuloPessoa(registro)}: ${ocorrencia.motivo}`,
+      numero: registro.numero, nome: registro.nome,
     });
     salvar(true);
     await avisarIrma(ctx, registro).catch(() => {});

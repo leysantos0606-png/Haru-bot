@@ -186,47 +186,122 @@ export function acharGrupoPorNome(grupos = {}, nomeBusca = '') {
   };
 }
 
+
+// ---------------------------------------------------------------------------
+// Exibição: quadro no padrão dos menus, sem LID gigante.
+// Ocorrência antiga pode ter LID (14-15 dígitos) gravado como "número":
+// isso nunca vai pra tela — vira nome, número real ou "pessoa sem número".
+// ---------------------------------------------------------------------------
+
+/** Número real exibível (8-13 dígitos) ou ''. LID não passa. */
+export function numeroExibivel(numero = '') {
+  const bruto = String(numero || '');
+  if (bruto.includes('@lid')) return '';
+  const d = bruto.replace(/\D/g, '');
+  return d.length >= 8 && d.length <= 13 ? d : '';
+}
+
+function nomeExibivel(nome = '') {
+  const limpo = String(nome || '').replace(/[*_~`]/g, '').replace(/\s+/g, ' ').trim();
+  if (!limpo || /^\+?[\d\s-]+$/.test(limpo)) return '';
+  return limpo.length > 28 ? `${limpo.slice(0, 27)}…` : limpo;
+}
+
+/** Nome se tiver, senão +número real, senão "pessoa sem número". */
+export function rotuloPessoa({ numero = '', nome = '' } = {}) {
+  const n = nomeExibivel(nome);
+  if (n) return n;
+  const num = numeroExibivel(numero);
+  return num ? `+${num}` : 'pessoa sem número';
+}
+
+function limparLids(texto = '') {
+  return String(texto || '').replace(/@?\b\d{14,}\b/g, 'pessoa sem número');
+}
+
+function cortar(texto = '', max = 48) {
+  const limpo = limparLids(texto).replace(/\s+/g, ' ').trim();
+  return limpo.length > max ? `${limpo.slice(0, max - 1)}…` : limpo;
+}
+
+function nomeGrupoExibivel(nome = '') {
+  const limpo = String(nome || '').replace(/[*_~`"]/g, '').replace(/\s+/g, ' ').trim();
+  return cortar(limpo || 'grupo sem nome', 34);
+}
+
+/** Quadro 🩸🦇⛓️ igual ao dos menus; linha vazia vira respiro. */
+function quadroVigia(titulo, linhas = []) {
+  return [
+    `🩸 *${titulo}* 🦇`,
+    ...linhas.map((l) => (l ? `⛓️ ${l}` : '')),
+    '🌑 _Tô de olho._',
+  ].join('\n');
+}
+
 /** Resumo do que aconteceu num grupo, pelo nome que o dono/subdona falar. */
 export function resumirGrupo(grupos = {}, nomeBusca = '', agora = Date.now()) {
   const { grupo, ambiguos } = acharGrupoPorNome(grupos, nomeBusca);
   if (!grupo) {
     if (ambiguos.length) {
-      return `Achei mais de um grupo com esse nome: ${ambiguos.join(', ')}. Fala o nome certinho.`;
+      return quadroVigia('RESUMO DO GRUPO', [
+        'Achei mais de um grupo:',
+        ...ambiguos.slice(0, 5).map((n) => `↳ ${nomeGrupoExibivel(n)}`),
+        'Fala o nome certinho.',
+      ]);
     }
-    return `Não conheço nenhum grupo chamado "${nomeBusca}". Ou eu não tô nele, ou a vigia nunca registrou nada lá.`;
+    return quadroVigia('RESUMO DO GRUPO', [
+      `Não conheço "${cortar(nomeBusca, 30)}".`,
+      'Ou eu não tô nele,',
+      'ou nunca registrei nada lá.',
+    ]);
   }
   const acontecimentos = podar(grupo.acontecimentos, LIMITE_ACONTECIMENTOS, agora);
   const ocorrencias = podar(grupo.ocorrencias, LIMITE_OCORRENCIAS, agora);
-  const linhas = [`👁️ *Resumo do grupo "${grupo.nome}"* (últimos 7 dias)`];
+  const cabeca = [`*${nomeGrupoExibivel(grupo.nome)}*`, 'últimos 7 dias'];
   if (!acontecimentos.length && !ocorrencias.length) {
-    linhas.push('Nada de importante registrado. Grupo quieto, do jeito que eu gosto.');
-    return linhas.join('\n');
+    return quadroVigia('RESUMO DO GRUPO', [...cabeca, '', 'Nada registrado.', 'Grupo quieto.']);
   }
-  const porTipo = {};
-  for (const o of ocorrencias) porTipo[o.tipo] = (porTipo[o.tipo] || 0) + 1;
-  const contagem = Object.entries(porTipo).map(([t, n]) => `${n} ${t}`).join(', ');
-  if (ocorrencias.length) linhas.push(`Ocorrências: ${ocorrencias.length} (${contagem}).`);
-  // Agrupa por pessoa+tipo: contagem e até 3 exemplos curtos, sem repetir linha a linha.
+  const linhas = [...cabeca];
+  if (ocorrencias.length) {
+    const porTipo = {};
+    for (const o of ocorrencias) porTipo[o.tipo] = (porTipo[o.tipo] || 0) + 1;
+    const contagem = Object.entries(porTipo).map(([t, n]) => `${n} ${t}`).join(' · ');
+    linhas.push(`${ocorrencias.length} ocorrência(s)`, `↳ ${cortar(contagem, 44)}`, '');
+  }
+  // Agrupa por pessoa+tipo. Quem só tem LID entra junto em
+  // "pessoas sem número" (contando quantas são), sem mostrar o LID.
   const gruposOco = new Map();
   for (const o of ocorrencias) {
-    const chave = `${o.numero || o.nome || '?'}|${o.tipo}`;
-    if (!gruposOco.has(chave)) gruposOco.set(chave, { numero: o.numero, nome: o.nome, tipo: o.tipo, itens: [] });
-    gruposOco.get(chave).itens.push(o);
+    const num = numeroExibivel(o.numero);
+    const nome = nomeExibivel(o.nome);
+    const chave = `${num || nome || 'sem-numero'}|${o.tipo}`;
+    if (!gruposOco.has(chave)) {
+      gruposOco.set(chave, { numero: num, nome, tipo: o.tipo, itens: [], pessoas: new Set() });
+    }
+    const g = gruposOco.get(chave);
+    g.itens.push(o);
+    g.pessoas.add(String(o.numero || o.nome || '?'));
   }
   const ordenados = [...gruposOco.values()].sort((a, b) => b.itens.length - a.itens.length);
-  for (const g of ordenados.slice(0, 8)) {
-    const quem = g.numero ? `+${g.numero}` : (g.nome || 'número desconhecido');
-    const exemplos = [...new Set(g.itens.map((o) => String(o.trecho || o.motivo || '').slice(0, 60)).filter(Boolean))].slice(0, 3);
+  for (const g of ordenados.slice(0, 6)) {
+    const quem = !g.numero && !g.nome && g.pessoas.size > 1
+      ? `${g.pessoas.size} pessoas sem número`
+      : rotuloPessoa(g);
+    const comNumero = g.nome && g.numero ? `${quem} (+${g.numero})` : quem;
+    linhas.push(`${comNumero} — ${g.tipo} ${g.itens.length}x`);
     const ultima = g.itens[g.itens.length - 1];
-    linhas.push(`• ${quem}${g.nome && g.numero ? ` (${g.nome})` : ''} — ${g.tipo} ${g.itens.length}x (última ${formatarQuando(ultima.quando)})${exemplos.length ? `: ${exemplos.map((e) => `"${e}"`).join(', ')}` : ''}`);
+    linhas.push(`↳ última ${formatarQuando(ultima.quando)}`);
+    const exemplos = [...new Set(g.itens
+      .map((o) => cortar(o.trecho || o.motivo || '', 44)).filter(Boolean))].slice(0, 2);
+    for (const e of exemplos) linhas.push(`↳ "${e}"`);
   }
-  if (ordenados.length > 8) linhas.push(`…e mais ${ordenados.length - 8} pessoa(s)/tipo(s).`);
-  const outros = acontecimentos.filter((a) => a.tipo !== 'ocorrencia').slice(-8);
+  if (ordenados.length > 6) linhas.push(`…e mais ${ordenados.length - 6} pessoa(s)/tipo(s).`);
+  const outros = acontecimentos.filter((a) => a.tipo !== 'ocorrencia').slice(-5);
   if (outros.length) {
-    linhas.push('Acontecimentos:');
-    for (const a of outros) linhas.push(`• ${formatarQuando(a.quando)} — ${a.texto}`);
+    linhas.push('', '*Acontecimentos*');
+    for (const a of outros) linhas.push(`↳ ${formatarQuando(a.quando)} — ${cortar(a.texto, 52)}`);
   }
-  return linhas.join('\n');
+  return quadroVigia('RESUMO DO GRUPO', linhas);
 }
 
 // ---------------------------------------------------------------------------
@@ -345,31 +420,43 @@ function formatarHoraSP(quando) {
 }
 
 /** Ficha resumida de uma pessoa num grupo (só dados já registrados). */
-export function montarFicha({ mencaoAlvo = '', numero = '', papelAlvo = 'membro',
+export function montarFicha({ mencaoAlvo = '', numero = '', nome = '', papelAlvo = 'membro',
   advertencias = 0, ocorrencias = [], naBlacklist = false, mutado = false,
   bloqueado = false, admin = false, agora = Date.now() } = {}) {
   const recentes = (ocorrencias || []).filter((o) => o && agora - (Number(o.quando) || 0) <= EXPIRACAO_MS);
   const porTipo = {};
   for (const o of recentes) porTipo[o.tipo] = (porTipo[o.tipo] || 0) + 1;
-  const contagem = Object.entries(porTipo).map(([t, n]) => `${n} ${t}`).join(', ');
+  const contagem = Object.entries(porTipo).map(([t, n]) => `${n} ${t}`).join(' · ');
   const rotuloPapel = papelAlvo === 'dono' ? 'dono (mestre)'
     : papelAlvo === 'subdona' ? 'subdona (mãe)'
       : papelAlvo === 'irma' ? 'minha irmã Sants'
         : admin ? 'admin do grupo' : 'membro';
+  // Menção só se for número real; @LID gigante vira nome/sem número.
+  const mencaoLimpa = numeroExibivel(mencaoAlvo) ? `@${numeroExibivel(mencaoAlvo)}` : '';
+  const quem = mencaoLimpa || rotuloPessoa({ numero, nome });
+  const num = numeroExibivel(numero);
   const linhas = [
-    `🩸 *FICHA* 🦇`,
-    `👁️ ${mencaoAlvo}${numero ? ` (+${numero})` : ''} — ${rotuloPapel}`,
+    `👁️ ${quem}`,
+    `↳ ${rotuloPapel}${num && !mencaoLimpa ? ` · +${num}` : ''}`,
+    '',
     `⚠️ Advertências: ${advertencias}/3`,
-    `📋 Ocorrências (7 dias): ${recentes.length}${contagem ? ` (${contagem})` : ''}`,
-    `🚫 Lista negra: ${naBlacklist ? 'sim' : 'não'} · 🔇 Mutado: ${mutado ? 'sim' : 'não'}${bloqueado ? ' · ⛔ Bloqueado pelo Haru: sim' : ''}`,
+    `📋 Ocorrências (7 dias): ${recentes.length}`,
   ];
-  for (const o of recentes.slice(-5)) {
-    linhas.push(`• ${formatarQuando(o.quando)} — ${o.motivo}`);
+  if (contagem) linhas.push(`↳ ${cortar(contagem, 44)}`);
+  linhas.push(
+    `🚫 Lista negra: ${naBlacklist ? 'sim' : 'não'}`,
+    `🔇 Mutado: ${mutado ? 'sim' : 'não'}`,
+  );
+  if (bloqueado) linhas.push('⛔ Bloqueado pelo Haru: sim');
+  if (recentes.length) {
+    linhas.push('', '*Últimas*');
+    for (const o of recentes.slice(-5)) {
+      linhas.push(`↳ ${formatarQuando(o.quando)} — ${cortar(o.motivo, 48)}`);
+    }
+  } else if (!advertencias && !naBlacklist && !mutado) {
+    linhas.push('', 'Nada contra. Ficha limpa.');
   }
-  if (!recentes.length && !advertencias && !naBlacklist && !mutado) {
-    linhas.push('Nada contra. Ficha limpa, por enquanto.');
-  }
-  return linhas.join('\n');
+  return quadroVigia('FICHA', linhas);
 }
 
 /** Data/hora em America/Sao_Paulo: { data: 'AAAA-MM-DD', hora, minuto }. */
@@ -394,7 +481,7 @@ export function deveEnviarRelatorio(relatorio, agora = Date.now()) {
 /** Resumo das ocorrências das últimas 24h em todos os grupos. */
 export function montarRelatorioNoite(grupos = {}, agora = Date.now(), tratamento = 'mestre') {
   const desde = agora - 24 * 60 * 60 * 1000;
-  const linhas = [`🌅 *Relatório da noite*, ${tratamento}.`];
+  const trat = tratamento === 'mãe' ? 'Mãe' : 'Mestre';
   let total = 0;
   const porGrupo = [];
   for (const grupo of Object.values(grupos || {})) {
@@ -403,26 +490,53 @@ export function montarRelatorioNoite(grupos = {}, agora = Date.now(), tratamento
     if (!recentes.length) continue;
     total += recentes.length;
     const porTipo = {};
-    const porPessoa = {};
+    const porPessoa = new Map();
+    const semNumero = { pessoas: new Set(), n: 0 };
     for (const o of recentes) {
       porTipo[o.tipo] = (porTipo[o.tipo] || 0) + 1;
-      const quem = o.numero ? `+${o.numero}` : (o.nome || 'desconhecido');
-      porPessoa[quem] = (porPessoa[quem] || 0) + 1;
+      const quem = rotuloPessoa(o);
+      if (quem === 'pessoa sem número') {
+        semNumero.pessoas.add(String(o.numero || o.nome || '?'));
+        semNumero.n += 1;
+      } else {
+        porPessoa.set(quem, (porPessoa.get(quem) || 0) + 1);
+      }
     }
-    const tipos = Object.entries(porTipo).map(([t, n]) => `${n} ${t}`).join(', ');
-    const piores = Object.entries(porPessoa).sort((a, b) => b[1] - a[1]).slice(0, 3)
-      .map(([quem, n]) => `${quem} ${n}x`).join(', ');
-    porGrupo.push({ nome: grupo.nome || 'grupo sem nome', n: recentes.length, tipos, piores });
+    const piores = [...porPessoa.entries()].map(([quem, n]) => ({ quem, n }));
+    if (semNumero.n) {
+      piores.push({
+        quem: semNumero.pessoas.size > 1
+          ? `${semNumero.pessoas.size} pessoas sem número` : 'pessoa sem número',
+        n: semNumero.n,
+      });
+    }
+    piores.sort((a, b) => b.n - a.n);
+    porGrupo.push({
+      nome: nomeGrupoExibivel(grupo.nome),
+      n: recentes.length,
+      tipos: Object.entries(porTipo).map(([t, n]) => `${n} ${t}`).join(' · '),
+      piores: piores.slice(0, 3),
+    });
   }
   if (!total) {
-    linhas.push('Noite quieta: nenhuma ocorrência nas últimas 24h. Eu vigiei, nada aconteceu. 👁️');
-    return linhas.join('\n');
+    return quadroVigia('RELATÓRIO DA NOITE', [
+      `${trat}, últimas 24h:`,
+      'Noite quieta. 👁️',
+      'Nenhuma ocorrência.',
+    ]);
   }
-  linhas.push(`Ocorrências nas últimas 24h: ${total} em ${porGrupo.length} grupo(s).`);
-  for (const g of porGrupo.sort((a, b) => b.n - a.n).slice(0, 10)) {
-    linhas.push(`• "${g.nome}": ${g.n} (${g.tipos}) — ${g.piores}`);
+  const linhas = [
+    `${trat}, últimas 24h:`,
+    `${total} ocorrência(s) · ${porGrupo.length} grupo(s)`,
+    '',
+  ];
+  for (const g of porGrupo.sort((a, b) => b.n - a.n).slice(0, 6)) {
+    linhas.push(`*${g.nome}* — ${g.n}`);
+    linhas.push(`↳ ${cortar(g.tipos, 44)}`);
+    for (const p of g.piores) linhas.push(`↳ ${p.quem} · ${p.n}x`);
+    linhas.push('');
   }
-  if (porGrupo.length > 10) linhas.push(`…e mais ${porGrupo.length - 10} grupo(s).`);
-  linhas.push('Detalhe de um grupo: .resumo <nome do grupo>.');
-  return linhas.join('\n');
+  if (porGrupo.length > 6) linhas.push(`…e mais ${porGrupo.length - 6} grupo(s).`, '');
+  linhas.push('Detalhe: .resumo <nome do grupo>');
+  return quadroVigia('RELATÓRIO DA NOITE', linhas);
 }
