@@ -13,7 +13,7 @@ const REGISTRO = [
   ['menudono', 'menudono', 'geral'], ['menubrincadeiras', 'menubrincadeiras', 'geral'],
   ['menufig', 'menufig', 'geral'], ['menufigurinhas', 'menufig', 'geral'],
   ['menuutilidades', 'menuutilidades', 'geral'], ['menualuguel', 'menualuguel', 'geral'], ['menuaniversario', 'menuaniversario', 'geral'],
-  ['ping', 'ping', 'geral'], ['dono', 'dono', 'geral'],
+  ['ping', 'ping', 'geral'], ['meupapel', 'meupapel', 'geral'], ['dono', 'dono', 'geral'],
   ['status', 'status', 'geral'], ['humor', 'status', 'geral'],
   ['quantoscomandos', 'quantoscomandos', 'geral'], ['novidades', 'novidades', 'geral'],
   ['prefixo', 'prefixo', 'geral'], ['setprefix', 'setprefix', 'geral'], ['multiprefix', 'multiprefix', 'geral'],

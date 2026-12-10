@@ -401,6 +401,7 @@ export const manipuladores = {
   async menualuguel(ctx) { await ctx.responder(textoMenuAluguel(prefixo())); },
   async menuaniversario(ctx) { await ctx.responder(textoMenuAniversario(prefixo())); },
   async ping(ctx) { await ctx.responder(`👁️ Pong. Tô vivo e de olho, ${quemTexto(ctx)}.`); },
+  async meupapel(ctx) { await ctx.responder(`👁️ Seu papel pra mim: ${ctx.papel}.`); },
   async dono(ctx) { await ctx.responder(textoDono()); },
   async status(ctx) {
     await ctx.responder(textoStatus({
