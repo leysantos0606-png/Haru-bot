@@ -1711,6 +1711,14 @@ async function vigiarMensagem(ctx) {
     salvar();
   }
 
+  const agoraSpam = Date.now();
+  const doAutor = recentes.filter((r) => r.autor === ctx.remetente && agoraSpam - r.quando < 8000);
+  if (doAutor.length >= 5 && !protegido(ctx, ctx.remetente)) {
+    const registroSpam = { tipo: 'spam', motivo: 'spam (5 mensagens em 8s)', numero: numeroDeJid(ctx.remetente) };
+    registrarOcorrencia(grupo, registroSpam);
+    salvar(true);
+    await avisarIrma(ctx, registroSpam).catch(() => {});
+  }
   const ocorrencia = detectarOcorrencia(ctx.texto, {
     regras: grupo.regras,
     protecoes: PROTECOES.filter((nome) => grupo[nome]),
