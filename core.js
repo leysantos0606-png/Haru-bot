@@ -45,8 +45,8 @@ export function ehLid(jid = '') {
 export function mesmoJid(a, b) {
   if (!a || !b) return false;
   if (a === b) return true;
-  const aTel = String(a).endsWith('@s.whatsapp.net');
-  const bTel = String(b).endsWith('@s.whatsapp.net');
+  const aTel = String(a).endsWith('@s.whatsapp.net') || /^\+?[0-9 ]+$/.test(String(a));
+  const bTel = String(b).endsWith('@s.whatsapp.net') || /^\+?[0-9 ]+$/.test(String(b));
   return aTel && bTel && digitos(a) === digitos(b) && digitos(a).length >= 10;
 }
 
