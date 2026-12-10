@@ -1717,6 +1717,60 @@ function detectarTrava(msg, texto) {
   if (loc && (!Number.isFinite(Number(loc.degreesLatitude)) || Math.abs(Number(loc.degreesLatitude)) > 90)) return 'localização inválida (trava)';
   return null;
 }
+
+// Aviso no PV do dono/subdona (briga/spam pesado e irmã caída).
+// Só números registrados (PN), com cooldown pra não virar spam.
+const ultimoAvisoPv = new Map();
+function destinatariosPv() {
+  const lista = [
+    ...(CONFIG.dono ? [{ jid: CONFIG.dono, papel: 'dono', tratamento: 'mestre' }] : []),
+    ...(CONFIG.donoExtras || []).filter((j) => String(j).endsWith('@s.whatsapp.net')).map((jid) => ({ jid, papel: 'dono', tratamento: 'mestre' })),
+    ...(CONFIG.subdonas || []).filter((j) => String(j).endsWith('@s.whatsapp.net')).map((jid) => ({ jid, papel: 'subdona', tratamento: 'mãe' })),
+  ];
+  return lista.filter((d, i) => lista.findIndex((x) => mesmoJid(x.jid, d.jid)) === i);
+}
+async function avisarPvDonoSub(sock, chave, texto, cooldownMs = 30 * 60000) {
+  const agora = Date.now();
+  if (agora - (ultimoAvisoPv.get(chave) || 0) < cooldownMs) return false;
+  ultimoAvisoPv.set(chave, agora);
+  let enviou = false;
+  for (const d of destinatariosPv()) {
+    try {
+      await sock.sendMessage(d.jid, { text: filtrarSaida(texto.replaceAll('{tratamento}', d.tratamento), d.papel) });
+      enviou = true;
+    } catch {}
+  }
+  return enviou;
+}
+// Cobertura entre irmãos: ping interno no PV bot<->bot (não é conversa,
+// não ativa comando). Sem pong no prazo, avisa dono/subdona no PV.
+const coberturaIrma = { pendenteDesde: 0, ultimoPong: 0, alertado: false, timer: null };
+async function verificarCoberturaIrma(sock) {
+  const destino = CONFIG.sants && String(CONFIG.sants).endsWith('@s.whatsapp.net') ? CONFIG.sants : null;
+  if (!destino || !sock) return;
+  const agora = Date.now();
+  if (coberturaIrma.pendenteDesde && agora - coberturaIrma.pendenteDesde > 3 * 60000) {
+    if (!coberturaIrma.alertado) {
+      coberturaIrma.alertado = true;
+      await avisarPvDonoSub(sock, 'sants-caida',
+        '👁️ {tratamento}, a Sants não respondeu meu sinal interno. Ela pode estar caída. Dá uma olhada nela, por favor.',
+        6 * 60 * 60000).catch(() => {});
+    }
+    coberturaIrma.pendenteDesde = 0;
+    return;
+  }
+  if (!coberturaIrma.pendenteDesde && agora - (coberturaIrma.ultimoPing || 0) > 10 * 60000) {
+    coberturaIrma.ultimoPing = agora;
+    coberturaIrma.pendenteDesde = agora;
+    try { await sock.sendMessage(destino, { text: `[HARU-PING] ${agora}` }); }
+    catch { /* sem rede: o timeout acima avisa */ }
+  }
+}
+function agendarCoberturaIrma(sock) {
+  if (coberturaIrma.timer) clearInterval(coberturaIrma.timer);
+  coberturaIrma.timer = setInterval(() => verificarCoberturaIrma(sock).catch(() => {}), 2 * 60000);
+  if (coberturaIrma.timer.unref) coberturaIrma.timer.unref();
+}
 async function avisarIrma(ctx, ocorrencia) {
   if (!podeConversarIrma(CONFIG) || !(CONFIG.sants || CONFIG.santsLid)) return false;
   const agora = Date.now();
@@ -1805,6 +1859,8 @@ async function vigiarMensagem(ctx) {
     registrarOcorrencia(grupo, registroSpam);
     salvar(true);
     await avisarIrma(ctx, registroSpam).catch(() => {});
+    await avisarPvDonoSub(ctx.sock, `spam:${ctx.chatId}`,
+      `👁️ {tratamento}, spam pesado no grupo "${grupo.nome || 'sem nome'}": +${registroSpam.numero} mandou 5 mensagens em 5 segundos. Já avisei a Sants.`).catch(() => {});
   }
   const ocorrencia = detectarOcorrencia(ctx.texto, {
     regras: grupo.regras,
@@ -1841,6 +1897,8 @@ async function vigiarMensagem(ctx) {
     await ctx.responder(fechou
       ? '🔴 Chega. Fechei o grupo pra separar a briga. Esfriem a cabeça.'
       : '🔴 Chega de briga. Não consegui fechar (preciso ser admin), mas tá tudo registrado.');
+    await avisarPvDonoSub(ctx.sock, `briga:${ctx.chatId}`,
+      `👁️ {tratamento}, briga pesada no grupo "${grupo.nome || 'sem nome'}". ${fechou ? 'Fechei o grupo pra separar.' : 'Não consegui fechar o grupo (preciso ser admin).'}`).catch(() => {});
     if (!fechou) {
       await avisarIrma(ctx, { numero: numeroRealRemetente(ctx), motivo: 'briga no grupo sem parar' }).catch(() => {});
     }
@@ -2171,6 +2229,18 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     ),
   };
 
+  // Sinal interno da irmã (cobertura): responde pong e encerra, sem conversa/comando.
+  if (papel === 'irma' && /^\[SANTS-PING\]/.test(texto.trim())) {
+    await sock.sendMessage(chatId, { text: `[HARU-PONG] ${Date.now()}` }).catch(() => {});
+    return;
+  }
+  if (papel === 'irma' && /^\[SANTS-PONG\]/.test(texto.trim())) {
+    coberturaIrma.ultimoPong = Date.now();
+    coberturaIrma.pendenteDesde = 0;
+    coberturaIrma.alertado = false;
+    return;
+  }
+
   if (ehGrupo) {
     grupo.atividade[remetente] = (grupo.atividade[remetente] || 0) + 1;
     if (grupo.blacklist.some((j) => mesmoJid(j, remetente) || mesmoJid(j, remetentePn)) && !protegido(ctx, remetente)) {
@@ -2391,6 +2461,7 @@ async function iniciar() {
         tentativas = 0;
         console.log('🔴⚫ Haru-Bot conectado. Olho aberto.');
         salvar(true);
+        agendarCoberturaIrma(sock);
       }
       if (connection === 'close') {
         const codigo = lastDisconnect?.error?.output?.statusCode;

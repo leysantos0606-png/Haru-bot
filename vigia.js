@@ -206,10 +206,21 @@ export function resumirGrupo(grupos = {}, nomeBusca = '', agora = Date.now()) {
   for (const o of ocorrencias) porTipo[o.tipo] = (porTipo[o.tipo] || 0) + 1;
   const contagem = Object.entries(porTipo).map(([t, n]) => `${n} ${t}`).join(', ');
   if (ocorrencias.length) linhas.push(`Ocorrências: ${ocorrencias.length} (${contagem}).`);
-  for (const o of ocorrencias.slice(-10)) {
-    const quem = o.numero ? `+${o.numero}` : (o.nome || 'número desconhecido');
-    linhas.push(`• ${formatarQuando(o.quando)} — ${quem}${o.nome ? ` (${o.nome})` : ''}: ${o.motivo}`);
+  // Agrupa por pessoa+tipo: contagem e até 3 exemplos curtos, sem repetir linha a linha.
+  const gruposOco = new Map();
+  for (const o of ocorrencias) {
+    const chave = `${o.numero || o.nome || '?'}|${o.tipo}`;
+    if (!gruposOco.has(chave)) gruposOco.set(chave, { numero: o.numero, nome: o.nome, tipo: o.tipo, itens: [] });
+    gruposOco.get(chave).itens.push(o);
   }
+  const ordenados = [...gruposOco.values()].sort((a, b) => b.itens.length - a.itens.length);
+  for (const g of ordenados.slice(0, 8)) {
+    const quem = g.numero ? `+${g.numero}` : (g.nome || 'número desconhecido');
+    const exemplos = [...new Set(g.itens.map((o) => String(o.trecho || o.motivo || '').slice(0, 60)).filter(Boolean))].slice(0, 3);
+    const ultima = g.itens[g.itens.length - 1];
+    linhas.push(`• ${quem}${g.nome && g.numero ? ` (${g.nome})` : ''} — ${g.tipo} ${g.itens.length}x (última ${formatarQuando(ultima.quando)})${exemplos.length ? `: ${exemplos.map((e) => `"${e}"`).join(', ')}` : ''}`);
+  }
+  if (ordenados.length > 8) linhas.push(`…e mais ${ordenados.length - 8} pessoa(s)/tipo(s).`);
   const outros = acontecimentos.filter((a) => a.tipo !== 'ocorrencia').slice(-8);
   if (outros.length) {
     linhas.push('Acontecimentos:');

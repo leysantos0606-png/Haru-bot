@@ -439,4 +439,30 @@ teste('forca do grupo respeita quem respondeu', () => {
   console.log('ok - integração grupo: metadados, alvo protegido e .voz');
 }
 
+teste('resumo agrupado por pessoa+tipo sem lista gigante', () => {
+  const cfg = configPadrao();
+  const grupo = garantirGrupo(cfg, 'g2@g.us');
+  grupo.nome = 'New order';
+  for (let i = 0; i < 13; i++) {
+    registrarOcorrencia(grupo, { tipo: 'insulto', motivo: 'insulto/xingamento: "corno"', trecho: 'corno', numero: '5511999999999' });
+  }
+  const resumo = resumirGrupo(cfg.grupos, 'new order');
+  assert.match(resumo, /\+5511999999999.*insulto 13x/);
+  assert.equal((resumo.match(/5511999999999/g) || []).length, 1);
+});
+{
+  // Cobertura: ping interno da Sants no PV -> pong, sem conversa.
+  CONFIG.sants = '5544444444444@s.whatsapp.net'; CONFIG.santsLid = null; CONFIG.santsLids = [];
+  const enviados = [];
+  const sock = { sendMessage: async (chatId, conteudo) => { enviados.push({ chatId, ...conteudo }); return {}; } };
+  await processarMensagem(sock, {
+    key: { remoteJid: '5544444444444@s.whatsapp.net', id: 'ping1' },
+    message: { conversation: '[SANTS-PING] 123' },
+  }, 'bot@s.whatsapp.net', 'bot@lid');
+  assert.equal(enviados.length, 1);
+  assert.match(enviados[0].text, /^\[HARU-PONG\]/);
+  passou += 1;
+  console.log('ok - cobertura: ping da irmã recebe pong interno');
+}
+
 console.log(`\n${passou} testes passaram.`);
