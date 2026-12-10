@@ -1633,7 +1633,6 @@ function detectarTrava(msg, texto) {
 async function avisarIrma(ctx, ocorrencia) {
   if (!podeConversarIrma(CONFIG) || !(CONFIG.sants || CONFIG.santsLid)) return false;
   const agora = Date.now();
-  if (agora - (ctx.grupo.ultimaNotificacaoIrma || 0) < 60000) return false;
   ctx.grupo.ultimaNotificacaoIrma = agora;
   salvar(true);
   const alvoJid = jidDeNumero(ocorrencia.numero);
