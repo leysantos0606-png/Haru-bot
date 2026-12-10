@@ -2004,7 +2004,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   const conversandoCedo = !ehGrupo || chamouHaru(texto, ehGrupo)
     || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
     || citouBot;
-  const interpretadoCedo = interpretarComando(texto, conversandoCedo);
+  const interpretadoCedo = interpretarComando(texto, conversandoCedo && papel !== 'irma');
   const comandoRapido = ['conversarirma', 'atualizar', 'update', 'reiniciar', 'restart', 'boton', 'ligar', 'botoff', 'desligar', 'statusbot', 'ping', 'menu', 'setprefix', 'multiprefix', 'prefixo']
     .includes(interpretadoCedo?.comando || '');
   let participantes = [];
