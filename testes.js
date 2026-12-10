@@ -465,4 +465,59 @@ teste('resumo agrupado por pessoa+tipo sem lista gigante', () => {
   console.log('ok - cobertura: ping da irmã recebe pong interno');
 }
 
+
+{
+  // Trabalho conjunto: sync blacklist/advertências + chamar a irmã.
+  CONFIG.sants = '5544444444444@s.whatsapp.net'; CONFIG.santsLid = null; CONFIG.santsLids = [];
+  CONFIG.blacklistCompartilhada = []; CONFIG.advertenciasCompartilhadas = {};
+  CONFIG.syncIrmaos = { blacklist: {}, adv: {}, ids: [] };
+  const enviados = []; const removidos = [];
+  const sock = {
+    groupMetadata: async () => ({
+      subject: 'Teste',
+      participants: [
+        { id: '777@lid', lid: '777@lid', phoneNumber: '5511111111111@s.whatsapp.net', admin: 'admin' },
+        { id: '999@lid', lid: '999@lid', phoneNumber: '5533333333333@s.whatsapp.net' },
+        { id: '5555555555555@s.whatsapp.net', phoneNumber: '5555555555555@s.whatsapp.net' },
+      ],
+    }),
+    groupParticipantsUpdate: async (chatId, alvos, acao) => { removidos.push({ chatId, alvos, acao }); return {}; },
+    sendMessage: async (chatId, conteudo) => { enviados.push({ chatId, ...conteudo }); return {}; },
+  };
+  const msgGrupo = (participant, texto, mentionedJid = []) => ({
+    key: { remoteJid: 'grupo@g.us', participant, id: `m${Math.random()}` },
+    message: { extendedTextMessage: { text: texto, contextInfo: { mentionedJid } } },
+  });
+  const msgSync = (texto) => ({
+    key: { remoteJid: '5544444444444@s.whatsapp.net', id: `s${Math.random()}` },
+    message: { conversation: texto },
+  });
+  // Advertência local manda sinal com número real pra irmã.
+  await processarMensagem(sock, msgGrupo('777@lid', '.advertir @999', ['999@lid']), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.ok(enviados.some((e) => e.chatId === CONFIG.sants && /\[HARU-SYNC\] tipo=adv numero=5533333333333 .*total=1/.test(e.text || '')), 'sinal adv pra irmã');
+  // Sync da irmã: adv total=2 soma (não duplica o mesmo id).
+  const ts = Date.now() + 1000;
+  await processarMensagem(sock, msgSync(`[SANTS-SYNC] tipo=adv numero=5533333333333 id=teste1 ts=${ts} total=2`), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.equal(CONFIG.advertenciasCompartilhadas['5533333333333'], 2);
+  await processarMensagem(sock, msgSync(`[SANTS-SYNC] tipo=adv numero=5533333333333 id=teste1 ts=${ts} total=2`), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.equal(CONFIG.advertenciasCompartilhadas['5533333333333'], 2, 'mesmo evento não duplica');
+  // Blacklist compartilhada aplica no grupo e expulsa quem tá dentro.
+  await processarMensagem(sock, msgSync(`[SANTS-SYNC] tipo=blacklist-add numero=5555555555555 id=teste2 ts=${ts + 1}`), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.ok(CONFIG.blacklistCompartilhada.includes('5555555555555'));
+  assert.ok(CONFIG.grupos['grupo@g.us'].blacklist.includes('5555555555555@s.whatsapp.net'));
+  assert.ok(removidos.some((r) => r.alvos.includes('5555555555555@s.whatsapp.net')), 'expulso dos grupos conhecidos');
+  // Dono nunca entra por sync.
+  await processarMensagem(sock, msgSync(`[SANTS-SYNC] tipo=blacklist-add numero=5511111111111 id=teste3 ts=${ts + 2}`), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.ok(!CONFIG.blacklistCompartilhada.includes('5511111111111'), 'dono protegido no sync');
+  // Pedido de música (só a Sants faz) chama a irmã marcando ela.
+  enviados.length = 0;
+  await processarMensagem(sock, msgGrupo('999@lid', 'Haru toca uma musica'), 'bot@s.whatsapp.net', 'bot@lid');
+  const chamada = enviados.find((e) => /\[HARU-CHAMA\]/.test(e.text || ''));
+  assert.ok(chamada, 'chamou a irmã');
+  assert.ok(chamada.mentions.includes(CONFIG.sants), 'marcou a Sants');
+  assert.doesNotMatch(chamada.text, /\bmãe\b|\bmestre\b/, 'membro nunca mãe/mestre');
+  passou += 1;
+  console.log('ok - trabalho conjunto: sync blacklist/adv, dedup, protegido e chamar irmã');
+}
+
 console.log(`\n${passou} testes passaram.`);
