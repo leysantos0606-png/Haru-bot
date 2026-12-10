@@ -257,6 +257,7 @@ function mensagemCitada(ctx) {
 
 /** Responde em áudio tentando 3x; nunca cai pra texto se a voz falhar. */
 async function enviarAudio(ctx, texto, voz = null) {
+  let ultimoErroVoz = null;
   const limpo = String(texto || '').replace(/[👁️🔴⚫👑💎👻🎮🏆💀🎉🔥🌤️❄️🎯❌⭕✊✋✌️]/g, '').slice(0, 400).trim();
   for (let tentativa = 0; tentativa < 3; tentativa++) {
     try {
@@ -277,7 +278,7 @@ async function enviarAudio(ctx, texto, voz = null) {
       } catch {}
       await ctx.sock.sendMessage(ctx.chatId, { audio, mimetype, ptt: true }, { quoted: ctx.msg });
       return true;
-    } catch {}
+    } catch (e) { ultimoErroVoz = e; }
   }
   // Último recurso: áudio curto pedindo pra repetir, se der.
   try {
@@ -286,7 +287,7 @@ async function enviarAudio(ctx, texto, voz = null) {
     return true;
   } catch {
     try {
-      await ctx.sock.sendMessage(ctx.chatId, { text: texto + '\n\n(voz falhou)' }, { quoted: ctx.msg });
+      await ctx.sock.sendMessage(ctx.chatId, { text: texto + '\n\n(voz falhou: ' + String(ultimoErroVoz?.message || 'erro').slice(0,120) + ')' }, { quoted: ctx.msg });
     } catch {}
     return false;
   }
