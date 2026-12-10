@@ -286,7 +286,7 @@ async function enviarAudio(ctx, texto, voz = null) {
     return true;
   } catch {
     try {
-      await ctx.sock.sendMessage(ctx.chatId, { react: { text: '❌', key: ctx.msg.key } });
+      await ctx.sock.sendMessage(ctx.chatId, { text: texto }, { quoted: ctx.msg });
     } catch {}
     return false;
   }
