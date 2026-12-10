@@ -1763,7 +1763,9 @@ async function conversar(ctx, texto, { audio = false } = {}) {
     contextoMedidor = ` Contexto: o último medidor foi ${medidor.rotulo} de ${mencao(medidor.alvo)} = ${medidor.pct}%. A porcentagem é da pessoa medida, nunca sua.`;
     ultimoMedidor.delete(ctx.chatId);
   }
-  const conhecida = respostaConhecida(texto, ctx.papel);
+  const conhecida = (ctx.papel === 'dono' || ctx.papel === 'subdona') && /^haru[.!? ]*$/i.test(texto.trim())
+    ? (ctx.papel === 'subdona' ? 'Oi, mãe. Tô aqui.' : 'Oi, mestre. Tô aqui.')
+    : respostaConhecida(texto, ctx.papel);
   const resposta = conhecida ? { texto: conhecida } : await responderComIA({
     texto: texto + contextoMedidor,
     papel: ctx.papel,
