@@ -2069,7 +2069,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   if (papel === 'irma') {
     if (await processarMensagemIrmaNoGrupo(ctx)) return;
     if (!podeConversarIrma(CONFIG)) return;
-    if (!comando && texto) {
+    if (!comando && (chamouHaru(texto, ehGrupo) || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid)) || citouBot)) {
       CONFIG.humor = registrarEventoHumor(CONFIG.humor, 8, 'minha irmã apareceu');
       salvar();
       await new Promise((r) => setTimeout(r, 5000 + Math.random() * 5000));
