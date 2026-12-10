@@ -2184,7 +2184,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     const chamado = !ehGrupo || chamouHaru(texto, ehGrupo)
       || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
       || citouBot;
-    if (!chamado && !ehDonoOuSub(ctx)) return;
+    if (!chamado) return;
     try {
       const buffer = await baixarMidia(sock, msg);
       const transcricao = await transcreverAudioIA(buffer, desembrulhar(msg.message).audioMessage?.mimetype);
