@@ -1759,7 +1759,8 @@ async function conversar(ctx, texto, { audio = false } = {}) {
     ehGrupo: ctx.ehGrupo, prefixo: prefixo(),
     historico: CONFIG.historicoIA[ctx.chatId] || [],
   }).catch(() => null);
-  const final = resposta?.texto || fraseSemIA(ctx.papel, CONFIG.humor);
+  let final = resposta?.texto || fraseSemIA(ctx.papel, CONFIG.humor);
+  if ((ctx.papel === 'dono' || ctx.papel === 'subdona') && /escreve direito|fala direito|reescreve|não entendi o que você quis dizer/i.test(final)) final = ctx.papel === 'subdona' ? 'Tá bom, mãe. Tô aqui.' : 'Tá bom, mestre. Tô aqui.';
   CONFIG.historicoIA[ctx.chatId] = [
     ...(CONFIG.historicoIA[ctx.chatId] || []),
     { role: 'user', content: texto },
