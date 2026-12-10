@@ -146,6 +146,96 @@ export function podeConversarIrma(config = {}) {
 }
 
 // ---------------------------------------------------------------------------
+// Fim da conversa entre irmãos: tchau encerra de verdade. A espera de
+// 20-40s fazia respostas atrasadas (fila) saírem depois do tchau e a
+// briga continuar. Cada grupo tem geração + corte: encerrar sobe a
+// geração (cancela qualquer resposta pendente/agendada da geração
+// anterior), marca encerrada com cooldown e ignora mensagem da irmã
+// anterior ao tchau. Só reabre se dono/subdona liberar de novo.
+// ---------------------------------------------------------------------------
+export const COOLDOWN_CONVERSA_IRMA_MS = 10 * 60 * 1000;
+
+export function ehTchauConversa(texto = '') {
+  const t = normalizarTexto(texto)
+    .replace(/^\[a pessoa mandou um audio dizendo:\s*/i, '')
+    .replace(/\]$/, '')
+    .trim();
+  if (!t || /\b(nao|nunca|sem)\b[^.!?]{0,24}\btchau\b/.test(t)) return false;
+  return /(^|[.!?]\s*)tchau\b/.test(t)
+    || /\btchau[.!?\s]*$/.test(t)
+    || /\bate (mais|logo)\b/.test(t)
+    || /\badeus\b/.test(t)
+    || /\bvou nessa\b/.test(t)
+    || /^fui\b/.test(t)
+    || /\bconversa encerrada\b/.test(t)
+    || /\bchega de (conversa|conversar|briga|brigar)\b/.test(t)
+    || /\bpara de falar comigo\b/.test(t)
+    || /\bencerrando( a conversa)?\b/.test(t);
+}
+
+/** Timestamp da mensagem em ms (número, string ou Long do Baileys). */
+export function timestampMensagemMs(msg) {
+  const bruto = msg?.messageTimestamp;
+  if (!bruto) return 0;
+  let segundos = 0;
+  if (typeof bruto === 'number') segundos = bruto;
+  else if (typeof bruto === 'string') segundos = Number(bruto) || 0;
+  else if (typeof bruto.toNumber === 'function') segundos = bruto.toNumber();
+  else if (typeof bruto.low === 'number') segundos = bruto.low + (bruto.high || 0) * 4294967296;
+  if (!segundos) return 0;
+  return segundos > 1e12 ? segundos : segundos * 1000;
+}
+
+function estadoConversaIrma(mapa, chatId) {
+  let estado = mapa.get(chatId);
+  if (!estado) {
+    estado = { geracao: 0, encerrada: false, encerradaEm: 0, corteEm: 0, cooldownAte: 0 };
+    mapa.set(chatId, estado);
+  }
+  return estado;
+}
+
+export function geracaoConversaIrma(mapa, chatId) {
+  return estadoConversaIrma(mapa, chatId).geracao;
+}
+
+/** Encerra e cancela pendentes: sobe a geração e marca o corte. */
+export function encerrarConversaIrma(mapa, chatId, agora = Date.now(), corteEm = agora) {
+  const estado = estadoConversaIrma(mapa, chatId);
+  estado.geracao += 1;
+  estado.encerrada = true;
+  estado.encerradaEm = agora;
+  estado.corteEm = Math.max(estado.corteEm || 0, corteEm || agora);
+  estado.cooldownAte = agora + COOLDOWN_CONVERSA_IRMA_MS;
+  return estado;
+}
+
+/** Dono/subdona chamou de novo / liberou: reabre (corte antigo fica). */
+export function reabrirConversaIrma(mapa, chatId) {
+  const estado = estadoConversaIrma(mapa, chatId);
+  estado.geracao += 1;
+  estado.encerrada = false;
+  estado.cooldownAte = 0;
+  return estado;
+}
+
+/** Resposta agendada só vale se a geração não mudou e não encerrou. */
+export function conversaIrmaAtiva(mapa, chatId, geracao) {
+  const estado = mapa.get(chatId);
+  if (!estado) return geracao === undefined || geracao === 0;
+  if (estado.encerrada) return false;
+  return geracao === undefined || estado.geracao === geracao;
+}
+
+/** Ignora conversa encerrada e mensagem anterior (ou igual) ao tchau. */
+export function deveIgnorarMensagemIrma(mapa, chatId, timestampMs = 0) {
+  const estado = mapa.get(chatId);
+  if (!estado) return false;
+  if (timestampMs && estado.corteEm && timestampMs <= estado.corteEm) return true;
+  return estado.encerrada === true;
+}
+
+// ---------------------------------------------------------------------------
 // Humor: sentimentos como pessoa de verdade, com motivo, mudança e
 // recuperação. O humor decai de volta ao neutro com o tempo e nunca
 // apaga a personalidade base do Haru.

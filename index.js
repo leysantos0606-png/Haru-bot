@@ -22,7 +22,9 @@ import { promisify } from 'node:util';
 import {
   normalizarTexto, digitos, jidDeNumero, numeroDeJid, mesmoJid, ehLid,
   papelDe, aprenderLid, esquecerLids, candidatosIdentidade, filtrarSaida, chaveHistoricoIA,
-  podeConversarIrma, registrarEventoHumor,
+  podeConversarIrma, ehTchauConversa, timestampMensagemMs, geracaoConversaIrma,
+  encerrarConversaIrma, reabrirConversaIrma, conversaIrmaAtiva, deveIgnorarMensagemIrma,
+  registrarEventoHumor,
   aplicarDecaimentoHumor, fraseSemIA, fraseIrmaEntra, fraseIrmaSai, respostaConhecida, detectarChamadaHaru, pediuAudio,
 } from './core.js';
 import {
@@ -102,6 +104,8 @@ const historicoSpam = new Map();
 const cacheMensagens = new Map();
 const metaCache = new Map();
 const desafioIrmaPorGrupo = new Map();
+// Conversa com a irmã por grupo: tchau encerra e cancela a fila atrasada.
+const conversaIrmaPorGrupo = new Map();
 const ultimoFimJogoIrma = new Map();
 const pendenteBlacklist = new Map();
 const ultimoMedidor = new Map();
@@ -706,8 +710,13 @@ export const manipuladores = {
   async conversarirma(ctx) {
     if (!await exigirDonoSub(ctx)) return;
     const arg = normalizarTexto(ctx.args[0] || '');
-    if (arg === 'on' || arg === 'ligar') CONFIG.conversarIrma = true;
-    else if (arg === 'off' || arg === 'desligar') CONFIG.conversarIrma = false;
+    if (arg === 'on' || arg === 'ligar') {
+      CONFIG.conversarIrma = true;
+      reabrirConversaIrma(conversaIrmaPorGrupo, ctx.chatId);
+    } else if (arg === 'off' || arg === 'desligar') {
+      CONFIG.conversarIrma = false;
+      encerrarConversaIrma(conversaIrmaPorGrupo, ctx.chatId);
+    }
     else {
       await ctx.responder(`👁️ Conversa com minha irmã Sants: ${podeConversarIrma(CONFIG) ? 'permitida' : 'bloqueada'}. Use ${prefixo()}conversarirma on/off.`);
       return;
@@ -2105,7 +2114,10 @@ async function vigiarMensagem(ctx) {
 // ---------------------------------------------------------------------------
 // Conversa (texto e áudio) e jogadas soltas
 // ---------------------------------------------------------------------------
-async function conversar(ctx, texto, { audio = false } = {}) {
+async function conversar(ctx, texto, { audio = false, geracaoIrma } = {}) {
+  // Fila atrasada da irmã: se deu tchau/encerrou enquanto esperava, cancela.
+  if (ctx.papel === 'irma' && geracaoIrma !== undefined
+    && !conversaIrmaAtiva(conversaIrmaPorGrupo, ctx.chatId, geracaoIrma)) return false;
   const medidor = ultimoMedidor.get(ctx.chatId);
   let contextoMedidor = '';
   if (medidor && Date.now() - medidor.quando < 10 * 60000 && /%|porcent|resultado|medidor/i.test(texto)) {
@@ -2128,6 +2140,9 @@ async function conversar(ctx, texto, { audio = false } = {}) {
   let final = resposta?.texto || fraseSemIA(papelSaida, CONFIG.humor);
   if ((ctx.papel === 'dono' || ctx.papel === 'subdona') && /^haru[.!? ]*$/i.test(texto.trim())) final = ctx.papel === 'subdona' ? 'Oi, mãe. Tô aqui.' : 'Oi, mestre. Tô aqui.';
   final = filtrarSaida(final, papelSaida);
+  // Tchau pode ter chegado durante a geração da IA: não envia atrasado.
+  if (ctx.papel === 'irma' && geracaoIrma !== undefined
+    && !conversaIrmaAtiva(conversaIrmaPorGrupo, ctx.chatId, geracaoIrma)) return false;
   CONFIG.historicoIA[chaveHist] = [
     ...(CONFIG.historicoIA[chaveHist] || []),
     { role: 'user', content: texto },
@@ -2136,6 +2151,11 @@ async function conversar(ctx, texto, { audio = false } = {}) {
   salvar();
   if (audio) await enviarAudio(ctx, final);
   else await ctx.responder(final);
+  // Ele mesmo deu tchau: encerra e cancela qualquer outra resposta pendente.
+  if (ctx.papel === 'irma' && ehTchauConversa(final)) {
+    encerrarConversaIrma(conversaIrmaPorGrupo, ctx.chatId);
+  }
+  return true;
 }
 async function jogadaSolta(ctx) {
   const t = normalizarTexto(ctx.texto).trim();
@@ -2482,6 +2502,17 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   if (CONFIG.botDesligado && !(ehDonoOuSub(ctx) && ['boton', 'ligar', 'statusbot'].includes(comando))) return;
   if (CONFIG.bloqueados.some((j) => mesmoJid(j, remetente) || mesmoJid(j, remetentePn)) && !protegido(ctx, remetente)) return;
 
+  // Dono/subdona encerra ("chega") ou reabre a conversa entre irmãos.
+  if (ehGrupo && ehDonoOuSub(ctx) && texto) {
+    const tDono = normalizarTexto(texto);
+    if (/^(chega|para|parem|encerrar|tchau)\b/.test(tDono) && tDono.split(' ').length <= 5) {
+      encerrarConversaIrma(conversaIrmaPorGrupo, chatId);
+    } else if (!/\b(nao|para|chega)\b/.test(tDono)
+      && /\b(podem conversar|conversar de novo|falar de novo|conversa com (a |sua )?irma|fala com (a |sua )?irma|conversem)\b/.test(tDono)) {
+      reabrirConversaIrma(conversaIrmaPorGrupo, chatId);
+    }
+  }
+
   // Irmã: jogo em andamento tem prioridade; sem permissão, não conversa.
   if (papel === 'irma') {
     const sync = texto.match(/\[SANTS-PROTECOES\]\s*([a-z0-9,]*)/i);
@@ -2495,10 +2526,22 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     if (await processarMensagemIrmaNoGrupo(ctx)) return;
     if (!podeConversarIrma(CONFIG)) return;
     if (!comando && (chamouHaru(texto, ehGrupo) || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid)) || citouBot)) {
+      const tsIrma = timestampMensagemMs(msg);
+      // Encerrada pelo tchau ou mensagem anterior ao tchau: ignora.
+      if (deveIgnorarMensagemIrma(conversaIrmaPorGrupo, chatId, tsIrma)) return;
+      if (ehTchauConversa(texto)) {
+        // Encerra ANTES de responder: cancela a fila atrasada (20-40s)
+        // e só sai um tchau curto, sem continuar a briga depois.
+        encerrarConversaIrma(conversaIrmaPorGrupo, chatId, Date.now(), tsIrma || Date.now());
+        await ctx.responder('Tchau.');
+        return;
+      }
+      const geracaoIrma = geracaoConversaIrma(conversaIrmaPorGrupo, chatId);
       CONFIG.humor = registrarEventoHumor(CONFIG.humor, 8, 'minha irmã apareceu');
       salvar();
       await new Promise((r) => setTimeout(r, 20000 + Math.random() * 20000));
-      await conversar(ctx, texto);
+      if (!conversaIrmaAtiva(conversaIrmaPorGrupo, chatId, geracaoIrma)) return;
+      await conversar(ctx, texto, { geracaoIrma });
       return;
     }
     if (!comando) return;

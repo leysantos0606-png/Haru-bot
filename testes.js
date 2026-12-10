@@ -8,7 +8,9 @@ import { fileURLToPath } from 'node:url';
 
 import {
   papelDe, aprenderLid, esquecerLids, candidatosIdentidade, filtrarSaida, chaveHistoricoIA,
-  podeConversarIrma, registrarEventoHumor,
+  podeConversarIrma, ehTchauConversa, timestampMensagemMs, geracaoConversaIrma,
+  encerrarConversaIrma, reabrirConversaIrma, conversaIrmaAtiva, deveIgnorarMensagemIrma,
+  registrarEventoHumor,
   aplicarDecaimentoHumor, montarPromptHaru, fraseSemIA, fraseIrmaEntra, fraseIrmaSai, respostaConhecida,
 } from './core.js';
 import { instrucaoVozHaru } from './ia.js';
@@ -519,5 +521,32 @@ teste('resumo agrupado por pessoa+tipo sem lista gigante', () => {
   passou += 1;
   console.log('ok - trabalho conjunto: sync blacklist/adv, dedup, protegido e chamar irmã');
 }
+
+teste('tchau encerra conversa com irmã e cancela fila atrasada', () => {
+  assert.equal(ehTchauConversa('Tchau, chato! Vai lá vigiar e não dorme no posto, hein.'), true);
+  assert.equal(ehTchauConversa('Tchau.'), true);
+  assert.equal(ehTchauConversa('Meu radar não falha nunca'), false);
+  assert.equal(ehTchauConversa('não vou dar tchau'), false);
+  assert.equal(timestampMensagemMs({ messageTimestamp: 1700000000 }), 1700000000000);
+  const mapa = new Map();
+  const chatId = 'poing@g.us';
+  // Resposta agendada (espera 20-40s) captura a geração...
+  const geracaoPendente = geracaoConversaIrma(mapa, chatId);
+  assert.equal(conversaIrmaAtiva(mapa, chatId, geracaoPendente), true);
+  // ...a irmã dá tchau: encerra, cancela a pendente e marca cooldown/corte.
+  const corte = 1700000005000;
+  const estado = encerrarConversaIrma(mapa, chatId, corte, corte);
+  assert.equal(estado.encerrada, true);
+  assert.ok(estado.cooldownAte > corte);
+  assert.equal(conversaIrmaAtiva(mapa, chatId, geracaoPendente), false, 'fila atrasada cancelada');
+  // Mensagem antiga (anterior ao tchau) e nova enquanto encerrada: ignora.
+  assert.equal(deveIgnorarMensagemIrma(mapa, chatId, corte - 1000), true);
+  assert.equal(deveIgnorarMensagemIrma(mapa, chatId, corte + 60000), true);
+  // Só reabre quando dono/subdona libera; mensagem velha segue ignorada.
+  reabrirConversaIrma(mapa, chatId);
+  assert.equal(deveIgnorarMensagemIrma(mapa, chatId, corte + 60000), false);
+  assert.equal(deveIgnorarMensagemIrma(mapa, chatId, corte - 1000), true, 'anterior ao tchau continua ignorada');
+  assert.equal(conversaIrmaAtiva(mapa, chatId, geracaoPendente), false, 'geração antiga não revive');
+});
 
 console.log(`\n${passou} testes passaram.`);
