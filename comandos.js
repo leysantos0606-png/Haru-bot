@@ -29,7 +29,7 @@ const REGISTRO = [
   // Vigilância
   ['vigia', 'vigia', 'vigia'], ['regras', 'regras', 'vigia'],
   ['ocorrencias', 'ocorrencias', 'vigia'], ['resumo', 'resumo', 'vigia'],
-  ['conversarirma', 'conversarirma', 'vigia'], ['setsants', 'setsants', 'vigia'],
+  ['conversarirma', 'conversarirma', 'vigia'], ['setsants', 'setsants', 'vigia'], ['irmaonline', 'irmaonline', 'vigia'],
   ['bloquear', 'bloquear', 'vigia'], ['desbloquear', 'desbloquear', 'vigia'],
   ['listabloqueados', 'listabloqueados', 'vigia'], ['soadm', 'soadm', 'vigia'],
   ['mural', 'mural', 'vigia'], ['desafiarirma', 'desafiarirma', 'vigia'],

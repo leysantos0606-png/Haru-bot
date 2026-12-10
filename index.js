@@ -726,6 +726,10 @@ export const manipuladores = {
       ? '👁️ Permitido. Posso conversar, jogar e trabalhar com minha irmãzinha.'
       : '👁️ Bloqueado. Não falo com minha irmã até liberarem.');
   },
+  async irmaonline(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    await responderChecagemIrma(ctx);
+  },
   async setsants(ctx) {
     if (!await exigirDonoSub(ctx)) return;
     if (normalizarTexto(ctx.args[0] || '') === 'off') {
@@ -1765,7 +1769,62 @@ async function avisarPvDonoSub(sock, chave, texto, cooldownMs = 30 * 60000) {
 }
 // Cobertura entre irmãos: ping interno no PV bot<->bot (não é conversa,
 // não ativa comando). Sem pong no prazo, avisa dono/subdona no PV.
-const coberturaIrma = { pendenteDesde: 0, ultimoPong: 0, alertado: false, timer: null };
+const coberturaIrma = { pendenteDesde: 0, ultimoPong: 0, alertado: false, timer: null, aguardandoPong: [] };
+const TIMEOUT_CHECAGEM_IRMA_MS = 20000;
+const ultimaChecagemIrmaPorChat = new Map();
+function registrarPongIrma() {
+  coberturaIrma.ultimoPong = Date.now();
+  coberturaIrma.pendenteDesde = 0;
+  coberturaIrma.alertado = false;
+  const aguardando = coberturaIrma.aguardandoPong.splice(0);
+  for (const resolver of aguardando) resolver(true);
+}
+// Checagem REAL a pedido do dono/subdona: manda o ping interno agora e
+// espera o pong. Nunca responde de cabeça nem finge que olhou.
+async function checarIrmaOnline(sock, timeoutMs = TIMEOUT_CHECAGEM_IRMA_MS) {
+  const destino = CONFIG.sants && String(CONFIG.sants).endsWith('@s.whatsapp.net') ? CONFIG.sants : null;
+  if (!destino) return { estado: 'sem-registro' };
+  if (!sock) return { estado: 'erro' };
+  const inicio = Date.now();
+  let resolverPong;
+  const promessaPong = new Promise((r) => { resolverPong = r; });
+  coberturaIrma.aguardandoPong.push(resolverPong);
+  try {
+    await sock.sendMessage(destino, { text: `[HARU-PING] ${inicio}` });
+  } catch {
+    coberturaIrma.aguardandoPong = coberturaIrma.aguardandoPong.filter((r) => r !== resolverPong);
+    return { estado: 'erro' };
+  }
+  coberturaIrma.ultimoPing = inicio;
+  coberturaIrma.pendenteDesde = inicio;
+  const respondeu = await Promise.race([
+    promessaPong,
+    new Promise((r) => { const t = setTimeout(() => r(false), timeoutMs); if (t.unref) t.unref(); }),
+  ]);
+  coberturaIrma.aguardandoPong = coberturaIrma.aguardandoPong.filter((r) => r !== resolverPong);
+  if (respondeu) return { estado: 'online', ms: Date.now() - inicio };
+  return { estado: 'sem-resposta', segundos: Math.round(timeoutMs / 1000) };
+}
+export function pedidoIrmaOnline(textoOriginal) {
+  const t = normalizarTexto(textoOriginal).replace(/@\d+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!t) return false;
+  const irma = /\b(sants|irma|fantasminha)\b/.test(t);
+  const estado = /\b(online|acordada|viva|ligada|respondendo|responde|responder|ai|de pe|funcionando)\b/.test(t);
+  const olhar = /\b(ver|ve|olha|olhar|checa|checar|confere|conferir|testa|testar)\b/.test(t);
+  if (irma && (estado || olhar)) return true;
+  if (olhar && estado) return true;
+  return false;
+}
+async function responderChecagemIrma(ctx) {
+  ultimaChecagemIrmaPorChat.set(ctx.chatId, Date.now());
+  const trat = ctx.papel === 'dono' ? 'mestre' : 'mãe';
+  await ctx.responder(`👁️ Checando a Sants de verdade agora, ${trat}. Mandei o sinal interno pra ela.`);
+  const r = await checarIrmaOnline(ctx.sock);
+  if (r.estado === 'online') await ctx.responder(`👁️ A Sants tá online, ${trat}. Respondeu meu sinal em ${Math.max(1, Math.round(r.ms / 1000))}s.`);
+  else if (r.estado === 'sem-resposta') await ctx.responder(`👁️ A Sants não respondeu meu sinal em ${r.segundos}s, ${trat}. Pode estar caída ou sem rede.`);
+  else if (r.estado === 'sem-registro') await ctx.responder(`👁️ Não tenho o número da Sants registrado, ${trat}. Registra com ${prefixo()}setsants <número>.`);
+  else await ctx.responder(`👁️ Não consegui mandar o sinal pra Sants, ${trat}. Tenta de novo.`);
+}
 async function verificarCoberturaIrma(sock) {
   const destino = CONFIG.sants && String(CONFIG.sants).endsWith('@s.whatsapp.net') ? CONFIG.sants : null;
   if (!destino || !sock) return;
@@ -2340,6 +2399,7 @@ export function interpretarNaturalHaru(textoOriginal) {
   if (/\b(repassa|repassar|avisa|avisar|conta|contar)\b.*\b(irma|sants)\b/.test(t)) {
     return { comando: 'conversarirma', args: ['on'] };
   }
+  if (pedidoIrmaOnline(texto)) return { comando: 'irmaonline', args: [] };
   if (/\b(vigia|vigiar|olhando|de olho)\b/.test(t) && !/\b(ocorrencias|resumo)\b/.test(t)) {
     return { comando: 'vigia', args: [desligar ? 'off' : 'on'] };
   }
@@ -2415,7 +2475,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
     || citouBot;
   const interpretadoCedo = interpretarComando(texto, conversandoCedo && papel !== 'irma');
-  const comandoRapido = ['conversarirma', 'atualizar', 'update', 'reiniciar', 'restart', 'boton', 'ligar', 'botoff', 'desligar', 'statusbot', 'ping', 'menu', 'setprefix', 'multiprefix', 'prefixo']
+  const comandoRapido = ['conversarirma', 'atualizar', 'update', 'reiniciar', 'restart', 'boton', 'ligar', 'botoff', 'desligar', 'statusbot', 'ping', 'irmaonline', 'menu', 'setprefix', 'multiprefix', 'prefixo']
     .includes(interpretadoCedo?.comando || '');
   let participantes = [];
   let participantesDetalhes = [];
@@ -2472,9 +2532,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     return;
   }
   if (papel === 'irma' && /^\[SANTS-PONG\]/.test(texto.trim())) {
-    coberturaIrma.ultimoPong = Date.now();
-    coberturaIrma.pendenteDesde = 0;
-    coberturaIrma.alertado = false;
+    registrarPongIrma();
     return;
   }
   // Sinal interno de sync (blacklist/advertências): aplica e encerra.
@@ -2517,6 +2575,14 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   ctx.comando = comando;
   ctx.args = interpretado?.args || [];
   ctx.argTexto = ctx.args.join(' ');
+  // "olha dnv/de novo" logo depois de uma checagem = checar de verdade
+  // de novo (não fingir). Só dono/subdona, só com checagem recente.
+  if (!comando && !CONFIG.botDesligado && (papel === 'dono' || papel === 'subdona')
+    && /^(haru[,! ]*)?(olha|ve|checa|confere)( ai)? (dnv|de novo|outra vez|novamente)[.!?]*$/.test(normalizarTexto(texto).trim())
+    && Date.now() - (ultimaChecagemIrmaPorChat.get(chatId) || 0) < 30 * 60000) {
+    await responderChecagemIrma(ctx);
+    return;
+  }
 
   // Bot desligado: só dono/subdona religam.
   if (CONFIG.botDesligado && !(ehDonoOuSub(ctx) && ['boton', 'ligar', 'statusbot'].includes(comando))) return;

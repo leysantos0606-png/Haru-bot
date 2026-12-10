@@ -26,7 +26,7 @@ import {
   criarForca, chuteForcaContraHaru, criarAdivinhar, chuteAdivinharContraHaru,
   podeDesafiarIrma, criarDesafioIrma, mensagemDesafioIrma, processarMensagemIrma,
 } from './jogos.js';
-import { manipuladores, interpretarNaturalHaru, processarMensagem, CONFIG } from './index.js';
+import { manipuladores, interpretarNaturalHaru, pedidoIrmaOnline, processarMensagem, CONFIG } from './index.js';
 import { textoPainelHaru } from './painel.js';
 import { textoQrCompacto } from './qr.js';
 import {
@@ -465,6 +465,36 @@ teste('resumo agrupado por pessoa+tipo sem lista gigante', () => {
   assert.match(enviados[0].text, /^\[HARU-PONG\]/);
   passou += 1;
   console.log('ok - cobertura: ping da irmã recebe pong interno');
+}
+{
+  // Checagem real: dono pergunta se a Sants tá online -> ping interno
+  // de verdade, pong dela resolve e ele responde online (sem fingir).
+  assert.equal(pedidoIrmaOnline('ver se a Sants tá online'), true);
+  assert.equal(pedidoIrmaOnline('a Sants tá respondendo?'), true);
+  assert.equal(pedidoIrmaOnline('bom dia'), false);
+  assert.deepEqual(interpretarNaturalHaru('Haru, ver se a Sants tá online'), { comando: 'irmaonline', args: [] });
+  CONFIG.dono = '5511111111111@s.whatsapp.net'; CONFIG.donoLid = null; CONFIG.donoLids = []; CONFIG.donoExtras = [];
+  CONFIG.sants = '5544444444444@s.whatsapp.net'; CONFIG.santsLid = null; CONFIG.santsLids = [];
+  CONFIG.botDesligado = false;
+  const enviados = [];
+  const sock = { sendMessage: async (chatId, conteudo) => { enviados.push({ chatId, ...conteudo }); return {}; } };
+  const pedido = processarMensagem(sock, {
+    key: { remoteJid: '5511111111111@s.whatsapp.net', id: 'online1' },
+    message: { conversation: 'Ver se a Sants tá online' },
+  }, 'bot@s.whatsapp.net', 'bot@lid');
+  // Espera o ping sair pra irmã antes de mandar o pong.
+  for (let i = 0; i < 50 && !enviados.some((e) => e.chatId === CONFIG.sants && /^\[HARU-PING\]/.test(e.text || '')); i++) {
+    await new Promise((r) => setTimeout(r, 10));
+  }
+  assert.ok(enviados.some((e) => e.chatId === CONFIG.sants && /^\[HARU-PING\]/.test(e.text || '')), 'ping real pra irmã');
+  await processarMensagem(sock, {
+    key: { remoteJid: '5544444444444@s.whatsapp.net', id: 'pong1' },
+    message: { conversation: '[SANTS-PONG] 123' },
+  }, 'bot@s.whatsapp.net', 'bot@lid');
+  await pedido;
+  assert.ok(enviados.some((e) => /Sants tá online, mestre/.test(e.text || '')), 'respondeu online com resultado real');
+  passou += 1;
+  console.log('ok - checagem real: pergunta online dispara ping e responde com pong');
 }
 
 
