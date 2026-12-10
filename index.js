@@ -2003,7 +2003,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   // Aprende LID de dono/subdona/irmã quando a mensagem traz os dois.
   const remetentePn = msg.key.participantAlt || msg.key.remoteJidAlt
     || msg.key.participantPn || msg.key.senderPn || null;
-  const papel = papelDe(CONFIG, remetente, remetentePn);
+  let papel = papelDe(CONFIG, remetente, remetentePn);
   if (ehLid(remetente) && papel !== 'membro' && aprenderLid(CONFIG, papel, remetente)) salvar(true);
   const texto = extrairTexto(msg);
   const contexto = contextoMensagem(msg);
@@ -2032,6 +2032,15 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
       admins = participantesDetalhes.filter((p) => p.admin).map((p) => p.id);
       botAdmin = admins.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid));
       const eu = participantesDetalhes.find((p) => mesmoJid(p.phoneNumber || p.id, botJid) || mesmoJid(p.id, botLid));
+      const euRemetente = participantesDetalhes.find((p) => [p?.id, p?.lid, p?.phoneNumber].some((j) => j && mesmoJid(j, remetente)));
+      if (euRemetente) {
+        const papelReal = papelDe(CONFIG, euRemetente.id, euRemetente.phoneNumber || euRemetente.lid);
+        if (papelReal !== 'membro') papel = papelReal;
+        else {
+          const papelAlt = papelDe(CONFIG, euRemetente.lid || euRemetente.id, euRemetente.phoneNumber);
+          if (papelAlt !== 'membro') papel = papelAlt;
+        }
+      }
       if (eu) citouBot = citouBot || [citadaAutor, citadaAutorAlt].some((j) => j && (mesmoJid(j, eu.id) || mesmoJid(j, eu.phoneNumber) || mesmoJid(j, eu.lid)));
     }
   }
