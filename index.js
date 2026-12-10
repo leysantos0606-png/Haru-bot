@@ -218,6 +218,12 @@ async function obterFotoPerfil(ctx, jid) {
   return null;
 }
 
+function numeroRealRemetente(ctx) {
+  const part = participanteDe(ctx, ctx.remetente);
+  const candidatos = [ctx.remetentePn, part?.phoneNumber, part?.id, ctx.remetente].filter(Boolean);
+  const pn = candidatos.find((j) => !ehLid(j));
+  return pn ? numeroDeJid(pn) : numeroDeJid(ctx.remetente);
+}
 function participanteDe(ctx, jid) {
   if (!jid) return null;
   return (ctx?.participantesDetalhes || []).find((pp) =>
@@ -1757,7 +1763,7 @@ async function aplicarProtecoes(ctx) {
   }
   if (!motivo) return false;
 
-  const ocorrencia = { numero: numeroDeJid(ctx.remetente), motivo: `quebrou proteção: ${motivo}`, tipo: 'protecao' };
+  const ocorrencia = { numero: numeroRealRemetente(ctx), motivo: `quebrou proteção: ${motivo}`, tipo: 'protecao' };
   registrarOcorrencia(grupo, ocorrencia);
   registrarAcontecimento(grupo, { tipo: 'protecao', texto: `${mencao(ctx.remetente)}: ${motivo}`, numero: ocorrencia.numero });
   salvar();
@@ -1795,7 +1801,7 @@ async function vigiarMensagem(ctx) {
   const agoraSpam = Date.now();
   const doAutor = recentes.filter((r) => r.autor === ctx.remetente && agoraSpam - r.quando < 5000);
   if (doAutor.length >= 5 && !protegido(ctx, ctx.remetente)) {
-    const registroSpam = { tipo: 'spam', motivo: 'spam (5 mensagens em 5s)', numero: numeroDeJid(ctx.remetente) };
+    const registroSpam = { tipo: 'spam', motivo: 'spam (5 mensagens em 5s)', numero: numeroRealRemetente(ctx) };
     registrarOcorrencia(grupo, registroSpam);
     salvar(true);
     await avisarIrma(ctx, registroSpam).catch(() => {});
@@ -1805,7 +1811,7 @@ async function vigiarMensagem(ctx) {
     protecoes: PROTECOES.filter((nome) => grupo[nome]),
   });
   if (ocorrencia && !protegido(ctx, ctx.remetente)) {
-    const registro = { ...ocorrencia, numero: numeroDeJid(ctx.remetente) };
+    const registro = { ...ocorrencia, numero: numeroRealRemetente(ctx) };
     registrarOcorrencia(grupo, registro);
     registrarAcontecimento(grupo, {
       tipo: ocorrencia.tipo, texto: `${mencao(ctx.remetente)}: ${ocorrencia.motivo}`,
@@ -1836,7 +1842,7 @@ async function vigiarMensagem(ctx) {
       ? '🔴 Chega. Fechei o grupo pra separar a briga. Esfriem a cabeça.'
       : '🔴 Chega de briga. Não consegui fechar (preciso ser admin), mas tá tudo registrado.');
     if (!fechou) {
-      await avisarIrma(ctx, { numero: numeroDeJid(ctx.remetente), motivo: 'briga no grupo sem parar' }).catch(() => {});
+      await avisarIrma(ctx, { numero: numeroRealRemetente(ctx), motivo: 'briga no grupo sem parar' }).catch(() => {});
     }
   }
 }
