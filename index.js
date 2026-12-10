@@ -1997,14 +1997,14 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   const mencionados = contexto.mentionedJid || [];
   const citadaAutor = contexto.participant || contexto.participantAlt || null;
   const citadaAutorAlt = contexto.participantAlt || null;
-  const citouBot = [citadaAutor, citadaAutorAlt].some((j) => j && (mesmoJid(j, botJid) || mesmoJid(j, botLid)));
+  let citouBot = [citadaAutor, citadaAutorAlt].some((j) => j && (mesmoJid(j, botJid) || mesmoJid(j, botLid)));
   const grupo = ehGrupo ? garantirGrupo(CONFIG, chatId) : null;
 
   const conversandoCedo = !ehGrupo || chamouHaru(texto, ehGrupo)
     || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
     || citouBot;
   const interpretadoCedo = interpretarComando(texto, conversandoCedo);
-  const comandoRapido = papel === 'irma' || ['conversarirma', 'atualizar', 'update', 'reiniciar', 'restart', 'boton', 'ligar', 'botoff', 'desligar', 'statusbot', 'ping', 'menu', 'setprefix', 'multiprefix', 'prefixo']
+  const comandoRapido = ['conversarirma', 'atualizar', 'update', 'reiniciar', 'restart', 'boton', 'ligar', 'botoff', 'desligar', 'statusbot', 'ping', 'menu', 'setprefix', 'multiprefix', 'prefixo']
     .includes(interpretadoCedo?.comando || '');
   let participantes = [];
   let participantesDetalhes = [];
@@ -2018,6 +2018,8 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
       participantes = participantesDetalhes.map((p) => p.id);
       admins = participantesDetalhes.filter((p) => p.admin).map((p) => p.id);
       botAdmin = admins.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid));
+      const eu = participantesDetalhes.find((p) => mesmoJid(p.phoneNumber || p.id, botJid) || mesmoJid(p.id, botLid));
+      if (eu) citouBot = citouBot || [citadaAutor, citadaAutorAlt].some((j) => j && (mesmoJid(j, eu.id) || mesmoJid(j, eu.phoneNumber) || mesmoJid(j, eu.lid)));
     }
   }
   const nomeRemetente = String(msg.pushName || msg.notify || '').trim();
