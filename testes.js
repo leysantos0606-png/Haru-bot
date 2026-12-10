@@ -549,4 +549,46 @@ teste('tchau encerra conversa com irmã e cancela fila atrasada', () => {
   assert.equal(conversaIrmaAtiva(mapa, chatId, geracaoPendente), false, 'geração antiga não revive');
 });
 
+{
+  // Tchau solto da irmã no grupo encerra (um tchau curto só, o segundo
+  // não dispara outro) e NÃO bloqueia o dono no mesmo grupo — mesmo
+  // com IA do grupo desligada e dono chegando por LID sem alt.
+  CONFIG.dono = '5511111111111@s.whatsapp.net'; CONFIG.donoLid = null; CONFIG.donoLids = []; CONFIG.donoExtras = [];
+  CONFIG.sants = '5544444444444@s.whatsapp.net'; CONFIG.santsLid = null; CONFIG.santsLids = [];
+  CONFIG.conversarIrma = true; CONFIG.botDesligado = false; CONFIG.aluguelObrigatorio = false;
+  CONFIG.bloqueados = [];
+  const grupoTchau = garantirGrupo(CONFIG, 'poing2@g.us');
+  grupoTchau.ia = false; grupoTchau.soAdm = false; grupoTchau.vigia = false;
+  grupoTchau.blacklist = []; grupoTchau.mutes = [];
+  const enviados = [];
+  const sock = {
+    groupMetadata: async () => ({
+      subject: 'Poing2',
+      participants: [
+        { id: '777@lid', lid: '777@lid', phoneNumber: '5511111111111@s.whatsapp.net', admin: 'admin' },
+        { id: '5544444444444@s.whatsapp.net', phoneNumber: '5544444444444@s.whatsapp.net' },
+        { id: 'bot@s.whatsapp.net', phoneNumber: 'bot@s.whatsapp.net', admin: 'admin' },
+      ],
+    }),
+    sendMessage: async (chatId, conteudo) => { enviados.push({ chatId, ...conteudo }); return {}; },
+  };
+  const msgG = (participant, texto) => ({
+    key: { remoteJid: 'poing2@g.us', participant, id: `t${Math.random()}` },
+    message: { conversation: texto },
+    messageTimestamp: Math.floor(Date.now() / 1000),
+  });
+  await processarMensagem(sock, msgG('5544444444444@s.whatsapp.net', 'Tchau.'), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.equal(enviados.length, 1, 'um tchau curto');
+  assert.equal(enviados[0].text, 'Tchau.');
+  await processarMensagem(sock, msgG('5544444444444@s.whatsapp.net', 'Tchau.'), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.equal(enviados.length, 1, 'segundo tchau não dispara outro');
+  await processarMensagem(sock, msgG('777@lid', 'Haru cadê sua mãe'), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.match(enviados.at(-1).text, /Neneca|Momor/, 'dono respondido no grupo após tchau da irmã');
+  assert.match(enviados.at(-1).text, /mestre/, 'dono reconhecido por LID no grupo');
+  await processarMensagem(sock, msgG('777@lid', 'Haru'), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.match(enviados.at(-1).text, /Oi, mestre/, 'saudação do dono no grupo mesmo com IA desligada');
+  passou += 1;
+  console.log('ok - tchau solto encerra uma vez e dono continua falando no grupo');
+}
+
 console.log(`\n${passou} testes passaram.`);

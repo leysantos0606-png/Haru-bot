@@ -2115,6 +2115,13 @@ async function vigiarMensagem(ctx) {
 // Conversa (texto e áudio) e jogadas soltas
 // ---------------------------------------------------------------------------
 async function conversar(ctx, texto, { audio = false, geracaoIrma } = {}) {
+  if (ctx.papel === 'irma' && ehTchauConversa(texto)) {
+    const tsIrma = timestampMensagemMs(ctx.msg);
+    if (deveIgnorarMensagemIrma(conversaIrmaPorGrupo, ctx.chatId, tsIrma)) return false;
+    encerrarConversaIrma(conversaIrmaPorGrupo, ctx.chatId, Date.now(), tsIrma || Date.now());
+    await ctx.responder('Tchau.');
+    return true;
+  }
   // Fila atrasada da irmã: se deu tchau/encerrou enquanto esperava, cancela.
   if (ctx.papel === 'irma' && geracaoIrma !== undefined
     && !conversaIrmaAtiva(conversaIrmaPorGrupo, ctx.chatId, geracaoIrma)) return false;
@@ -2379,9 +2386,22 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   if (!remetente) return;
 
   // Aprende LID de dono/subdona/irmã quando a mensagem traz os dois.
-  const remetentePn = msg.key.participantAlt || msg.key.remoteJidAlt
+  let remetentePn = msg.key.participantAlt || msg.key.remoteJidAlt
     || msg.key.participantPn || msg.key.senderPn || null;
   let papel = papelDe(CONFIG, remetente, remetentePn);
+  // LID sem alt (ou PN com só o LID salvo): resolve o par pelo
+  // lidMapping, senão dono/subdona/irmã viram "membro comum".
+  if (papel === 'membro') {
+    try {
+      const resolvido = String(remetente).endsWith('@lid')
+        ? await sock.signalRepository?.lidMapping?.getPNForLID?.(remetente).catch(() => null)
+        : await sock.signalRepository?.lidMapping?.getLIDForPN?.(remetente).catch(() => null);
+      if (resolvido) {
+        if (String(resolvido).endsWith('@s.whatsapp.net')) remetentePn = remetentePn || resolvido;
+        papel = papelDe(CONFIG, remetente, remetentePn, resolvido);
+      }
+    } catch {}
+  }
   if (papel !== 'membro' && aprenderLid(CONFIG, papel, remetente)) salvar(true);
   const texto = extrairTexto(msg);
   const contexto = contextoMensagem(msg);
@@ -2524,18 +2544,43 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
       return;
     }
     if (await processarMensagemIrmaNoGrupo(ctx)) return;
-    if (!podeConversarIrma(CONFIG)) return;
-    if (!comando && (chamouHaru(texto, ehGrupo) || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid)) || citouBot)) {
-      const tsIrma = timestampMensagemMs(msg);
-      // Encerrada pelo tchau ou mensagem anterior ao tchau: ignora.
-      if (deveIgnorarMensagemIrma(conversaIrmaPorGrupo, chatId, tsIrma)) return;
-      if (ehTchauConversa(texto)) {
-        // Encerra ANTES de responder: cancela a fila atrasada (20-40s)
-        // e só sai um tchau curto, sem continuar a briga depois.
+    const tsIrma = timestampMensagemMs(msg);
+    // Tchau solto no grupo (sem citar/marcar/chamar) também encerra:
+    // antes ele era ignorado e a fila atrasada continuava a briga.
+    // Check + encerrar síncronos: o segundo tchau não dispara outro.
+    if ((!comando || comando === 'tchau') && texto && ehTchauConversa(texto)) {
+      if (!deveIgnorarMensagemIrma(conversaIrmaPorGrupo, chatId, tsIrma)) {
         encerrarConversaIrma(conversaIrmaPorGrupo, chatId, Date.now(), tsIrma || Date.now());
-        await ctx.responder('Tchau.');
-        return;
+        if (podeConversarIrma(CONFIG)) await ctx.responder('Tchau.');
       }
+      return;
+    }
+    // Conversa encerrada: silêncio (texto e áudio), sem IA/frase pronta.
+    if (!comando && deveIgnorarMensagemIrma(conversaIrmaPorGrupo, chatId, tsIrma)) return;
+    if (!podeConversarIrma(CONFIG)) return;
+    // Áudio da irmã citando/marcando (ou no PV): transcreve; tchau em
+    // áudio encerra igual ao texto, sem cair em conversa vazia.
+    if (!comando && tipoMidia(msg) === 'audio'
+      && (!ehGrupo || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid)) || citouBot)) {
+      try {
+        const buffer = await baixarMidia(sock, msg);
+        const transcricao = await transcreverAudioIA(buffer, desembrulhar(msg.message).audioMessage?.mimetype);
+        if (!transcricao || transcricao.includes('[inaudível]')) return;
+        if (ehTchauConversa(transcricao)) {
+          if (!deveIgnorarMensagemIrma(conversaIrmaPorGrupo, chatId, tsIrma)) {
+            encerrarConversaIrma(conversaIrmaPorGrupo, chatId, Date.now(), tsIrma || Date.now());
+            await ctx.responder('Tchau.');
+          }
+          return;
+        }
+        const geracaoIrma = geracaoConversaIrma(conversaIrmaPorGrupo, chatId);
+        await new Promise((r) => setTimeout(r, 20000 + Math.random() * 20000));
+        if (!conversaIrmaAtiva(conversaIrmaPorGrupo, chatId, geracaoIrma)) return;
+        await conversar(ctx, transcricao, { audio: true, geracaoIrma });
+      } catch {}
+      return;
+    }
+    if (!comando && (chamouHaru(texto, ehGrupo) || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid)) || citouBot)) {
       const geracaoIrma = geracaoConversaIrma(conversaIrmaPorGrupo, chatId);
       CONFIG.humor = registrarEventoHumor(CONFIG.humor, 8, 'minha irmã apareceu');
       salvar();
@@ -2655,7 +2700,9 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   const chamado = !ehGrupo || chamouHaru(texto, ehGrupo)
     || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
     || citouBot;
-  if (texto && chamado && grupo?.ia !== false) {
+  const conhecidaDonoSub = ehDonoOuSub(ctx)
+    && (/^haru[.!? ]*$/i.test(texto.trim()) || respostaConhecida(texto, ctx.papel));
+  if (texto && chamado && (grupo?.ia !== false || conhecidaDonoSub)) {
     if (ehGrupo && temPalavrao(texto) && !ehDonoOuSub(ctx)) {
       CONFIG.humor = registrarEventoHumor(CONFIG.humor, -30, 'me xingaram');
     } else if (/obrigado|valeu|boa,? haru/i.test(texto)) {

@@ -352,6 +352,9 @@ export function respostaConhecida(texto = '', papel = 'membro') {
   if (/\b(quem|qual).{0,20}\b(dono|mestre)\b/.test(t)) {
     return escolher(['O Haruki. Meu mestre.', 'Meu dono é o Haruki.']);
   }
+  if (/\b(cade|onde (esta|ta))\b.{0,20}\b(mae|momor|neneca)\b/.test(t)) {
+    return escolher([`Minha mãe é a Neneca, a Momor${tratamento}.`, `A mãe é a Momor${tratamento}.`]);
+  }
   if (/\b(quem|qual).{0,20}\b(subdona|mae|momor|neneca)\b|\bmae\b.{0,20}\b(quem|qual)\b/.test(t)) {
     return escolher(['A Neneca, a Momor. Minha mãe.', 'É a Momor, a mãe.']);
   }
