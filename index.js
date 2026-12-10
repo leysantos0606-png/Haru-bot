@@ -1776,6 +1776,7 @@ async function conversar(ctx, texto, { audio = false } = {}) {
   let final = resposta?.texto || fraseSemIA(ctx.papel, CONFIG.humor);
   if ((ctx.papel === 'dono' || ctx.papel === 'subdona') && /^haru[.!? ]*$/i.test(texto.trim())) final = ctx.papel === 'subdona' ? 'Oi, mãe. Tô aqui.' : 'Oi, mestre. Tô aqui.';
   if ((ctx.papel === 'dono' || ctx.papel === 'subdona') && /escreve direito|fala direito|reescreve|não entendi o que você quis dizer|cala a boca|não enche|se vira|problema seu|tanto faz|idiota|burro|chato|chata|esqueci|qualé|doa a quem doer|tá rindo|paciência|fala logo|anda logo|desembucha|sem tempo|toda hora|não precisa ficar chamando|o que foi\?|parece não saber|chocou|repetindo meu nome|de uma vez|não sabe o que|quer dizer\./i.test(final)) final = ctx.papel === 'subdona' ? 'Tá bom, mãe. Tô aqui.' : 'Tá bom, mestre. Tô aqui.';
+  if (ctx.papel === 'membro') final = final.replace(/,?\s*(mãe|mãezinha|mainha|mestre)\b/gi, '');
   CONFIG.historicoIA[ctx.chatId] = [
     ...(CONFIG.historicoIA[ctx.chatId] || []),
     { role: 'user', content: texto },
