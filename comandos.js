@@ -33,6 +33,7 @@ const REGISTRO = [
   ['bloquear', 'bloquear', 'vigia'], ['desbloquear', 'desbloquear', 'vigia'],
   ['listabloqueados', 'listabloqueados', 'vigia'], ['soadm', 'soadm', 'vigia'],
   ['mural', 'mural', 'vigia'], ['desafiarirma', 'desafiarirma', 'vigia'],
+  ['ficha', 'ficha', 'vigia'], ['silencio', 'silencio', 'vigia'], ['relatorio', 'relatorio', 'vigia'],
   ['jogosirma', 'jogosirma', 'vigia'],
   // Adm / grupo
   ['kick', 'kick', 'adm'], ['ban', 'kick', 'adm'], ['remover', 'kick', 'adm'],

@@ -17,6 +17,7 @@ import { instrucaoVozHaru } from './ia.js';
 import {
   detectarOcorrencia, registrarOcorrencia, registrarAcontecimento,
   resumirGrupo, avaliarBriga, decisaoIntervencaoBriga,
+  parseDuracaoSilencio, silencioAtivo, montarFicha, montarRelatorioNoite, deveEnviarRelatorio,
 } from './vigia.js';
 import { configPadrao, garantirGrupo, carregarConfig, salvarConfig, keyHaruValida } from './config.js';
 import { contarComandosHaru, COMANDOS_PRINCIPAIS, comandoConhecido } from './comandos.js';
@@ -47,9 +48,9 @@ teste('Key de ativação barra instalação nova sem senha', () => {
 });
 
 // Contagem e registro
-teste('contagem cerca de metade da Sants (320-360)', () => {
+teste('contagem cerca de metade da Sants (320-365)', () => {
   const c = contarComandosHaru();
-  assert.ok(c.total >= 320 && c.total <= 360, `total ${c.total}`);
+  assert.ok(c.total >= 320 && c.total <= 365, `total ${c.total}`);
   console.log('   ', c);
 });
 teste('todo comando principal tem handler', () => {
@@ -620,5 +621,129 @@ teste('tchau encerra conversa com irmã e cancela fila atrasada', () => {
   passou += 1;
   console.log('ok - tchau solto encerra uma vez e dono continua falando no grupo');
 }
+
+teste('ficha, silêncio e relatório: helpers puros', () => {
+  assert.equal(parseDuracaoSilencio('30min'), 30 * 60000);
+  assert.equal(parseDuracaoSilencio('30'), 30 * 60000);
+  assert.equal(parseDuracaoSilencio('1h'), 60 * 60000);
+  assert.equal(parseDuracaoSilencio('2h30'), 150 * 60000);
+  assert.equal(parseDuracaoSilencio('abc'), null);
+  assert.equal(parseDuracaoSilencio('9999min'), 24 * 60 * 60000, 'teto 24h');
+  assert.equal(silencioAtivo({ silencioAte: Date.now() + 60000 }), true);
+  assert.equal(silencioAtivo({ silencioAte: Date.now() - 1 }), false);
+  const ficha = montarFicha({
+    mencaoAlvo: '@5533333333333', numero: '5533333333333', advertencias: 2,
+    ocorrencias: [{ quando: Date.now(), tipo: 'insulto', motivo: 'insulto: "lixo"' }],
+    mutado: true,
+  });
+  assert.match(ficha, /FICHA/);
+  assert.match(ficha, /Advertências: 2\/3/);
+  assert.match(ficha, /Mutado: sim/);
+  assert.doesNotMatch(ficha, /\bmãe\b|\bmestre\b/, 'membro nunca mãe/mestre na ficha');
+  // 11:00Z = 08:00 em São Paulo (UTC-3)
+  assert.equal(deveEnviarRelatorio({ ativo: true, ultimoEnvio: '' }, Date.UTC(2026, 11, 10, 11, 0)), '2026-12-10');
+  assert.equal(deveEnviarRelatorio({ ativo: true, ultimoEnvio: '' }, Date.UTC(2026, 11, 10, 10, 59)), null, 'antes das 8h não manda');
+  assert.equal(deveEnviarRelatorio({ ativo: true, ultimoEnvio: '2026-12-10' }, Date.UTC(2026, 11, 10, 15, 0)), null, '1x/dia');
+  assert.equal(deveEnviarRelatorio({ ativo: false, ultimoEnvio: '' }, Date.UTC(2026, 11, 10, 15, 0)), null, 'desligado não manda');
+  assert.match(montarRelatorioNoite({}, Date.now(), 'mãe'), /Relatório da noite\*, mãe/);
+  assert.match(montarRelatorioNoite({}, Date.now(), 'mestre'), /Noite quieta/);
+  const rel = montarRelatorioNoite({
+    'g@g.us': { nome: 'Poing', ocorrencias: [{ quando: Date.now(), tipo: 'spam', numero: '5533333333333' }] },
+  }, Date.now(), 'mestre');
+  assert.match(rel, /"Poing": 1 \(1 spam\)/);
+  assert.equal(comandoConhecido('ficha'), true);
+  assert.equal(comandoConhecido('silencio'), true);
+  assert.equal(comandoConhecido('relatorio'), true);
+  assert.match(textoMenuAdm('.'), /\.ficha/);
+  assert.match(textoMenuAdm('.'), /\.silencio/);
+  assert.match(textoMenuAdm('.'), /\.relatorio/);
+  assert.deepEqual(interpretarNaturalHaru('Haru, silêncio 30min'), { comando: 'silencio', args: ['30min'] });
+});
+
+{
+  // Integração: ficha só admin/dono/sub, silêncio cala o grupo (menos
+  // dono/sub e alerta interno), relatório agora/on/off.
+  CONFIG.dono = '5511111111111@s.whatsapp.net'; CONFIG.donoLid = null; CONFIG.donoLids = []; CONFIG.donoExtras = [];
+  CONFIG.subdonas = ['5522222222222@s.whatsapp.net']; CONFIG.subdonasLid = [];
+  CONFIG.sants = '5544444444444@s.whatsapp.net'; CONFIG.santsLid = null; CONFIG.santsLids = [];
+  CONFIG.conversarIrma = true; CONFIG.botDesligado = false; CONFIG.aluguelObrigatorio = false;
+  CONFIG.bloqueados = []; CONFIG.relatorioNoite = { ativo: true, ultimoEnvio: '' };
+  const grupoF = garantirGrupo(CONFIG, 'ficha@g.us', 'Ficha');
+  grupoF.vigia = true; grupoF.soAdm = false; grupoF.ia = true; grupoF.silencioAte = 0;
+  grupoF.advertencias = { '5533333333333@s.whatsapp.net': 2 };
+  grupoF.ocorrencias = [{ quando: Date.now(), tipo: 'insulto', motivo: 'insulto: "lixo"', numero: '5533333333333', nome: '', trecho: 'lixo' }];
+  grupoF.mutes = ['999@lid']; grupoF.blacklist = [];
+  const enviados = [];
+  const sock = {
+    groupMetadata: async () => ({
+      subject: 'Ficha',
+      participants: [
+        { id: '777@lid', lid: '777@lid', phoneNumber: '5511111111111@s.whatsapp.net', admin: 'admin' },
+        { id: '888@lid', lid: '888@lid', phoneNumber: '5566666666666@s.whatsapp.net', admin: 'admin' },
+        { id: '999@lid', lid: '999@lid', phoneNumber: '5533333333333@s.whatsapp.net' },
+        { id: 'bot@s.whatsapp.net', phoneNumber: 'bot@s.whatsapp.net', admin: 'admin' },
+      ],
+    }),
+    groupParticipantsUpdate: async () => ({}),
+    sendMessage: async (chatId, conteudo) => { enviados.push({ chatId, ...conteudo }); return {}; },
+  };
+  const msgG = (participant, texto, mentionedJid = []) => ({
+    key: { remoteJid: 'ficha@g.us', participant, id: `f${Math.random()}` },
+    message: { extendedTextMessage: { text: texto, contextInfo: { mentionedJid } } },
+  });
+  // Membro comum não vê ficha.
+  await processarMensagem(sock, msgG('999@lid', '.ficha @999', ['999@lid']), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.ok(!enviados.some((e) => /FICHA/.test(e.text || '')), 'membro sem ficha');
+  // Admin vê: advertências, ocorrência, mute; sem mãe/mestre.
+  enviados.length = 0;
+  await processarMensagem(sock, msgG('888@lid', '.ficha @999', ['999@lid']), 'bot@s.whatsapp.net', 'bot@lid');
+  const fichaMsg = enviados.find((e) => /FICHA/.test(e.text || ''));
+  assert.ok(fichaMsg, 'admin recebe a ficha');
+  assert.match(fichaMsg.text, /Advertências: 2\/3/);
+  assert.match(fichaMsg.text, /Ocorrências \(7 dias\): 1/);
+  assert.match(fichaMsg.text, /Mutado: sim/);
+  assert.doesNotMatch(fichaMsg.text, /\bmãe\b|\bmestre\b/);
+  // Silêncio: dono liga; membro não recebe resposta; dono sim;
+  // alerta interno pra irmã continua saindo.
+  enviados.length = 0;
+  await processarMensagem(sock, msgG('777@lid', '.silencio 30min'), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.ok(enviados.some((e) => /Silêncio por 30min/.test(e.text || '')), 'dono liga o silêncio');
+  enviados.length = 0;
+  await processarMensagem(sock, msgG('888@lid', '.menu'), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.equal(enviados.length, 0, 'em silêncio não fala com membro/admin');
+  await processarMensagem(sock, msgG('777@lid', 'Haru'), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.match(enviados.at(-1).text, /Oi, mestre/, 'dono continua sendo respondido');
+  enviados.length = 0;
+  await processarMensagem(sock, msgG('888@lid', 'seu lixo'), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.ok(enviados.some((e) => /\[HARU-ALERTA\]/.test(e.text || '')), 'alerta interno fura o silêncio');
+  assert.ok(grupoF.ocorrencias.length >= 2, 'continua vigiando/registrando');
+  await processarMensagem(sock, msgG('777@lid', '.silencio off'), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.ok(enviados.some((e) => /Silêncio desligado/.test(e.text || '')), 'dono desliga o silêncio');
+  enviados.length = 0;
+  await processarMensagem(sock, msgG('888@lid', '.menu'), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.ok(enviados.length >= 1, 'voltou a falar depois do off');
+  // Relatório: agora no PV do dono, off/on alterna.
+  enviados.length = 0;
+  await processarMensagem(sock, {
+    key: { remoteJid: '5511111111111@s.whatsapp.net', id: 'rel1' },
+    message: { conversation: '.relatorio agora' },
+  }, 'bot@s.whatsapp.net', 'bot@lid');
+  assert.ok(enviados.some((e) => /Relatório da noite\*, mestre/.test(e.text || '')), 'relatório agora no PV');
+  await processarMensagem(sock, {
+    key: { remoteJid: '5522222222222@s.whatsapp.net', id: 'rel2' },
+    message: { conversation: '.relatorio off' },
+  }, 'bot@s.whatsapp.net', 'bot@lid');
+  assert.equal(CONFIG.relatorioNoite.ativo, false);
+  assert.ok(enviados.some((e) => /Relatório da noite desligado/.test(e.text || '')), 'mãe desliga sem grosseria');
+  await processarMensagem(sock, {
+    key: { remoteJid: '5511111111111@s.whatsapp.net', id: 'rel3' },
+    message: { conversation: '.relatorio on' },
+  }, 'bot@s.whatsapp.net', 'bot@lid');
+  assert.equal(CONFIG.relatorioNoite.ativo, true);
+  passou += 1;
+  console.log('ok - ficha/silêncio/relatório integrados no grupo e PV');
+}
+
+
 
 console.log(`\n${passou} testes passaram.`);

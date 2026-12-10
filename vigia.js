@@ -315,3 +315,114 @@ export function decisaoIntervencaoBriga(grupo = {}, avaliacao, agora = Date.now(
   if (agora - ultimoAviso >= 20 * 1000) return 'intervir';
   return 'nenhuma';
 }
+
+// ---------------------------------------------------------------------------
+// Ficha da pessoa, modo silêncio e relatório da noite
+// ---------------------------------------------------------------------------
+
+/** "30min", "30", "90m", "1h", "2h30", "1h30min" -> ms (teto 24h) ou null. */
+export function parseDuracaoSilencio(texto = '') {
+  const t = normalizarTexto(texto).replace(/\s+/g, '');
+  if (!t) return null;
+  let minutos = null;
+  let m = t.match(/^(\d{1,3})h(?:(\d{1,2})(?:min|m)?)?$/);
+  if (m) minutos = Number(m[1]) * 60 + Number(m[2] || 0);
+  else if ((m = t.match(/^(\d{1,4})(?:min|m)?$/))) minutos = Number(m[1]);
+  if (!minutos || minutos <= 0) return null;
+  return Math.min(minutos, 24 * 60) * 60000;
+}
+
+export function silencioAtivo(grupo, agora = Date.now()) {
+  return Number(grupo?.silencioAte || 0) > agora;
+}
+
+function formatarHoraSP(quando) {
+  try {
+    return new Date(quando).toLocaleTimeString('pt-BR', {
+      timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit',
+    });
+  } catch { return ''; }
+}
+
+/** Ficha resumida de uma pessoa num grupo (só dados já registrados). */
+export function montarFicha({ mencaoAlvo = '', numero = '', papelAlvo = 'membro',
+  advertencias = 0, ocorrencias = [], naBlacklist = false, mutado = false,
+  bloqueado = false, admin = false, agora = Date.now() } = {}) {
+  const recentes = (ocorrencias || []).filter((o) => o && agora - (Number(o.quando) || 0) <= EXPIRACAO_MS);
+  const porTipo = {};
+  for (const o of recentes) porTipo[o.tipo] = (porTipo[o.tipo] || 0) + 1;
+  const contagem = Object.entries(porTipo).map(([t, n]) => `${n} ${t}`).join(', ');
+  const rotuloPapel = papelAlvo === 'dono' ? 'dono (mestre)'
+    : papelAlvo === 'subdona' ? 'subdona (mãe)'
+      : papelAlvo === 'irma' ? 'minha irmã Sants'
+        : admin ? 'admin do grupo' : 'membro';
+  const linhas = [
+    `🩸 *FICHA* 🦇`,
+    `👁️ ${mencaoAlvo}${numero ? ` (+${numero})` : ''} — ${rotuloPapel}`,
+    `⚠️ Advertências: ${advertencias}/3`,
+    `📋 Ocorrências (7 dias): ${recentes.length}${contagem ? ` (${contagem})` : ''}`,
+    `🚫 Lista negra: ${naBlacklist ? 'sim' : 'não'} · 🔇 Mutado: ${mutado ? 'sim' : 'não'}${bloqueado ? ' · ⛔ Bloqueado pelo Haru: sim' : ''}`,
+  ];
+  for (const o of recentes.slice(-5)) {
+    linhas.push(`• ${formatarQuando(o.quando)} — ${o.motivo}`);
+  }
+  if (!recentes.length && !advertencias && !naBlacklist && !mutado) {
+    linhas.push('Nada contra. Ficha limpa, por enquanto.');
+  }
+  return linhas.join('\n');
+}
+
+/** Data/hora em America/Sao_Paulo: { data: 'AAAA-MM-DD', hora, minuto }. */
+export function partesSP(agora = Date.now()) {
+  const partes = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit',
+    day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date(agora));
+  const p = Object.fromEntries(partes.map((x) => [x.type, x.value]));
+  return { data: `${p.year}-${p.month}-${p.day}`, hora: Number(p.hour), minuto: Number(p.minute) };
+}
+
+/** Relatório da manhã: 1x/dia a partir das 8h (SP), se ligado. */
+export function deveEnviarRelatorio(relatorio, agora = Date.now()) {
+  if (!relatorio || relatorio.ativo === false) return null;
+  const { data, hora } = partesSP(agora);
+  if (hora < 8) return null;
+  if (relatorio.ultimoEnvio === data) return null;
+  return data;
+}
+
+/** Resumo das ocorrências das últimas 24h em todos os grupos. */
+export function montarRelatorioNoite(grupos = {}, agora = Date.now(), tratamento = 'mestre') {
+  const desde = agora - 24 * 60 * 60 * 1000;
+  const linhas = [`🌅 *Relatório da noite*, ${tratamento}.`];
+  let total = 0;
+  const porGrupo = [];
+  for (const grupo of Object.values(grupos || {})) {
+    if (!grupo) continue;
+    const recentes = (grupo.ocorrencias || []).filter((o) => o && Number(o.quando) >= desde);
+    if (!recentes.length) continue;
+    total += recentes.length;
+    const porTipo = {};
+    const porPessoa = {};
+    for (const o of recentes) {
+      porTipo[o.tipo] = (porTipo[o.tipo] || 0) + 1;
+      const quem = o.numero ? `+${o.numero}` : (o.nome || 'desconhecido');
+      porPessoa[quem] = (porPessoa[quem] || 0) + 1;
+    }
+    const tipos = Object.entries(porTipo).map(([t, n]) => `${n} ${t}`).join(', ');
+    const piores = Object.entries(porPessoa).sort((a, b) => b[1] - a[1]).slice(0, 3)
+      .map(([quem, n]) => `${quem} ${n}x`).join(', ');
+    porGrupo.push({ nome: grupo.nome || 'grupo sem nome', n: recentes.length, tipos, piores });
+  }
+  if (!total) {
+    linhas.push('Noite quieta: nenhuma ocorrência nas últimas 24h. Eu vigiei, nada aconteceu. 👁️');
+    return linhas.join('\n');
+  }
+  linhas.push(`Ocorrências nas últimas 24h: ${total} em ${porGrupo.length} grupo(s).`);
+  for (const g of porGrupo.sort((a, b) => b.n - a.n).slice(0, 10)) {
+    linhas.push(`• "${g.nome}": ${g.n} (${g.tipos}) — ${g.piores}`);
+  }
+  if (porGrupo.length > 10) linhas.push(`…e mais ${porGrupo.length - 10} grupo(s).`);
+  linhas.push('Detalhe de um grupo: .resumo <nome do grupo>.');
+  return linhas.join('\n');
+}

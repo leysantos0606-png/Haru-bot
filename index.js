@@ -30,6 +30,7 @@ import {
 import {
   detectarOcorrencia, registrarAcontecimento, registrarOcorrencia,
   resumirGrupo, avaliarBriga, decisaoIntervencaoBriga, temPalavrao,
+  parseDuracaoSilencio, silencioAtivo, montarFicha, montarRelatorioNoite, deveEnviarRelatorio,
 } from './vigia.js';
 import { carregarConfig, salvarConfig, garantirGrupo, PROTECOES, keyHaruValida } from './config.js';
 import {
@@ -246,8 +247,18 @@ function papelDoAlvo(ctx, jid, extras = []) {
 function papelSaidaDe(ctx) {
   return ctx?.papelSaida || ctx?.papel || 'desconhecido';
 }
+// Modo silêncio (.silencio): no grupo ele só vigia e não fala —
+// exceto respondendo dono/subdona e alertas internos (irmã/apagar).
+function silencioBloqueia(chatId, papel) {
+  if (!String(chatId || '').endsWith('@g.us')) return false;
+  if (papel === 'dono' || papel === 'subdona') return false;
+  return silencioAtivo(CONFIG.grupos?.[chatId]);
+}
 /** Envio central: texto e legenda sempre pelo filtro de saída. */
 async function enviarMensagem(ctx, conteudo, opcoes = {}) {
+  const { interno, ...opcoesEnvio } = opcoes;
+  if (!interno && silencioBloqueia(ctx.chatId, ctx.papel)) return null;
+  opcoes = opcoesEnvio;
   const papel = papelSaidaDe(ctx);
   const filtrado = { ...conteudo };
   if (typeof filtrado.text === 'string') filtrado.text = filtrarSaida(filtrado.text, papel);
@@ -255,6 +266,7 @@ async function enviarMensagem(ctx, conteudo, opcoes = {}) {
   return ctx.sock.sendMessage(ctx.chatId, filtrado, opcoes); // central
 }
 async function enviarTextoSolto(sock, chatId, texto, opcoes = {}, papel = 'desconhecido') {
+  if (silencioBloqueia(chatId, papel)) return null;
   return sock.sendMessage(chatId, { ...opcoes, text: filtrarSaida(texto, papel) });
 }
 function quemTexto(ctx, jid = ctx.remetente, papel = null) {
@@ -378,7 +390,7 @@ async function apagarMensagem(ctx, msg = ctx.msg) {
   try {
     await enviarMensagem(ctx, {
       delete: { remoteJid: ctx.chatId, fromMe: false, id: msg.key.id, participant: msg.key.participant || ctx.remetente },
-    });
+    }, { interno: true });
     return true;
   } catch { return false; }
 }
@@ -472,7 +484,7 @@ export const manipuladores = {
     await ctx.responder(`👁️ Tenho ${c.total} comandos, ${quemTexto(ctx)}: ${c.principais} principais/apelidos, ${c.medidores} medidores, ${c.acoes} ações e ${c.ranks} rankings.`);
   },
   async novidades(ctx) {
-    await ctx.responder('🔴⚫ *Novidades do Haru*\n• Atualizar, reiniciar, desligar e ligar pelo WhatsApp: .atualizar, .reiniciar, .botoff e .boton\n• Certidão de casamento virtual com fotos e nomes reais: .casamento @pessoa\n• Vigilância com ocorrências e resumo por nome do grupo\n• Jogos contra mim e contra minha irmã Sants (com permissão)\n• Proteções anti-*, adm, figurinhas, brincadeiras e aluguel');
+    await ctx.responder('🔴⚫ *Novidades do Haru*\n• Atualizar, reiniciar, desligar e ligar pelo WhatsApp: .atualizar, .reiniciar, .botoff e .boton\n• Certidão de casamento virtual com fotos e nomes reais: .casamento @pessoa\n• Vigilância com ocorrências e resumo por nome do grupo\n• Jogos contra mim e contra minha irmã Sants (com permissão)\n• Ficha da pessoa (.ficha), modo silêncio (.silencio 30min) e relatório da noite no PV (.relatorio)\n• Proteções anti-*, adm, figurinhas, brincadeiras e aluguel');
   },
   async prefixo(ctx) {
     const extras = (CONFIG.multiprefix || []).length ? ` · multiprefix: ${CONFIG.multiprefix.join(' ')}` : '';
@@ -843,6 +855,82 @@ export const manipuladores = {
     await ctx.responder(estado
       ? `👁️ Tô jogando ${estado.tipo} com minha irmã. Jogadas: ${estado.jogadas}.`
       : '👁️ Nenhuma partida com minha irmã rolando aqui.');
+  },
+
+  async ficha(ctx) {
+    if (!await exigirAdmin(ctx)) return;
+    const alvo = alvoDaMensagem(ctx);
+    if (!alvo) { await ctx.responder(`👁️ Marca a pessoa: ${prefixo()}ficha @pessoa`); return; }
+    const numero = numeroRealAlvo(ctx, alvo);
+    const pnJid = numero ? `${numero}@s.whatsapp.net` : null;
+    const advertencias = Math.max(
+      ctx.grupo.advertencias[alvo] || 0,
+      pnJid ? ctx.grupo.advertencias[pnJid] || 0 : 0,
+      advertenciaCompartilhadaDe(numero),
+    );
+    await ctx.responder(montarFicha({
+      mencaoAlvo: mencao(alvo),
+      numero,
+      papelAlvo: papelDoAlvo(ctx, alvo),
+      advertencias,
+      ocorrencias: numero ? ctx.grupo.ocorrencias.filter((o) => o.numero === numero) : [],
+      naBlacklist: ctx.grupo.blacklist.some((j) => mesmoJid(j, alvo))
+        || (numero && (garantirSyncIrmaos().blacklistCompartilhada || []).includes(numero)),
+      mutado: ctx.grupo.mutes.some((j) => mesmoJid(j, alvo)),
+      bloqueado: CONFIG.bloqueados.some((j) => mesmoJid(j, alvo)),
+      admin: (ctx.admins || []).some((j) => mesmoJid(j, alvo)),
+    }), { mentions: [alvo] });
+  },
+  async silencio(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    if (!await exigirGrupo(ctx)) return;
+    const arg = normalizarTexto(ctx.argTexto || '').trim();
+    if (['off', 'desligar', 'acabou', 'para'].includes(arg)) {
+      ctx.grupo.silencioAte = 0;
+      salvar(true);
+      await ctx.responder('👁️ Silêncio desligado. Voltei a falar no grupo.');
+      return;
+    }
+    if (!arg) {
+      await ctx.responder(silencioAtivo(ctx.grupo)
+        ? `🤫 Tô em silêncio aqui até ${new Date(ctx.grupo.silencioAte).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' })}. Só vigiando.`
+        : `👁️ Silêncio desligado. Use ${prefixo()}silencio 30min ou ${prefixo()}silencio off.`);
+      return;
+    }
+    const duracao = parseDuracaoSilencio(arg);
+    if (!duracao) { await ctx.responder(`👁️ Use ${prefixo()}silencio 30min, ${prefixo()}silencio 1h ou ${prefixo()}silencio off.`); return; }
+    ctx.grupo.silencioAte = Date.now() + duracao;
+    salvar(true);
+    await ctx.responder(`🤫 Silêncio por ${Math.round(duracao / 60000)}min. Só vigio e registro; só falo com o mestre, com a mãe e nos alertas internos.`);
+  },
+  async relatorio(ctx) {
+    if (!await exigirDonoSub(ctx)) return;
+    if (!CONFIG.relatorioNoite || typeof CONFIG.relatorioNoite !== 'object') CONFIG.relatorioNoite = { ativo: true, ultimoEnvio: '' };
+    const arg = normalizarTexto(ctx.args[0] || '');
+    if (arg === 'on' || arg === 'ligar') {
+      CONFIG.relatorioNoite.ativo = true;
+      salvar(true);
+      await ctx.responder('🌅 Relatório da noite ligado: mando no PV do mestre e da mãe de manhã, umas 8h.');
+      return;
+    }
+    if (arg === 'off' || arg === 'desligar') {
+      CONFIG.relatorioNoite.ativo = false;
+      salvar(true);
+      await ctx.responder('🌅 Relatório da noite desligado.');
+      return;
+    }
+    if (arg === 'agora') {
+      if (!ctx.ehGrupo) {
+        await ctx.responder(montarRelatorioNoite(CONFIG.grupos, Date.now(), ctx.papel === 'subdona' ? 'mãe' : 'mestre'));
+        return;
+      }
+      const enviou = await enviarRelatorioNoitePv(ctx.sock);
+      await ctx.responder(enviou
+        ? '🌅 Relatório mandado no PV.'
+        : '👁️ Não tenho número de dono/subdona registrado pra mandar no PV.');
+      return;
+    }
+    await ctx.responder(`🌅 Relatório da noite: ${CONFIG.relatorioNoite.ativo ? 'ligado (umas 8h no PV)' : 'desligado'}. Use ${prefixo()}relatorio on/off/agora.`);
   },
 
   // Adm / grupo
@@ -1767,6 +1855,16 @@ async function avisarPvDonoSub(sock, chave, texto, cooldownMs = 30 * 60000) {
   }
   return enviou;
 }
+async function enviarRelatorioNoitePv(sock) {
+  let enviou = 0;
+  for (const d of destinatariosPv()) {
+    try {
+      await sock.sendMessage(d.jid, { text: filtrarSaida(montarRelatorioNoite(CONFIG.grupos, Date.now(), d.tratamento), d.papel) });
+      enviou += 1;
+    } catch {}
+  }
+  return enviou;
+}
 // Cobertura entre irmãos: ping interno no PV bot<->bot (não é conversa,
 // não ativa comando). Sem pong no prazo, avisa dono/subdona no PV.
 const coberturaIrma = { pendenteDesde: 0, ultimoPong: 0, alertado: false, timer: null, aguardandoPong: [] };
@@ -2045,7 +2143,7 @@ async function avisarIrma(ctx, ocorrencia) {
   await enviarMensagem(ctx, {
     text: `👁️ Ei, irmãzinha ${mencao(CONFIG.sants || CONFIG.santsLid)}, vi isso aqui: ${mencao(alvoJid)} (${ocorrencia.numero}) — ${ocorrencia.motivo}. Decide aí: ban, mute ou advertência.\n[HARU-ALERTA] numero=${ocorrencia.numero} motivo=${ocorrencia.motivo}`,
     mentions: [CONFIG.sants || CONFIG.santsLid, alvoJid].filter(Boolean),
-  });
+  }, { interno: true });
   return true;
 }
 async function aplicarProtecoes(ctx) {
@@ -2400,6 +2498,10 @@ export function interpretarNaturalHaru(textoOriginal) {
     return { comando: 'conversarirma', args: ['on'] };
   }
   if (pedidoIrmaOnline(texto)) return { comando: 'irmaonline', args: [] };
+  if (/\bsilencio\b/.test(t)) {
+    const dur = t.match(/(\d{1,3}h(?:\d{1,2}(?:min|m)?)?|\d{1,4}\s*(?:min|m))\b/);
+    return { comando: 'silencio', args: desligar ? ['off'] : dur ? [dur[1].replace(/\s+/g, '')] : [] };
+  }
   if (/\b(vigia|vigiar|olhando|de olho)\b/.test(t) && !/\b(ocorrencias|resumo)\b/.test(t)) {
     return { comando: 'vigia', args: [desligar ? 'off' : 'on'] };
   }
@@ -2521,9 +2623,11 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     nomeRemetente, nomesRecentes: nomesRecentes.get(chatId) || new Map(),
     botAdmin, ehAdminRemetente, tipoMidia: tipoMidia(msg),
     comando: '', args: [], argTexto: '',
-    responder: async (resposta, opcoes = {}) => sock.sendMessage(
-      chatId, { text: filtrarSaida(String(resposta), papelSaida), mentions: opcoes.mentions || [] }, { quoted: msg },
-    ),
+    responder: async (resposta, opcoes = {}) => (silencioBloqueia(chatId, papel)
+      ? null
+      : sock.sendMessage(
+        chatId, { text: filtrarSaida(String(resposta), papelSaida), mentions: opcoes.mentions || [] }, { quoted: msg },
+      )),
   };
 
   // Sinal interno da irmã (cobertura): responde pong e encerra, sem conversa/comando.
@@ -2958,6 +3062,13 @@ async function iniciar() {
     salvar();
     const agora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
     const hhmm = `${String(agora.getHours()).padStart(2, '0')}:${String(agora.getMinutes()).padStart(2, '0')}`;
+    const dataRelatorio = sockAtual && !CONFIG.botDesligado && destinatariosPv().length
+      ? deveEnviarRelatorio(CONFIG.relatorioNoite) : null;
+    if (dataRelatorio) {
+      CONFIG.relatorioNoite.ultimoEnvio = dataRelatorio;
+      salvar(true);
+      enviarRelatorioNoitePv(sockAtual).catch(() => {});
+    }
     if (sockAtual && ultimoAgendamento !== hhmm) {
       ultimoAgendamento = hhmm;
       for (const [chatId, grupo] of Object.entries(CONFIG.grupos)) {
