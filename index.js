@@ -565,6 +565,10 @@ export const manipuladores = {
     const alvo = alvoDaMensagem(ctx);
     if (!alvo) { await ctx.responder(`👁️ Use ${prefixo()}addsubdona @pessoa ou número.`); return; }
     if (!CONFIG.subdonas.some((j) => mesmoJid(j, alvo))) CONFIG.subdonas.push(alvo);
+    const partAlvo = (ctx.participantesDetalhes || []).find((pp) => [pp?.id, pp?.lid, pp?.phoneNumber].some((j) => j && mesmoJid(j, alvo)));
+    for (const jidAlvo of [partAlvo?.id, partAlvo?.lid, partAlvo?.phoneNumber]) {
+      if (jidAlvo && !CONFIG.subdonas.some((j) => mesmoJid(j, jidAlvo))) CONFIG.subdonas.push(jidAlvo);
+    }
     salvar(true);
     await ctx.responder(textoQuadroTematico('SUBDONA DO HARU-BOT', [
       `💎 Subdona: ${mencao(alvo)}`,
@@ -1760,7 +1764,7 @@ async function conversar(ctx, texto, { audio = false } = {}) {
     historico: CONFIG.historicoIA[ctx.chatId] || [],
   }).catch(() => null);
   let final = resposta?.texto || fraseSemIA(ctx.papel, CONFIG.humor);
-  if ((ctx.papel === 'dono' || ctx.papel === 'subdona') && /escreve direito|fala direito|reescreve|não entendi o que você quis dizer|cala a boca|não enche|se vira|problema seu|tanto faz|idiota|burro|chato|chata|esqueci|qualé|doa a quem doer|tá rindo|paciência|fala logo|anda logo|desembucha|sem tempo/i.test(final)) final = ctx.papel === 'subdona' ? 'Tá bom, mãe. Tô aqui.' : 'Tá bom, mestre. Tô aqui.';
+  if ((ctx.papel === 'dono' || ctx.papel === 'subdona') && /escreve direito|fala direito|reescreve|não entendi o que você quis dizer|cala a boca|não enche|se vira|problema seu|tanto faz|idiota|burro|chato|chata|esqueci|qualé|doa a quem doer|tá rindo|paciência|fala logo|anda logo|desembucha|sem tempo|toda hora|não precisa ficar chamando|o que foi\?/i.test(final)) final = ctx.papel === 'subdona' ? 'Tá bom, mãe. Tô aqui.' : 'Tá bom, mestre. Tô aqui.';
   CONFIG.historicoIA[ctx.chatId] = [
     ...(CONFIG.historicoIA[ctx.chatId] || []),
     { role: 'user', content: texto },
