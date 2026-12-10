@@ -1750,10 +1750,10 @@ async function aplicarProtecoes(ctx) {
   if (!motivo && p.antispam) {
     const chave = `${ctx.chatId}:${ctx.remetente}`;
     const agora = Date.now();
-    const lista = (historicoSpam.get(chave) || []).filter((t) => agora - t < 8000);
+    const lista = (historicoSpam.get(chave) || []).filter((t) => agora - t < 5000);
     lista.push(agora);
     historicoSpam.set(chave, lista);
-    if (lista.length >= 5) { motivo = 'spam (5 mensagens em 8s)'; advertencia = true; historicoSpam.set(chave, []); }
+    if (lista.length >= 5) { motivo = 'spam (5 mensagens em 5s)'; advertencia = true; historicoSpam.set(chave, []); }
   }
   if (!motivo) return false;
 
@@ -1793,9 +1793,9 @@ async function vigiarMensagem(ctx) {
   }
 
   const agoraSpam = Date.now();
-  const doAutor = recentes.filter((r) => r.autor === ctx.remetente && agoraSpam - r.quando < 8000);
+  const doAutor = recentes.filter((r) => r.autor === ctx.remetente && agoraSpam - r.quando < 5000);
   if (doAutor.length >= 5 && !protegido(ctx, ctx.remetente)) {
-    const registroSpam = { tipo: 'spam', motivo: 'spam (5 mensagens em 8s)', numero: numeroDeJid(ctx.remetente) };
+    const registroSpam = { tipo: 'spam', motivo: 'spam (5 mensagens em 5s)', numero: numeroDeJid(ctx.remetente) };
     registrarOcorrencia(grupo, registroSpam);
     salvar(true);
     await avisarIrma(ctx, registroSpam).catch(() => {});
