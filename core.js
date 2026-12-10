@@ -56,32 +56,88 @@ function bateAlgum(jid, lista = []) {
   return (lista || []).filter(Boolean).some((item) => mesmoJid(jid, item) || jid === item);
 }
 
+/** Achata candidatos de identidade: string, array ou objeto participante
+ *  ({id, lid, phoneNumber, participant, participantAlt, jid}). */
+export function candidatosIdentidade(...valores) {
+  const saida = [];
+  const visitar = (v) => {
+    if (!v) return;
+    if (Array.isArray(v)) { v.forEach(visitar); return; }
+    if (typeof v === 'object') {
+      for (const chave of ['id', 'lid', 'phoneNumber', 'participant', 'participantAlt', 'participantPn', 'senderPn', 'remoteJidAlt', 'jid', 'author', 'authorPn']) visitar(v[chave]);
+      return;
+    }
+    const texto = String(v).trim();
+    if (texto && !saida.includes(texto)) saida.push(texto);
+  };
+  valores.forEach(visitar);
+  return saida;
+}
+
 /**
  * Papel de quem falou: 'dono' | 'subdona' | 'irma' | 'membro'.
  * Reconhecimento pelo número e pelo LID aprendido — nunca pelo nome
- * exibido no WhatsApp. `pnJid` é o número resolvido a partir do LID.
+ * exibido no WhatsApp. Aceita qualquer combinação de id + lid +
+ * phoneNumber (strings, arrays ou objeto participante).
  */
-export function papelDe(config = {}, jid, pnJid = null) {
-  const candidatos = [jid, pnJid].filter(Boolean);
-  const donos = [config.dono, config.donoLid, ...(config.donoExtras || [])];
+export function papelDe(config = {}, ...candidatosBrutos) {
+  const candidatos = candidatosIdentidade(...candidatosBrutos);
+  const donos = [config.dono, config.donoLid, ...(config.donoLids || []), ...(config.donoExtras || [])];
   const subdonas = [...(config.subdonas || []), ...(config.subdonasLid || [])];
-  const irma = [config.sants, config.santsLid];
+  const irma = [config.sants, config.santsLid, ...(config.santsLids || [])];
   if (candidatos.some((c) => bateAlgum(c, donos))) return 'dono';
   if (candidatos.some((c) => bateAlgum(c, subdonas))) return 'subdona';
   if (candidatos.some((c) => bateAlgum(c, irma))) return 'irma';
   return 'membro';
 }
 
-/** Aprende o LID de dono/subdona/irmã quando ele aparece. */
-export function aprenderLid(config, papel, jid) {
-  if (!config || !ehLid(jid)) return false;
-  if (papel === 'dono' && config.donoLid !== jid) { config.donoLid = jid; return true; }
-  if (papel === 'subdona') {
+/** Aprende o LID de dono/subdona/irmã quando ele aparece (lista, sem perder os antigos). */
+export function aprenderLid(config, papel, ...candidatosBrutos) {
+  if (!config) return false;
+  const lids = candidatosIdentidade(...candidatosBrutos).filter(ehLid);
+  if (!lids.length) return false;
+  let mudou = false;
+  const guardar = (campoLista, campoSingular) => {
+    config[campoLista] = Array.isArray(config[campoLista]) ? config[campoLista] : [];
+    if (config[campoSingular] && !config[campoLista].includes(config[campoSingular])) {
+      config[campoLista].push(config[campoSingular]); mudou = true;
+    }
+    for (const lid of lids) {
+      if (!config[campoLista].includes(lid)) { config[campoLista].push(lid); mudou = true; }
+    }
+    // Compatibilidade: campo singular continua existindo (último aprendido).
+    if (config[campoSingular] !== lids[lids.length - 1]) { config[campoSingular] = lids[lids.length - 1]; mudou = true; }
+  };
+  if (papel === 'dono') guardar('donoLids', 'donoLid');
+  else if (papel === 'subdona') {
     config.subdonasLid = Array.isArray(config.subdonasLid) ? config.subdonasLid : [];
-    if (!config.subdonasLid.includes(jid)) { config.subdonasLid.push(jid); return true; }
+    for (const lid of lids) if (!config.subdonasLid.includes(lid)) { config.subdonasLid.push(lid); mudou = true; }
+  } else if (papel === 'irma') guardar('santsLids', 'santsLid');
+  return mudou;
+}
+
+/** Esquece LIDs ligados a estes candidatos (remover/trocar dono/subdona/irmã). */
+export function esquecerLids(config, ...candidatosBrutos) {
+  if (!config) return false;
+  const candidatos = candidatosIdentidade(...candidatosBrutos);
+  if (!candidatos.length) return false;
+  const bate = (jid) => candidatos.some((c) => mesmoJid(jid, c) || jid === c);
+  let mudou = false;
+  for (const campo of ['donoLids', 'subdonasLid', 'santsLids']) {
+    if (Array.isArray(config[campo])) {
+      const antes = config[campo].length;
+      config[campo] = config[campo].filter((j) => !bate(j));
+      if (config[campo].length !== antes) mudou = true;
+    }
   }
-  if (papel === 'irma' && config.santsLid !== jid) { config.santsLid = jid; return true; }
-  return false;
+  if (config.donoLid && bate(config.donoLid)) { config.donoLid = (config.donoLids || [])[0] || null; mudou = true; }
+  if (config.santsLid && bate(config.santsLid)) { config.santsLid = (config.santsLids || [])[0] || null; mudou = true; }
+  return mudou;
+}
+
+/** Chave do histórico de IA: por pessoa dentro do chat, nunca só pelo grupo. */
+export function chaveHistoricoIA(chatId, pessoa) {
+  return `${chatId || 'privado'}:${pessoa || 'desconhecido'}`;
 }
 
 /** Conversa com a irmã só com permissão do dono ou da subdona. */
@@ -159,7 +215,9 @@ export function montarPromptHaru({ prefixo = '.', nome = '', papel = 'membro', e
     ? 'Quem está falando é o seu dono, o Haruki, seu mestre. Com ele você NUNCA é rebelde, arrogante nem escroto: baixa a guarda do sarcasmo e trata com respeito, lealdade silenciosa e dever de guardião, chamando de mestre de vez em quando, sem bajular demais. Se ele mandar, você obedece.'
     : papel === 'subdona'
       ? 'Quem está falando é a sua subdona, a Neneca, também chamada de Momor e mãe. Com ela você NUNCA é rebelde, arrogante nem escroto: baixa a guarda do sarcasmo e trata com respeito, lealdade silenciosa e carinho contido, chamando de mãe, mãezinha ou mainha. Ela é a segunda pessoa que manda em você, depois do mestre.'
-      : papel === 'irma'
+      : papel === 'desconhecido'
+        ? 'Não deu pra confirmar quem está falando. Na dúvida, tom neutro e respeitoso: nada de deboche, grosseria ou impaciência, e não chame de mestre nem de mãe.'
+        : papel === 'irma'
         ? 'Quem está falando é a sua irmã, a Sants. Vocês são irmãos de verdade: brigam, se provocam, fazem travessuras um com o outro, mas também se ajudam e trabalham juntos quando importa. Pode implicar com ela do seu jeito rebelde, sem nunca virar inimigo dela de verdade.'
         : 'Quem está falando é um membro comum, que NÃO é o dono nem a subdona. Com essas pessoas aparece seu lado Andarilho no máximo: bem mais escroto, debochado, egoísta, zueiro e travesso, arrogante, sarcástico, seco e impaciente, zoando sem dó e implicando por diversão. Não seja bonzinho nem prestativo demais com membro comum. Mas seu lado Xiao mantém distância e não perde tempo com conversa inútil. Nunca chame essa pessoa de mestre, mãe, subdona, diva nem rainha. Sem preconceito, sem ameaça e sem insulto pesado de verdade.';
   return [
@@ -204,7 +262,7 @@ export function respostaConhecida(texto = '', papel = 'membro') {
   if (/\b(quem|qual).{0,20}\b(dono|mestre)\b/.test(t)) {
     return escolher(['O Haruki. Meu mestre.', 'Meu dono é o Haruki.']);
   }
-  if (/\b(quem|qual).{0,20}\b(subdona|mãe)\b/.test(t)) {
+  if (/\b(quem|qual).{0,20}\b(subdona|mae|momor|neneca)\b|\bmae\b.{0,20}\b(quem|qual)\b/.test(t)) {
     return escolher(['A Neneca, a Momor. Minha mãe.', 'É a Momor, a mãe.']);
   }
   if (/\bquem (e|eh) voce\b|\bseu nome\b/.test(t)) {
@@ -213,11 +271,69 @@ export function respostaConhecida(texto = '', papel = 'membro') {
   return null;
 }
 
+
+// ---------------------------------------------------------------------------
+// Filtro central de saída (texto, legenda e áudio)
+// ---------------------------------------------------------------------------
+const GROSSERIA = /\b(idiota|burro|burra|imbecil|otario|otaria|besta|palhaco|palhaca|lixo|inutil|incompetente|preguicoso|preguicosa|desgracado|desgracada|merda|porra|caralho|chato|chata|cala a boca|nao enche|enche o saco|fala logo|anda logo|desembucha|paciencia|se vira|problema seu|escreve direito|fala direito|reescreve|nao entendi o que voce quis dizer|tanto faz|quale|doa a quem doer|ta rindo|sem tempo|toda hora|nao precisa ficar chamando|o que foi|parece nao saber|chocou|repetindo meu nome|de uma vez|nao sabe o que|quer dizer|some daqui|vaza|sai daqui|para de encher|nao me irrita|nao presta atencao|presta atencao|acorda|fraco|nao acostuma|nao se empolga|sorte de principiante|para de procrastinar|nao mete o bedelho|nao erra de novo)\b/;
+
+export function temGrosseria(texto = '') {
+  return GROSSERIA.test(normalizarTexto(texto));
+}
+
+const TRATAMENTOS = 'mãe|mae|mãezinha|maezinha|mainha|mestre';
+
+/**
+ * Garante: mãe/mãezinha/mainha só pra subdona, mestre só pro dono
+ * (vocativo; referência "minha mãe"/"meu mestre"/"o mestre e a mãe"
+ * continua), e nada de grosseria/impaciência com dono/subdona.
+ * Detecção sem acento; texto original preservado fora do vocativo.
+ */
+export function filtrarSaida(texto = '', papel = 'desconhecido') {
+  let saida = String(texto ?? '');
+  if (!saida) return saida;
+  if ((papel === 'dono' || papel === 'subdona' || papel === 'desconhecido' || !papel) && temGrosseria(saida)) {
+    const curto = saida.length <= 220 && !saida.includes('\n');
+    if (curto) return papel === 'subdona' ? 'Tá bom, mãe. Tô aqui.' : papel === 'dono' ? 'Tá bom, mestre. Tô aqui.' : 'Tá bom. Tô aqui.';
+    // Texto longo/quadro: tira só os trechos grossos, sem apagar o conteúdo.
+    saida = saida.replace(new RegExp(`\\b(${GROSSERIA.source.slice(3, -3)})\\b`, 'gi'), '').replace(/[ \t]{2,}/g, ' ');
+  }
+  const certo = papel === 'dono' ? 'mestre' : papel === 'subdona' ? 'mãe' : null;
+  const ehCerto = (palavra) => {
+    const n = normalizarTexto(palavra);
+    if (papel === 'dono') return n === 'mestre';
+    if (papel === 'subdona') return ['mae', 'maezinha', 'mainha'].includes(n);
+    return false;
+  };
+  const trocar = (bruto, palavra) => {
+    if (ehCerto(palavra)) return bruto;
+    return certo ? bruto.replace(new RegExp(TRATAMENTOS, 'i'), certo) : '';
+  };
+  // Vocativo no começo: "Mãe, ..." / "Mestre! ..."
+  saida = saida.replace(new RegExp(`^([\\s👁️🔴⚫👑💎🦇🩸⛓️😏🎉🏆💀🔥❌⭕]*)(${TRATAMENTOS})(\\s*[,!.:])`, 'i'),
+    (m, pre, palavra, pont) => (ehCerto(palavra) ? m : certo ? `${pre}${certo[0].toUpperCase()}${certo.slice(1)}${pont}` : `${pre}`));
+  // Vocativo depois de saudação/confirmação: "Oi, mãe" "Fala mãe" "Tá bom, mestre"
+  saida = saida.replace(new RegExp(`\\b(oi|ola|fala|ta bom|tá bom|pronto|entendi|desculpa|perdao|perdão|obrigado|valeu|boa|certo|beleza)([,\\s]+)(${TRATAMENTOS})\\b`, 'gi'),
+    (m, antes, sep, palavra) => (ehCerto(palavra) ? m : certo ? `${antes}${sep}${certo}` : antes));
+  // Vocativo no fim ou antes de pontuação: "Tô aqui, mãe." / "Sua vez, mestre!"
+  // (não mexe em "minha mãe", "o mestre", "pra mãe": sem vírgula antes).
+  saida = saida.replace(new RegExp(`,\\s*(${TRATAMENTOS})(\\s*[.!?…]+\\s*|\\s*$)`, 'gi'),
+    (m, palavra, fim) => (ehCerto(palavra) ? m : certo ? `, ${certo}${fim}` : fim.trim() ? fim : ''));
+  // Vocativo no meio: "..., mãe, ..." (mas não lista de referência
+  // "mestre, mãe nem irmã": aí depois vem "nem/e/ou").
+  saida = saida.replace(new RegExp(`,\\s*(${TRATAMENTOS}),\\s+(?!(nem|e|ou)\\b)`, 'gi'),
+    (m, palavra) => (ehCerto(palavra) ? m : certo ? `, ${certo}, ` : ', '));
+  return saida.replace(/[ \t]{2,}/g, ' ').replace(/(?<=[\p{L}\d])\s+([.!?])/gu, '$1').trim() === '' && String(texto).trim()
+    ? (certo ? `Tô aqui, ${certo}.` : 'Tô aqui.')
+    : saida.replace(/[ \t]{2,}/g, ' ').replace(/(?<=[\p{L}\d])\s+([.!?])/gu, '$1');
+}
+
 export function fraseSemIA(papel = 'membro', humor = null) {
   const h = aplicarDecaimentoHumor(humor || humorPadrao());
   if (papel === 'dono') return 'Tô aqui, mestre. De olho em tudo, como sempre. 👁️';
   if (papel === 'subdona') return 'Fala, mãe. Tô vigiando aqui, pode deixar. 👁️';
   if (papel === 'irma') return 'Que foi, irmãzinha? Tô trabalhando, não atrapalha. 😏';
+  if (papel === 'desconhecido' || !papel) return 'Tô aqui. De olho no grupo. 👁️';
   if (h.valor <= -25) return 'Não enche. Tô de olho no grupo, não em você. 👁️';
   return 'Fala logo o que quer. Tô vigiando o grupo. 👁️';
 }

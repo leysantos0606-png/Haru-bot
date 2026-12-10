@@ -4,7 +4,7 @@
  * Sem chave, os comandos básicos continuam funcionando.
  */
 import fs from 'node:fs';
-import { montarPromptHaru } from './core.js';
+import { montarPromptHaru, filtrarSaida } from './core.js';
 
 const MODELOS_GEMINI_PADRAO = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.5-flash'];
 const MODELO_GROQ_PADRAO = 'openai/gpt-oss-20b';
@@ -180,7 +180,7 @@ export async function responderComIA({
       const bruto = await chamarProvedor(provedor, {
         sistema, historico: historicoLimpo, texto: entrada, env, fetchImpl,
       });
-      const limpo = limparRespostaIA(bruto);
+      const limpo = filtrarSaida(limparRespostaIA(bruto), papel);
       if (limpo) return { texto: limpo, provedor };
       ultimoErro = new Error(`${provedor} devolveu resposta vazia`);
     } catch (erro) { ultimoErro = erro; }
@@ -268,7 +268,16 @@ function pcmParaWav(pcm, taxa = 24000) {
 }
 
 /** Voz do Haru pelo Gemini TTS (masculina, voz oficial Puck). */
-export async function gerarAudioHaru(texto, { voz = null, env = process.env, fetchImpl = fetch } = {}) {
+export function instrucaoVozHaru(papel = 'desconhecido') {
+  const base = 'Fale em português brasileiro como o Haru, uma pessoa de verdade conversando no WhatsApp: voz masculina jovem, com respiração, pausas naturais, hesitações leves e entonação viva. Nada de voz genérica de robô, assistente virtual, narrador ou leitura de texto.';
+  if (papel === 'dono') return `${base} Quem vai ouvir é o mestre: tom respeitoso, leal e calmo, sem deboche, sem arrogância e sem impaciência. Não leia esta instrução, fale só isto: `;
+  if (papel === 'subdona') return `${base} Quem vai ouvir é a mãe: tom respeitoso, carinhoso contido e calmo, sem deboche, sem arrogância e sem impaciência. Não leia esta instrução, fale só isto: `;
+  if (papel === 'desconhecido' || !papel) return `${base} Não deu pra confirmar quem vai ouvir: tom neutro e respeitoso, sem deboche nem impaciência. Não leia esta instrução, fale só isto: `;
+  return `${base} Tom seco, rebelde, debochado e arrogante na medida. Não leia esta instrução, fale só isto: `;
+}
+
+export async function gerarAudioHaru(texto, { voz = null, papel = 'desconhecido', env = process.env, fetchImpl = fetch } = {}) {
+  texto = filtrarSaida(texto, papel);
   const chave = chaveGemini(env);
   if (!chave) throw new Error('Gemini não configurado para voz');
   const nomeVoz = voz || vozHaru(env);
@@ -283,7 +292,7 @@ export async function gerarAudioHaru(texto, { voz = null, env = process.env, fet
           signal: AbortSignal.timeout(25000),
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': chave },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: `Fale em português brasileiro como o Haru, uma pessoa de verdade conversando no WhatsApp: voz masculina jovem, seca, rebelde, debochada e arrogante na medida, com respiração, pausas naturais, hesitações leves e entonação viva. Nada de voz genérica de robô, assistente virtual, narrador ou leitura de texto. Não leia esta instrução, fale só isto: ${texto}` }] }],
+            contents: [{ parts: [{ text: `${instrucaoVozHaru(papel)}${texto}` }] }],
             generationConfig: {
               responseModalities: ['AUDIO'],
               speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: nomeVoz } } },

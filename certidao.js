@@ -77,7 +77,9 @@ function nomeDoParticipante(participante) {
  * Ordem: candidatos explícitos, participante do grupo, nomes recentes
  * e, só no fim, o número formatado.
  */
-export function resolverNomeCertidao({ jid = '', candidatos = [], participantes = [], recentes = null } = {}) {
+export function resolverNomeCertidao({ jid = '', nomeFixo = '', candidatos = [], participantes = [], recentes = null } = {}) {
+  const fixo = nomeValido(nomeFixo);
+  if (fixo) return truncarNome(fixo);
   for (const candidato of candidatos || []) {
     const nome = nomeValido(candidato);
     if (nome) return truncarNome(nome);

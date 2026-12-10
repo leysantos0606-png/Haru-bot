@@ -161,9 +161,11 @@ export function textoForcaHaru(jogo) {
   const letras = jogo.palavra.split('').map((l) => (jogo.acertos.includes(l) ? l.toUpperCase() : '_')).join(' ');
   return `🎯 *Forca*\n${letras}\n❌ Erros: ${jogo.erros}/6${jogo.erradas.length ? ` (${jogo.erradas.join(', ')})` : ''}`;
 }
-export function chuteForcaContraHaru(jogo, letraBruta) {
+export function chuteForcaContraHaru(jogo, letraBruta, papelRespondente = null, jidRespondente = null) {
   const letra = normalizarTexto(letraBruta).replace(/[^a-z]/g, '').slice(0, 1);
-  const q = quem(jogo.papel, jogo.jogador);
+  // Frase respeita quem respondeu (forca do grupo qualquer um chuta).
+  const papel = papelRespondente || jogo.papel;
+  const q = quem(papel, jidRespondente || jogo.jogador);
   if (!letra) return { ok: false, fim: false, texto: `Manda uma letra só, ${q}.` };
   const jaTentou = jogo.acertos.includes(letra) || jogo.erradas.includes(letra);
   let acertou = false;
@@ -175,18 +177,18 @@ export function chuteForcaContraHaru(jogo, letraBruta) {
     jogo.erros += 1;
   }
   if (jogo.palavra.split('').every((l) => jogo.acertos.includes(l))) {
-    return { ok: true, fim: true, resultado: 'jogador', texto: `🎉 Desvendou, ${q}: *${jogo.palavra.toUpperCase()}*. ${respeito(jogo.papel) ? 'Boa.' : 'Tá, você ganhou essa.'}` };
+    return { ok: true, fim: true, resultado: 'jogador', texto: `🎉 Desvendou, ${q}: *${jogo.palavra.toUpperCase()}*. ${respeito(papel) ? 'Boa.' : 'Tá, você ganhou essa.'}` };
   }
   if (jogo.erros >= 6) {
-    return { ok: true, fim: true, resultado: 'haru', texto: `💀 Forca pronta, ${q}. Era *${jogo.palavra.toUpperCase()}*. ${respeito(jogo.papel) ? 'Na próxima vai.' : 'Meu segredo continua meu.'}` };
+    return { ok: true, fim: true, resultado: 'haru', texto: `💀 Forca pronta, ${q}. Era *${jogo.palavra.toUpperCase()}*. ${respeito(papel) ? 'Na próxima vai.' : 'Meu segredo continua meu.'}` };
   }
   const comentario = jaTentou
-    ? `Essa você já tentou, ${q}. Presta atenção.`
+    ? respeito(papel) ? `Essa você já tentou, ${q}.` : `Essa você já tentou, ${q}. Presta atenção.`
     : acertou
-      ? (respeito(jogo.papel) ? `Acertou uma, ${q}.` : `Tinha essa, ${q}. Não comemora ainda.`)
+      ? (respeito(papel) ? `Acertou uma, ${q}.` : `Tinha essa, ${q}. Não comemora ainda.`)
       : jogo.erros >= 5
-        ? `Último erro, ${q}. Pensa bem.`
-        : (respeito(jogo.papel) ? `Não tem essa, ${q}.` : `Errou, ${q}. A forca agradece. 😏`);
+        ? respeito(papel) ? `Último erro, ${q}.` : `Último erro, ${q}. Pensa bem.`
+        : (respeito(papel) ? `Não tem essa, ${q}.` : `Errou, ${q}. A forca agradece. 😏`);
   const dica = jogo.erros === 4 && !acertou ? `\n👁️ Dica: começa com *${jogo.palavra[0].toUpperCase()}*.` : '';
   return { ok: true, fim: false, texto: `👁️ ${comentario}${dica}\n\n${textoForcaHaru(jogo)}\n_Manda a próxima letra._` };
 }

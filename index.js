@@ -21,7 +21,8 @@ import { promisify } from 'node:util';
 
 import {
   normalizarTexto, digitos, jidDeNumero, numeroDeJid, mesmoJid, ehLid,
-  papelDe, aprenderLid, podeConversarIrma, registrarEventoHumor,
+  papelDe, aprenderLid, esquecerLids, candidatosIdentidade, filtrarSaida, chaveHistoricoIA,
+  podeConversarIrma, registrarEventoHumor,
   aplicarDecaimentoHumor, fraseSemIA, fraseIrmaEntra, fraseIrmaSai, respostaConhecida, detectarChamadaHaru, pediuAudio,
 } from './core.js';
 import {
@@ -167,7 +168,7 @@ function tipoMidia(msg) {
 function alvoDaMensagem(ctx) {
   const mencionados = (ctx.mencionados || []).filter((j) => !mesmoJid(j, ctx.botJid) && !mesmoJid(j, ctx.botLid));
   if (mencionados.length) return mencionados[0];
-  if (ctx.citadaAutor && ctx.citadaAutor !== ctx.remetente) return ctx.citadaAutor;
+  if (ctx.citadaAutor && !mesmoJid(ctx.citadaAutor, ctx.remetente)) return ctx.citadaAutor;
   const numero = digitos(ctx.args?.[0] || '');
   if (numero.length >= 10) return jidDeNumero(numero);
   return null;
@@ -182,8 +183,8 @@ function registrarNomeRecente(chatId, jid, nome) {
   // Evita crescimento sem limite em grupos muito ativos.
   while (mapa.size > 500) mapa.delete(mapa.keys().next().value);
 }
-function nomeConhecidoPorPapel(jid) {
-  const papel = papelDe(CONFIG, jid);
+function nomeConhecidoPorPapel(jid, papelResolvido = null, ctx = null) {
+  const papel = papelResolvido || (ctx ? papelDoAlvo(ctx, jid) : papelDe(CONFIG, jid));
   if (papel === 'dono') return 'Haruki';
   if (papel === 'subdona') return 'Neneca';
   if (papel === 'irma') return 'Sants';
@@ -216,9 +217,40 @@ async function obterFotoPerfil(ctx, jid) {
   }
   return null;
 }
-function quemTexto(ctx, jid = ctx.remetente, papel = ctx.papel) {
-  if (papel === 'dono' && jid === ctx.remetente) return 'mestre';
-  if (papel === 'subdona' && jid === ctx.remetente) return 'mãe';
+
+function participanteDe(ctx, jid) {
+  if (!jid) return null;
+  return (ctx?.participantesDetalhes || []).find((pp) =>
+    candidatosIdentidade(pp).some((id) => mesmoJid(id, jid) || id === jid)) || null;
+}
+/** Papel do alvo resolvendo id+lid+phoneNumber do participante e da citação. */
+function papelDoAlvo(ctx, jid, extras = []) {
+  if (!jid) return 'membro';
+  if (ctx && mesmoJid(jid, ctx.remetente)) return ctx.papel;
+  const candidatos = [jid, participanteDe(ctx, jid), ...extras];
+  if (ctx && (mesmoJid(jid, ctx.citadaAutor) || mesmoJid(jid, ctx.citadaAutorAlt))) {
+    candidatos.push(ctx.citadaAutor, ctx.citadaAutorAlt);
+  }
+  return papelDe(CONFIG, ...candidatos);
+}
+function papelSaidaDe(ctx) {
+  return ctx?.papelSaida || ctx?.papel || 'desconhecido';
+}
+/** Envio central: texto e legenda sempre pelo filtro de saída. */
+async function enviarMensagem(ctx, conteudo, opcoes = {}) {
+  const papel = papelSaidaDe(ctx);
+  const filtrado = { ...conteudo };
+  if (typeof filtrado.text === 'string') filtrado.text = filtrarSaida(filtrado.text, papel);
+  if (typeof filtrado.caption === 'string') filtrado.caption = filtrarSaida(filtrado.caption, papel);
+  return ctx.sock.sendMessage(ctx.chatId, filtrado, opcoes); // central
+}
+async function enviarTextoSolto(sock, chatId, texto, opcoes = {}, papel = 'desconhecido') {
+  return sock.sendMessage(chatId, { ...opcoes, text: filtrarSaida(texto, papel) });
+}
+function quemTexto(ctx, jid = ctx.remetente, papel = null) {
+  const papelAlvo = papel || papelDoAlvo(ctx, jid);
+  if (papelAlvo === 'dono' && mesmoJid(jid, ctx.remetente)) return 'mestre';
+  if (papelAlvo === 'subdona' && mesmoJid(jid, ctx.remetente)) return 'mãe';
   return mencao(jid);
 }
 async function obterFotoMenu() {
@@ -258,10 +290,12 @@ function mensagemCitada(ctx) {
 /** Responde em áudio tentando 3x; nunca cai pra texto se a voz falhar. */
 async function enviarAudio(ctx, texto, voz = null) {
   let ultimoErroVoz = null;
+  const papel = papelSaidaDe(ctx);
+  texto = filtrarSaida(texto, papel);
   const limpo = String(texto || '').replace(/[👁️🔴⚫👑💎👻🎮🏆💀🎉🔥🌤️❄️🎯❌⭕✊✋✌️]/g, '').slice(0, 400).trim();
   for (let tentativa = 0; tentativa < 3; tentativa++) {
     try {
-      const gerado = await gerarAudioHaru(limpo || 'Tô aqui. De olho.', { voz });
+      const gerado = await gerarAudioHaru(limpo || 'Tô aqui. De olho.', { voz, papel });
       let audio = gerado.audio;
       let mimetype = gerado.mimetype;
       try {
@@ -276,18 +310,18 @@ async function enviarAudio(ctx, texto, voz = null) {
         fs.rmSync(wav, { force: true });
         fs.rmSync(ogg, { force: true });
       } catch {}
-      await ctx.sock.sendMessage(ctx.chatId, { audio, mimetype, ptt: true }, { quoted: ctx.msg });
+      await enviarMensagem(ctx, { audio, mimetype, ptt: true }, { quoted: ctx.msg });
       return true;
     } catch (e) { ultimoErroVoz = e; }
   }
   // Último recurso: áudio curto pedindo pra repetir, se der.
   try {
-    const gerado = await gerarAudioHaru('Não consegui falar agora. Manda de novo pra mim?');
-    await ctx.sock.sendMessage(ctx.chatId, { audio: gerado.audio, mimetype: gerado.mimetype, ptt: true }, { quoted: ctx.msg });
+    const gerado = await gerarAudioHaru('Não consegui falar agora. Manda de novo pra mim?', { papel });
+    await enviarMensagem(ctx, { audio: gerado.audio, mimetype: gerado.mimetype, ptt: true }, { quoted: ctx.msg });
     return true;
   } catch {
     try {
-      await ctx.sock.sendMessage(ctx.chatId, { text: texto + '\n\n(voz falhou: ' + String(ultimoErroVoz?.message || 'erro').slice(0,120) + ')' }, { quoted: ctx.msg });
+      await enviarMensagem(ctx, { text: texto + '\n\n(voz falhou: ' + String(ultimoErroVoz?.message || 'erro').slice(0,120) + ')' }, { quoted: ctx.msg });
     } catch {}
     return false;
   }
@@ -316,13 +350,23 @@ async function exigirAdmin(ctx) {
   return false;
 }
 function protegido(ctx, jid) {
-  const papel = papelDe(CONFIG, jid);
+  if (!jid) return false;
+  const papel = papelDoAlvo(ctx, jid);
   return papel === 'dono' || papel === 'subdona' || papel === 'irma'
-    || mesmoJid(jid, ctx.botJid) || mesmoJid(jid, ctx.botLid);
+    || mesmoJid(jid, ctx?.botJid) || mesmoJid(jid, ctx?.botLid);
+}
+function alvoProtegidoDonoSub(ctx, jid) {
+  const papel = papelDoAlvo(ctx, jid);
+  return papel === 'dono' || papel === 'subdona';
+}
+async function recusarAlvoProtegido(ctx, jid, frase = '👁️ Com o mestre e com a mãe eu não faço isso.') {
+  if (!alvoProtegidoDonoSub(ctx, jid)) return false;
+  await ctx.responder(frase);
+  return true;
 }
 async function apagarMensagem(ctx, msg = ctx.msg) {
   try {
-    await ctx.sock.sendMessage(ctx.chatId, {
+    await enviarMensagem(ctx, {
       delete: { remoteJid: ctx.chatId, fromMe: false, id: msg.key.id, participant: msg.key.participant || ctx.remetente },
     });
     return true;
@@ -391,7 +435,7 @@ export const manipuladores = {
   async menu(ctx) {
     const foto = await obterFotoMenu();
     const texto = textoMenu(prefixo());
-    if (foto) await ctx.sock.sendMessage(ctx.chatId, { image: foto, caption: texto }, { quoted: ctx.msg });
+    if (foto) await enviarMensagem(ctx, { image: foto, caption: texto }, { quoted: ctx.msg });
     else await ctx.responder(texto);
   },
   async menuadm(ctx) { await ctx.responder(textoMenuAdm(prefixo())); },
@@ -506,6 +550,10 @@ export const manipuladores = {
     ].join('\n'));
   },
   async voz(ctx) {
+    if (ctx.argTexto && !ehDonoOuSub(ctx)) {
+      await ctx.responder('👁️ Texto livre na minha voz é só pro mestre e pra mãe.');
+      return;
+    }
     const texto = ctx.argTexto || (ctx.papel === 'dono'
       ? 'Fala, mestre. Tô de olho em tudo.'
       : ctx.papel === 'subdona'
@@ -539,7 +587,14 @@ export const manipuladores = {
     const alvo = alvoDaMensagem(ctx) || ctx.remetente;
     if (CONFIG.dono && ctx.papel !== 'dono') { await ctx.responder('👁️ Já tenho dono. Só ele troca isso.'); return; }
     if (!CONFIG.dono && ctx.ehGrupo) { await ctx.responder('👁️ Primeiro dono só no privado comigo.'); return; }
-    CONFIG.dono = alvo;
+    const partDono = participanteDe(ctx, alvo);
+    const donoNovo = partDono?.phoneNumber || (ehLid(alvo) ? ctx.remetentePn || alvo : alvo);
+    if (CONFIG.dono && !mesmoJid(CONFIG.dono, donoNovo)) {
+      esquecerLids(CONFIG, CONFIG.donoLids, CONFIG.donoLid);
+      CONFIG.donoLids = []; CONFIG.donoLid = null; CONFIG.donoExtras = [];
+    }
+    CONFIG.dono = donoNovo;
+    aprenderLid(CONFIG, 'dono', alvo, partDono);
     salvar(true);
     await ctx.responder(textoQuadroTematico('DONO DO HARU-BOT', [
       `👑 Dono: ${mencao(alvo)}`,
@@ -551,14 +606,20 @@ export const manipuladores = {
     if (ctx.papel !== 'dono') { await ctx.responder('👁️ Só o mestre adiciona outro número dele.'); return; }
     const alvo = alvoDaMensagem(ctx);
     if (!alvo) { await ctx.responder(`👁️ Use ${prefixo()}adddono @pessoa ou número.`); return; }
-    if (!CONFIG.donoExtras.some((j) => mesmoJid(j, alvo))) CONFIG.donoExtras.push(alvo);
+    const partExtra = participanteDe(ctx, alvo);
+    const extra = partExtra?.phoneNumber || alvo;
+    if (!CONFIG.donoExtras.some((j) => mesmoJid(j, extra))) CONFIG.donoExtras.push(extra);
+    aprenderLid(CONFIG, 'dono', alvo, partExtra);
     salvar(true);
     await ctx.responder(`👑 Outro número do mestre registrado: ${mencao(alvo)}`, { mentions: [alvo] });
   },
   async deldono(ctx) {
     if (ctx.papel !== 'dono') { await ctx.responder('👁️ Só o mestre mexe nisso.'); return; }
     const alvo = alvoDaMensagem(ctx);
-    CONFIG.donoExtras = CONFIG.donoExtras.filter((j) => !mesmoJid(j, alvo));
+    const partDel = participanteDe(ctx, alvo);
+    const idsDel = candidatosIdentidade(alvo, partDel);
+    CONFIG.donoExtras = CONFIG.donoExtras.filter((j) => !idsDel.some((id) => mesmoJid(j, id)));
+    esquecerLids(CONFIG, idsDel);
     salvar(true);
     await ctx.responder('👁️ Número extra do mestre removido.');
   },
@@ -566,11 +627,11 @@ export const manipuladores = {
     if (ctx.papel !== 'dono') { await ctx.responder('👁️ Só o mestre escolhe a subdona.'); return; }
     const alvo = alvoDaMensagem(ctx);
     if (!alvo) { await ctx.responder(`👁️ Use ${prefixo()}addsubdona @pessoa ou número.`); return; }
-    if (!CONFIG.subdonas.some((j) => mesmoJid(j, alvo))) CONFIG.subdonas.push(alvo);
-    const partAlvo = (ctx.participantesDetalhes || []).find((pp) => [pp?.id, pp?.lid, pp?.phoneNumber].some((j) => j && mesmoJid(j, alvo)));
-    for (const jidAlvo of [partAlvo?.id, partAlvo?.lid, partAlvo?.phoneNumber]) {
-      if (jidAlvo && !CONFIG.subdonas.some((j) => mesmoJid(j, jidAlvo))) CONFIG.subdonas.push(jidAlvo);
-    }
+    const partAlvo = participanteDe(ctx, alvo);
+    const numeroSub = partAlvo?.phoneNumber || (ehLid(alvo) ? null : alvo);
+    if (numeroSub && !CONFIG.subdonas.some((j) => mesmoJid(j, numeroSub))) CONFIG.subdonas.push(numeroSub);
+    if (!numeroSub && !CONFIG.subdonas.some((j) => mesmoJid(j, alvo))) CONFIG.subdonas.push(alvo);
+    aprenderLid(CONFIG, 'subdona', alvo, partAlvo);
     salvar(true);
     await ctx.responder(textoQuadroTematico('SUBDONA DO HARU-BOT', [
       `💎 Subdona: ${mencao(alvo)}`,
@@ -581,7 +642,9 @@ export const manipuladores = {
   async delsubdona(ctx) {
     if (ctx.papel !== 'dono') { await ctx.responder('👁️ Só o mestre mexe nisso.'); return; }
     const alvo = alvoDaMensagem(ctx);
-    CONFIG.subdonas = CONFIG.subdonas.filter((j) => !mesmoJid(j, alvo));
+    const idsSub = candidatosIdentidade(alvo, participanteDe(ctx, alvo));
+    CONFIG.subdonas = CONFIG.subdonas.filter((j) => !idsSub.some((id) => mesmoJid(j, id) || j === id));
+    esquecerLids(CONFIG, idsSub);
     salvar(true);
     await ctx.responder('👁️ Subdona removida.');
   },
@@ -652,13 +715,19 @@ export const manipuladores = {
     if (normalizarTexto(ctx.args[0] || '') === 'off') {
       CONFIG.sants = null;
       CONFIG.santsLid = null;
+      CONFIG.santsLids = [];
       salvar(true);
       await ctx.responder('👁️ Número da Sants apagado.');
       return;
     }
     const alvo = alvoDaMensagem(ctx);
     if (!alvo) { await ctx.responder(`👁️ Use ${prefixo()}setsants <número> ou marque ela.`); return; }
-    CONFIG.sants = alvo;
+    const partIrma = participanteDe(ctx, alvo);
+    if (CONFIG.sants && !mesmoJid(CONFIG.sants, partIrma?.phoneNumber || alvo)) {
+      CONFIG.santsLids = []; CONFIG.santsLid = null;
+    }
+    CONFIG.sants = partIrma?.phoneNumber || alvo;
+    aprenderLid(CONFIG, 'irma', alvo, partIrma);
     salvar(true);
     await ctx.responder(textoQuadroTematico('IRMÃ REGISTRADA', [
       `👻 Sants: ${mencao(alvo)}`,
@@ -735,12 +804,12 @@ export const manipuladores = {
     if (!pode.ok) { await ctx.responder(`👁️ Não posso desafiar minha irmã: ${pode.motivo}.`); return; }
     const estado = criarDesafioIrma(tipo);
     desafioIrmaPorGrupo.set(ctx.chatId, estado);
-    await ctx.sock.sendMessage(ctx.chatId, {
+    await enviarMensagem(ctx, {
       text: `👁️ Ei, irmãzinha ${mencao(CONFIG.sants || CONFIG.santsLid)}, bora jogar ${tipo}? Não foge. 😏`,
       mentions: [CONFIG.sants || CONFIG.santsLid].filter(Boolean),
     });
     await new Promise((r) => setTimeout(r, INTERVALO_JOGADA_IRMA_MS));
-    await ctx.sock.sendMessage(ctx.chatId, { text: mensagemDesafioIrma(tipo) });
+    await enviarMensagem(ctx, { text: mensagemDesafioIrma(tipo) });
   },
   async jogosirma(ctx) {
     const estado = desafioIrmaPorGrupo.get(ctx.chatId);
@@ -777,7 +846,7 @@ export const manipuladores = {
   async promover(ctx) {
     if (!await exigirAdmin(ctx)) return;
     const alvo = alvoDaMensagem(ctx) || ctx.remetente;
-    if (protegido(ctx, alvo) && papelDe(CONFIG, alvo) === 'irma' && !podeConversarIrma(CONFIG)) {
+    if (protegido(ctx, alvo) && papelDoAlvo(ctx, alvo) === 'irma' && !podeConversarIrma(CONFIG)) {
       await ctx.responder('👁️ Minha irmã só mexe aqui se mestre/mãe liberar a conversa.'); return;
     }
     try {
@@ -1153,7 +1222,7 @@ export const manipuladores = {
     if (!r) { await ctx.responder('👁️ Não achei esse anime.'); return; }
     const texto = `🎌 *${r.titulo}*${r.ano ? ` (${r.ano})` : ''}${r.nota ? ` · nota ${r.nota}` : ''}${r.episodios ? ` · ${r.episodios} eps` : ''}\n${r.sinopse || ''}`;
     const imagem = r.imagem;
-    if (imagem) await ctx.sock.sendMessage(ctx.chatId, { image: { url: imagem }, caption: texto }, { quoted: ctx.msg });
+    if (imagem) await enviarMensagem(ctx, { image: { url: imagem }, caption: texto }, { quoted: ctx.msg });
     else await ctx.responder(texto);
   },
   async futebol(ctx) {
@@ -1194,12 +1263,14 @@ export const manipuladores = {
   async vidente(ctx) { await ctx.responder(`🔮 ${FRASES_VIDENTE[Math.floor(Math.random() * FRASES_VIDENTE.length)]}`); },
   async cantada(ctx) {
     const alvo = alvoDaMensagem(ctx);
+    if (alvo && await recusarAlvoProtegido(ctx, alvo, '👁️ Cantada pro mestre ou pra mãe, não. Respeito.')) return;
     await ctx.responder(`${alvo ? `${mencao(alvo)}, ` : ''}${CANTADAS[Math.floor(Math.random() * CANTADAS.length)]}`,
       { mentions: alvo ? [alvo] : [] });
   },
   async eununca(ctx) { await ctx.responder(`🙊 Eu nunca ${EU_NUNCA[Math.floor(Math.random() * EU_NUNCA.length)]}`); },
   async morte(ctx) {
     const alvo = alvoDaMensagem(ctx) || ctx.remetente;
+    if (await recusarAlvoProtegido(ctx, alvo, '👁️ Não falo de morte do mestre nem da mãe.')) return;
     const anos = Math.floor(Math.random() * 70) + 1;
     await ctx.responder(`💀 ${mencao(alvo)} tem mais ${anos} ano(s) de sorte. Aproveita.`, { mentions: [alvo] });
   },
@@ -1252,7 +1323,7 @@ export const manipuladores = {
       const buffer = await baixarMidia(ctx.sock, fonte);
       const tipo = tipoMidia(fonte) === 'video' ? 'video' : 'imagem';
       const sticker = await converterParaFigurinha(buffer, tipo === 'video' ? 'video/mp4' : 'image/jpeg');
-      await ctx.sock.sendMessage(ctx.chatId, { sticker }, { quoted: ctx.msg });
+      await enviarMensagem(ctx, { sticker }, { quoted: ctx.msg });
     } catch { await ctx.responder('👁️ Não consegui fazer a figurinha.'); }
   },
   async fig(ctx) {
@@ -1262,14 +1333,14 @@ export const manipuladores = {
     const arquivos = fs.existsSync(pasta) ? fs.readdirSync(pasta).filter((f) => f.endsWith('.webp')) : [];
     if (!arquivos.length) { await ctx.responder(`👁️ Nenhuma figurinha salva no tema ${tema}.`); return; }
     const arquivo = arquivos[Math.floor(Math.random() * arquivos.length)];
-    await ctx.sock.sendMessage(ctx.chatId, { sticker: fs.readFileSync(path.join(pasta, arquivo)) }, { quoted: ctx.msg });
+    await enviarMensagem(ctx, { sticker: fs.readFileSync(path.join(pasta, arquivo)) }, { quoted: ctx.msg });
   },
   async take(ctx) {
     const citada = mensagemCitada(ctx);
     if (!citada || tipoMidia(citada) !== 'figurinha') { await ctx.responder('👁️ Responde uma figurinha pra renomear.'); return; }
     try {
       const buffer = await baixarMidia(ctx.sock, citada);
-      await ctx.sock.sendMessage(ctx.chatId, { sticker: buffer }, { quoted: ctx.msg });
+      await enviarMensagem(ctx, { sticker: buffer }, { quoted: ctx.msg });
       await ctx.responder(`👁️ Figurinha de ${ctx.argTexto || 'Haru-Bot'}.`);
     } catch { await ctx.responder('👁️ Não consegui pegar a figurinha.'); }
   },
@@ -1279,7 +1350,7 @@ export const manipuladores = {
     try {
       const buffer = await baixarMidia(ctx.sock, citada);
       const gif = await figurinhaParaGif(buffer);
-      await ctx.sock.sendMessage(ctx.chatId, { video: gif, gifPlayback: true, caption: '👁️' }, { quoted: ctx.msg });
+      await enviarMensagem(ctx, { video: gif, gifPlayback: true, caption: '👁️' }, { quoted: ctx.msg });
     } catch { await ctx.responder('👁️ Não consegui converter.'); }
   },
   async addsticker(ctx) {
@@ -1326,7 +1397,7 @@ export const manipuladores = {
         const resposta = await fetch(url);
         const buffer = Buffer.from(await resposta.arrayBuffer());
         const sticker = await converterParaFigurinha(buffer, 'image/gif');
-        await ctx.sock.sendMessage(ctx.chatId, { sticker }, { quoted: ctx.msg });
+        await enviarMensagem(ctx, { sticker }, { quoted: ctx.msg });
         enviadas += 1;
       } catch { break; }
     }
@@ -1339,6 +1410,8 @@ export const manipuladores = {
     const a = mencionados[0] || ctx.remetente;
     const b = mencionados[1] || alvoDaMensagem(ctx) || ctx.remetente;
     if (a === b) { await ctx.responder(`👁️ Marca duas pessoas: ${prefixo()}ship @a @b`); return; }
+    if (await recusarAlvoProtegido(ctx, a, '👁️ Ship com o mestre ou com a mãe, não.')) return;
+    if (await recusarAlvoProtegido(ctx, b, '👁️ Ship com o mestre ou com a mãe, não.')) return;
     const pct = Math.floor(Math.random() * 101);
     await ctx.responder(`💘 ${mencao(a)} + ${mencao(b)} = *${pct}%*\n${fraseShip(pct)}`, { mentions: [a, b] });
   },
@@ -1354,16 +1427,19 @@ export const manipuladores = {
       await ctx.responder(`👁️ Marca a pessoa ou responde a mensagem dela: ${prefixo()}casamento @pessoa`);
       return;
     }
+    if (await recusarAlvoProtegido(ctx, alvo, '👁️ Casamento com o mestre ou com a mãe, não. Respeito.')) return;
 
     const nomeA = resolverNomeCertidao({
       jid: ctx.remetente,
-      candidatos: [ctx.nomeRemetente, nomeConhecidoPorPapel(ctx.remetente)],
+      nomeFixo: nomeConhecidoPorPapel(ctx.remetente, ctx.papel, ctx),
+      candidatos: [ctx.nomeRemetente],
       participantes: ctx.participantesDetalhes,
       recentes: ctx.nomesRecentes,
     });
     const nomeB = resolverNomeCertidao({
       jid: alvo,
-      candidatos: [nomeConhecidoPorPapel(alvo)],
+      nomeFixo: nomeConhecidoPorPapel(alvo, null, ctx),
+      candidatos: [],
       participantes: ctx.participantesDetalhes,
       recentes: ctx.nomesRecentes,
     });
@@ -1373,7 +1449,7 @@ export const manipuladores = {
     ]);
     try {
       const imagem = await renderizarCertidaoCasamento({ nomeA, nomeB, fotoA, fotoB });
-      await ctx.sock.sendMessage(ctx.chatId, {
+      await enviarMensagem(ctx, {
         image: imagem,
         caption: `🔴⚫💍 *CASAMENTO VIRTUAL*\n${mencao(ctx.remetente)} + ${mencao(alvo)}\nCertidão assinada pelo Haru-Bot. Tô de olho nessa união. 👁️`,
         mentions: [ctx.remetente, alvo],
@@ -1404,7 +1480,7 @@ export const manipuladores = {
     if (estado.contraHaru && estado.jogo.jogador !== ctx.remetente) {
       await ctx.responder('👁️ Essa forca é contra mim e de outra pessoa. Não mete o bedelho.'); return;
     }
-    const resultado = chuteForcaContraHaru(estado.jogo, ctx.args[0] || '');
+    const resultado = chuteForcaContraHaru(estado.jogo, ctx.args[0] || '', ctx.papel, ctx.remetente);
     if (resultado.fim) {
       jogosForca.delete(ctx.chatId);
       if (resultado.resultado === 'jogador') estatistica('forca', ctx.remetente);
@@ -1547,6 +1623,7 @@ export const manipuladores = {
   },
   async roleta(ctx) {
     const alvo = alvoDaMensagem(ctx) || ctx.remetente;
+    if (await recusarAlvoProtegido(ctx, alvo, '👁️ Roleta com o mestre ou com a mãe, nem pensar.')) return;
     const morreu = Math.random() < 1 / 6;
     await ctx.responder(morreu
       ? `💀 BANG! ${mencao(alvo)} perdeu na roleta.`
@@ -1567,7 +1644,8 @@ export const manipuladores = {
 // ---------------------------------------------------------------------------
 async function executarMedidor(ctx, nome) {
   const alvo = alvoDaMensagem(ctx) || ctx.remetente;
-  if (papelDe(CONFIG, alvo) === 'irma' && !podeConversarIrma(CONFIG)) {
+  if (await recusarAlvoProtegido(ctx, alvo, '👁️ Não meço o mestre nem a mãe. Respeito.')) return;
+  if (papelDoAlvo(ctx, alvo) === 'irma' && !podeConversarIrma(CONFIG)) {
     await ctx.responder('👁️ Não meço minha irmã sem permissão do mestre/mãe.');
     return;
   }
@@ -1580,7 +1658,8 @@ async function executarAcao(ctx, nome) {
   const acao = ACOES[nome];
   const alvo = alvoDaMensagem(ctx);
   if (!alvo) { await ctx.responder(`👁️ Marca alguém: ${prefixo()}${nome} @pessoa`); return; }
-  if (papelDe(CONFIG, alvo) === 'irma' && !podeConversarIrma(CONFIG)) {
+  if (await recusarAlvoProtegido(ctx, alvo, '👁️ Isso com o mestre ou com a mãe, não. Respeito.')) return;
+  if (papelDoAlvo(ctx, alvo) === 'irma' && !podeConversarIrma(CONFIG)) {
     await ctx.responder('👁️ Com minha irmã só se mestre/mãe liberar.');
     return;
   }
@@ -1590,7 +1669,7 @@ async function executarAcao(ctx, nome) {
     try {
       const url = await buscarGifCategoria(categoria);
       if (url) {
-        await ctx.sock.sendMessage(ctx.chatId, {
+        await enviarMensagem(ctx, {
           video: { url }, gifPlayback: true, caption: texto, mentions: [ctx.remetente, alvo],
         }, { quoted: ctx.msg });
         return;
@@ -1601,7 +1680,8 @@ async function executarAcao(ctx, nome) {
 }
 async function executarRank(ctx, nome) {
   const rotulo = typeof RANKS[nome] === 'string' ? RANKS[nome] : nome;
-  const participantes = ctx.participantes?.length ? ctx.participantes : [ctx.remetente];
+  const participantes = (ctx.participantes?.length ? ctx.participantes : [ctx.remetente])
+    .filter((jid) => !protegido(ctx, jid));
   const entradas = participantes
     .map((jid) => [jid, Math.floor(Math.random() * 101)])
     .sort((a, b) => b[1] - a[1])
@@ -1637,7 +1717,7 @@ async function avisarIrma(ctx, ocorrencia) {
   ctx.grupo.ultimaNotificacaoIrma = agora;
   salvar(true);
   const alvoJid = jidDeNumero(ocorrencia.numero);
-  await ctx.sock.sendMessage(ctx.chatId, {
+  await enviarMensagem(ctx, {
     text: `👁️ Ei, irmãzinha ${mencao(CONFIG.sants || CONFIG.santsLid)}, vi isso aqui: ${mencao(alvoJid)} (${ocorrencia.numero}) — ${ocorrencia.motivo}. Decide aí: ban, mute ou advertência.\n[HARU-ALERTA] numero=${ocorrencia.numero} motivo=${ocorrencia.motivo}`,
     mentions: [CONFIG.sants || CONFIG.santsLid, alvoJid].filter(Boolean),
   });
@@ -1774,19 +1854,21 @@ async function conversar(ctx, texto, { audio = false } = {}) {
   const conhecida = (ctx.papel === 'dono' || ctx.papel === 'subdona') && /^haru[.!? ]*$/i.test(texto.trim())
     ? (ctx.papel === 'subdona' ? 'Oi, mãe. Tô aqui.' : 'Oi, mestre. Tô aqui.')
     : respostaConhecida(texto, ctx.papel);
+  const papelSaida = papelSaidaDe(ctx);
+  const chaveHist = chaveHistoricoIA(ctx.chatId, ctx.remetentePn || ctx.remetente);
   const resposta = conhecida ? { texto: conhecida } : await responderComIA({
     texto: texto + contextoMedidor,
-    papel: ctx.papel,
+    papel: papelSaida,
+    nome: nomeConhecidoPorPapel(ctx.remetente, ctx.papel, ctx) || ctx.nomeRemetente || '',
     humor: CONFIG.humor,
     ehGrupo: ctx.ehGrupo, prefixo: prefixo(),
-    historico: CONFIG.historicoIA[ctx.chatId] || [],
+    historico: CONFIG.historicoIA[chaveHist] || [],
   }).catch(() => null);
-  let final = resposta?.texto || fraseSemIA(ctx.papel, CONFIG.humor);
+  let final = resposta?.texto || fraseSemIA(papelSaida, CONFIG.humor);
   if ((ctx.papel === 'dono' || ctx.papel === 'subdona') && /^haru[.!? ]*$/i.test(texto.trim())) final = ctx.papel === 'subdona' ? 'Oi, mãe. Tô aqui.' : 'Oi, mestre. Tô aqui.';
-  if ((ctx.papel === 'dono' || ctx.papel === 'subdona') && /escreve direito|fala direito|reescreve|não entendi o que você quis dizer|cala a boca|não enche|se vira|problema seu|tanto faz|idiota|burro|chato|chata|esqueci|qualé|doa a quem doer|tá rindo|paciência|fala logo|anda logo|desembucha|sem tempo|toda hora|não precisa ficar chamando|o que foi\?|parece não saber|chocou|repetindo meu nome|de uma vez|não sabe o que|quer dizer\./i.test(final)) final = ctx.papel === 'subdona' ? 'Tá bom, mãe. Tô aqui.' : 'Tá bom, mestre. Tô aqui.';
-  if (ctx.papel === 'membro') final = final.replace(/,?\s*(mãe|mãezinha|mainha|mestre)\b/gi, '');
-  CONFIG.historicoIA[ctx.chatId] = [
-    ...(CONFIG.historicoIA[ctx.chatId] || []),
+  final = filtrarSaida(final, papelSaida);
+  CONFIG.historicoIA[chaveHist] = [
+    ...(CONFIG.historicoIA[chaveHist] || []),
     { role: 'user', content: texto },
     { role: 'assistant', content: final },
   ].slice(-30);
@@ -1845,7 +1927,7 @@ async function jogadaSolta(ctx) {
   }
   const forca = jogosForca.get(ctx.chatId);
   if (forca && /^[a-z]$/.test(t) && (!forca.contraHaru || forca.jogo.jogador === ctx.remetente)) {
-    const resultado = chuteForcaContraHaru(forca.jogo, t);
+    const resultado = chuteForcaContraHaru(forca.jogo, t, ctx.papel, ctx.remetente);
     if (resultado.fim) {
       jogosForca.delete(ctx.chatId);
       if (resultado.resultado === 'jogador') estatistica('forca', ctx.remetente);
@@ -1864,13 +1946,13 @@ async function jogadaSolta(ctx) {
   if (anagrama && t === anagrama.palavra) {
     jogosAnagrama.delete(ctx.chatId);
     estatistica('anagrama', ctx.remetente);
-    await ctx.responder(`🎉 ${mencao(ctx.remetente)} acertou o anagrama: *${anagrama.palavra.toUpperCase()}*`, { mentions: [ctx.remetente] });
+    await ctx.responder(`🎉 ${quemTexto(ctx)} acertou o anagrama: *${anagrama.palavra.toUpperCase()}*`, { mentions: [ctx.remetente] });
     return true;
   }
   const caca = jogosCaca.get(ctx.chatId);
   if (caca && t === caca.palavra) {
     jogosCaca.delete(ctx.chatId);
-    await ctx.responder(`🎉 ${mencao(ctx.remetente)} achou: *${caca.palavra.toUpperCase()}*`, { mentions: [ctx.remetente] });
+    await ctx.responder(`🎉 ${quemTexto(ctx)} achou: *${caca.palavra.toUpperCase()}*`, { mentions: [ctx.remetente] });
     return true;
   }
   const memoria = jogosMemoria.get(ctx.chatId);
@@ -1879,7 +1961,7 @@ async function jogadaSolta(ctx) {
     if (tentativa.length === memoria.sequencia.length) {
       const certo = tentativa.every((e, i) => e === memoria.sequencia[i]);
       jogosMemoria.delete(ctx.chatId);
-      await ctx.responder(certo ? '🧠 Memória perfeita. Respeitei.' : `👁️ Errou. Era: ${memoria.sequencia.join(' ')}`);
+      await ctx.responder(certo ? `🧠 Memória perfeita, ${quemTexto(ctx)}. Respeitei.` : `👁️ Errou, ${quemTexto(ctx)}. Era: ${memoria.sequencia.join(' ')}`);
       return true;
     }
   }
@@ -1889,8 +1971,8 @@ async function jogadaSolta(ctx) {
     const certo = Number(t) - 1 === quiz.resposta;
     if (certo) estatistica('quiz', ctx.remetente);
     await ctx.responder(certo
-      ? `🎉 Certo, ${mencao(ctx.remetente)}!`
-      : `👁️ Errado. Era *${quiz.opcoes[quiz.resposta]}*.`, { mentions: [ctx.remetente] });
+      ? `🎉 Certo, ${quemTexto(ctx)}!`
+      : `👁️ Errado, ${quemTexto(ctx)}. Era *${quiz.opcoes[quiz.resposta]}*.`, { mentions: [ctx.remetente] });
     return true;
   }
   const adedonha = jogosAdedonha.get(ctx.chatId);
@@ -1898,7 +1980,9 @@ async function jogadaSolta(ctx) {
     const respostas = ctx.texto.split(',').map((s) => s.trim()).filter(Boolean);
     const validas = respostas.filter((r) => normalizarTexto(r).startsWith(adedonha.letra.toLowerCase()));
     jogosAdedonha.delete(ctx.chatId);
-    await ctx.responder(`🔤 Adedonha letra ${adedonha.letra}: ${validas.length}/${respostas.length} válidas. ${validas.length >= 3 ? 'Boa.' : 'Fraco.'}`);
+    const respeitoResp = ehDonoOuSub(ctx) || papelSaidaDe(ctx) === 'desconhecido';
+    await ctx.responder(`🔤 Adedonha letra ${adedonha.letra}: ${validas.length}/${respostas.length} válidas, ${quemTexto(ctx)}. ${validas.length >= 3 ? 'Boa.' : respeitoResp ? 'Valeu a tentativa.' : 'Fraco.'}`,
+      { mentions: [ctx.remetente] });
     return true;
   }
   return false;
@@ -1914,7 +1998,7 @@ async function processarMensagemIrmaNoGrupo(ctx) {
   if (resultado.acao === 'enviar') {
     await new Promise((r) => setTimeout(r, resultado.esperaMs || INTERVALO_JOGADA_IRMA_MS));
     if (desafioIrmaPorGrupo.get(ctx.chatId) === estado) {
-      await ctx.sock.sendMessage(ctx.chatId, { text: resultado.texto });
+      await enviarMensagem(ctx, { text: resultado.texto });
     }
     return true;
   }
@@ -1922,7 +2006,7 @@ async function processarMensagemIrmaNoGrupo(ctx) {
     desafioIrmaPorGrupo.delete(ctx.chatId);
     ultimoFimJogoIrma.set(ctx.chatId, Date.now());
     if (resultado.texto) {
-      await ctx.sock.sendMessage(ctx.chatId, {
+      await enviarMensagem(ctx, {
         text: resultado.texto,
         mentions: [CONFIG.sants || CONFIG.santsLid].filter(Boolean),
       });
@@ -2017,7 +2101,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   const remetentePn = msg.key.participantAlt || msg.key.remoteJidAlt
     || msg.key.participantPn || msg.key.senderPn || null;
   let papel = papelDe(CONFIG, remetente, remetentePn);
-  if (ehLid(remetente) && papel !== 'membro' && aprenderLid(CONFIG, papel, remetente)) salvar(true);
+  if (papel !== 'membro' && aprenderLid(CONFIG, papel, remetente)) salvar(true);
   const texto = extrairTexto(msg);
   const contexto = contextoMensagem(msg);
   const mencionados = contexto.mentionedJid || [];
@@ -2036,50 +2120,58 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   let participantesDetalhes = [];
   let admins = [];
   let botAdmin = false;
-  if (ehGrupo && !comandoRapido) {
+  let metaObtida = !ehGrupo;
+  let euRemetente = null;
+  // Comando rápido só pula metadados se o papel já é conhecido:
+  // membro em grupo pode ser dono/subdona ainda não resolvido (LID).
+  if (ehGrupo && (!comandoRapido || papel === 'membro')) {
     const meta = await metadadosGrupo(sock, chatId);
     if (meta) {
+      metaObtida = true;
       grupo.nome = meta.subject || grupo.nome;
       participantesDetalhes = meta.participants || [];
       participantes = participantesDetalhes.map((p) => p.id);
       admins = participantesDetalhes.filter((p) => p.admin).map((p) => p.id);
-      botAdmin = admins.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid));
-      const eu = participantesDetalhes.find((p) => mesmoJid(p.phoneNumber || p.id, botJid) || mesmoJid(p.id, botLid));
-      const euRemetente = participantesDetalhes.find((p) => [p?.id, p?.lid, p?.phoneNumber].some((j) => j && mesmoJid(j, remetente)));
+      const eu = participantesDetalhes.find((p) =>
+        candidatosIdentidade(p).some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid)));
+      botAdmin = Boolean(eu?.admin) || admins.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid));
+      euRemetente = participantesDetalhes.find((p) =>
+        candidatosIdentidade(p).some((j) => mesmoJid(j, remetente) || mesmoJid(j, remetentePn))) || null;
       if (euRemetente) {
-        const papelReal = papelDe(CONFIG, euRemetente.id, euRemetente.phoneNumber || euRemetente.lid);
+        const papelReal = papelDe(CONFIG, euRemetente, remetente, remetentePn);
         if (papelReal !== 'membro') papel = papelReal;
-        else {
-          const papelAlt = papelDe(CONFIG, euRemetente.lid || euRemetente.id, euRemetente.phoneNumber);
-          if (papelAlt !== 'membro') papel = papelAlt;
-        }
+        // Aprende o LID depois do upgrade de papel pelos metadados.
+        if (papel !== 'membro' && aprenderLid(CONFIG, papel, euRemetente, remetente)) salvar(true);
       }
-      if (eu) citouBot = citouBot || [citadaAutor, citadaAutorAlt].some((j) => j && (mesmoJid(j, eu.id) || mesmoJid(j, eu.phoneNumber) || mesmoJid(j, eu.lid)));
+      if (eu) citouBot = citouBot || [citadaAutor, citadaAutorAlt].some((j) => j && candidatosIdentidade(eu).some((id) => mesmoJid(j, id)));
     }
   }
+  // Dúvida de papel em grupo (sem metadados): saída neutra/respeitosa.
+  const papelSaida = papel !== 'membro' ? papel : (ehGrupo && !remetentePn && (!metaObtida || !euRemetente) ? 'desconhecido' : 'membro');
   const nomeRemetente = String(msg.pushName || msg.notify || '').trim();
   registrarNomeRecente(chatId, remetente, nomeRemetente);
   if (remetentePn) registrarNomeRecente(chatId, remetentePn, nomeRemetente);
-  const ehAdminRemetente = admins.some((j) => mesmoJid(j, remetente));
+  const ehAdminRemetente = Boolean(euRemetente?.admin)
+    || admins.some((j) => mesmoJid(j, remetente) || mesmoJid(j, remetentePn));
 
   const ctx = {
-    sock, msg, chatId, remetente, papel, ehGrupo, grupo, texto, contexto,
-    mencionados, citadaAutor, botJid, botLid, participantes, participantesDetalhes, admins,
+    sock, msg, chatId, remetente, remetentePn, papel, papelSaida, ehGrupo, grupo, texto, contexto,
+    mencionados, citadaAutor, citadaAutorAlt, botJid, botLid, participantes, participantesDetalhes, admins,
     nomeRemetente, nomesRecentes: nomesRecentes.get(chatId) || new Map(),
     botAdmin, ehAdminRemetente, tipoMidia: tipoMidia(msg),
     comando: '', args: [], argTexto: '',
     responder: async (resposta, opcoes = {}) => sock.sendMessage(
-      chatId, { text: String(resposta), mentions: opcoes.mentions || [] }, { quoted: msg },
+      chatId, { text: filtrarSaida(String(resposta), papelSaida), mentions: opcoes.mentions || [] }, { quoted: msg },
     ),
   };
 
   if (ehGrupo) {
     grupo.atividade[remetente] = (grupo.atividade[remetente] || 0) + 1;
-    if (grupo.blacklist.some((j) => mesmoJid(j, remetente)) && !protegido(ctx, remetente)) {
+    if (grupo.blacklist.some((j) => mesmoJid(j, remetente) || mesmoJid(j, remetentePn)) && !protegido(ctx, remetente)) {
       await expulsar(ctx, remetente, 'lista negra');
       return;
     }
-    if (grupo.mutes.some((j) => mesmoJid(j, remetente)) && !protegido(ctx, remetente)) {
+    if (grupo.mutes.some((j) => mesmoJid(j, remetente) || mesmoJid(j, remetentePn)) && !protegido(ctx, remetente)) {
       await apagarMensagem(ctx);
       return;
     }
@@ -2100,7 +2192,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
 
   // Bot desligado: só dono/subdona religam.
   if (CONFIG.botDesligado && !(ehDonoOuSub(ctx) && ['boton', 'ligar', 'statusbot'].includes(comando))) return;
-  if (CONFIG.bloqueados.some((j) => mesmoJid(j, remetente)) && !protegido(ctx, remetente)) return;
+  if (CONFIG.bloqueados.some((j) => mesmoJid(j, remetente) || mesmoJid(j, remetentePn)) && !protegido(ctx, remetente)) return;
 
   // Irmã: jogo em andamento tem prioridade; sem permissão, não conversa.
   if (papel === 'irma') {
@@ -2325,39 +2417,46 @@ async function iniciar() {
     sock.ev.on('group-participants.update', async (evento) => {
       try {
         const grupo = garantirGrupo(CONFIG, evento.id);
+        const papelAutor = papelDe(CONFIG, evento.author, evento.authorPn, evento.authorAlt);
+        if (papelAutor !== 'membro') aprenderLid(CONFIG, papelAutor, evento.author);
         for (const participante of evento.participants || []) {
           const jid = typeof participante === 'string' ? participante : participante.id;
-          const papel = papelDe(CONFIG, jid);
+          const idsPart = candidatosIdentidade(participante);
+          const papel = papelDe(CONFIG, participante);
+          if (papel !== 'membro') aprenderLid(CONFIG, papel, participante);
           if (evento.action === 'add') {
-            if (grupo.blacklist.some((j) => mesmoJid(j, jid)) && papel === 'membro') {
+            if (grupo.blacklist.some((j) => idsPart.some((id) => mesmoJid(j, id))) && papel === 'membro') {
               await sock.groupParticipantsUpdate(evento.id, [jid], 'remove').catch(() => {});
               continue;
             }
-            if (papel === 'dono') await sock.sendMessage(evento.id, { text: '👑 Meu mestre chegou ao grupo. Respeita. 👁️' });
-            else if (papel === 'subdona') await sock.sendMessage(evento.id, { text: '💎 Minha mãe chegou. Comportem-se. 👁️' });
+            if (papel === 'dono') await enviarTextoSolto(sock, evento.id, '👑 Meu mestre chegou ao grupo. Respeita. 👁️');
+            else if (papel === 'subdona') await enviarTextoSolto(sock, evento.id, '💎 Minha mãe chegou. Comportem-se. 👁️');
             else if (papel === 'irma') {
-              await sock.sendMessage(evento.id, { text: fraseIrmaEntra() });
-            } else if (grupo.antifake && !numeroDeJid(jid).startsWith('55')) {
+              await enviarTextoSolto(sock, evento.id, fraseIrmaEntra());
+            } else if (grupo.antifake && !ehLid(jid) && !numeroDeJid(jid).startsWith('55')) {
               await sock.groupParticipantsUpdate(evento.id, [jid], 'remove').catch(() => {});
             } else if (grupo.welcome) {
-              await sock.sendMessage(evento.id, {
-                text: (grupo.welcomeTexto || '👁️ Bem-vindo, @user. Tô de olho.').replace('@user', mencao(jid)),
-                mentions: [jid],
-              });
+              await enviarTextoSolto(sock, evento.id,
+                (grupo.welcomeTexto || '👁️ Bem-vindo, @user. Tô de olho.').replace('@user', mencao(jid)),
+                { mentions: [jid] });
             }
           }
           if (evento.action === 'remove') {
-            if (papel === 'dono') await sock.sendMessage(evento.id, { text: '👑 Meu mestre saiu do grupo... 👁️' });
-            else if (papel === 'subdona') await sock.sendMessage(evento.id, { text: '💎 Minha mãe saiu do grupo...' });
-            else if (papel === 'irma') await sock.sendMessage(evento.id, { text: fraseIrmaSai() });
+            if (papel === 'dono') await enviarTextoSolto(sock, evento.id, '👑 Meu mestre saiu do grupo... 👁️');
+            else if (papel === 'subdona') await enviarTextoSolto(sock, evento.id, '💎 Minha mãe saiu do grupo...');
+            else if (papel === 'irma') await enviarTextoSolto(sock, evento.id, fraseIrmaSai());
             else if (grupo.despedida) {
-              await sock.sendMessage(evento.id, { text: `👁️ ${mencao(jid)} saiu. Menos um pra vigiar.`, mentions: [jid] });
+              await enviarTextoSolto(sock, evento.id, `👁️ ${mencao(jid)} saiu. Menos um pra vigiar.`, { mentions: [jid] });
             }
           }
-          if (grupo.antiroubo && ['promote', 'demote'].includes(evento.action)
-            && evento.author && papelDe(CONFIG, evento.author) === 'membro') {
-            // Desfaz mudança de admin feita por quem não é dono/subdona/irmã.
-            await sock.groupParticipantsUpdate(evento.id, [jid], evento.action === 'promote' ? 'demote' : 'promote').catch(() => {});
+          if (grupo.antiroubo && evento.author && papelAutor === 'membro') {
+            if (['promote', 'demote'].includes(evento.action)) {
+              // Desfaz mudança de admin feita por quem não é dono/subdona/irmã.
+              await sock.groupParticipantsUpdate(evento.id, [jid], evento.action === 'promote' ? 'demote' : 'promote').catch(() => {});
+            } else if (evento.action === 'remove' && papel !== 'membro') {
+              // Recoloca dono/subdona/irmã removido sem autorização.
+              await sock.groupParticipantsUpdate(evento.id, [jid], 'add').catch(() => {});
+            }
           }
         }
         metaCache.delete(evento.id);
@@ -2376,10 +2475,9 @@ async function iniciar() {
         if (!apagada) continue;
         const original = cacheMensagens.get(update.key.id);
         if (original?.texto) {
-          await sock.sendMessage(chatId, {
-            text: `👁️ ${mencao(original.remetente)} apagou: "${original.texto}"`,
-            mentions: [original.remetente],
-          }).catch(() => {});
+          await enviarTextoSolto(sock, chatId,
+            `👁️ ${mencao(original.remetente)} apagou: "${original.texto}"`,
+            { mentions: [original.remetente] }).catch(() => {});
         }
       }
     });
@@ -2411,12 +2509,12 @@ async function iniciar() {
       for (const [chatId, grupo] of Object.entries(CONFIG.grupos)) {
         if (grupo.fecharEm === hhmm) {
           sockAtual.groupSettingUpdate(chatId, 'announcement')
-            .then(() => sockAtual.sendMessage(chatId, { text: '🔴 Grupo fechado pelo horário. Boa noite. Eu continuo de olho.' }))
+            .then(() => enviarTextoSolto(sockAtual, chatId, '🔴 Grupo fechado pelo horário. Boa noite. Eu continuo de olho.'))
             .catch(() => {});
         }
         if (grupo.abrirEm === hhmm) {
           sockAtual.groupSettingUpdate(chatId, 'not_announcement')
-            .then(() => sockAtual.sendMessage(chatId, { text: '👁️ Grupo aberto pelo horário. Bom dia. Comportem-se.' }))
+            .then(() => enviarTextoSolto(sockAtual, chatId, '👁️ Grupo aberto pelo horário. Bom dia. Comportem-se.'))
             .catch(() => {});
         }
       }

@@ -7,9 +7,11 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import {
-  papelDe, aprenderLid, podeConversarIrma, registrarEventoHumor,
+  papelDe, aprenderLid, esquecerLids, candidatosIdentidade, filtrarSaida, chaveHistoricoIA,
+  podeConversarIrma, registrarEventoHumor,
   aplicarDecaimentoHumor, montarPromptHaru, fraseSemIA, fraseIrmaEntra, fraseIrmaSai, respostaConhecida,
 } from './core.js';
+import { instrucaoVozHaru } from './ia.js';
 import {
   detectarOcorrencia, registrarOcorrencia, registrarAcontecimento,
   resumirGrupo, avaliarBriga, decisaoIntervencaoBriga,
@@ -22,7 +24,7 @@ import {
   criarForca, chuteForcaContraHaru, criarAdivinhar, chuteAdivinharContraHaru,
   podeDesafiarIrma, criarDesafioIrma, mensagemDesafioIrma, processarMensagemIrma,
 } from './jogos.js';
-import { manipuladores, interpretarNaturalHaru } from './index.js';
+import { manipuladores, interpretarNaturalHaru, processarMensagem, CONFIG } from './index.js';
 import { textoPainelHaru } from './painel.js';
 import { textoQrCompacto } from './qr.js';
 import {
@@ -183,7 +185,7 @@ teste('prompt: respeito a dono/subdona, irmã, nome secreto', () => {
   assert.match(prompt, /dever silencioso de guardião/i);
   assert.ok(!/\bLucas\b/.test(prompt.replace(/nunca revele[^.]*Lucas/i, '')) || /secreto/.test(prompt));
   assert.match(fraseSemIA('dono'), /mestre/i);
-  assert.match(fraseSemIA('subdona'), /chefinha/i);
+  assert.match(fraseSemIA('subdona'), /mãe/i);
 });
 teste('humor muda com motivo e decai', () => {
   let humor = registrarEventoHumor(null, -30, 'me xingaram', 1000);
@@ -247,7 +249,7 @@ teste('jokenpô, forca e adivinhar contra Haru', () => {
   const partida = criarJokenpo('x@s.whatsapp.net', 'membro');
   assert.ok(rodadaJokenpoContraHaru(partida, 'pedra', () => 0).texto);
   const forca = criarForca('haru', 'x@s.whatsapp.net', 'subdona');
-  assert.match(chuteForcaContraHaru(forca, 'h').texto, /chefinha/);
+  assert.match(chuteForcaContraHaru(forca, 'h').texto, /mãe/);
   const numero = criarAdivinhar('x@s.whatsapp.net', 'membro', () => 0.49);
   assert.equal(chuteAdivinharContraHaru(numero, 50).fim, true);
 });
@@ -321,5 +323,120 @@ teste('persistência config save -> restart/load', () => {
   assert.equal(recarregado.sants, cfg.sants);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+
+// --- Auditoria: respeito a dono/subdona em todos os caminhos ---
+teste('papel por id+lid+phoneNumber e donoLids com compatibilidade', () => {
+  const cfg = configPadrao();
+  cfg.dono = '5511111111111@s.whatsapp.net';
+  cfg.subdonas = ['5522222222222@s.whatsapp.net'];
+  const part = { id: '777@lid', lid: '777@lid', phoneNumber: cfg.dono };
+  assert.equal(papelDe(cfg, part), 'dono');
+  assert.equal(papelDe(cfg, '888@lid', { phoneNumber: cfg.subdonas[0] }), 'subdona');
+  assert.deepEqual(candidatosIdentidade(part), ['777@lid', cfg.dono]);
+  aprenderLid(cfg, 'dono', part);
+  aprenderLid(cfg, 'dono', '999@lid');
+  assert.deepEqual(cfg.donoLids, ['777@lid', '999@lid']);
+  assert.equal(cfg.donoLid, '999@lid');
+  assert.equal(papelDe(cfg, '777@lid'), 'dono');
+  esquecerLids(cfg, ['777@lid']);
+  assert.deepEqual(cfg.donoLids, ['999@lid']);
+  assert.equal(papelDe(cfg, '777@lid'), 'membro');
+  // config antiga só com donoLid migra pra lista
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'haru-lid-'));
+  const caminho = path.join(dir, 'config.json');
+  fs.writeFileSync(caminho, JSON.stringify({ dono: cfg.dono, donoLid: '555@lid' }));
+  const lido = carregarConfig(caminho);
+  assert.deepEqual(lido.donoLids, ['555@lid']);
+  assert.equal(lido.donoLid, '555@lid');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+teste('filtro de saída: mãe/mestre só papel certo, referência preservada', () => {
+  assert.equal(filtrarSaida('Oi, mãe. Tô aqui.', 'membro'), 'Oi. Tô aqui.');
+  assert.equal(filtrarSaida('Oi, mae. Tô aqui.', 'membro'), 'Oi. Tô aqui.');
+  assert.equal(filtrarSaida('Oi, mãe. Tô aqui.', 'dono'), 'Oi, mestre. Tô aqui.');
+  assert.equal(filtrarSaida('Oi, mestre. Tô aqui.', 'subdona'), 'Oi, mãe. Tô aqui.');
+  assert.equal(filtrarSaida('Oi, mãe. Tô aqui.', 'subdona'), 'Oi, mãe. Tô aqui.');
+  assert.equal(filtrarSaida('Minha mãe mandou seguir meu sonho.', 'membro'), 'Minha mãe mandou seguir meu sonho.');
+  assert.equal(filtrarSaida('Só o mestre e a mãe mexem nisso.', 'membro'), 'Só o mestre e a mãe mexem nisso.');
+  assert.equal(filtrarSaida('Não bloqueio mestre, mãe nem minha irmã.', 'membro'), 'Não bloqueio mestre, mãe nem minha irmã.');
+  assert.equal(filtrarSaida('Sua vez, mae. Não erra.', 'membro'), 'Sua vez. Não erra.');
+});
+teste('filtro de saída: grosseria barrada p/ dono/subdona/desconhecido', () => {
+  for (const frase of ['Fala logo, mestre', 'Não enche, mãe', 'Você é idiota, mestre', 'Paciência, mae', 'Cala a boca, mestre']) {
+    assert.doesNotMatch(filtrarSaida(frase, 'dono'), /fala logo|não enche|idiota|paciência|cala a boca/i, frase);
+    assert.doesNotMatch(filtrarSaida(frase, 'subdona'), /fala logo|não enche|idiota|paciência|cala a boca/i, frase);
+    assert.doesNotMatch(filtrarSaida(frase, 'desconhecido'), /fala logo|não enche|idiota|paciência|cala a boca/i, frase);
+  }
+  assert.match(filtrarSaida('Fala logo', 'dono'), /mestre/);
+  assert.match(filtrarSaida('Fala logo', 'subdona'), /mãe/);
+  assert.equal(filtrarSaida('Fala logo', 'desconhecido'), 'Tá bom. Tô aqui.');
+  assert.match(montarPromptHaru({ papel: 'desconhecido' }), /neutro e respeitoso/);
+  assert.doesNotMatch(fraseSemIA('desconhecido'), /fala logo|não enche/i);
+  assert.match(instrucaoVozHaru('dono'), /respeitoso/);
+  assert.match(instrucaoVozHaru('subdona'), /respeitoso/);
+  assert.match(instrucaoVozHaru('desconhecido'), /neutro e respeitoso/);
+  assert.doesNotMatch(instrucaoVozHaru('dono'), /debochada e arrogante/);
+});
+teste('respostaConhecida mãe sem acento e histórico por pessoa', () => {
+  assert.match(respostaConhecida('quem e sua mae'), /Neneca|Momor/);
+  assert.match(respostaConhecida('qual é sua mãe'), /Neneca|Momor/);
+  assert.notEqual(chaveHistoricoIA('g@g.us', 'a@s.whatsapp.net'), chaveHistoricoIA('g@g.us', 'b@s.whatsapp.net'));
+});
+teste('certidão nome fixo Haruki/Neneca antes do pushName', () => {
+  assert.equal(resolverNomeCertidao({
+    jid: '5511111111111@s.whatsapp.net', nomeFixo: 'Haruki',
+    candidatos: ['Nome do Whats'], participantes: [{ id: '5511111111111@s.whatsapp.net', notify: 'Outro' }],
+  }), 'Haruki');
+  assert.equal(resolverNomeCertidao({
+    jid: '5522222222222@s.whatsapp.net', nomeFixo: 'Neneca', candidatos: ['Momor do Whats'],
+  }), 'Neneca');
+});
+teste('forca do grupo respeita quem respondeu', () => {
+  const jogo = criarForca('haru', 'membro@s.whatsapp.net', 'membro');
+  assert.match(chuteForcaContraHaru(jogo, 'h', 'subdona', 'sub@s.whatsapp.net').texto, /mãe/);
+  assert.match(chuteForcaContraHaru(jogo, 'x', 'dono', 'dono@s.whatsapp.net').texto, /mestre/);
+});
+{
+  // Integração: comando rápido em grupo com papel membro busca metadados,
+  // resolve dono por phoneNumber do participante LID e aprende o LID.
+  const enviados = [];
+  const donoNumero = '5511111111111@s.whatsapp.net';
+  CONFIG.dono = donoNumero; CONFIG.donoLid = null; CONFIG.donoLids = []; CONFIG.donoExtras = [];
+  CONFIG.subdonas = ['5522222222222@s.whatsapp.net']; CONFIG.subdonasLid = [];
+  CONFIG.botDesligado = false; CONFIG.aluguelObrigatorio = false;
+  const sock = {
+    groupMetadata: async () => ({
+      subject: 'Teste',
+      participants: [
+        { id: '777@lid', lid: '777@lid', phoneNumber: donoNumero, admin: 'admin' },
+        { id: '888@lid', lid: '888@lid', phoneNumber: '5522222222222@s.whatsapp.net' },
+        { id: '999@lid', lid: '999@lid', phoneNumber: '5533333333333@s.whatsapp.net' },
+      ],
+    }),
+    sendMessage: async (chatId, conteudo) => { enviados.push(conteudo); return {}; },
+  };
+  const msg = (participant, texto, mentionedJid = []) => ({
+    key: { remoteJid: 'grupo@g.us', participant, id: `m${Math.random()}` },
+    message: { extendedTextMessage: { text: texto, contextInfo: { mentionedJid } } },
+    pushName: 'Nome Whats',
+  });
+  await processarMensagem(sock, msg('777@lid', '.ping'), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.match(enviados.at(-1).text, /mestre/, 'dono resolvido em comando rápido');
+  assert.ok(CONFIG.donoLids.includes('777@lid'), 'LID aprendido após upgrade');
+  // Alvo subdona por LID protegido em medidor/ação/cantada/morte/roleta/ship/casamento
+  for (const comando of ['.gay @888', '.tapa @888', '.cantada @888', '.morte @888', '.roleta @888', '.ship @888 @999', '.casamento @888']) {
+    enviados.length = 0;
+    await processarMensagem(sock, msg('999@lid', comando, ['888@lid', '999@lid']), 'bot@s.whatsapp.net', 'bot@lid');
+    assert.match(enviados.at(-1).text, /mestre|mãe|Respeito|respeito/, comando);
+    assert.doesNotMatch(enviados.at(-1).text, /%|tapa|Wi-Fi|ano\(s\)|BANG|CASAMENTO VIRTUAL/, comando);
+  }
+  // .voz texto livre de membro não fala o texto
+  enviados.length = 0;
+  await processarMensagem(sock, msg('999@lid', '.voz fala logo idiota'), 'bot@s.whatsapp.net', 'bot@lid');
+  assert.match(enviados.at(-1).text, /só pro mestre e pra mãe/);
+  passou += 1;
+  console.log('ok - integração grupo: metadados, alvo protegido e .voz');
+}
 
 console.log(`\n${passou} testes passaram.`);
