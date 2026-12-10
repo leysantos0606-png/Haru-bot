@@ -2070,6 +2070,14 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
 
   // Irmã: jogo em andamento tem prioridade; sem permissão, não conversa.
   if (papel === 'irma') {
+    const sync = texto.match(/\[SANTS-PROTECOES\]\s*([a-z0-9,]*)/i);
+    if (sync && ehGrupo) {
+      const ativas = new Set(sync[1].split(',').filter(Boolean));
+      for (const nome of PROTECOES) grupo[nome] = ativas.has(nome);
+      grupo.protecoes = PROTECOES.filter((nome) => grupo[nome]);
+      salvar(true);
+      return;
+    }
     if (await processarMensagemIrmaNoGrupo(ctx)) return;
     if (!podeConversarIrma(CONFIG)) return;
     if (!comando && (chamouHaru(texto, ehGrupo) || mencionados.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid)) || citouBot)) {
