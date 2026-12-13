@@ -1876,6 +1876,8 @@ async function enviarRelatorioNoitePv(sock) {
 const coberturaIrma = { pendenteDesde: 0, ultimoPong: 0, alertado: false, timer: null, aguardandoPong: [] };
 const TIMEOUT_CHECAGEM_IRMA_MS = 20000;
 const ultimaChecagemIrmaPorChat = new Map();
+// Cooldown do "marca o seu dono" por grupo (não marcar em spam).
+const ultimaMarcaDono = new Map();
 function registrarPongIrma() {
   coberturaIrma.ultimoPong = Date.now();
   coberturaIrma.pendenteDesde = 0;
@@ -2707,6 +2709,26 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     } else if (!/\b(nao|para|chega)\b/.test(tDono)
       && /\b(podem conversar|conversar de novo|falar de novo|conversa com (a |sua )?irma|fala com (a |sua )?irma|conversem)\b/.test(tDono)) {
       reabrirConversaIrma(conversaIrmaPorGrupo, chatId);
+    }
+  }
+
+  // "marca o seu dono": ele marca o mestre no grupo (pedido do dono).
+  // Marca pelo id que ele tem no grupo (LID ou número) pra notificar sem
+  // expor o número; se não achar, marca o JID do config. Cooldown 20s.
+  {
+    const tMarca = normalizarTexto(texto);
+    const pediuMarca = ehGrupo && papel !== 'irma'
+      && (/\bmarca(r)?\s+(o\s+)?(seu|teu)\s+dono\b/.test(tMarca) || /\bmarca(r)?\s+o\s+dono\b/.test(tMarca));
+    if (pediuMarca && Date.now() - (ultimaMarcaDono.get(chatId) || 0) > 20000) {
+      ultimaMarcaDono.set(chatId, Date.now());
+      const idsDono = [CONFIG.dono, CONFIG.donoLid, ...(CONFIG.donoLids || []), ...(CONFIG.donoExtras || [])].filter(Boolean);
+      const partDono = (participantesDetalhes || []).find((p) =>
+        candidatosIdentidade(p).some((j) => idsDono.some((id) => mesmoJid(j, id))));
+      const alvoMarca = partDono?.id || CONFIG.dono;
+      if (alvoMarca) {
+        await ctx.responder(`👁️ Meu mestre é esse aí: ${mencao(alvoMarca)}`, { mentions: [alvoMarca] });
+        return;
+      }
     }
   }
 
