@@ -2732,6 +2732,76 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     }
   }
 
+  // "adiciona meu número aí" / .addcontato: dono/subdona manda salvar
+  // contato na conta do Haru (addOrEditContact do Baileys). Aceita o
+  // próprio número, @pessoa "nos contatos" ou número solto, com nome
+  // opcional no fim ("como Haruki"). .contatos lista os salvos.
+  {
+    const tCont = String(texto || '').trim();
+    const tContNorm = normalizarTexto(tCont);
+    const cmdCont = tContNorm.startsWith(`${prefixo()}addcontato`) || tContNorm.startsWith(`${prefixo()}contatos`);
+    const fraseCont = /\b(adiciona|salva|coloca)\b/.test(tContNorm)
+      && (/\b(meu|o meu)\s+(numero|contato)\b/.test(tContNorm)
+        || /\b(nos|nos meus|em)\s+(contatos|ctt)\b/.test(tContNorm)
+        || /\bo numero\s+\+?\d/.test(tContNorm));
+    if ((papel === 'dono' || papel === 'subdona') && (cmdCont || fraseCont)) {
+      if (tContNorm.startsWith(`${prefixo()}contatos`)) {
+        const salvos = Object.entries(CONFIG.contatosSalvos || {});
+        await ctx.responder(salvos.length
+          ? `📇 *Meus contatos salvos:*\n${salvos.map(([j, n]) => `• ${n} — ${String(j).split('@')[0]}`).join('\n')}`
+          : '📇 Nenhum contato salvo ainda. Fala "adiciona meu número aí".');
+        return;
+      }
+      const mComo = tCont.match(/\bcomo\s+(.{1,40})$/i);
+      let nomeCont = mComo ? mComo[1].trim() : '';
+      if (cmdCont && !nomeCont) {
+        const prefEsc = prefixo().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const resto = tCont.replace(new RegExp(`^${prefEsc}addcontato\\s*`, 'i'), '')
+          .replace(/@\d+/g, '').replace(/\+?\d[\d\s()-]{9,}\d/, '').trim();
+        if (resto) nomeCont = resto.slice(0, 40);
+      }
+      let alvoCont = null;
+      if (!cmdCont && /\b(meu|o meu)\s+(numero|contato)\b/.test(tContNorm)) {
+        alvoCont = [remetente, remetentePn].find((j) => j && String(j).endsWith('@s.whatsapp.net')) || remetente;
+        if (!nomeCont) nomeCont = papel === 'dono' ? 'Haruki' : 'Momor';
+      } else if (mencionados.length) {
+        alvoCont = mencionados[0];
+      } else {
+        const mNum = tCont.replace(/[()-]/g, ' ').match(/(\+?\d[\d ]{9,}\d)/);
+        if (mNum) {
+          const dig = mNum[1].replace(/\D/g, '');
+          if (dig.length >= 10) alvoCont = `${dig}@s.whatsapp.net`;
+        }
+      }
+      if (!alvoCont) {
+        await ctx.responder('👁️ Quem eu adiciono? Fala "adiciona meu número", marca a pessoa falando "nos contatos" ou manda o número.');
+        return;
+      }
+      let pnCont = String(alvoCont).endsWith('@s.whatsapp.net') ? alvoCont : null;
+      if (!pnCont && String(alvoCont).endsWith('@lid')) {
+        pnCont = await sock.signalRepository?.lidMapping?.getPNForLID?.(alvoCont).catch(() => null);
+      }
+      const lidCont = String(alvoCont).endsWith('@lid') ? alvoCont : null;
+      const jidCont = pnCont || alvoCont;
+      if (!nomeCont) nomeCont = ctx.nomesRecentes?.get(alvoCont) || (pnCont && ctx.nomesRecentes?.get(pnCont)) || String(jidCont).split('@')[0];
+      try {
+        await sock.addOrEditContact(jidCont, {
+          fullName: nomeCont,
+          firstName: nomeCont.split(' ')[0],
+          ...(lidCont ? { lidJid: lidCont } : {}),
+          saveOnPrimaryAddressbook: true,
+        });
+        CONFIG.contatosSalvos = CONFIG.contatosSalvos || {};
+        CONFIG.contatosSalvos[jidCont] = nomeCont;
+        salvar(true);
+        await ctx.responder(`📇 Adicionado nos meus contatos: *${nomeCont}* (${String(jidCont).split('@')[0]}).`);
+      } catch (e) {
+        await ctx.responder(`👁️ Tentei adicionar, mas o WhatsApp recusou (${String(e?.message || e).slice(0, 80)}).`);
+      }
+      return;
+    }
+  }
+
   // Irmã: jogo em andamento tem prioridade; sem permissão, não conversa.
   if (papel === 'irma') {
     const sync = texto.match(/\[SANTS-PROTECOES\]\s*([a-z0-9,]*)/i);
