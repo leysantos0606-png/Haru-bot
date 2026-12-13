@@ -2712,12 +2712,23 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     }
   }
 
+  // Pedido dirigido à Sants (citando ela ou chamando pelo nome) não é pro
+  // Haru — senão os dois respondem a mesma coisa.
+  const pedidoPraIrma = (() => {
+    const idsIrma = [CONFIG.sants, CONFIG.santsLid, ...(CONFIG.santsLids || [])].filter(Boolean);
+    if ([citadaAutor, citadaAutorAlt].some((j) => j && idsIrma.some((id) => mesmoJid(j, id)))) return true;
+    const tP = normalizarTexto(texto);
+    if (/^sants\b/.test(tP)) return true;
+    const digSants = String(CONFIG.sants || '').replace(/\D/g, '');
+    return Boolean(digSants && tP.startsWith(`@${digSants}`));
+  })();
+
   // "marca o seu dono": ele marca o mestre no grupo (pedido do dono).
   // Marca pelo id que ele tem no grupo (LID ou número) pra notificar sem
   // expor o número; se não achar, marca o JID do config. Cooldown 20s.
   {
     const tMarca = normalizarTexto(texto);
-    const pediuMarca = ehGrupo && papel !== 'irma'
+    const pediuMarca = ehGrupo && papel !== 'irma' && !pedidoPraIrma
       && (/\bmarca(r)?\s+(o\s+)?(seu|teu)\s+dono\b/.test(tMarca) || /\bmarca(r)?\s+o\s+dono\b/.test(tMarca));
     if (pediuMarca && Date.now() - (ultimaMarcaDono.get(chatId) || 0) > 20000) {
       ultimaMarcaDono.set(chatId, Date.now());
@@ -2744,7 +2755,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
       && (/\b(meu|o meu)\s+(numero|contato)\b/.test(tContNorm)
         || /\b(nos|nos meus|em)\s+(contatos|ctt)\b/.test(tContNorm)
         || /\bo numero\s+\+?\d/.test(tContNorm));
-    if ((papel === 'dono' || papel === 'subdona') && (cmdCont || fraseCont)) {
+    if ((papel === 'dono' || papel === 'subdona') && !pedidoPraIrma && (cmdCont || fraseCont)) {
       if (tContNorm.startsWith(`${prefixo()}contatos`)) {
         const salvos = Object.entries(CONFIG.contatosSalvos || {});
         await ctx.responder(salvos.length
