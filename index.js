@@ -2118,6 +2118,18 @@ async function processarSinalIrma(sock, texto) {
 // por grupo+pessoa e marcador anti-loop; irmã nunca dispara isso.
 const ultimoChamaIrma = new Map();
 const COMANDOS_DA_SANTS = new Set(['play', 'yt', 'youtube', 'musica', 'download', 'baixar', 'tiktok', 'instagram', 'rpg', 'gold', 'menugold', 'menurpg', 'dailygold', 'statusrpg', 'cacar', 'loja', 'inventario']);
+// Comando com o prefixo da irmã (#statusrpg @Haru-bot, #menu, #anomalia...)
+// é pra SANTS responder, mesmo marcando o Haru como alvo do comando:
+// ele ignora em silêncio — não responde por ela, não chama ela, não vira
+// conversa com a IA. Só deixa de ser "dela" se o prefixo principal dele
+// for # também; aí só ignora o que é comando só dela e ele não tem.
+export function ehComandoDaSants(texto) {
+  const m = String(texto || '').trim().match(/^#\s*([\p{L}\p{N}_-]+)/u);
+  if (!m) return false;
+  if (prefixo() !== '#') return true;
+  const nome = normalizarComando(m[1]);
+  return COMANDOS_DA_SANTS.has(nome) && !comandoConhecido(nome);
+}
 function detectarPedidoSants(texto, comando) {
   if (comando && COMANDOS_DA_SANTS.has(comando) && !comandoConhecido(comando)) return true;
   const t = normalizarTexto(texto);
@@ -2537,6 +2549,9 @@ export function interpretarNaturalHaru(textoOriginal) {
   return null;
 }
 function interpretarComando(texto, conversando = false) {
+  // #comando é da Sants: nem interpreta como comando natural dele
+  // (#silencio/#menu não podem virar comando do Haru por engano).
+  if (ehComandoDaSants(texto)) return null;
   const prefixos = [...new Set([prefixo(), ...(CONFIG.multiprefix || [])])]
     .sort((a, b) => b.length - a.length);
   const p = prefixos.find((x) => texto.startsWith(x));
@@ -2714,6 +2729,9 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
 
   // Pedido dirigido à Sants (citando ela ou chamando pelo nome) não é pro
   // Haru — senão os dois respondem a mesma coisa.
+  // Comando com prefixo # é da Sants (ex.: #statusrpg @Haru-bot — a
+  // marcação nele é só o ALVO do comando dela): ele não responde nada.
+  const comandoDaSants = papel !== 'irma' && ehComandoDaSants(texto);
   const pedidoPraIrma = (() => {
     const idsIrma = [CONFIG.sants, CONFIG.santsLid, ...(CONFIG.santsLids || [])].filter(Boolean);
     if ([citadaAutor, citadaAutorAlt].some((j) => j && idsIrma.some((id) => mesmoJid(j, id)))) return true;
@@ -2728,7 +2746,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
   // expor o número; se não achar, marca o JID do config. Cooldown 20s.
   {
     const tMarca = normalizarTexto(texto);
-    const pediuMarca = ehGrupo && papel !== 'irma' && !pedidoPraIrma
+    const pediuMarca = ehGrupo && papel !== 'irma' && !pedidoPraIrma && !comandoDaSants
       && (/\bmarca(r)?\s+(o\s+)?(seu|teu)\s+dono\b/.test(tMarca) || /\bmarca(r)?\s+o\s+dono\b/.test(tMarca));
     if (pediuMarca && Date.now() - (ultimaMarcaDono.get(chatId) || 0) > 20000) {
       ultimaMarcaDono.set(chatId, Date.now());
@@ -2755,7 +2773,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
       && (/\b(meu|o meu)\s+(numero|contato)\b/.test(tContNorm)
         || /\b(nos|nos meus|em)\s+(contatos|ctt)\b/.test(tContNorm)
         || /\bo numero\s+\+?\d/.test(tContNorm));
-    if ((papel === 'dono' || papel === 'subdona') && !pedidoPraIrma && (cmdCont || fraseCont)) {
+    if ((papel === 'dono' || papel === 'subdona') && !pedidoPraIrma && !comandoDaSants && (cmdCont || fraseCont)) {
       if (tContNorm.startsWith(`${prefixo()}contatos`)) {
         const salvos = Object.entries(CONFIG.contatosSalvos || {});
         await ctx.responder(salvos.length
@@ -2886,6 +2904,10 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     await vigiarMensagem(ctx).catch(() => {});
   }
 
+  // Comando da Sants (#...): proteções/vigia já rodaram acima; daqui pra
+  // frente é silêncio total — quem responde é ela, mesmo se marcaram ele.
+  if (comandoDaSants) return;
+
   // Resposta sim/não da lista negra após kick.
   if (ehGrupo && !comando) {
     const pendente = pendenteBlacklist.get(chatId);
@@ -2950,6 +2972,7 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
         await enviarAudio(ctx, 'Não entendi o que você falou. Manda o áudio de novo pra mim?');
         return;
       }
+      if (ehComandoDaSants(transcricao)) return;
       const comandoAudio = interpretarComando(transcricao, true);
       if (comandoAudio && comandoConhecido(comandoAudio.comando)) {
         ctx.comando = comandoAudio.comando;
