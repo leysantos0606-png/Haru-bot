@@ -487,7 +487,7 @@ export const manipuladores = {
     await ctx.responder(`👁️ Tenho ${c.total} comandos, ${quemTexto(ctx)}: ${c.principais} principais/apelidos, ${c.medidores} medidores, ${c.acoes} ações e ${c.ranks} rankings.`);
   },
   async novidades(ctx) {
-    await ctx.responder('🔴⚫ *Novidades do Haru*\n• Atualizar, reiniciar, desligar e ligar pelo WhatsApp: .atualizar, .reiniciar, .botoff e .boton\n• Certidão de casamento virtual com fotos e nomes reais: .casamento @pessoa\n• Vigilância com ocorrências e resumo por nome do grupo\n• Jogos contra mim e contra minha irmã Sants (com permissão)\n• Ficha da pessoa (.ficha), modo silêncio (.silencio 30min) e relatório da noite no PV (.relatorio)\n• Proteções anti-*, adm, figurinhas, brincadeiras e aluguel');
+    await ctx.responder('🔴⚫ *Novidades do Haru*\n• Sei tudo do RPG da minha irmã Sants e ajudo: classe, raça, pet, aura, arma, chefe, chance, comando e como ficar forte (ranking/status é com ela)\n• Atualizar, reiniciar, desligar e ligar pelo WhatsApp: .atualizar, .reiniciar, .botoff e .boton\n• Certidão de casamento virtual com fotos e nomes reais: .casamento @pessoa\n• Vigilância com ocorrências e resumo por nome do grupo\n• Jogos contra mim e contra minha irmã Sants (com permissão)\n• Ficha da pessoa (.ficha), modo silêncio (.silencio 30min) e relatório da noite no PV (.relatorio)\n• Proteções anti-*, adm, figurinhas, brincadeiras e aluguel');
   },
   async prefixo(ctx) {
     const extras = (CONFIG.multiprefix || []).length ? ` · multiprefix: ${CONFIG.multiprefix.join(' ')}` : '';

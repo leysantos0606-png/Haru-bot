@@ -5,6 +5,7 @@
  */
 import fs from 'node:fs';
 import { montarPromptHaru, filtrarSaida } from './core.js';
+import { conhecimentoJogoHaru } from './jogo-sants.js';
 
 const MODELOS_GEMINI_PADRAO = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.5-flash'];
 const MODELO_GROQ_PADRAO = 'openai/gpt-oss-20b';
@@ -172,8 +173,11 @@ export async function responderComIA({
   }
   if (typeof fetchImpl !== 'function') throw new Error('fetch não disponível neste Node');
   const entrada = String(texto || '').trim().slice(0, MAX_ENTRADA);
-  const sistema = montarPromptHaru({ prefixo, nome, papel, ehGrupo, humor });
   const historicoLimpo = historicoValido(historico);
+  // Pergunta do RPG da Sants: entra o conhecimento real do jogo dela
+  // (classes/raças/pets/preços/chances); conversa normal não puxa jogo.
+  const conhecimentoJogo = conhecimentoJogoHaru(entrada, historicoLimpo);
+  const sistema = montarPromptHaru({ prefixo, nome, papel, ehGrupo, humor, conhecimentoJogo });
   let ultimoErro = null;
   for (const provedor of provedores) {
     try {
