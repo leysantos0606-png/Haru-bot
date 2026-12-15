@@ -173,6 +173,24 @@ export function ehTchauConversa(texto = '') {
     || /\bencerrando( a conversa)?\b/.test(t);
 }
 
+/**
+ * Ordem curta do dono/subdona pra parar a briga/discussão dos irmãos:
+ * "chega", "@Haru chega", "chega de brigar", "parem vocês dois".
+ * A marcação (@número/@LID) e o nome de um dos dois podem vir antes
+ * ou depois — sem isso "@123 chega" não casava e a briga continuava.
+ */
+export function ehOrdemPararIrmaos(texto = '') {
+  const t = normalizarTexto(texto)
+    .replace(/@\d+/g, ' ')
+    .replace(/\b(sants|haru)\b/g, ' ')
+    .replace(/[^a-z0-9 ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!t || /\b(nao|nunca)\b/.test(t)) return false;
+  return /^(chega|para|parem|encerrar|tchau)( de (brigar|discutir|conversar|falar|briga|discussao|conversa))?( voces dois| os dois| ai| agora| ja| com isso| dessa (briga|discussao|conversa))?$/.test(t)
+    || /^(chega|para|parem) (com )?(essa|dessa) (briga|discussao|conversa)( voces dois| os dois)?$/.test(t);
+}
+
 /** Timestamp da mensagem em ms (número, string ou Long do Baileys). */
 export function timestampMensagemMs(msg) {
   const bruto = msg?.messageTimestamp;

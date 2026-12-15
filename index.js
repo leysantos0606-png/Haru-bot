@@ -22,7 +22,7 @@ import { promisify } from 'node:util';
 import {
   normalizarTexto, digitos, jidDeNumero, numeroDeJid, mesmoJid, ehLid,
   papelDe, aprenderLid, esquecerLids, candidatosIdentidade, filtrarSaida, chaveHistoricoIA,
-  podeConversarIrma, ehTchauConversa, timestampMensagemMs, geracaoConversaIrma,
+  podeConversarIrma, ehTchauConversa, ehOrdemPararIrmaos, timestampMensagemMs, geracaoConversaIrma,
   encerrarConversaIrma, reabrirConversaIrma, conversaIrmaAtiva, deveIgnorarMensagemIrma,
   registrarEventoHumor,
   aplicarDecaimentoHumor, fraseSemIA, fraseIrmaEntra, fraseIrmaSai, respostaConhecida, detectarChamadaHaru, pediuAudio,
@@ -487,7 +487,7 @@ export const manipuladores = {
     await ctx.responder(`👁️ Tenho ${c.total} comandos, ${quemTexto(ctx)}: ${c.principais} principais/apelidos, ${c.medidores} medidores, ${c.acoes} ações e ${c.ranks} rankings.`);
   },
   async novidades(ctx) {
-    await ctx.responder('🔴⚫ *Novidades do Haru*\n• Sei tudo do RPG da minha irmã Sants e ajudo: classe, raça, pet, aura, arma, chefe, chance, comando e como ficar forte (ranking/status é com ela)\n• Atualizar, reiniciar, desligar e ligar pelo WhatsApp: .atualizar, .reiniciar, .botoff e .boton\n• Certidão de casamento virtual com fotos e nomes reais: .casamento @pessoa\n• Vigilância com ocorrências e resumo por nome do grupo\n• Jogos contra mim e contra minha irmã Sants (com permissão)\n• Ficha da pessoa (.ficha), modo silêncio (.silencio 30min) e relatório da noite no PV (.relatorio)\n• Proteções anti-*, adm, figurinhas, brincadeiras e aluguel');
+    await ctx.responder('🔴⚫ *Novidades do Haru*\n• Mestre ou mãe falou *chega* citando/marcando eu ou a Sants, a briga/discussão dos irmãos para na hora\n• Sei tudo do RPG da minha irmã Sants e ajudo: classe, raça, pet, aura, arma, chefe, chance, comando e como ficar forte (ranking/status é com ela)\n• Atualizar, reiniciar, desligar e ligar pelo WhatsApp: .atualizar, .reiniciar, .botoff e .boton\n• Certidão de casamento virtual com fotos e nomes reais: .casamento @pessoa\n• Vigilância com ocorrências e resumo por nome do grupo\n• Jogos contra mim e contra minha irmã Sants (com permissão)\n• Ficha da pessoa (.ficha), modo silêncio (.silencio 30min) e relatório da noite no PV (.relatorio)\n• Proteções anti-*, adm, figurinhas, brincadeiras e aluguel');
   },
   async prefixo(ctx) {
     const extras = (CONFIG.multiprefix || []).length ? ` · multiprefix: ${CONFIG.multiprefix.join(' ')}` : '';
@@ -2712,20 +2712,36 @@ export async function processarMensagem(sock, msg, botJid, botLid) {
     return;
   }
 
-  // Bot desligado: só dono/subdona religam.
-  if (CONFIG.botDesligado && !(ehDonoOuSub(ctx) && ['boton', 'ligar', 'statusbot'].includes(comando))) return;
-  if (CONFIG.bloqueados.some((j) => mesmoJid(j, remetente) || mesmoJid(j, remetentePn)) && !protegido(ctx, remetente)) return;
-
   // Dono/subdona encerra ("chega") ou reabre a conversa entre irmãos.
+  // "Chega" citando/marcando a mensagem de um dos dois para a briga na
+  // hora nos DOIS bots (cada um fecha a própria conversa e cancela a
+  // resposta pendente pela geração); só o bot mirado confirma, o outro
+  // fecha em silêncio. Citar/marcar um terceiro não encerra nada.
   if (ehGrupo && ehDonoOuSub(ctx) && texto) {
     const tDono = normalizarTexto(texto);
-    if (/^(chega|para|parem|encerrar|tchau)\b/.test(tDono) && tDono.split(' ').length <= 5) {
-      encerrarConversaIrma(conversaIrmaPorGrupo, chatId);
+    if (ehOrdemPararIrmaos(texto)) {
+      const citadosChega = [citadaAutor, citadaAutorAlt, contexto.participantPn, contexto.participant_pn].filter(Boolean);
+      const alvosChega = [...citadosChega, ...mencionados];
+      const mirouHaru = alvosChega.some((j) => mesmoJid(j, botJid) || mesmoJid(j, botLid))
+        || /\bharu\b/.test(tDono);
+      const idsSantsChega = [CONFIG.sants, CONFIG.santsLid, ...(CONFIG.santsLids || [])].filter(Boolean);
+      const mirouSants = alvosChega.some((j) => idsSantsChega.some((id) => mesmoJid(j, id)))
+        || /\bsants\b/.test(tDono);
+      const mirouTerceiro = alvosChega.length > 0 && !mirouHaru && !mirouSants;
+      if (!mirouTerceiro) {
+        encerrarConversaIrma(conversaIrmaPorGrupo, chatId);
+        if (mirouHaru && !CONFIG.botDesligado) await ctx.responder(`Tá bom, ${papel === 'subdona' ? 'mãe' : 'mestre'}. Parei.`);
+        return;
+      }
     } else if (!/\b(nao|para|chega)\b/.test(tDono)
       && /\b(podem conversar|conversar de novo|falar de novo|conversa com (a |sua )?irma|fala com (a |sua )?irma|conversem)\b/.test(tDono)) {
       reabrirConversaIrma(conversaIrmaPorGrupo, chatId);
     }
   }
+
+  // Bot desligado: só dono/subdona religam.
+  if (CONFIG.botDesligado && !(ehDonoOuSub(ctx) && ['boton', 'ligar', 'statusbot'].includes(comando))) return;
+  if (CONFIG.bloqueados.some((j) => mesmoJid(j, remetente) || mesmoJid(j, remetentePn)) && !protegido(ctx, remetente)) return;
 
   // Pedido dirigido à Sants (citando ela ou chamando pelo nome) não é pro
   // Haru — senão os dois respondem a mesma coisa.
