@@ -117,10 +117,10 @@ export function garantirGrupo(config, chatId, nome = '') {
   return grupo;
 }
 
-export function carregarConfig(caminho, env = process.env) {
+function carregarDeArquivo(caminho, env = process.env) {
   const padrao = configPadrao(env);
   try {
-    if (!fs.existsSync(caminho)) return padrao;
+    if (!fs.existsSync(caminho)) return null;
     const salvo = JSON.parse(fs.readFileSync(caminho, 'utf8'));
     const config = {
       ...padrao,
@@ -163,8 +163,28 @@ export function carregarConfig(caminho, env = process.env) {
     for (const chatId of Object.keys(config.grupos)) garantirGrupo(config, chatId);
     return config;
   } catch {
-    return padrao;
+    return null; // arquivo existe mas quebrou: quem chama tenta o backup
   }
+}
+
+/**
+ * Carrega o config sem nunca apagar o que já existe: se o principal
+ * estiver corrompido, usa o .bak (última gravação boa); se os dois
+ * quebrarem, preserva o arquivo quebrado renomeado em vez de deixar
+ * o próximo salvar() sobrescrever grupos/proteções/blacklist com o
+ * padrão vazio.
+ */
+export function carregarConfig(caminho, env = process.env) {
+  const principal = carregarDeArquivo(caminho, env);
+  if (principal) return principal;
+  const backup = carregarDeArquivo(`${caminho}.bak`, env);
+  if (backup) return backup;
+  try {
+    if (fs.existsSync(caminho)) {
+      fs.renameSync(caminho, `${caminho}.corrompido-${Date.now()}`);
+    }
+  } catch {}
+  return configPadrao(env);
 }
 
 export function salvarConfig(caminho, config) {
@@ -173,6 +193,8 @@ export function salvarConfig(caminho, config) {
     const temporario = `${caminho}.tmp`;
     fs.writeFileSync(temporario, JSON.stringify(config, null, 2));
     fs.renameSync(temporario, caminho);
+    // Backup da última gravação boa (recuperação se o principal quebrar).
+    try { fs.copyFileSync(caminho, `${caminho}.bak`); } catch {}
     return true;
   } catch {
     return false;

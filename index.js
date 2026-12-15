@@ -83,9 +83,19 @@ carregarArquivoEnv(path.join(__dirname, '.env'));
 
 let CONFIG = carregarConfig(CAMINHO_CONFIG);
 let ultimoSave = 0;
+let timerSave = null;
 function salvar(forcado = false) {
   const agora = Date.now();
-  if (!forcado && agora - ultimoSave < 5000) return;
+  if (!forcado && agora - ultimoSave < 5000) {
+    // Trailing: agenda a gravação em vez de descartar — senão o que
+    // mudou nos últimos 5s (histórico, humor, atividade) some num crash.
+    if (!timerSave) {
+      timerSave = setTimeout(() => { timerSave = null; salvar(true); }, 5000 - (agora - ultimoSave));
+      timerSave.unref?.();
+    }
+    return;
+  }
+  if (timerSave) { clearTimeout(timerSave); timerSave = null; }
   ultimoSave = agora;
   salvarConfig(CAMINHO_CONFIG, CONFIG);
 }
@@ -1129,7 +1139,9 @@ export const manipuladores = {
     } catch { await ctx.responder('👁️ Não consegui trocar. Preciso ser admin.'); }
   },
   async link(ctx) {
-    if (!await exigirGrupo(ctx)) return;
+    // Link de convite só pra admin/mestre/mãe: membro comum pegando o
+    // link vaza o grupo pra fora (antiroubo não cobre isso).
+    if (!await exigirAdmin(ctx)) return;
     try {
       const codigo = await ctx.sock.groupInviteCode(ctx.chatId);
       await ctx.responder(`🔗 https://chat.whatsapp.com/${codigo}`);
@@ -1479,6 +1491,12 @@ export const manipuladores = {
     } catch { await ctx.responder('👁️ Não consegui converter.'); }
   },
   async addsticker(ctx) {
+    // Grava arquivo no disco do bot: só mestre/mãe ou admin do grupo,
+    // senão qualquer membro enche o disco de figurinha.
+    if (!ehDonoOuSub(ctx) && !ctx.ehAdminRemetente) {
+      await ctx.responder('👁️ Salvar figurinha no meu acervo é só pro mestre, pra mãe ou admin.');
+      return;
+    }
     const tema = normalizarTexto(ctx.args[0] || '').replace(/[^a-z0-9_-]/g, '');
     const citada = mensagemCitada(ctx);
     if (!tema || !citada || tipoMidia(citada) !== 'figurinha') {
