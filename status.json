@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T16:04:15.423817Z",
+ "atualizadoEm": "2026-12-20T16:06:12.262580Z",
  "missao": {
   "id": 42,
   "status": "executando",
@@ -10,7 +10,7 @@
   "fim": null,
   "entregaram": 0,
   "travaram": 0,
-  "trabalhando": 0
+  "trabalhando": 2
  },
  "ias": [
   {
@@ -81,8 +81,8 @@
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Pré-checagem de sessão em krea.ai; se logado e grátis, gerar a cena portal glitch 16:9 com",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
@@ -97,8 +97,8 @@
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Pré-checagem de sessão em dreamina.capcut.com; se logado e com créditos grátis, gerar a ce",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -188,6 +188,26 @@
    "hora": "2026-12-20T16:04:11.567Z",
    "quem": "Mestre",
    "texto": "Mestre acordou e assumiu o comando da equipe."
+  },
+  {
+   "hora": "2026-12-20T16:04:15.808Z",
+   "quem": "Mestre",
+   "texto": "Missão #42 iniciada: gerar também no free.theresanaiforthat.com, Free/Quality, 16:9, prompt PT verbatim."
+  },
+  {
+   "hora": "2026-12-20T16:04:17.586Z",
+   "quem": "Mestre",
+   "texto": "Plano fechado. Despachando o ecossistema."
+  },
+  {
+   "hora": "2026-12-20T16:04:28.674Z",
+   "quem": "Krea AI",
+   "texto": "Krea AI recebeu a tarefa: pré-checagem + gerar cena se sessão utilizável (site principal da ordem: free.theresanaiforthat.com)."
+  },
+  {
+   "hora": "2026-12-20T16:04:29.877Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina recebeu a tarefa: pré-checagem + gerar cena se sessão utilizável (site principal da ordem: free.theresanaiforthat.com)."
   }
  ]
 }
