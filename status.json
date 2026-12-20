@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T03:13:34.829575Z",
+ "atualizadoEm": "2026-12-20T03:51:49.149266Z",
  "missao": {
   "id": 39,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "SantsCraft RPG v8",
   "inicio": "2026-12-20T03:04:25.152Z",
-  "fim": null,
-  "entregaram": 5,
-  "travaram": 2,
-  "trabalhando": 1
+  "fim": "2026-12-20T03:22:27.851Z",
+  "entregaram": 9,
+  "travaram": 4,
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -50,7 +50,7 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "Lojas/altar saldo-duplicação (Gold grátis 0.., caravana spam, loop mercado) + fallback lei",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.z.ai"
   },
   {
@@ -65,40 +65,40 @@
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Revisão cruzada final: furos restantes v8.3, ordem teste Redmi A3, o que não prometer.",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Visual auditoria: ícones legíveis guia/mapa/mochila/altar 32x32, sem letra ilegível, contr",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Vídeo tour teste visual cidade/hub/altar 16:9 grátis — só se créditos bastarem, sem pagar.",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Guia visual/interface PT v8.3 + fallback mídia Kling: imagem cidade/hub/altar legível.",
+   "status": "entregue",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Clipe 9:16 teleporter/loja privado sem postar — só se crédito grátis bastar.",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
@@ -121,7 +121,7 @@
  "historico": [
   {
    "id": 39,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "SantsCraft RPG v8"
   },
   {
@@ -162,54 +162,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T03:07:20.568Z",
-   "quem": "Claude",
-   "texto": "Claude entregou: setup gate, tags separadas c/ retry limitado, tickingarea 2 retângulos + sentinela, template .mctemplate."
+   "hora": "2026-12-20T03:16:59.548Z",
+   "quem": "Kling AI",
+   "texto": "Kling bloqueado: 14 créditos < 18 do clipe mais barato. Nada gasto. Dreamina cobre mídia."
   },
   {
-   "hora": "2026-12-20T03:07:21.912Z",
-   "quem": "ChatGPT",
-   "texto": "ChatGPT recebeu a tarefa: itens guia/mapa/mochila/teleporte da auditoria v8.3."
+   "hora": "2026-12-20T03:16:59.565Z",
+   "quem": "Mestre",
+   "texto": "Kling AI travou e a OneAIAPIKey também está fora nesta missão — entra o fallback do esquadrão (Krea AI → Dreamina → PixVerse) ou o Mestre cobre na síntese."
   },
   {
-   "hora": "2026-12-20T03:07:56.654Z",
-   "quem": "ChatGPT",
-   "texto": "ChatGPT entregou: guia/mapa/mochila sem food, hasitem é estado não clique, mochila dono+busca global sem duplicar."
+   "hora": "2026-12-20T03:17:00.605Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina recebeu a tarefa: guia visual v8.3 e fallback do Kling."
   },
   {
-   "hora": "2026-12-20T03:07:58.390Z",
-   "quem": "Kimi",
-   "texto": "Kimi recebeu a tarefa: NPCs Sants/Haru e lojistas da auditoria v8.3."
+   "hora": "2026-12-20T03:19:48.812Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina entregou guia visual 16:9 (600→570 créditos, 1 falha reembolsada + retry)."
   },
   {
-   "hora": "2026-12-20T03:09:41.119Z",
-   "quem": "Kimi",
-   "texto": "Kimi entregou: timer voltar passear, @p r=2 c=1, balão invisível nome único, lojista imortal sem stroll."
+   "hora": "2026-12-20T03:19:49.808Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse recebeu a tarefa: clipe 9:16 teleporter/loja se crédito bastar."
   },
   {
-   "hora": "2026-12-20T03:09:42.248Z",
-   "quem": "Qwen",
-   "texto": "Qwen recebeu a tarefa: teleporter, cidade e lag da auditoria v8.3."
+   "hora": "2026-12-20T03:21:41.677Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse bloqueado: saldo 1 crédito, clipe mais barato 38. Nada gerado/postado."
   },
   {
-   "hora": "2026-12-20T03:10:49.366Z",
-   "quem": "Qwen",
-   "texto": "Qwen entregou: pad leilão ok, destino sem entidade, cortes lag — com 2 propostas Java inválidas no Bedrock sinalizadas."
+   "hora": "2026-12-20T03:21:41.703Z",
+   "quem": "Mestre",
+   "texto": "PixVerse travou e a OneAIAPIKey também está fora nesta missão — entra o fallback do esquadrão (Dreamina → Krea AI → Kling AI) ou o Mestre cobre na síntese."
   },
   {
-   "hora": "2026-12-20T03:10:51.151Z",
-   "quem": "OneAIAPIKey",
-   "texto": "OneAI recebeu a tarefa: finalizar balanceamento (NotebookLM bloqueado) + auditoria do leilão."
+   "hora": "2026-12-20T03:21:42.895Z",
+   "quem": "Gemini",
+   "texto": "Gemini recebeu a tarefa: revisão final da auditoria v8.3 antes da síntese."
   },
   {
-   "hora": "2026-12-20T03:11:23.421Z",
-   "quem": "OneAIAPIKey",
-   "texto": "OneAI bloqueada de novo: Sign in to start chatting (Step 5 free selecionado, sem sessão). Fallback GLM cobre leilão+balanceamento."
+   "hora": "2026-12-20T03:22:13.507Z",
+   "quem": "Gemini",
+   "texto": "Gemini entregou revisão: furos restantes, teste A3 8 passos, o que não prometer."
   },
   {
-   "hora": "2026-12-20T03:11:24.703Z",
-   "quem": "GLM (Z.ai)",
-   "texto": "GLM recebeu a tarefa: lojas/altar anti-duplicação + fallback leilão/balanceamento."
+   "hora": "2026-12-20T03:22:27.832Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
