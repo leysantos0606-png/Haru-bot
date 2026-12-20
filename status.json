@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T22:39:56.959777Z",
+ "atualizadoEm": "2026-12-20T22:47:17.435732Z",
  "missao": {
   "id": 45,
   "status": "executando",
   "titulo": "MISSÃO #45 NOCTERVA MULTIPLAYER — Lucas: 'qualquer coisa peça ajuda no painel, quero esse jogo muito bem feito",
   "inicio": "2026-12-20T22:36:29.427Z",
   "fim": null,
-  "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 13
+  "entregaram": 9,
+  "travaram": 5,
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -18,7 +18,7 @@
    "nome": "Claude",
    "esquadrao": "complexo",
    "tarefa": "Arquitetura código/link GBA pokeemerald arquivos reais",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
@@ -26,7 +26,7 @@
    "nome": "ChatGPT",
    "esquadrao": "complexo",
    "tarefa": "Design coop campanha cena a cena Haruki+Santos",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
@@ -34,7 +34,7 @@
    "nome": "Kimi",
    "esquadrao": "complexo",
    "tarefa": "Sincronização/save/host-autoritativo (kimi.ai)",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://kimi.ai"
   },
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "Protocolo pacotes/desync/reconexão",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -50,15 +50,15 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "Auditoria riscos/corrupção save",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Finalizadora de prontidão Step5/Qwen4 grátis",
-   "status": "trabalhando",
+   "tarefa": "Finalizar a parte de Kling AI que travou (Vídeo cinematográfico): Prompt animação entrada ",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -66,15 +66,15 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "Balanceamento coop/batalhas duplas/caps + revisão",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "nao_acionado",
+   "tarefa": "Reserva local: terminar Kimi (sync/save), GLM (auditoria), Kling/PixVerse (prompts finais)",
+   "status": "entregue",
    "url": ""
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "Arte/UI menu online/offline estilo3",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "Prompt animação entrada coop se créditos, senão dispensar",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Mockup tela coop Haruki+Santos",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,7 +106,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Prompt animação entrada coop se créditos, senão dispensar",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
@@ -114,7 +114,7 @@
    "nome": "Perplexity",
    "esquadrao": "organizar",
    "tarefa": "Pesquisa emuladores link GBA online (mGBA etc) com fontes",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
@@ -122,7 +122,7 @@
    "nome": "NotebookLM",
    "esquadrao": "organizar",
    "tarefa": "Índice/dependências/riscos multiplayer Nocterva",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -170,54 +170,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T22:36:59.020Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina recebeu a tarefa: mockup tela coop."
-  },
-  {
-   "hora": "2026-12-20T22:36:59.062Z",
-   "quem": "Krea AI",
-   "texto": "Krea recebeu a tarefa: UI menu online/offline estilo 3."
-  },
-  {
-   "hora": "2026-12-20T22:36:59.115Z",
-   "quem": "Kling AI",
-   "texto": "Kling: checar créditos para prompt de entrada coop."
-  },
-  {
-   "hora": "2026-12-20T22:36:59.162Z",
-   "quem": "NotebookLM",
-   "texto": "NotebookLM recebeu a tarefa: índice, dependências e riscos."
-  },
-  {
-   "hora": "2026-12-20T22:36:59.211Z",
-   "quem": "Perplexity",
-   "texto": "Perplexity recebeu a tarefa: emuladores link GBA online com fontes."
-  },
-  {
-   "hora": "2026-12-20T22:36:59.260Z",
-   "quem": "Gemini",
-   "texto": "Gemini recebeu a tarefa: balanceamento coop e revisão."
-  },
-  {
-   "hora": "2026-12-20T22:36:59.309Z",
-   "quem": "Qwen",
-   "texto": "Qwen recebeu a tarefa: protocolo, desync e reconexão."
-  },
-  {
-   "hora": "2026-12-20T22:36:59.352Z",
-   "quem": "Kimi",
-   "texto": "Kimi recebeu a tarefa: sincronização e host autoritativo."
-  },
-  {
-   "hora": "2026-12-20T22:36:59.389Z",
+   "hora": "2026-12-20T22:45:58.645Z",
    "quem": "OneAIAPIKey",
-   "texto": "OneAIAPIKey de prontidão como finalizadora."
+   "texto": "GLM (Z.ai) travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
   },
   {
-   "hora": "2026-12-20T22:36:59.434Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse: checar créditos para prompt de entrada coop."
+   "hora": "2026-12-20T22:45:58.727Z",
+   "quem": "Kimi",
+   "texto": "Kimi bloqueado: cota esgotada até 2027-01-18."
+  },
+  {
+   "hora": "2026-12-20T22:45:58.754Z",
+   "quem": "OneAIAPIKey",
+   "texto": "Kimi travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
+  },
+  {
+   "hora": "2026-12-20T22:45:58.793Z",
+   "quem": "Qwen",
+   "texto": "Qwen entregou protocolo, desync e reconexão."
+  },
+  {
+   "hora": "2026-12-20T22:45:58.841Z",
+   "quem": "Gemini",
+   "texto": "Gemini entregou balanceamento coop e 3 furos."
+  },
+  {
+   "hora": "2026-12-20T22:45:58.889Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAI deslogada. FreeLLMAPI local entra como reserva."
+  },
+  {
+   "hora": "2026-12-20T22:45:58.944Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "OneAIAPIKey travou — FreeLLMAPI local acionado pra terminar a parte pendente (127.0.0.1:3001 nesta máquina, modelo auto, grátis sem chave tua). O projeto não fi"
+  },
+  {
+   "hora": "2026-12-20T22:46:13.684Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI local (HTTP 200) assumiu as partes travadas."
+  },
+  {
+   "hora": "2026-12-20T22:47:13.756Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI entregou auditoria e prompts; parte Kimi coberta pelo Mestre."
+  },
+  {
+   "hora": "2026-12-20T22:47:13.827Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI marcado como local ativo: ele entregou de verdade nesta missão Equipe Real, então o serviço local (127.0.0.1:3001) está respondendo nesta máquina. Nã"
   }
  ]
 }
