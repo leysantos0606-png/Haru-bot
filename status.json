@@ -1,120 +1,120 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T02:35:55.963148Z",
+ "atualizadoEm": "2026-12-20T02:41:35.165522Z",
  "missao": {
   "id": 38,
   "status": "executando",
   "titulo": "SantsCraft RPG v8 SEM DEPENDER DE COMANDO — ordem do Lucas: a v7",
   "inicio": "2026-12-20T02:35:49.812Z",
   "fim": null,
-  "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 0
+  "entregaram": 9,
+  "travaram": 2,
+  "trabalhando": 2
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Arquitetura de interação on_interact/NPC/blocos e integração v8",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Itens mochila/mapa/teleporter/teleporte comprável sem perder item",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "NPCs lojistas/sacerdotes do templo e pets sem comando",
+   "status": "entregue",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Blocos e estruturas das lojas/altar/teleporter",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Mecânicas/economia/functions e anti-farm das lojas físicas",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Revisão classes/raças no altar + finalizadora de quem travar",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Revisão complexo/organizar, diálogos e guia do jogador v8",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Arte 32x32 lojas/mapa/mochila/altar",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Vídeo tour lojas/templo 16:9 grátis",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Interface/guia PT v8 e fallback de mídia",
+   "status": "entregue",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Clipe 9:16 teleporter/loja sem postar",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Pesquisa Bedrock atual c/ fontes: interação NPC/bloco sem Script API, trading, limites",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Balanceamento preços lojas/arcanas/teleporte, limites e cooldowns v8",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -162,24 +162,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T02:35:50.026Z",
-   "quem": "Mestre",
-   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
+   "hora": "2026-12-20T02:37:56.884Z",
+   "quem": "Gemini",
+   "texto": "Login do Gemini marcado automaticamente: ele entregou de verdade nesta missão Equipe Real, então a sessão está viva no navegador das missões."
   },
   {
-   "hora": "2026-12-20T02:35:50.038Z",
-   "quem": "",
-   "texto": "Follow-up da missão #37 recebido: SantsCraft RPG v8 SEM DEPENDER DE COMANDO — ordem do Lucas: a v7.2 tem 551 comandos e ele criticou; revisar o sistema inteiro "
+   "hora": "2026-12-20T02:37:56.934Z",
+   "quem": "ChatGPT",
+   "texto": "ChatGPT entregou: mochila por dono sem duplicar, mapa regiões, teleporte anti-abuso."
   },
   {
-   "hora": "2026-12-20T02:35:50.051Z",
-   "quem": "Mestre",
-   "texto": "Mestre conectado. Recebendo a ordem..."
+   "hora": "2026-12-20T02:38:25.223Z",
+   "quem": "NotebookLM",
+   "texto": "NotebookLM entregou balanceamento: preços baratos demais, tabela nova."
   },
   {
-   "hora": "2026-12-20T02:35:50.126Z",
+   "hora": "2026-12-20T02:38:45.670Z",
+   "quem": "Kimi",
+   "texto": "Kimi entregou NPCs/sacerdotes/pets e anti-spam."
+  },
+  {
+   "hora": "2026-12-20T02:39:04.877Z",
+   "quem": "Qwen",
+   "texto": "Qwen entregou blocos e estruturas compactas."
+  },
+  {
+   "hora": "2026-12-20T02:39:04.929Z",
+   "quem": "Claude",
+   "texto": "Claude entregou arquitetura de interação e integração."
+  },
+  {
+   "hora": "2026-12-20T02:39:40.808Z",
+   "quem": "Kling AI",
+   "texto": "Kling bloqueado: 14 créditos, mínimo 18. Nada gasto."
+  },
+  {
+   "hora": "2026-12-20T02:39:40.832Z",
    "quem": "Mestre",
-   "texto": "Mestre acordou e assumiu o comando da equipe."
+   "texto": "Kling AI travou e a OneAIAPIKey também está fora nesta missão — entra o fallback do esquadrão (Krea AI → Dreamina → PixVerse) ou o Mestre cobre na síntese."
+  },
+  {
+   "hora": "2026-12-20T02:40:03.248Z",
+   "quem": "Krea AI",
+   "texto": "Krea entregou sprite sheet 4x4 das lojas/mapa/mochila/altar."
+  },
+  {
+   "hora": "2026-12-20T02:40:55.690Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina entregou guia visual 16:9 e cobre fallback do Kling."
   }
  ]
 }
