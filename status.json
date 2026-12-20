@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T19:09:13.291934Z",
+ "atualizadoEm": "2026-12-20T22:36:35.520368Z",
  "missao": {
-  "id": 44,
-  "status": "concluida",
-  "titulo": "NOCTERVA GDD v0",
-  "inicio": "2026-12-20T18:42:32.246Z",
-  "fim": "2026-12-20T19:06:45.563Z",
-  "entregaram": 9,
-  "travaram": 5,
+  "id": 45,
+  "status": "executando",
+  "titulo": "MISSÃO #45 NOCTERVA MULTIPLAYER — Lucas: 'qualquer coisa peça ajuda no painel, quero esse jogo muito bem feito",
+  "inicio": "2026-12-20T22:36:29.427Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
   "trabalhando": 0
  },
  "ias": [
@@ -17,116 +17,121 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Roteiro detalhado Ato I cena a cena, variantes Haruki/Santos, diálogos Haru",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Estrutura 60h+: capítulos/cidades/rotas/ginásios com horas por trecho",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Missões/facções/postgame Zona Zero detalhado p/ GDD v0.2",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Lista produção código/config por sistema + ordem implementação (sem compilar)",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria viabilidade GBA/ROM/flags do GDD v0.2",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Finalizar a parte de Kimi que travou (Contexto longo, pesquisa, documentos/slides): Missõe",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Balanceamento times líderes/E4/caps/economia + revisão furos GDD v0.2",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local: terminar missões/facções/Zona Zero (Kimi cota + OneAI deslogada)",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "nao_acionado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Referência tileset/UI estilo3 anime vibrante pixel art",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Animação glitch batalha referência (só se créditos grátis bastarem)",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Sprites referência Haruki/Santos/Sants/Haru estilo3",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Animação transição/overworld glitch referência (só se créditos bastarem)",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Checklist QoL Unbound adaptável ao GDD v0.2 com fontes, ordem de implementação",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Organizar GDD v0.2: índice de seções, dependências e riscos de produção",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
+  {
+   "id": 45,
+   "status": "executando",
+   "titulo": "MISSÃO #45 NOCTERVA MULTIPLAYER — Lucas: 'qualquer coisa peça ajuda no painel, quero esse "
+  },
   {
    "id": 44,
    "status": "concluida",
@@ -161,63 +166,28 @@
    "id": 38,
    "status": "concluida",
    "titulo": "SantsCraft RPG v8 SEM DEPENDER DE COMANDO — ordem do Lucas: a v7"
-  },
-  {
-   "id": 37,
-   "status": "concluida",
-   "titulo": "SantsCraft RPG v4 — ordem nova do Lucas: implementar TODOS os sistemas do RPG de WhatsApp "
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T19:00:56.513Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse recebeu a tarefa: transição/overworld glitch (verificando créditos)."
-  },
-  {
-   "hora": "2026-12-20T19:05:44.847Z",
-   "quem": "Kling AI",
-   "texto": "Kling bloqueado: 14 créditos, mínimo 18. Prompt final salvo pelo Mestre."
-  },
-  {
-   "hora": "2026-12-20T19:05:44.863Z",
+   "hora": "2026-12-20T22:36:29.648Z",
    "quem": "Mestre",
-   "texto": "Kling AI travou e a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Krea AI → Dreamina → PixVerse) ou o Mestre "
+   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
   },
   {
-   "hora": "2026-12-20T19:05:44.913Z",
-   "quem": "Gemini",
-   "texto": "Gemini recebeu a tarefa: balanceamento times/caps/economia (verificando sessão)."
+   "hora": "2026-12-20T22:36:29.660Z",
+   "quem": "",
+   "texto": "Ordem recebida: MISSÃO #45 NOCTERVA MULTIPLAYER — Lucas: 'qualquer coisa peça ajuda no painel, quero esse jogo muito bem feito'. TODAS as 14 IAs, funções distin"
   },
   {
-   "hora": "2026-12-20T19:05:44.964Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina entregou parcial: só Haruki (conjunto extra cancelado)."
-  },
-  {
-   "hora": "2026-12-20T19:05:45.032Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse bloqueado: 1 crédito, mínimo 5. Prompt final salvo."
-  },
-  {
-   "hora": "2026-12-20T19:05:45.053Z",
+   "hora": "2026-12-20T22:36:29.672Z",
    "quem": "Mestre",
-   "texto": "PixVerse travou e a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Dreamina → Krea AI → Kling AI) ou o Mestre "
+   "texto": "Mestre conectado. Recebendo a ordem..."
   },
   {
-   "hora": "2026-12-20T19:05:45.100Z",
-   "quem": "Krea AI",
-   "texto": "Krea entregou: referência tileset/UI estilo3."
-  },
-  {
-   "hora": "2026-12-20T19:06:40.053Z",
-   "quem": "Gemini",
-   "texto": "Gemini entregou: times Haru/Sants, caps/XP/economia e 3 furos corrigidos."
-  },
-  {
-   "hora": "2026-12-20T19:06:45.546Z",
+   "hora": "2026-12-20T22:36:29.793Z",
    "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "texto": "Mestre acordou e assumiu o comando da equipe."
   }
  ]
 }
