@@ -1,124 +1,129 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T02:59:43.887691Z",
+ "atualizadoEm": "2026-12-20T03:05:13.000751Z",
  "missao": {
-  "id": 38,
-  "status": "concluida",
-  "titulo": "SantsCraft RPG v8 SEM DEPENDER DE COMANDO — ordem do Lucas: a v7",
-  "inicio": "2026-12-20T02:35:49.812Z",
-  "fim": "2026-12-20T02:47:46.111Z",
-  "entregaram": 10,
-  "travaram": 3,
-  "trabalhando": 0
+  "id": 39,
+  "status": "executando",
+  "titulo": "SantsCraft RPG v8",
+  "inicio": "2026-12-20T03:04:25.152Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
+  "trabalhando": 1
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Arquitetura de interação on_interact/NPC/blocos e integração v8",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Itens mochila/mapa/teleporter/teleporte comprável sem perder item",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "NPCs lojistas/sacerdotes do templo e pets sem comando",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Blocos e estruturas das lojas/altar/teleporter",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Mecânicas/economia/functions e anti-farm das lojas físicas",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Revisão classes/raças no altar + finalizadora de quem travar",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Revisão complexo/organizar, diálogos e guia do jogador v8",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Arte 32x32 lojas/mapa/mochila/altar",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Vídeo tour lojas/templo 16:9 grátis",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Interface/guia PT v8 e fallback de mídia",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Clipe 9:16 teleporter/loja sem postar",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Pesquisa Bedrock atual c/ fontes: interação NPC/bloco sem Script API, trading, limites",
-   "status": "entregue",
+   "tarefa": "Pesquisa Bedrock atual c/ fontes: tick.json/functions exigem cheats? eventos JSON item/blo",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Balanceamento preços lojas/arcanas/teleporte, limites e cooldowns v8",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
+  {
+   "id": 39,
+   "status": "executando",
+   "titulo": "SantsCraft RPG v8"
+  },
   {
    "id": 38,
    "status": "concluida",
@@ -153,63 +158,43 @@
    "id": 32,
    "status": "concluida",
    "titulo": "SantsCraft RPG — SOMENTE Leonardo AI, missão teste de login/entrega"
-  },
-  {
-   "id": 31,
-   "status": "concluida",
-   "titulo": "SantsCraft RPG — SOMENTE Google Flow, função 9 Arte/texturas"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T02:39:04.877Z",
-   "quem": "Qwen",
-   "texto": "Qwen entregou blocos e estruturas compactas."
-  },
-  {
-   "hora": "2026-12-20T02:39:04.929Z",
-   "quem": "Claude",
-   "texto": "Claude entregou arquitetura de interação e integração."
-  },
-  {
-   "hora": "2026-12-20T02:39:40.808Z",
-   "quem": "Kling AI",
-   "texto": "Kling bloqueado: 14 créditos, mínimo 18. Nada gasto."
-  },
-  {
-   "hora": "2026-12-20T02:39:40.832Z",
+   "hora": "2026-12-20T03:04:25.375Z",
    "quem": "Mestre",
-   "texto": "Kling AI travou e a OneAIAPIKey também está fora nesta missão — entra o fallback do esquadrão (Krea AI → Dreamina → PixVerse) ou o Mestre cobre na síntese."
+   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
   },
   {
-   "hora": "2026-12-20T02:40:03.248Z",
-   "quem": "Krea AI",
-   "texto": "Krea entregou sprite sheet 4x4 das lojas/mapa/mochila/altar."
+   "hora": "2026-12-20T03:04:25.387Z",
+   "quem": "",
+   "texto": "Follow-up da missão #38 recebido: SantsCraft RPG v8.3 AUDITORIA DE BUGS — Lucas: 'Arrume todos os bugs'. Bug real 19/12 23:58: mundo novo sem guia/reino/Sants/H"
   },
   {
-   "hora": "2026-12-20T02:40:55.690Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina entregou guia visual 16:9 e cobre fallback do Kling."
-  },
-  {
-   "hora": "2026-12-20T02:41:53.652Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse entregou clipe 9:16 teleporter/loja sem postar."
-  },
-  {
-   "hora": "2026-12-20T02:47:29.875Z",
-   "quem": "GLM (Z.ai)",
-   "texto": "GLM travou em Thinking sem responder. Mestre cobre anti-farm."
-  },
-  {
-   "hora": "2026-12-20T02:47:29.890Z",
+   "hora": "2026-12-20T03:04:25.398Z",
    "quem": "Mestre",
-   "texto": "GLM (Z.ai) travou e a OneAIAPIKey também está fora nesta missão — entra o fallback do esquadrão (Claude → ChatGPT → Qwen → Kimi → Gemini) ou o Mestre cobre na s"
+   "texto": "Mestre conectado. Recebendo a ordem..."
   },
   {
-   "hora": "2026-12-20T02:47:46.093Z",
+   "hora": "2026-12-20T03:04:25.511Z",
    "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "texto": "Mestre acordou e assumiu o comando da equipe."
+  },
+  {
+   "hora": "2026-12-20T03:04:33.549Z",
+   "quem": "Mestre",
+   "texto": "Missão #39 aberta: auditoria de bugs v8.2→v8.3. Lendo ordem completa e base local antes de despachar as 13 IAs."
+  },
+  {
+   "hora": "2026-12-20T03:04:38.793Z",
+   "quem": "Mestre",
+   "texto": "Plano fechado. Despachando o ecossistema."
+  },
+  {
+   "hora": "2026-12-20T03:04:46.308Z",
+   "quem": "Perplexity",
+   "texto": "Perplexity recebeu a tarefa: fontes Bedrock atuais p/ auditoria v8.3 (tick/cheats/eventos depreciados)."
   }
  ]
 }
