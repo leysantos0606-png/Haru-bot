@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T03:10:19.316732Z",
+ "atualizadoEm": "2026-12-20T03:11:22.086780Z",
  "missao": {
   "id": 39,
   "status": "executando",
   "titulo": "SantsCraft RPG v8",
   "inicio": "2026-12-20T03:04:25.152Z",
   "fim": null,
-  "entregaram": 4,
+  "entregaram": 5,
   "travaram": 1,
-  "trabalhando": 2
+  "trabalhando": 1
  },
  "ias": [
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "Teleporter/cidade/lag: pad leilão flutua +2Y, destino por entidade descarregada, 46 stands",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -57,7 +57,7 @@
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Finalizar a parte de NotebookLM que travou (Organiza fontes/documentos, resumos e áudio ov",
+   "tarefa": "FINALIZADORA NotebookLM (balanceamento) + parte própria leilão: pescar lote, duplicar excl",
    "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
@@ -162,16 +162,6 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T03:06:14.910Z",
-   "quem": "NotebookLM",
-   "texto": "NotebookLM bloqueado: tela de login (Gemini Notebook), sem composer. OneAI finalizadora cobre o balanceamento."
-  },
-  {
-   "hora": "2026-12-20T03:06:14.943Z",
-   "quem": "NotebookLM",
-   "texto": "Login do NotebookLM desmarcado automaticamente: a sessão dele caiu de verdade nesta missão (deslogado/suspenso/captcha) e o painel não vai fingir que está pront"
-  },
-  {
    "hora": "2026-12-20T03:06:15.016Z",
    "quem": "OneAIAPIKey",
    "texto": "NotebookLM travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
@@ -210,6 +200,16 @@
    "hora": "2026-12-20T03:09:42.248Z",
    "quem": "Qwen",
    "texto": "Qwen recebeu a tarefa: teleporter, cidade e lag da auditoria v8.3."
+  },
+  {
+   "hora": "2026-12-20T03:10:49.366Z",
+   "quem": "Qwen",
+   "texto": "Qwen entregou: pad leilão ok, destino sem entidade, cortes lag — com 2 propostas Java inválidas no Bedrock sinalizadas."
+  },
+  {
+   "hora": "2026-12-20T03:10:51.151Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAI recebeu a tarefa: finalizar balanceamento (NotebookLM bloqueado) + auditoria do leilão."
   }
  ]
 }
