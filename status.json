@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T02:41:35.165522Z",
+ "atualizadoEm": "2026-12-20T02:43:45.229165Z",
  "missao": {
   "id": 38,
   "status": "executando",
@@ -162,11 +162,6 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T02:37:56.884Z",
-   "quem": "Gemini",
-   "texto": "Login do Gemini marcado automaticamente: ele entregou de verdade nesta missão Equipe Real, então a sessão está viva no navegador das missões."
-  },
-  {
    "hora": "2026-12-20T02:37:56.934Z",
    "quem": "ChatGPT",
    "texto": "ChatGPT entregou: mochila por dono sem duplicar, mapa regiões, teleporte anti-abuso."
@@ -210,6 +205,11 @@
    "hora": "2026-12-20T02:40:55.690Z",
    "quem": "Dreamina",
    "texto": "Dreamina entregou guia visual 16:9 e cobre fallback do Kling."
+  },
+  {
+   "hora": "2026-12-20T02:43:45.229165Z",
+   "quem": "Mestre",
+   "texto": "SantsCraft v8.1 pronto: leilao fisico, inicio automatico sem comando, livro-guia, Sants/Haru adolescentes com balao."
   }
  ]
 }
