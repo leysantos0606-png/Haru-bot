@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T02:43:45.229165Z",
+ "atualizadoEm": "2026-12-20T02:59:43.887691Z",
  "missao": {
   "id": 38,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "SantsCraft RPG v8 SEM DEPENDER DE COMANDO — ordem do Lucas: a v7",
   "inicio": "2026-12-20T02:35:49.812Z",
-  "fim": null,
-  "entregaram": 9,
-  "travaram": 2,
-  "trabalhando": 2
+  "fim": "2026-12-20T02:47:46.111Z",
+  "entregaram": 10,
+  "travaram": 3,
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -50,7 +50,7 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "Mecânicas/economia/functions e anti-farm das lojas físicas",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://chat.z.ai"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Clipe 9:16 teleporter/loja sem postar",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://pixverse.ai"
   },
   {
@@ -121,7 +121,7 @@
  "historico": [
   {
    "id": 38,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "SantsCraft RPG v8 SEM DEPENDER DE COMANDO — ordem do Lucas: a v7"
   },
   {
@@ -162,21 +162,6 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T02:37:56.934Z",
-   "quem": "ChatGPT",
-   "texto": "ChatGPT entregou: mochila por dono sem duplicar, mapa regiões, teleporte anti-abuso."
-  },
-  {
-   "hora": "2026-12-20T02:38:25.223Z",
-   "quem": "NotebookLM",
-   "texto": "NotebookLM entregou balanceamento: preços baratos demais, tabela nova."
-  },
-  {
-   "hora": "2026-12-20T02:38:45.670Z",
-   "quem": "Kimi",
-   "texto": "Kimi entregou NPCs/sacerdotes/pets e anti-spam."
-  },
-  {
    "hora": "2026-12-20T02:39:04.877Z",
    "quem": "Qwen",
    "texto": "Qwen entregou blocos e estruturas compactas."
@@ -207,9 +192,24 @@
    "texto": "Dreamina entregou guia visual 16:9 e cobre fallback do Kling."
   },
   {
-   "hora": "2026-12-20T02:43:45.229165Z",
+   "hora": "2026-12-20T02:41:53.652Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse entregou clipe 9:16 teleporter/loja sem postar."
+  },
+  {
+   "hora": "2026-12-20T02:47:29.875Z",
+   "quem": "GLM (Z.ai)",
+   "texto": "GLM travou em Thinking sem responder. Mestre cobre anti-farm."
+  },
+  {
+   "hora": "2026-12-20T02:47:29.890Z",
    "quem": "Mestre",
-   "texto": "SantsCraft v8.1 pronto: leilao fisico, inicio automatico sem comando, livro-guia, Sants/Haru adolescentes com balao."
+   "texto": "GLM (Z.ai) travou e a OneAIAPIKey também está fora nesta missão — entra o fallback do esquadrão (Claude → ChatGPT → Qwen → Kimi → Gemini) ou o Mestre cobre na s"
+  },
+  {
+   "hora": "2026-12-20T02:47:46.093Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
