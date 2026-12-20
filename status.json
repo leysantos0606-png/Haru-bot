@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T02:27:06.949117Z",
+ "atualizadoEm": "2026-12-20T02:29:05.750620Z",
  "missao": {
   "id": 37,
-  "status": "executando",
-  "titulo": "SantsCraft v7.1 ANIMAÇÕES PRONTO — tudo com animação, efeito e som próprios, nada duro",
+  "status": "concluida",
+  "titulo": "SantsCraft v7",
   "inicio": "2026-12-20T02:01:04.654Z",
-  "fim": null,
+  "fim": "2026-12-20T02:25:25.017Z",
   "entregaram": 8,
-  "travaram": 3,
-  "trabalhando": 1
+  "travaram": 4,
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -98,7 +98,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Clipe 9:16 caravana/boss grátis sem postar, conferir créditos antes",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
@@ -121,7 +121,7 @@
  "historico": [
   {
    "id": 37,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "SantsCraft RPG v4 — ordem nova do Lucas: implementar TODOS os sistemas do RPG de WhatsApp "
   },
   {
@@ -162,11 +162,6 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T02:17:48.910Z",
-   "quem": "Krea AI",
-   "texto": "Krea entregou sprite sheet 4x4 v4."
-  },
-  {
    "hora": "2026-12-20T02:17:49.913Z",
    "quem": "Kling AI",
    "texto": "Kling recebeu a tarefa: vídeo boss/caravana 16:9."
@@ -202,14 +197,19 @@
    "texto": "PixVerse recebeu a tarefa: clipe 9:16 sem postar."
   },
   {
-   "hora": "2026-12-20T02:24:31Z",
-   "quem": "Mestre",
-   "texto": "v7 animações: entidades/itens/blocos/portal/habilidades com animação, efeito e som próprios — integrando agora"
+   "hora": "2026-12-20T02:25:09.107Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse rejeitou prompt, nada gasto/postado."
   },
   {
-   "hora": "2026-12-20T02:27:06.949117Z",
+   "hora": "2026-12-20T02:25:09.126Z",
    "quem": "Mestre",
-   "texto": "v7.1 pronto e validado: 53 entidades animação+habilidade+som próprios, itens/blocos animados, 23 ambientes com atividade própria"
+   "texto": "PixVerse travou e a OneAIAPIKey também está fora nesta missão — entra o fallback do esquadrão (Dreamina → Krea AI → Kling AI) ou o Mestre cobre na síntese."
+  },
+  {
+   "hora": "2026-12-20T02:25:24.995Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
