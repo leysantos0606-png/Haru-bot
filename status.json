@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T15:56:47.795579Z",
+ "atualizadoEm": "2026-12-20T16:03:50.581381Z",
  "missao": {
   "id": 41,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "GERAR VÍDEO cena prompt Lucas, só IAs imagem/vídeo trabalhando juntas, cada uma sua parte, entregar vídeo real",
   "inicio": "2026-12-20T15:55:34.434Z",
-  "fim": null,
-  "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 4
+  "fim": "2026-12-20T16:03:37.426Z",
+  "entregaram": 3,
+  "travaram": 3,
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -57,8 +57,8 @@
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "nao_acionado",
+   "tarefa": "Finalizar parte texto/prompt de Kling+PixVerse bloqueados: prompt/config finais prontos pr",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -73,8 +73,8 @@
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "nao_acionado",
+   "tarefa": "Reserva local: finalizar prompt/config Kling+PixVerse via 127.0.0.1:3001 modelo auto",
+   "status": "entregue",
    "url": ""
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "Frame-chave/design cena família portal glitch, prompt exato Lucas, conferir sessão/crédito",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "Clipe vídeo cena portal glitch prompt exato, conferir sessão/créditos grátis",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Clipe Seedance cena portal glitch prompt exato, conferir sessão/créditos",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,7 +106,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Clipe vertical cena portal glitch prompt exato, conferir sessão/créditos",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
@@ -129,7 +129,7 @@
  "historico": [
   {
    "id": 41,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "GERAR VÍDEO cena prompt Lucas, só IAs imagem/vídeo trabalhando juntas, cada uma sua parte,"
   },
   {
@@ -170,54 +170,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T15:55:34.751Z",
-   "quem": "Mestre",
-   "texto": "Rota Vídeo: Krea AI → Kling AI → Dreamina → PixVerse → Síntese. Desligados ficam como fallback, sem travar. Travou uma IA, a OneAIAPIKey (Step 5/Qwen4 daquele s"
-  },
-  {
-   "hora": "2026-12-20T15:55:34.773Z",
-   "quem": "",
-   "texto": "Ordem recebida: GERAR VÍDEO cena prompt Lucas, só IAs imagem/vídeo trabalhando juntas, cada uma sua parte, entregar vídeo real baixado em ~/workspace/animacao-i"
-  },
-  {
-   "hora": "2026-12-20T15:55:34.787Z",
-   "quem": "Mestre",
-   "texto": "Mestre conectado. Recebendo a ordem..."
-  },
-  {
-   "hora": "2026-12-20T15:55:34.903Z",
-   "quem": "Mestre",
-   "texto": "Mestre acordou e assumiu o comando da equipe."
-  },
-  {
-   "hora": "2026-12-20T15:55:40.010Z",
-   "quem": "Mestre",
-   "texto": "Missão #41 vídeo: conferindo sessões Krea/Kling/Dreamina/PixVerse e créditos antes de gerar."
-  },
-  {
-   "hora": "2026-12-20T15:55:42.329Z",
-   "quem": "Mestre",
-   "texto": "Plano fechado. Despachando o ecossistema."
-  },
-  {
-   "hora": "2026-12-20T15:55:43.746Z",
-   "quem": "Krea AI",
-   "texto": "Krea AI recebeu a tarefa: frame-chave da cena."
-  },
-  {
-   "hora": "2026-12-20T15:55:44.540Z",
-   "quem": "Kling AI",
-   "texto": "Kling AI recebeu a tarefa: gerar clipe da cena."
-  },
-  {
-   "hora": "2026-12-20T15:55:45.379Z",
+   "hora": "2026-12-20T16:01:58.811Z",
    "quem": "Dreamina",
-   "texto": "Dreamina recebeu a tarefa: gerar clipe da cena."
+   "texto": "Dreamina entregou vídeo real baixado (5s, 1344x768)."
   },
   {
-   "hora": "2026-12-20T15:55:46.980Z",
+   "hora": "2026-12-20T16:01:59.783Z",
    "quem": "PixVerse",
-   "texto": "PixVerse recebeu a tarefa: gerar clipe da cena."
+   "texto": "PixVerse bloqueado: deslogado (Entrar). OneAI finaliza a parte dele."
+  },
+  {
+   "hora": "2026-12-20T16:01:59.808Z",
+   "quem": "PixVerse",
+   "texto": "Login do PixVerse desmarcado automaticamente: a sessão dele caiu de verdade nesta missão (deslogado/suspenso/captcha) e o painel não vai fingir que está pronto."
+  },
+  {
+   "hora": "2026-12-20T16:01:59.831Z",
+   "quem": "OneAIAPIKey",
+   "texto": "PixVerse travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
+  },
+  {
+   "hora": "2026-12-20T16:02:01.438Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAIAPIKey recebeu a tarefa: finalizar partes de Kling e PixVerse."
+  },
+  {
+   "hora": "2026-12-20T16:02:32.909Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAI bloqueada: deslogada. FreeLLMAPI local assume a finalização."
+  },
+  {
+   "hora": "2026-12-20T16:02:32.942Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "OneAIAPIKey travou — FreeLLMAPI local acionado pra terminar a parte pendente (127.0.0.1:3001 nesta máquina, modelo auto, grátis sem chave tua). O projeto não fi"
+  },
+  {
+   "hora": "2026-12-20T16:02:34.776Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI recebeu a tarefa: terminar parte Kling/PixVerse."
+  },
+  {
+   "hora": "2026-12-20T16:03:33.422Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI entregou prompt/config Kling+PixVerse (HTTP 200 local)."
+  },
+  {
+   "hora": "2026-12-20T16:03:37.410Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
