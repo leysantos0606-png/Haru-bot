@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T23:07:14.750564Z",
+ "atualizadoEm": "2026-12-20T23:11:53.058470Z",
  "missao": {
   "id": 46,
   "status": "executando",
   "titulo": "MISSÃO #46 NOCTERVA — CIRURGIA DA HISTÓRIA",
   "inicio": "2026-12-20T22:58:17.158Z",
   "fim": null,
-  "entregaram": 0,
-  "travaram": 1,
-  "trabalhando": 13
+  "entregaram": 9,
+  "travaram": 5,
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -18,7 +18,7 @@
    "nome": "Claude",
    "esquadrao": "complexo",
    "tarefa": "História/diálogo: Ato I revisado + Vesper em cena, Sants cedo, flashback briga, perda real",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
@@ -26,7 +26,7 @@
    "nome": "ChatGPT",
    "esquadrao": "complexo",
    "tarefa": "Estrutura Atos II-III cena a cena + curva 60h, final emocional e 2 escolhas com custo",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
@@ -34,7 +34,7 @@
    "nome": "Kimi",
    "esquadrao": "complexo",
    "tarefa": "Missões/facções/postgame ligados ao final (só kimi.ai; se cota, finalizadora)",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://kimi.ai"
   },
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "Regras fechadas Rasgo/Núcleo/lucro Liga/Alvorada + viabilidade GBA das cenas",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -50,7 +50,7 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "Auditoria furos/continuidade/clichê + nomes/desejo/defeito/arco líderes-E4-vilões",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.z.ai"
   },
   {
@@ -66,15 +66,15 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "Puzzle único por ginásio ligado ao líder + balanceamento batalhas de história",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Terminar parte do Kimi: missões/facções Véu-Circuito-Reboot/postgame Zona Zero c/ custo co",
-   "status": "trabalhando",
+   "tarefa": "Finalizar a parte de Kimi que travou (Contexto longo, pesquisa, documentos/slides): Missõe",
+   "status": "entregue",
    "url": ""
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "Arte/UI referência Vesper/Sants cedo/flashback estilo 3 (mockup, não ROM)",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "Prompt animação flashback/Vesper; gerar só se crédito grátis couber",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Mockup Sants presente cedo / personagem novo se créditos grátis",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,7 +106,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Prompt animação reconciliação; gerar só se crédito grátis couber",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
@@ -114,7 +114,7 @@
    "nome": "Perplexity",
    "esquadrao": "organizar",
    "tarefa": "Pesquisa com fontes: antagonista presente cedo, perda real, estrutura atos em fangame/RPG ",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
@@ -122,7 +122,7 @@
    "nome": "NotebookLM",
    "esquadrao": "organizar",
    "tarefa": "Índice dependências/decisões/riscos da revisão da história",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -170,54 +170,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T22:58:44.823Z",
-   "quem": "ChatGPT",
-   "texto": "ChatGPT recebeu a tarefa: Atos II-III cena a cena."
+   "hora": "2026-12-20T23:09:25.084Z",
+   "quem": "Perplexity",
+   "texto": "Perplexity entregou: pesquisa com fontes."
   },
   {
-   "hora": "2026-12-20T22:58:44.864Z",
-   "quem": "GLM (Z.ai)",
-   "texto": "GLM recebeu a tarefa: auditoria anti-clichê e elenco."
-  },
-  {
-   "hora": "2026-12-20T22:58:47.502Z",
-   "quem": "Krea AI",
-   "texto": "Krea recebeu a tarefa: referência visual Vesper/Sants."
-  },
-  {
-   "hora": "2026-12-20T22:58:47.566Z",
-   "quem": "Gemini",
-   "texto": "Gemini recebeu a tarefa: puzzles únicos e balanceamento."
-  },
-  {
-   "hora": "2026-12-20T22:58:47.640Z",
+   "hora": "2026-12-20T23:09:29.099Z",
    "quem": "PixVerse",
-   "texto": "PixVerse recebeu a tarefa: prompt/animação se grátis."
+   "texto": "PixVerse bloqueado: 1<40 créditos, prompt salvo."
   },
   {
-   "hora": "2026-12-20T22:58:47.691Z",
+   "hora": "2026-12-20T23:09:29.153Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "PixVerse travou e a OneAIAPIKey já está fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, modelo auto, grát"
+  },
+  {
+   "hora": "2026-12-20T23:09:29.263Z",
    "quem": "Kling AI",
-   "texto": "Kling recebeu a tarefa: prompt/animação se grátis."
+   "texto": "Kling bloqueado: 14<18 créditos, prompt salvo."
   },
   {
-   "hora": "2026-12-20T22:58:47.751Z",
+   "hora": "2026-12-20T23:09:29.334Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "Kling AI travou e a OneAIAPIKey já está fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, modelo auto, grát"
+  },
+  {
+   "hora": "2026-12-20T23:09:29.427Z",
    "quem": "Dreamina",
-   "texto": "Dreamina recebeu a tarefa: mockup Sants cedo."
+   "texto": "Dreamina bloqueado: geração falhou, créditos intactos."
   },
   {
-   "hora": "2026-12-20T23:06:45.567Z",
-   "quem": "OneAIAPIKey",
-   "texto": "OneAI travou (404). FreeLLMAPI local entra pra terminar."
-  },
-  {
-   "hora": "2026-12-20T23:06:45.627Z",
+   "hora": "2026-12-20T23:09:29.489Z",
    "quem": "FreeLLMAPI (reserva)",
-   "texto": "OneAIAPIKey travou — FreeLLMAPI local acionado pra terminar a parte pendente (127.0.0.1:3001 nesta máquina, modelo auto, grátis sem chave tua). O projeto não fi"
+   "texto": "Dreamina travou e a OneAIAPIKey já está fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, modelo auto, grát"
   },
   {
-   "hora": "2026-12-20T23:07:04.263Z",
+   "hora": "2026-12-20T23:09:29.627Z",
+   "quem": "Krea AI",
+   "texto": "Krea entregou: imagem Vesper/Sants cedo gerada."
+  },
+  {
+   "hora": "2026-12-20T23:09:29.746Z",
+   "quem": "Gemini",
+   "texto": "Gemini entregou: puzzles únicos e balanceamento."
+  },
+  {
+   "hora": "2026-12-20T23:09:56.450Z",
    "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI local recebeu a parte pendente do Kimi."
+   "texto": "FreeLLMAPI entregou a parte pendente. Mestre sintetizando."
   }
  ]
 }
