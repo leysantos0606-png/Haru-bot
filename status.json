@@ -1,208 +1,148 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T23:51:50.462414Z",
+ "atualizadoEm": "2026-12-20T23:52:42.765844Z",
  "missao": {
-  "id": 47,
-  "status": "concluida",
-  "titulo": "MISSÃO #47 NOCTERVA — SEGUNDA CIRURGIA DA HISTÓRIA",
-  "inicio": "2026-12-20T23:22:25.758Z",
-  "fim": "2026-12-20T23:41:58.180Z",
-  "entregaram": 9,
-  "travaram": 5,
-  "trabalhando": 0
+  "id": 48,
+  "status": "executando",
+  "titulo": "MISSÃO #48 NOCTERVA — TERCEIRA CIRURGIA DA HISTÓRIA",
+  "inicio": "2026-12-20T23:51:24.839Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
+  "trabalhando": 13
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Reconciliação Haru-Sants mediada + falas reais 3.4/morte/ginásio",
-   "status": "entregue",
+   "tarefa": "Cena 8.1 com ramos + 8.3 rubrica + vozes",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Cap9 respirando, horas 60h+, 9.4 coerente, líderes sem item",
-   "status": "entregue",
+   "tarefa": "Regras únicas + auditoria + evento/capítulo",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Sants corpo Caps4/6/7 + Beatriz antes do final (kimi.ai)",
-   "status": "bloqueado",
+   "tarefa": "Caps 4-7 com fala (kimi.ai)",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Entidade descoberta sementes/rosto/voz + 8.4 GBA sobreviver N turnos",
-   "status": "entregue",
+   "tarefa": "Entidade escalada + flags GBA",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria continuidade/contradição/clichê, sacrifício repetido",
-   "status": "entregue",
+   "tarefa": "Auditoria repetição e voz",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Finalizar a parte de Kimi que travou (Contexto longo, pesquisa, documentos/slides): Sants ",
-   "status": "bloqueado",
+   "tarefa": "Finalizadora de prontidão (grátis)",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Balanceamento 8.4 sobreviver N turnos + puzzles coop reaproveitando sistema",
-   "status": "entregue",
+   "tarefa": "Cap9 luto jogável + ramos",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva terminar mídia travada Kling/Dreamina/PixVerse: prompts/config finais",
-   "status": "entregue",
+   "tarefa": "Reserva local de prontidão",
+   "status": "nao_acionado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Referência visual Entidade rosto/marca + Sants Caps4/6/7 estilo3",
-   "status": "entregue",
+   "tarefa": "Visual Entidade/café estilo 3",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Vídeo só se crédito grátis couber; senão prompt salvo",
-   "status": "bloqueado",
+   "tarefa": "Mídia café do luto se couber",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Mockup Entidade/Sants se créditos grátis; senão prompt salvo",
-   "status": "bloqueado",
+   "tarefa": "Mídia Entidade se couber",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Clipe só se crédito grátis couber; senão prompt salvo",
-   "status": "bloqueado",
+   "tarefa": "Clipe se crédito couber",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Pesquisa com fontes: reconciliação jogável, boss descoberto, derrota justa",
-   "status": "entregue",
+   "tarefa": "Pesquisa com fontes: ramo/luto/desejo vilão",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Índice dependências/decisões/riscos/escopo da revisão",
-   "status": "entregue",
+   "tarefa": "Índice regras/contradições",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
+   "id": 48,
+   "status": "executando",
+   "titulo": "MISSÃO #48 NOCTERVA — TERCEIRA CIRURGIA DA HISTÓRIA"
+  },
+  {
    "id": 47,
    "status": "concluida",
    "titulo": "MISSÃO #47 NOCTERVA — SEGUNDA CIRURGIA DA HISTÓRIA"
-  },
-  {
-   "id": 46,
-   "status": "concluida",
-   "titulo": "MISSÃO #46 NOCTERVA — CIRURGIA DA HISTÓRIA"
-  },
-  {
-   "id": 45,
-   "status": "concluida",
-   "titulo": "MISSÃO #45 NOCTERVA MULTIPLAYER — Lucas: 'qualquer coisa peça ajuda no painel, quero esse "
-  },
-  {
-   "id": 44,
-   "status": "concluida",
-   "titulo": "NOCTERVA GDD v0"
-  },
-  {
-   "id": 43,
-   "status": "concluida",
-   "titulo": "POKÉMON GBA NOCTERVA — Lucas: 'Coloque todo mundo pra trabalhar nesse projeto'"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T23:40:01.559Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina falhou geração, créditos reembolsados. Prompt salvo."
-  },
-  {
-   "hora": "2026-12-20T23:40:01.589Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "Dreamina travou e a OneAIAPIKey já está fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, modelo auto, grát"
-  },
-  {
-   "hora": "2026-12-20T23:40:01.641Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse bloqueado sem sessão. Prompt salvo."
-  },
-  {
-   "hora": "2026-12-20T23:40:01.668Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "PixVerse travou e a OneAIAPIKey já está fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, modelo auto, grát"
-  },
-  {
-   "hora": "2026-12-20T23:40:01.712Z",
-   "quem": "Kling AI",
-   "texto": "Kling bloqueado sem crédito suficiente. Prompt salvo."
-  },
-  {
-   "hora": "2026-12-20T23:40:01.738Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "Kling AI travou e a OneAIAPIKey já está fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, modelo auto, grát"
-  },
-  {
-   "hora": "2026-12-20T23:40:01.776Z",
-   "quem": "Krea AI",
-   "texto": "Krea gerou referência Entidade+Sants."
-  },
-  {
-   "hora": "2026-12-20T23:40:04.323Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI finalizando prompts de mídia travada."
-  },
-  {
-   "hora": "2026-12-20T23:40:17.361Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "Reserva entregou prompts mídia. Síntese do Mestre começando."
-  },
-  {
-   "hora": "2026-12-20T23:41:58.161Z",
+   "hora": "2026-12-20T23:51:37.761Z",
    "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "texto": "Missão #48 iniciada. Plano fechado, ecossistema despachado."
   }
  ]
 }
