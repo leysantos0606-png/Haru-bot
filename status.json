@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T18:42:34.887661Z",
+ "atualizadoEm": "2026-12-20T18:44:03.896564Z",
  "missao": {
   "id": 44,
   "status": "executando",
@@ -10,7 +10,7 @@
   "fim": null,
   "entregaram": 0,
   "travaram": 0,
-  "trabalhando": 0
+  "trabalhando": 2
  },
  "ias": [
   {
@@ -113,16 +113,16 @@
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Checklist QoL Unbound adaptável ao GDD v0.2 com fontes, ordem de implementação",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Organizar GDD v0.2: índice de seções, dependências e riscos de produção",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -188,6 +188,26 @@
    "hora": "2026-12-20T18:42:32.584Z",
    "quem": "Mestre",
    "texto": "Mestre acordou e assumiu o comando da equipe."
+  },
+  {
+   "hora": "2026-12-20T18:42:40.651Z",
+   "quem": "Mestre",
+   "texto": "Missão #44 iniciada: fechando GDD v0.2 Nocterva com as 14 IAs, sem compilar/push/ROM."
+  },
+  {
+   "hora": "2026-12-20T18:42:45.712Z",
+   "quem": "Mestre",
+   "texto": "Plano fechado. Despachando o ecossistema."
+  },
+  {
+   "hora": "2026-12-20T18:42:52.488Z",
+   "quem": "Perplexity",
+   "texto": "Perplexity recebeu a tarefa: checklist QoL com fontes p/ GDD v0.2 (verificando sessão real)."
+  },
+  {
+   "hora": "2026-12-20T18:42:52.535Z",
+   "quem": "NotebookLM",
+   "texto": "NotebookLM recebeu a tarefa: índice/dependências/riscos do GDD v0.2 (verificando sessão real)."
   }
  ]
 }
