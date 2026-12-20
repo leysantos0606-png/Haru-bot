@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T02:08:11.043663Z",
+ "atualizadoEm": "2026-12-20T02:13:34.175582Z",
  "missao": {
   "id": 37,
   "status": "executando",
   "titulo": "SantsCraft RPG v4 — ordem nova do Lucas: implementar TODOS os sistemas do RPG de WhatsApp da Sants no Minecraf",
   "inicio": "2026-12-20T02:01:04.654Z",
   "fim": null,
-  "entregaram": 1,
-  "travaram": 2,
+  "entregaram": 5,
+  "travaram": 1,
   "trabalhando": 1
  },
  "ias": [
@@ -18,31 +18,31 @@
    "nome": "Claude",
    "esquadrao": "complexo",
    "tarefa": "Arquitetura/interfaces/integração v4: scoreboards sc_*, anti-farm gate, caravana risco×rot",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Itens/equipamentos v4: máx12 novos reserva, wearable/raridade/preço/receita, sem duplicar ",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Mobs/NPCs/pets v4: máx8 reserva rotina dia/noite, caravana NPC, sem duplicar 53 entidades",
+   "status": "entregue",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Blocos/caravana estruturas v4: máx10 reserva, JSON/Y/raridade, sem duplicar 31 blocos",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -57,8 +57,8 @@
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "FINALIZADORA: terminar balanceamento/limites v4 (NotebookLM travou 0 fonte) — só Step5/Qwe",
-   "status": "bloqueado",
+   "tarefa": "Parte própria: bosses/Hall v4 máx4 reserva, fases HP, prêmio teto diário — prompt curto St",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -162,46 +162,6 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T02:01:20.567Z",
-   "quem": "Mestre",
-   "texto": "Plano fechado. Despachando o ecossistema."
-  },
-  {
-   "hora": "2026-12-20T02:01:24.275Z",
-   "quem": "Perplexity",
-   "texto": "Perplexity recebeu a tarefa: mundo/anomalia v4 com fontes."
-  },
-  {
-   "hora": "2026-12-20T02:02:11.149Z",
-   "quem": "Perplexity",
-   "texto": "Perplexity entregou mundo/anomalia com fontes."
-  },
-  {
-   "hora": "2026-12-20T02:02:16.291Z",
-   "quem": "NotebookLM",
-   "texto": "NotebookLM recebeu a tarefa: balanceamento/limites v4."
-  },
-  {
-   "hora": "2026-12-20T02:03:17.904Z",
-   "quem": "NotebookLM",
-   "texto": "NotebookLM travou sem fontes. OneAI finalizadora entra no balanceamento."
-  },
-  {
-   "hora": "2026-12-20T02:03:17.940Z",
-   "quem": "OneAIAPIKey",
-   "texto": "NotebookLM travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
-  },
-  {
-   "hora": "2026-12-20T02:03:21.236Z",
-   "quem": "OneAIAPIKey",
-   "texto": "OneAI recebeu a tarefa: finalizar balanceamento do NotebookLM."
-  },
-  {
-   "hora": "2026-12-20T02:07:23.000Z",
-   "quem": "Gemini",
-   "texto": "Gemini entrou no painel como 13ª IA (Complexo/longo: raciocínio longo, pesquisa e organização, revisão complexo/organizar em gemini.google.com, grátis, sem paga"
-  },
-  {
    "hora": "2026-12-20T02:08:05.856Z",
    "quem": "OneAIAPIKey",
    "texto": "OneAI travou no balanceamento (Thinking 4m). Mestre cobriu com cálculo do código."
@@ -210,6 +170,46 @@
    "hora": "2026-12-20T02:08:07.273Z",
    "quem": "Claude",
    "texto": "Claude recebeu a tarefa: arquitetura/interfaces v4."
+  },
+  {
+   "hora": "2026-12-20T02:09:18.010Z",
+   "quem": "Claude",
+   "texto": "Claude entregou arquitetura/anti-farm/caravana."
+  },
+  {
+   "hora": "2026-12-20T02:09:23.884Z",
+   "quem": "ChatGPT",
+   "texto": "ChatGPT recebeu a tarefa: itens/equipamentos v4."
+  },
+  {
+   "hora": "2026-12-20T02:09:57.210Z",
+   "quem": "ChatGPT",
+   "texto": "ChatGPT entregou 12 itens reserva (6 aproveitáveis após corte)."
+  },
+  {
+   "hora": "2026-12-20T02:09:59.812Z",
+   "quem": "Kimi",
+   "texto": "Kimi recebeu a tarefa: mobs/NPCs/pets v4."
+  },
+  {
+   "hora": "2026-12-20T02:11:02.471Z",
+   "quem": "Kimi",
+   "texto": "Kimi entregou 8 mobs/NPCs/pets reserva."
+  },
+  {
+   "hora": "2026-12-20T02:11:04.370Z",
+   "quem": "Qwen",
+   "texto": "Qwen recebeu a tarefa: blocos/caravana v4."
+  },
+  {
+   "hora": "2026-12-20T02:13:01.496Z",
+   "quem": "Qwen",
+   "texto": "Qwen entregou 10 blocos caravana reserva."
+  },
+  {
+   "hora": "2026-12-20T02:13:04.027Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAI recebeu a tarefa: bosses/Hall v4."
   }
  ]
 }
