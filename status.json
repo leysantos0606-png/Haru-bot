@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T02:33:40.473120Z",
+ "atualizadoEm": "2026-12-20T02:35:18.061582Z",
  "missao": {
   "id": 37,
   "status": "concluida",
@@ -162,11 +162,6 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T02:19:22.504Z",
-   "quem": "kling ai",
-   "texto": "Kling bloqueado 14<18 créditos. Dreamina fallback mídia."
-  },
-  {
    "hora": "2026-12-20T02:19:22.557Z",
    "quem": "kling ai",
    "texto": "Login do Kling AI desmarcado automaticamente: a sessão dele caiu de verdade nesta missão (deslogado/suspenso/captcha) e o painel não vai fingir que está pronto."
@@ -210,6 +205,11 @@
    "hora": "2026-12-20T02:33:40.414253Z",
    "quem": "Mestre",
    "texto": "v8 SEM COMANDOS: ordem pronta pras 13 IAs (lojas físicas, mochila, arcanas, mapa, teleporter, teleporte comprável, templo/altar) aguardando despacho — próxima m"
+  },
+  {
+   "hora": "2026-12-20T02:35:18.061582Z",
+   "quem": "Mestre",
+   "texto": "v8.0 SEM COMANDOS pronto e validado: lojas fisicas NPC, templo/altar classes/racas/pets/arcanas, mapa, mochila, hub teleporter, habilidade teleporte. Jogador so ve /comecar. Ordem #38 aguardando despacho no painel."
   }
  ]
 }
