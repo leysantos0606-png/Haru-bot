@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T16:06:12.262580Z",
+ "atualizadoEm": "2026-12-20T16:12:55.324095Z",
  "missao": {
   "id": 42,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "GERAR TAMBÉM em https://free",
   "inicio": "2026-12-20T16:04:11.228Z",
-  "fim": null,
-  "entregaram": 0,
+  "fim": "2026-12-20T16:10:59.427Z",
+  "entregaram": 2,
   "travaram": 0,
-  "trabalhando": 2
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "Pré-checagem de sessão em krea.ai; se logado e grátis, gerar a cena portal glitch 16:9 com",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Pré-checagem de sessão em dreamina.capcut.com; se logado e com créditos grátis, gerar a ce",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -129,7 +129,7 @@
  "historico": [
   {
    "id": 42,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "GERAR TAMBÉM em https://free"
   },
   {
@@ -170,11 +170,6 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T16:04:11.458Z",
-   "quem": "Mestre",
-   "texto": "Rota Vídeo: Krea AI → Dreamina → Síntese. Desligados ficam como fallback, sem travar. Travou uma IA, a OneAIAPIKey (Step 5/Qwen4 daquele site) é acionada pra te"
-  },
-  {
    "hora": "2026-12-20T16:04:11.470Z",
    "quem": "",
    "texto": "Ordem recebida: GERAR TAMBÉM em https://free.theresanaiforthat.com/ (Lucas mandou link e 'faça nesse site também / manda prompt no site'). Usar Video generator "
@@ -208,6 +203,21 @@
    "hora": "2026-12-20T16:04:29.877Z",
    "quem": "Dreamina",
    "texto": "Dreamina recebeu a tarefa: pré-checagem + gerar cena se sessão utilizável (site principal da ordem: free.theresanaiforthat.com)."
+  },
+  {
+   "hora": "2026-12-20T16:10:54.223Z",
+   "quem": "Krea AI",
+   "texto": "Krea AI entregou: vídeo real 928x512, 4,81s, com áudio, baixado e verificado."
+  },
+  {
+   "hora": "2026-12-20T16:10:55.651Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina entregou: vídeo real 1344x768, 5,18s, com áudio, baixado e verificado."
+  },
+  {
+   "hora": "2026-12-20T16:10:59.410Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
