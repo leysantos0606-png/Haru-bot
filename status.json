@@ -1,14 +1,14 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T23:24:19.449729Z",
+ "atualizadoEm": "2026-12-20T23:31:47.632076Z",
  "missao": {
   "id": 47,
   "status": "executando",
   "titulo": "MISSÃO #47 NOCTERVA — SEGUNDA CIRURGIA DA HISTÓRIA",
   "inicio": "2026-12-20T23:22:25.758Z",
   "fim": null,
-  "entregaram": 0,
+  "entregaram": 4,
   "travaram": 0,
   "trabalhando": 4
  },
@@ -18,7 +18,7 @@
    "nome": "Claude",
    "esquadrao": "complexo",
    "tarefa": "Reconciliação Haru-Sants mediada + falas reais 3.4/morte/ginásio",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
@@ -26,7 +26,7 @@
    "nome": "ChatGPT",
    "esquadrao": "complexo",
    "tarefa": "Cap9 respirando, horas 60h+, 9.4 coerente, líderes sem item",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
@@ -34,7 +34,7 @@
    "nome": "Kimi",
    "esquadrao": "complexo",
    "tarefa": "Sants Caps 4/6/7 + Beatriz antes do final (kimi.ai)",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "Entidade descoberta + 8.4 sobreviver N turnos GBA",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -50,7 +50,7 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "Auditoria continuidade/contradição/clichê",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
@@ -58,7 +58,7 @@
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
    "tarefa": "Finalizadora grátis Step5/Qwen4",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -114,7 +114,7 @@
    "nome": "Perplexity",
    "esquadrao": "organizar",
    "tarefa": "Pesquisa com fontes: reconciliação jogável, boss descoberto, derrota justa",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
@@ -122,7 +122,7 @@
    "nome": "NotebookLM",
    "esquadrao": "organizar",
    "tarefa": "Índice dependências/decisões/riscos/escopo da revisão",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -148,6 +148,11 @@
    "hora": "2026-12-20T23:22:44.480Z",
    "quem": "Mestre",
    "texto": "Plano fechado. Despachando o ecossistema."
+  },
+  {
+   "hora": "2026-12-20T23:28:25Z",
+   "quem": "Mestre",
+   "texto": "Progresso #47: Claude, ChatGPT, Perplexity e NotebookLM entregaram; Kimi, Qwen, OneAI e GLM trabalhando."
   }
  ]
 }
