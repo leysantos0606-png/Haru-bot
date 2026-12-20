@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T22:58:43.529052Z",
+ "atualizadoEm": "2026-12-20T22:59:03.436067Z",
  "missao": {
   "id": 46,
   "status": "executando",
@@ -10,47 +10,47 @@
   "fim": null,
   "entregaram": 0,
   "travaram": 0,
-  "trabalhando": 0
+  "trabalhando": 12
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "História/diálogo: Ato I revisado + Vesper em cena, Sants cedo, flashback briga, perda real",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Estrutura Atos II-III cena a cena + curva 60h, final emocional e 2 escolhas com custo",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Missões/facções/postgame ligados ao final (só kimi.ai; se cota, finalizadora)",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Regras fechadas Rasgo/Núcleo/lucro Liga/Alvorada + viabilidade GBA das cenas",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Auditoria furos/continuidade/clichê + nomes/desejo/defeito/arco líderes-E4-vilões",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
@@ -65,8 +65,8 @@
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Puzzle único por ginásio ligado ao líder + balanceamento batalhas de história",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
@@ -81,48 +81,48 @@
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Arte/UI referência Vesper/Sants cedo/flashback estilo 3 (mockup, não ROM)",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Prompt animação flashback/Vesper; gerar só se crédito grátis couber",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Mockup Sants presente cedo / personagem novo se créditos grátis",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Prompt animação reconciliação; gerar só se crédito grátis couber",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Pesquisa com fontes: antagonista presente cedo, perda real, estrutura atos em fangame/RPG ",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Índice dependências/decisões/riscos da revisão da história",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -170,34 +170,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T22:58:17.554Z",
-   "quem": "Mestre",
-   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
+   "hora": "2026-12-20T22:58:44.674Z",
+   "quem": "Perplexity",
+   "texto": "Perplexity recebeu a tarefa: pesquisa com fontes p/ cirurgia da história."
   },
   {
-   "hora": "2026-12-20T22:58:17.568Z",
-   "quem": "",
-   "texto": "Follow-up da missão #45 recebido: MISSÃO #46 NOCTERVA — CIRURGIA DA HISTÓRIA. Lucas colou crítica sincera do Claude: nota 5,5/10, premissa boa execução esquelet"
+   "hora": "2026-12-20T22:58:44.726Z",
+   "quem": "Kimi",
+   "texto": "Kimi recebeu a tarefa: missões/facções/postgame."
   },
   {
-   "hora": "2026-12-20T22:58:17.582Z",
-   "quem": "Mestre",
-   "texto": "Mestre conectado. Recebendo a ordem..."
+   "hora": "2026-12-20T22:58:44.774Z",
+   "quem": "Claude",
+   "texto": "Claude recebeu a tarefa: liderar história/diálogo do Ato I."
   },
   {
-   "hora": "2026-12-20T22:58:17.828Z",
-   "quem": "Mestre",
-   "texto": "Mestre acordou e assumiu o comando da equipe."
+   "hora": "2026-12-20T22:58:44.823Z",
+   "quem": "ChatGPT",
+   "texto": "ChatGPT recebeu a tarefa: Atos II-III cena a cena."
   },
   {
-   "hora": "2026-12-20T22:58:35.014Z",
-   "quem": "Mestre",
-   "texto": "Missão #46 Nocterva: cirurgia da história. Lendo briefing, GDD v0.2 e roteiro Ato I."
+   "hora": "2026-12-20T22:58:44.864Z",
+   "quem": "GLM (Z.ai)",
+   "texto": "GLM recebeu a tarefa: auditoria anti-clichê e elenco."
   },
   {
-   "hora": "2026-12-20T22:58:39.527Z",
-   "quem": "Mestre",
-   "texto": "Plano fechado. Despachando o ecossistema."
+   "hora": "2026-12-20T22:58:47.502Z",
+   "quem": "Krea AI",
+   "texto": "Krea recebeu a tarefa: referência visual Vesper/Sants."
+  },
+  {
+   "hora": "2026-12-20T22:58:47.566Z",
+   "quem": "Gemini",
+   "texto": "Gemini recebeu a tarefa: puzzles únicos e balanceamento."
+  },
+  {
+   "hora": "2026-12-20T22:58:47.640Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse recebeu a tarefa: prompt/animação se grátis."
+  },
+  {
+   "hora": "2026-12-20T22:58:47.691Z",
+   "quem": "Kling AI",
+   "texto": "Kling recebeu a tarefa: prompt/animação se grátis."
+  },
+  {
+   "hora": "2026-12-20T22:58:47.751Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina recebeu a tarefa: mockup Sants cedo."
   }
  ]
 }
