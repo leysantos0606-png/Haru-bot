@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T23:37:07.807146Z",
+ "atualizadoEm": "2026-12-20T23:42:32.561676Z",
  "missao": {
   "id": 47,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "MISSÃO #47 NOCTERVA — SEGUNDA CIRURGIA DA HISTÓRIA",
   "inicio": "2026-12-20T23:22:25.758Z",
-  "fim": null,
-  "entregaram": 7,
-  "travaram": 2,
-  "trabalhando": 5
+  "fim": "2026-12-20T23:41:58.180Z",
+  "entregaram": 9,
+  "travaram": 5,
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -66,7 +66,7 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "Balanceamento 8.4 + puzzles coop reaproveitando sistema",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "Referência visual Entidade/Sants estilo 3",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "Mídia se grátis couber; senão prompt salvo",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Mockup se grátis couber; senão prompt salvo",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,7 +106,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Mídia se grátis couber; senão prompt salvo",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
@@ -129,7 +129,7 @@
  "historico": [
   {
    "id": 47,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "MISSÃO #47 NOCTERVA — SEGUNDA CIRURGIA DA HISTÓRIA"
   },
   {
@@ -158,6 +158,11 @@
    "hora": "2026-12-20T23:35:47Z",
    "quem": "Mestre",
    "texto": "Progresso #47: Qwen, GLM e FreeLLMAPI entregaram; Kimi cota e OneAI deslogada travaram; mídia e Gemini trabalhando."
+  },
+  {
+   "hora": "2026-12-20T23:41:58Z",
+   "quem": "Mestre",
+   "texto": "Missão #47 concluída: GDD v0.4, roteiros revisados e falas reais entregues. Nota honesta 8/10 no papel."
   }
  ]
 }
