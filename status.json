@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T22:48:27.268509Z",
+ "atualizadoEm": "2026-12-20T22:58:43.529052Z",
  "missao": {
-  "id": 45,
-  "status": "concluida",
-  "titulo": "MISSÃO #45 NOCTERVA MULTIPLAYER — Lucas: 'qualquer coisa peça ajuda no painel, quero esse jogo muito bem feito",
-  "inicio": "2026-12-20T22:36:29.427Z",
-  "fim": "2026-12-20T22:47:38.227Z",
-  "entregaram": 9,
-  "travaram": 5,
+  "id": 46,
+  "status": "executando",
+  "titulo": "MISSÃO #46 NOCTERVA — CIRURGIA DA HISTÓRIA",
+  "inicio": "2026-12-20T22:58:17.158Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
   "trabalhando": 0
  },
  "ias": [
@@ -17,116 +17,121 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Arquitetura código/link GBA pokeemerald arquivos reais",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Design coop campanha cena a cena Haruki+Santos",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Sincronização/save/host-autoritativo (kimi.ai)",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Protocolo pacotes/desync/reconexão",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria riscos/corrupção save",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Finalizar a parte de Kling AI que travou (Vídeo cinematográfico): Prompt animação entrada ",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Balanceamento coop/batalhas duplas/caps + revisão",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local: terminar Kimi (sync/save), GLM (auditoria), Kling/PixVerse (prompts finais)",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "nao_acionado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Arte/UI menu online/offline estilo3",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Prompt animação entrada coop se créditos, senão dispensar",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Mockup tela coop Haruki+Santos",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Prompt animação entrada coop se créditos, senão dispensar",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Pesquisa emuladores link GBA online (mGBA etc) com fontes",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Índice/dependências/riscos multiplayer Nocterva",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
+  {
+   "id": 46,
+   "status": "executando",
+   "titulo": "MISSÃO #46 NOCTERVA — CIRURGIA DA HISTÓRIA"
+  },
   {
    "id": 45,
    "status": "concluida",
@@ -161,63 +166,38 @@
    "id": 39,
    "status": "concluida",
    "titulo": "SantsCraft RPG v8"
-  },
-  {
-   "id": 38,
-   "status": "concluida",
-   "titulo": "SantsCraft RPG v8 SEM DEPENDER DE COMANDO — ordem do Lucas: a v7"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T22:45:58.727Z",
-   "quem": "Kimi",
-   "texto": "Kimi bloqueado: cota esgotada até 2027-01-18."
-  },
-  {
-   "hora": "2026-12-20T22:45:58.754Z",
-   "quem": "OneAIAPIKey",
-   "texto": "Kimi travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
-  },
-  {
-   "hora": "2026-12-20T22:45:58.793Z",
-   "quem": "Qwen",
-   "texto": "Qwen entregou protocolo, desync e reconexão."
-  },
-  {
-   "hora": "2026-12-20T22:45:58.841Z",
-   "quem": "Gemini",
-   "texto": "Gemini entregou balanceamento coop e 3 furos."
-  },
-  {
-   "hora": "2026-12-20T22:45:58.889Z",
-   "quem": "OneAIAPIKey",
-   "texto": "OneAI deslogada. FreeLLMAPI local entra como reserva."
-  },
-  {
-   "hora": "2026-12-20T22:45:58.944Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "OneAIAPIKey travou — FreeLLMAPI local acionado pra terminar a parte pendente (127.0.0.1:3001 nesta máquina, modelo auto, grátis sem chave tua). O projeto não fi"
-  },
-  {
-   "hora": "2026-12-20T22:46:13.684Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI local (HTTP 200) assumiu as partes travadas."
-  },
-  {
-   "hora": "2026-12-20T22:47:13.756Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI entregou auditoria e prompts; parte Kimi coberta pelo Mestre."
-  },
-  {
-   "hora": "2026-12-20T22:47:13.827Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI marcado como local ativo: ele entregou de verdade nesta missão Equipe Real, então o serviço local (127.0.0.1:3001) está respondendo nesta máquina. Nã"
-  },
-  {
-   "hora": "2026-12-20T22:47:38.185Z",
+   "hora": "2026-12-20T22:58:17.554Z",
    "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
+  },
+  {
+   "hora": "2026-12-20T22:58:17.568Z",
+   "quem": "",
+   "texto": "Follow-up da missão #45 recebido: MISSÃO #46 NOCTERVA — CIRURGIA DA HISTÓRIA. Lucas colou crítica sincera do Claude: nota 5,5/10, premissa boa execução esquelet"
+  },
+  {
+   "hora": "2026-12-20T22:58:17.582Z",
+   "quem": "Mestre",
+   "texto": "Mestre conectado. Recebendo a ordem..."
+  },
+  {
+   "hora": "2026-12-20T22:58:17.828Z",
+   "quem": "Mestre",
+   "texto": "Mestre acordou e assumiu o comando da equipe."
+  },
+  {
+   "hora": "2026-12-20T22:58:35.014Z",
+   "quem": "Mestre",
+   "texto": "Missão #46 Nocterva: cirurgia da história. Lendo briefing, GDD v0.2 e roteiro Ato I."
+  },
+  {
+   "hora": "2026-12-20T22:58:39.527Z",
+   "quem": "Mestre",
+   "texto": "Plano fechado. Despachando o ecossistema."
   }
  ]
 }
