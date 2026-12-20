@@ -1,128 +1,128 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T18:29:40.170050Z",
+ "atualizadoEm": "2026-12-20T18:31:59.861915Z",
  "missao": {
   "id": 43,
   "status": "executando",
   "titulo": "POKÉMON GBA NOCTERVA — Lucas: 'Coloque todo mundo pra trabalhar nesse projeto'",
   "inicio": "2026-12-20T18:29:37.040Z",
   "fim": null,
-  "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 0
+  "entregaram": 1,
+  "travaram": 1,
+  "trabalhando": 12
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "História original de Nocterva: premissa, atos, vilões (opções), Haru 1º líder e Sants últi",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Estrutura de mapas/cidades/rotas/ginásios de Nocterva (Haru primeiro, Sants por último, ti",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Missões secundárias, Mission Log e postgame de Nocterva (kimi.ai)",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Código/config pokeemerald-expansion: onde configurar QoL, escolha Haruki/Santos, líderes —",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Mecânicas estilo Unbound mapeadas para a pokeemerald-expansion: o que já vem, o que config",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "FINALIZADORA: terminar parte do FreeLLMAPI (502) — opções de iniciais úteis no começo + vi",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Balanceamento: dificuldades, level caps por ginásio, curva XP/economia Nocterva",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Reserva local ligada no roteador: opções de iniciais úteis no começo (sem dificultar o iní",
+   "status": "bloqueado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Referência visual pixel art: tileset cidade sombria glitch Nocterva + UI GBA",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Referência de animação glitch/batalha Pokémon GBA (vídeo curto ou prompt final se sem créd",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Sprites/referência Haruki (pai) e Santos (mãe) pixel art GBA",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Sprites/referência Sants e Haru líderes de ginásio pixel art GBA",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Pesquisa QoL/mecânicas estilo Pokémon Unbound com fontes (referência, sem copiar conteúdo)",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Checklist de produção e viabilidade GBA 240x160 para Nocterva na pokeemerald-expansion",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -170,24 +170,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T18:29:37.272Z",
-   "quem": "Mestre",
-   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
+   "hora": "2026-12-20T18:30:03.695Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse recebeu a tarefa: sprites Sants/Haru."
   },
   {
-   "hora": "2026-12-20T18:29:37.284Z",
-   "quem": "",
-   "texto": "Ordem recebida: POKÉMON GBA NOCTERVA — Lucas: 'Coloque todo mundo pra trabalhar nesse projeto'. TODAS as 14 IAs, funções distintas, verificar sessão realmente l"
+   "hora": "2026-12-20T18:30:03.747Z",
+   "quem": "Kling AI",
+   "texto": "Kling recebeu a tarefa: animação glitch/batalha."
   },
   {
-   "hora": "2026-12-20T18:29:37.296Z",
-   "quem": "Mestre",
-   "texto": "Mestre conectado. Recebendo a ordem..."
+   "hora": "2026-12-20T18:30:03.788Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina recebeu a tarefa: sprites Haruki/Santos."
   },
   {
-   "hora": "2026-12-20T18:29:37.419Z",
-   "quem": "Mestre",
-   "texto": "Mestre acordou e assumiu o comando da equipe."
+   "hora": "2026-12-20T18:30:03.833Z",
+   "quem": "Gemini",
+   "texto": "Gemini recebeu a tarefa: balanceamento/dificuldades/level caps."
+  },
+  {
+   "hora": "2026-12-20T18:30:26.269Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI local recebeu a tarefa: iniciais/vilões (opções)."
+  },
+  {
+   "hora": "2026-12-20T18:31:40.093Z",
+   "quem": "Gemini",
+   "texto": "Gemini entregou balanceamento/dificuldades/level caps."
+  },
+  {
+   "hora": "2026-12-20T18:31:40.146Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI travou (502 rate limit keyless). OneAI entra pra terminar."
+  },
+  {
+   "hora": "2026-12-20T18:31:40.181Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI desmarcado como local ativo: a reserva local não respondeu nesta missão (Serviço local religado via iniciar.sh (HTTP 200). POST /v1/chat/completions "
+  },
+  {
+   "hora": "2026-12-20T18:31:40.208Z",
+   "quem": "OneAIAPIKey",
+   "texto": "FreeLLMAPI local travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
+  },
+  {
+   "hora": "2026-12-20T18:31:41.441Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAIAPIKey recebeu a tarefa: finalizar iniciais/vilões."
   }
  ]
 }
