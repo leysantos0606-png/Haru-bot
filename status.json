@@ -1,207 +1,132 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.4.0",
- "atualizadoEm": "2026-12-20T01:56:38.619712Z",
+ "atualizadoEm": "2026-12-20T02:01:10.380156Z",
  "missao": {
-  "id": 36,
-  "status": "concluida",
-  "titulo": "SantsCraft RPG v3 — MUNDO VIVO E VASTO, expansão aditiva da v2",
-  "inicio": "2026-12-20T01:29:34.248Z",
-  "fim": "2026-12-20T01:47:11.318Z",
-  "entregaram": 7,
-  "travaram": 5,
-  "trabalhando": 0
+  "id": 37,
+  "status": "executando",
+  "titulo": "SantsCraft RPG v4 sistemas completos",
+  "inicio": "2026-12-20T02:01:00Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
+  "trabalhando": 12
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Arquitetura v3, matriz IDs, setup/tick/menu, cortes",
-   "status": "entregue",
+   "tarefa": "arquitetura/interfaces/integração",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Máx24 itens exploração/bioma/estrutura/quest",
-   "status": "entregue",
+   "tarefa": "itens/equipamentos",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Máx12 mobs/NPCs/animais rotina dia/noite (kimi.ai)",
-   "status": "bloqueado",
+   "tarefa": "mobs/NPCs/pets",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Máx16 blocos minério/ruína/castelo/templo/profissão/secreto",
-   "status": "entregue",
+   "tarefa": "blocos/caravana estruturas",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Mecânicas/quests/profissões/minigames/eventos/comércio",
-   "status": "bloqueado",
+   "tarefa": "mecânicas/times/economia",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Finalizar a parte de Kimi que travou (Contexto longo, pesquisa, documentos/slides): Máx12 ",
-   "status": "bloqueado",
+   "tarefa": "bosses/Hall + finalizadora",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Arte 32x32 itens/blocos, skins 64x64, capa",
-   "status": "entregue",
+   "tarefa": "arte 32x32/skins",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Vídeo 16:9 trailer/boss grátis",
-   "status": "bloqueado",
+   "tarefa": "vídeo boss/caravana",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Interface + guia PT completo",
-   "status": "entregue",
+   "tarefa": "interface/guia PT",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Vídeo 9:16 social, sem postar",
-   "status": "bloqueado",
+   "tarefa": "clipes 9:16 sem postar",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Mundo/biomas/estruturas Bedrock c/ fontes, loot, anti-lag Redmi A3",
-   "status": "entregue",
+   "tarefa": "mundo/anomalia com fontes",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Balanceamento/economia/progressão/cortes teto médio",
-   "status": "entregue",
+   "tarefa": "balanceamento/limites",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
+   "id": 37,
+   "status": "executando",
+   "titulo": "SantsCraft RPG v4 sistemas completos"
+  },
+  {
    "id": 36,
    "status": "concluida",
-   "titulo": "SantsCraft RPG v3 — MUNDO VIVO E VASTO, expansão aditiva da v2"
-  },
-  {
-   "id": 35,
-   "status": "concluida",
-   "titulo": "SantsCraft RPG v2 — portar TUDO do RPG da Sants pro Minecraft Bedrock ("
-  },
-  {
-   "id": 34,
-   "status": "concluida",
-   "titulo": "SantsCraft RPG JOGO COMPLETO a partir da v0"
-  },
-  {
-   "id": 33,
-   "status": "concluida",
-   "titulo": "Missão teste GLM + Krea, SOMENTE os dois"
-  },
-  {
-   "id": 32,
-   "status": "concluida",
-   "titulo": "SantsCraft RPG — SOMENTE Leonardo AI, missão teste de login/entrega"
-  },
-  {
-   "id": 31,
-   "status": "concluida",
-   "titulo": "SantsCraft RPG — SOMENTE Google Flow, função 9 Arte/texturas"
-  },
-  {
-   "id": 30,
-   "status": "concluida",
-   "titulo": "SantsCraft RPG — só Google Flow, função 9 Arte/texturas (único que não entregou na missão "
-  },
-  {
-   "id": 29,
-   "status": "concluida",
-   "titulo": "SantsCraft RPG (addon Minecraft Bedrock celular Redmi A3, otimizado sem lag, namespace san"
+   "titulo": "SantsCraft RPG v3 mundo vivo/vasto"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T01:46:56.036Z",
-   "quem": "OneAIAPIKey",
-   "texto": "GLM (Z.ai) travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
-  },
-  {
-   "hora": "2026-12-20T01:46:56.076Z",
-   "quem": "Qwen",
-   "texto": "Qwen entregou 16 blocos (excesso cortado)."
-  },
-  {
-   "hora": "2026-12-20T01:46:56.114Z",
-   "quem": "OneAIAPIKey",
-   "texto": "OneAI bloqueado deslogado; bosses cobertos local."
-  },
-  {
-   "hora": "2026-12-20T01:47:02.385Z",
-   "quem": "Kling AI",
-   "texto": "Kling bloqueado créditos; nada gasto."
-  },
-  {
-   "hora": "2026-12-20T01:47:02.399Z",
+   "hora": "2026-12-20T02:01:00Z",
    "quem": "Mestre",
-   "texto": "Kling AI travou e a OneAIAPIKey também está fora nesta missão — entra o fallback do esquadrão (Krea AI → Dreamina → PixVerse) ou o Mestre cobre na síntese."
-  },
-  {
-   "hora": "2026-12-20T01:47:02.444Z",
-   "quem": "Krea AI",
-   "texto": "Krea entregou sprite sheet."
-  },
-  {
-   "hora": "2026-12-20T01:47:02.486Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse bloqueado créditos; nada postado."
-  },
-  {
-   "hora": "2026-12-20T01:47:02.500Z",
-   "quem": "Mestre",
-   "texto": "PixVerse travou e a OneAIAPIKey também está fora nesta missão — entra o fallback do esquadrão (Dreamina → Krea AI → Kling AI) ou o Mestre cobre na síntese."
-  },
-  {
-   "hora": "2026-12-20T01:47:02.539Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina entregou interface; guia PT do Mestre."
-  },
-  {
-   "hora": "2026-12-20T01:47:11.304Z",
-   "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "texto": "Missão #37 v4 despachada, 12 IAs trabalhando, OneAI finalizadora logada."
   }
  ]
 }
