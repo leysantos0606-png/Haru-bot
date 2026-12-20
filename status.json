@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T22:36:35.520368Z",
+ "atualizadoEm": "2026-12-20T22:37:00.901140Z",
  "missao": {
   "id": 45,
   "status": "executando",
@@ -10,63 +10,63 @@
   "fim": null,
   "entregaram": 0,
   "travaram": 0,
-  "trabalhando": 0
+  "trabalhando": 13
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Arquitetura código/link GBA pokeemerald arquivos reais",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Design coop campanha cena a cena Haruki+Santos",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Sincronização/save/host-autoritativo (kimi.ai)",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Protocolo pacotes/desync/reconexão",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Auditoria riscos/corrupção save",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Finalizadora de prontidão Step5/Qwen4 grátis",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Balanceamento coop/batalhas duplas/caps + revisão",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
@@ -81,48 +81,48 @@
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Arte/UI menu online/offline estilo3",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Prompt animação entrada coop se créditos, senão dispensar",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Mockup tela coop Haruki+Santos",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Prompt animação entrada coop se créditos, senão dispensar",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Pesquisa emuladores link GBA online (mGBA etc) com fontes",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Índice/dependências/riscos multiplayer Nocterva",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -170,24 +170,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T22:36:29.648Z",
-   "quem": "Mestre",
-   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
+   "hora": "2026-12-20T22:36:59.020Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina recebeu a tarefa: mockup tela coop."
   },
   {
-   "hora": "2026-12-20T22:36:29.660Z",
-   "quem": "",
-   "texto": "Ordem recebida: MISSÃO #45 NOCTERVA MULTIPLAYER — Lucas: 'qualquer coisa peça ajuda no painel, quero esse jogo muito bem feito'. TODAS as 14 IAs, funções distin"
+   "hora": "2026-12-20T22:36:59.062Z",
+   "quem": "Krea AI",
+   "texto": "Krea recebeu a tarefa: UI menu online/offline estilo 3."
   },
   {
-   "hora": "2026-12-20T22:36:29.672Z",
-   "quem": "Mestre",
-   "texto": "Mestre conectado. Recebendo a ordem..."
+   "hora": "2026-12-20T22:36:59.115Z",
+   "quem": "Kling AI",
+   "texto": "Kling: checar créditos para prompt de entrada coop."
   },
   {
-   "hora": "2026-12-20T22:36:29.793Z",
-   "quem": "Mestre",
-   "texto": "Mestre acordou e assumiu o comando da equipe."
+   "hora": "2026-12-20T22:36:59.162Z",
+   "quem": "NotebookLM",
+   "texto": "NotebookLM recebeu a tarefa: índice, dependências e riscos."
+  },
+  {
+   "hora": "2026-12-20T22:36:59.211Z",
+   "quem": "Perplexity",
+   "texto": "Perplexity recebeu a tarefa: emuladores link GBA online com fontes."
+  },
+  {
+   "hora": "2026-12-20T22:36:59.260Z",
+   "quem": "Gemini",
+   "texto": "Gemini recebeu a tarefa: balanceamento coop e revisão."
+  },
+  {
+   "hora": "2026-12-20T22:36:59.309Z",
+   "quem": "Qwen",
+   "texto": "Qwen recebeu a tarefa: protocolo, desync e reconexão."
+  },
+  {
+   "hora": "2026-12-20T22:36:59.352Z",
+   "quem": "Kimi",
+   "texto": "Kimi recebeu a tarefa: sincronização e host autoritativo."
+  },
+  {
+   "hora": "2026-12-20T22:36:59.389Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAIAPIKey de prontidão como finalizadora."
+  },
+  {
+   "hora": "2026-12-20T22:36:59.434Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse: checar créditos para prompt de entrada coop."
   }
  ]
 }
