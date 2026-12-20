@@ -1,48 +1,48 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T03:05:13.000751Z",
+ "atualizadoEm": "2026-12-20T03:10:19.316732Z",
  "missao": {
   "id": 39,
   "status": "executando",
   "titulo": "SantsCraft RPG v8",
   "inicio": "2026-12-20T03:04:25.152Z",
   "fim": null,
-  "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 1
+  "entregaram": 4,
+  "travaram": 1,
+  "trabalhando": 2
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Auto-start/tick/survival: validar correções P0 (cheats/BP, tickingarea cidade ±78, tag no ",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Itens usáveis: guia/mapa/mochila/cristal/pergaminho food.on_consume depreciado, item comid",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "NPC Sants/Haru chat+balão, lojistas matáveis/passeando, interact @p[r=8] cobra jogador err",
+   "status": "entregue",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Teleporter/cidade/lag: pad leilão flutua +2Y, destino por entidade descarregada, 46 stands",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -57,8 +57,8 @@
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Finalizar a parte de NotebookLM que travou (Organiza fontes/documentos, resumos e áudio ov",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -106,15 +106,15 @@
    "nome": "Perplexity",
    "esquadrao": "organizar",
    "tarefa": "Pesquisa Bedrock atual c/ fontes: tick.json/functions exigem cheats? eventos JSON item/blo",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Balanceamento anti-farm v8.3: preços/cooldowns vs renda (caravana ~8k/dia), cura, moeda vi",
+   "status": "bloqueado",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -162,39 +162,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T03:04:25.375Z",
-   "quem": "Mestre",
-   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
+   "hora": "2026-12-20T03:06:14.910Z",
+   "quem": "NotebookLM",
+   "texto": "NotebookLM bloqueado: tela de login (Gemini Notebook), sem composer. OneAI finalizadora cobre o balanceamento."
   },
   {
-   "hora": "2026-12-20T03:04:25.387Z",
-   "quem": "",
-   "texto": "Follow-up da missão #38 recebido: SantsCraft RPG v8.3 AUDITORIA DE BUGS — Lucas: 'Arrume todos os bugs'. Bug real 19/12 23:58: mundo novo sem guia/reino/Sants/H"
+   "hora": "2026-12-20T03:06:14.943Z",
+   "quem": "NotebookLM",
+   "texto": "Login do NotebookLM desmarcado automaticamente: a sessão dele caiu de verdade nesta missão (deslogado/suspenso/captcha) e o painel não vai fingir que está pront"
   },
   {
-   "hora": "2026-12-20T03:04:25.398Z",
-   "quem": "Mestre",
-   "texto": "Mestre conectado. Recebendo a ordem..."
+   "hora": "2026-12-20T03:06:15.016Z",
+   "quem": "OneAIAPIKey",
+   "texto": "NotebookLM travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
   },
   {
-   "hora": "2026-12-20T03:04:25.511Z",
-   "quem": "Mestre",
-   "texto": "Mestre acordou e assumiu o comando da equipe."
+   "hora": "2026-12-20T03:06:16.952Z",
+   "quem": "Claude",
+   "texto": "Claude recebeu a tarefa: arquitetura auto-start/tick/survival v8.3 com achados locais reais."
   },
   {
-   "hora": "2026-12-20T03:04:33.549Z",
-   "quem": "Mestre",
-   "texto": "Missão #39 aberta: auditoria de bugs v8.2→v8.3. Lendo ordem completa e base local antes de despachar as 13 IAs."
+   "hora": "2026-12-20T03:07:20.568Z",
+   "quem": "Claude",
+   "texto": "Claude entregou: setup gate, tags separadas c/ retry limitado, tickingarea 2 retângulos + sentinela, template .mctemplate."
   },
   {
-   "hora": "2026-12-20T03:04:38.793Z",
-   "quem": "Mestre",
-   "texto": "Plano fechado. Despachando o ecossistema."
+   "hora": "2026-12-20T03:07:21.912Z",
+   "quem": "ChatGPT",
+   "texto": "ChatGPT recebeu a tarefa: itens guia/mapa/mochila/teleporte da auditoria v8.3."
   },
   {
-   "hora": "2026-12-20T03:04:46.308Z",
-   "quem": "Perplexity",
-   "texto": "Perplexity recebeu a tarefa: fontes Bedrock atuais p/ auditoria v8.3 (tick/cheats/eventos depreciados)."
+   "hora": "2026-12-20T03:07:56.654Z",
+   "quem": "ChatGPT",
+   "texto": "ChatGPT entregou: guia/mapa/mochila sem food, hasitem é estado não clique, mochila dono+busca global sem duplicar."
+  },
+  {
+   "hora": "2026-12-20T03:07:58.390Z",
+   "quem": "Kimi",
+   "texto": "Kimi recebeu a tarefa: NPCs Sants/Haru e lojistas da auditoria v8.3."
+  },
+  {
+   "hora": "2026-12-20T03:09:41.119Z",
+   "quem": "Kimi",
+   "texto": "Kimi entregou: timer voltar passear, @p r=2 c=1, balão invisível nome único, lojista imortal sem stroll."
+  },
+  {
+   "hora": "2026-12-20T03:09:42.248Z",
+   "quem": "Qwen",
+   "texto": "Qwen recebeu a tarefa: teleporter, cidade e lag da auditoria v8.3."
   }
  ]
 }
