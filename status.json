@@ -1,13 +1,13 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T22:47:17.435732Z",
+ "atualizadoEm": "2026-12-20T22:47:40.358641Z",
  "missao": {
   "id": 45,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "MISSÃO #45 NOCTERVA MULTIPLAYER — Lucas: 'qualquer coisa peça ajuda no painel, quero esse jogo muito bem feito",
   "inicio": "2026-12-20T22:36:29.427Z",
-  "fim": null,
+  "fim": "2026-12-20T22:47:38.227Z",
   "entregaram": 9,
   "travaram": 5,
   "trabalhando": 0
@@ -129,7 +129,7 @@
  "historico": [
   {
    "id": 45,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "MISSÃO #45 NOCTERVA MULTIPLAYER — Lucas: 'qualquer coisa peça ajuda no painel, quero esse "
   },
   {
@@ -169,11 +169,6 @@
   }
  ],
  "eventos": [
-  {
-   "hora": "2026-12-20T22:45:58.645Z",
-   "quem": "OneAIAPIKey",
-   "texto": "GLM (Z.ai) travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
-  },
   {
    "hora": "2026-12-20T22:45:58.727Z",
    "quem": "Kimi",
@@ -218,6 +213,11 @@
    "hora": "2026-12-20T22:47:13.827Z",
    "quem": "FreeLLMAPI (reserva)",
    "texto": "FreeLLMAPI marcado como local ativo: ele entregou de verdade nesta missão Equipe Real, então o serviço local (127.0.0.1:3001) está respondendo nesta máquina. Nã"
+  },
+  {
+   "hora": "2026-12-20T22:47:38.185Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
