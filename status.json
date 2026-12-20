@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T02:35:18.061582Z",
+ "atualizadoEm": "2026-12-20T02:35:55.963148Z",
  "missao": {
-  "id": 37,
-  "status": "concluida",
-  "titulo": "SantsCraft v7-2 INICIO SIMPLES PRONTO — um comando so comecar faz setup Reino kit Sants Haru e mundo vivo",
-  "inicio": "2026-12-20T02:01:04.654Z",
-  "fim": "2026-12-20T02:25:25.017Z",
-  "entregaram": 8,
-  "travaram": 4,
+  "id": 38,
+  "status": "executando",
+  "titulo": "SantsCraft RPG v8 SEM DEPENDER DE COMANDO — ordem do Lucas: a v7",
+  "inicio": "2026-12-20T02:35:49.812Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
   "trabalhando": 0
  },
  "ias": [
@@ -17,48 +17,48 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Arquitetura/interfaces/integração v4: scoreboards sc_*, anti-farm gate, caravana risco×rot",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Itens/equipamentos v4: máx12 novos reserva, wearable/raridade/preço/receita, sem duplicar",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Mobs/NPCs/pets v4: máx8 reserva rotina dia/noite, caravana NPC, sem duplicar 53 entidades",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Blocos/caravana estruturas v4: máx10 reserva, JSON/Y/raridade, sem duplicar 31 blocos",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Mecânicas/times/economia functions v4 + fallback bosses/Hall (OneAI deslogou)",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Parte própria: bosses/Hall v4 máx4 reserva, fases HP, prêmio teto diário — prompt curto St",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -66,63 +66,68 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "nao_acionado",
+   "status": "aguardando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Arte 32x32/skins v4: sprite sheet caravana/times/Hall sem texto, grátis",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Vídeo boss/caravana 16:9 grátis, conferir créditos antes gerar",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Interface/guia PT v4 + fallback mídia Kling: gerar 1 imagem/vídeo caravana/boss grátis",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Clipe 9:16 caravana/boss grátis sem postar, conferir créditos antes",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Mundo/anomalia v4 com fontes: feature_rules estruturas/caravana rotas, anomalia do dia/eve",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Balanceamento/limites v4: tetos diários anti-farm, caravana risco/lucro, pity/destaque, ec",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
+   "id": 38,
+   "status": "executando",
+   "titulo": "SantsCraft RPG v8 SEM DEPENDER DE COMANDO — ordem do Lucas: a v7"
+  },
+  {
    "id": 37,
    "status": "concluida",
-   "titulo": "SantsCraft RPG v4 — ordem nova do Lucas: implementar TODOS os sistemas do RPG de WhatsApp"
+   "titulo": "SantsCraft RPG v4 — ordem nova do Lucas: implementar TODOS os sistemas do RPG de WhatsApp "
   },
   {
    "id": 36,
@@ -153,63 +158,28 @@
    "id": 31,
    "status": "concluida",
    "titulo": "SantsCraft RPG — SOMENTE Google Flow, função 9 Arte/texturas"
-  },
-  {
-   "id": 30,
-   "status": "concluida",
-   "titulo": "SantsCraft RPG — só Google Flow, função 9 Arte/texturas (único que não entregou na missão"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T02:19:22.557Z",
-   "quem": "kling ai",
-   "texto": "Login do Kling AI desmarcado automaticamente: a sessão dele caiu de verdade nesta missão (deslogado/suspenso/captcha) e o painel não vai fingir que está pronto."
-  },
-  {
-   "hora": "2026-12-20T02:19:22.574Z",
+   "hora": "2026-12-20T02:35:50.026Z",
    "quem": "Mestre",
-   "texto": "Kling AI travou e a OneAIAPIKey também está fora nesta missão — entra o fallback do esquadrão (Krea AI → Dreamina → PixVerse) ou o Mestre cobre na síntese."
+   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
   },
   {
-   "hora": "2026-12-20T02:19:23.809Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina recebeu a tarefa: interface/guia PT + fallback vídeo."
+   "hora": "2026-12-20T02:35:50.038Z",
+   "quem": "",
+   "texto": "Follow-up da missão #37 recebido: SantsCraft RPG v8 SEM DEPENDER DE COMANDO — ordem do Lucas: a v7.2 tem 551 comandos e ele criticou; revisar o sistema inteiro "
   },
   {
-   "hora": "2026-12-20T02:21:20.344Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina entregou key art + guia PT v4."
-  },
-  {
-   "hora": "2026-12-20T02:21:21.898Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse recebeu a tarefa: clipe 9:16 sem postar."
-  },
-  {
-   "hora": "2026-12-20T02:25:09.107Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse rejeitou prompt, nada gasto/postado."
-  },
-  {
-   "hora": "2026-12-20T02:25:09.126Z",
+   "hora": "2026-12-20T02:35:50.051Z",
    "quem": "Mestre",
-   "texto": "PixVerse travou e a OneAIAPIKey também está fora nesta missão — entra o fallback do esquadrão (Dreamina → Krea AI → Kling AI) ou o Mestre cobre na síntese."
+   "texto": "Mestre conectado. Recebendo a ordem..."
   },
   {
-   "hora": "2026-12-20T02:25:24.995Z",
+   "hora": "2026-12-20T02:35:50.126Z",
    "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
-  },
-  {
-   "hora": "2026-12-20T02:33:40.414253Z",
-   "quem": "Mestre",
-   "texto": "v8 SEM COMANDOS: ordem pronta pras 13 IAs (lojas físicas, mochila, arcanas, mapa, teleporter, teleporte comprável, templo/altar) aguardando despacho — próxima m"
-  },
-  {
-   "hora": "2026-12-20T02:35:18.061582Z",
-   "quem": "Mestre",
-   "texto": "v8.0 SEM COMANDOS pronto e validado: lojas fisicas NPC, templo/altar classes/racas/pets/arcanas, mapa, mochila, hub teleporter, habilidade teleporte. Jogador so ve /comecar. Ordem #38 aguardando despacho no painel."
+   "texto": "Mestre acordou e assumiu o comando da equipe."
   }
  ]
 }
