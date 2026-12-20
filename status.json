@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T18:34:24.389483Z",
+ "atualizadoEm": "2026-12-20T18:38:16.947897Z",
  "missao": {
   "id": 43,
   "status": "executando",
   "titulo": "POKÉMON GBA NOCTERVA — Lucas: 'Coloque todo mundo pra trabalhar nesse projeto'",
   "inicio": "2026-12-20T18:29:37.040Z",
   "fim": null,
-  "entregaram": 8,
-  "travaram": 2,
-  "trabalhando": 4
+  "entregaram": 9,
+  "travaram": 4,
+  "trabalhando": 1
  },
  "ias": [
   {
@@ -73,8 +73,8 @@
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "RESERVA: terminar parte do GLM (OneAI deslogada) — mecânicas estilo Unbound mapeadas p/ po",
-   "status": "entregue",
+   "tarefa": "RESERVA mídia: prompts/roteiros finais animação glitch (Kling sem créditos) + sprites Sant",
+   "status": "trabalhando",
    "url": ""
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "Referência visual pixel art: tileset cidade sombria glitch Nocterva + UI GBA",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "Referência de animação glitch/batalha Pokémon GBA (vídeo curto ou prompt final se sem créd",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Sprites/referência Haruki (pai) e Santos (mãe) pixel art GBA",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,7 +106,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Sprites/referência Sants e Haru líderes de ginásio pixel art GBA",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
@@ -170,41 +170,6 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T18:32:45.204Z",
-   "quem": "NotebookLM",
-   "texto": "NotebookLM entregou checklist de produção GBA."
-  },
-  {
-   "hora": "2026-12-20T18:32:45.242Z",
-   "quem": "NotebookLM",
-   "texto": "Login do NotebookLM marcado automaticamente: ele entregou de verdade nesta missão Equipe Real, então a sessão está viva no navegador das missões."
-  },
-  {
-   "hora": "2026-12-20T18:33:14.716Z",
-   "quem": "Kimi",
-   "texto": "Kimi entregou missões/postgame."
-  },
-  {
-   "hora": "2026-12-20T18:33:14.764Z",
-   "quem": "GLM (Z.ai)",
-   "texto": "GLM travou sem login/modelo. FreeLLMAPI local entra."
-  },
-  {
-   "hora": "2026-12-20T18:33:14.801Z",
-   "quem": "GLM (Z.ai)",
-   "texto": "Login do GLM (Z.ai) desmarcado automaticamente: a sessão dele caiu de verdade nesta missão (deslogado/suspenso/captcha) e o painel não vai fingir que está pront"
-  },
-  {
-   "hora": "2026-12-20T18:33:14.815Z",
-   "quem": "Mestre",
-   "texto": "GLM (Z.ai) travou e a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatGPT → Qwen → Kimi → Gemini) "
-  },
-  {
-   "hora": "2026-12-20T18:33:14.857Z",
-   "quem": "Qwen",
-   "texto": "Qwen entregou código/config da base."
-  },
-  {
    "hora": "2026-12-20T18:33:15.797Z",
    "quem": "FreeLLMAPI (reserva)",
    "texto": "FreeLLMAPI local recebeu a parte do GLM."
@@ -218,6 +183,41 @@
    "hora": "2026-12-20T18:33:49.869Z",
    "quem": "FreeLLMAPI (reserva)",
    "texto": "FreeLLMAPI marcado como local ativo: ele entregou de verdade nesta missão Equipe Real, então o serviço local (127.0.0.1:3001) está respondendo nesta máquina. Nã"
+  },
+  {
+   "hora": "2026-12-20T18:37:46.886Z",
+   "quem": "Kling AI",
+   "texto": "Kling travou sem créditos (14<18). FreeLLMAPI fecha o prompt."
+  },
+  {
+   "hora": "2026-12-20T18:37:46.959Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "Kling AI travou e a OneAIAPIKey já está fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, modelo auto, grát"
+  },
+  {
+   "hora": "2026-12-20T18:37:47.063Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse travou sem créditos (1<5). FreeLLMAPI fecha o prompt."
+  },
+  {
+   "hora": "2026-12-20T18:37:47.155Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "PixVerse travou e a OneAIAPIKey já está fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, modelo auto, grát"
+  },
+  {
+   "hora": "2026-12-20T18:37:47.269Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina gerou sprite do Haruki (Santos parcial)."
+  },
+  {
+   "hora": "2026-12-20T18:37:47.367Z",
+   "quem": "Krea AI",
+   "texto": "Krea gerou referência de tileset Nocterva."
+  },
+  {
+   "hora": "2026-12-20T18:37:49.580Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI local recebeu os prompts finais de mídia."
   }
  ]
 }
