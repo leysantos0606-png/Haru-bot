@@ -1,23 +1,23 @@
 {
  "painel": "Haruki-SC",
- "versao": "3.4.0",
- "atualizadoEm": "2026-12-20T02:03:31.371957Z",
+ "versao": "3.5.0",
+ "atualizadoEm": "2026-12-20T02:08:11.043663Z",
  "missao": {
   "id": 37,
   "status": "executando",
-  "titulo": "SantsCraft RPG v4 sistemas completos",
-  "inicio": "2026-12-20T02:01:00Z",
+  "titulo": "SantsCraft RPG v4 — ordem nova do Lucas: implementar TODOS os sistemas do RPG de WhatsApp da Sants no Minecraf",
+  "inicio": "2026-12-20T02:01:04.654Z",
   "fim": null,
-  "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 12
+  "entregaram": 1,
+  "travaram": 2,
+  "trabalhando": 1
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "arquitetura/interfaces/integração",
+   "tarefa": "Arquitetura/interfaces/integração v4: scoreboards sc_*, anti-farm gate, caravana risco×rot",
    "status": "trabalhando",
    "url": "https://claude.ai"
   },
@@ -25,88 +25,96 @@
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "itens/equipamentos",
-   "status": "trabalhando",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "mobs/NPCs/pets",
-   "status": "trabalhando",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "blocos/caravana estruturas",
-   "status": "trabalhando",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "mecânicas/times/economia",
-   "status": "trabalhando",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "bosses/Hall + finalizadora",
-   "status": "trabalhando",
+   "tarefa": "FINALIZADORA: terminar balanceamento/limites v4 (NotebookLM travou 0 fonte) — só Step5/Qwe",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
+  },
+  {
+   "id": "gemini",
+   "nome": "Gemini",
+   "esquadrao": "complexo",
+   "tarefa": "",
+   "status": "nao_acionado",
+   "url": "https://gemini.google.com"
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "arte 32x32/skins",
-   "status": "trabalhando",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "vídeo boss/caravana",
-   "status": "trabalhando",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "interface/guia PT",
-   "status": "trabalhando",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "clipes 9:16 sem postar",
-   "status": "trabalhando",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "mundo/anomalia com fontes",
-   "status": "trabalhando",
+   "tarefa": "Mundo/anomalia v4 com fontes: feature_rules estruturas/caravana rotas, anomalia do dia/eve",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "balanceamento/limites",
-   "status": "trabalhando",
+   "tarefa": "Balanceamento/limites v4: tetos diários anti-farm, caravana risco/lucro, pity/destaque, ec",
+   "status": "bloqueado",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -114,19 +122,94 @@
   {
    "id": 37,
    "status": "executando",
-   "titulo": "SantsCraft RPG v4 sistemas completos"
+   "titulo": "SantsCraft RPG v4 — ordem nova do Lucas: implementar TODOS os sistemas do RPG de WhatsApp "
   },
   {
    "id": 36,
    "status": "concluida",
-   "titulo": "SantsCraft RPG v3 mundo vivo/vasto"
+   "titulo": "SantsCraft RPG v3 — MUNDO VIVO E VASTO, expansão aditiva da v2"
+  },
+  {
+   "id": 35,
+   "status": "concluida",
+   "titulo": "SantsCraft RPG v2 — portar TUDO do RPG da Sants pro Minecraft Bedrock ("
+  },
+  {
+   "id": 34,
+   "status": "concluida",
+   "titulo": "SantsCraft RPG JOGO COMPLETO a partir da v0"
+  },
+  {
+   "id": 33,
+   "status": "concluida",
+   "titulo": "Missão teste GLM + Krea, SOMENTE os dois"
+  },
+  {
+   "id": 32,
+   "status": "concluida",
+   "titulo": "SantsCraft RPG — SOMENTE Leonardo AI, missão teste de login/entrega"
+  },
+  {
+   "id": 31,
+   "status": "concluida",
+   "titulo": "SantsCraft RPG — SOMENTE Google Flow, função 9 Arte/texturas"
+  },
+  {
+   "id": 30,
+   "status": "concluida",
+   "titulo": "SantsCraft RPG — só Google Flow, função 9 Arte/texturas (único que não entregou na missão "
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T02:01:00Z",
+   "hora": "2026-12-20T02:01:20.567Z",
    "quem": "Mestre",
-   "texto": "Missão #37 v4 despachada, 12 IAs trabalhando, OneAI finalizadora logada."
+   "texto": "Plano fechado. Despachando o ecossistema."
+  },
+  {
+   "hora": "2026-12-20T02:01:24.275Z",
+   "quem": "Perplexity",
+   "texto": "Perplexity recebeu a tarefa: mundo/anomalia v4 com fontes."
+  },
+  {
+   "hora": "2026-12-20T02:02:11.149Z",
+   "quem": "Perplexity",
+   "texto": "Perplexity entregou mundo/anomalia com fontes."
+  },
+  {
+   "hora": "2026-12-20T02:02:16.291Z",
+   "quem": "NotebookLM",
+   "texto": "NotebookLM recebeu a tarefa: balanceamento/limites v4."
+  },
+  {
+   "hora": "2026-12-20T02:03:17.904Z",
+   "quem": "NotebookLM",
+   "texto": "NotebookLM travou sem fontes. OneAI finalizadora entra no balanceamento."
+  },
+  {
+   "hora": "2026-12-20T02:03:17.940Z",
+   "quem": "OneAIAPIKey",
+   "texto": "NotebookLM travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
+  },
+  {
+   "hora": "2026-12-20T02:03:21.236Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAI recebeu a tarefa: finalizar balanceamento do NotebookLM."
+  },
+  {
+   "hora": "2026-12-20T02:07:23.000Z",
+   "quem": "Gemini",
+   "texto": "Gemini entrou no painel como 13ª IA (Complexo/longo: raciocínio longo, pesquisa e organização, revisão complexo/organizar em gemini.google.com, grátis, sem paga"
+  },
+  {
+   "hora": "2026-12-20T02:08:05.856Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAI travou no balanceamento (Thinking 4m). Mestre cobriu com cálculo do código."
+  },
+  {
+   "hora": "2026-12-20T02:08:07.273Z",
+   "quem": "Claude",
+   "texto": "Claude recebeu a tarefa: arquitetura/interfaces v4."
   }
  ]
 }
