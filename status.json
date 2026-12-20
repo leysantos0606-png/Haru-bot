@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T18:49:28.408460Z",
+ "atualizadoEm": "2026-12-20T19:05:25.065727Z",
  "missao": {
   "id": 44,
   "status": "executando",
   "titulo": "NOCTERVA GDD v0",
   "inicio": "2026-12-20T18:42:32.246Z",
   "fim": null,
-  "entregaram": 4,
-  "travaram": 0,
-  "trabalhando": 3
+  "entregaram": 6,
+  "travaram": 3,
+  "trabalhando": 4
  },
  "ias": [
   {
@@ -34,7 +34,7 @@
    "nome": "Kimi",
    "esquadrao": "complexo",
    "tarefa": "Missões/facções/postgame Zona Zero detalhado p/ GDD v0.2",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://kimi.ai"
   },
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "Lista produção código/config por sistema + ordem implementação (sem compilar)",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -50,15 +50,15 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "Auditoria viabilidade GBA/ROM/flags do GDD v0.2",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Finalizar a parte de Kimi que travou (Contexto longo, pesquisa, documentos/slides): Missõe",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -73,40 +73,40 @@
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Reserva local: terminar missões/facções/Zona Zero (Kimi cota + OneAI deslogada)",
+   "status": "bloqueado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Referência tileset/UI estilo3 anime vibrante pixel art",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Animação glitch batalha referência (só se créditos grátis bastarem)",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Sprites referência Haruki/Santos/Sants/Haru estilo3",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Animação transição/overworld glitch referência (só se créditos bastarem)",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
@@ -170,54 +170,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T18:42:52.535Z",
-   "quem": "NotebookLM",
-   "texto": "NotebookLM recebeu a tarefa: índice/dependências/riscos do GDD v0.2 (verificando sessão real)."
+   "hora": "2026-12-20T18:57:48.061Z",
+   "quem": "OneAIAPIKey",
+   "texto": "Kimi travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
   },
   {
-   "hora": "2026-12-20T18:45:21.339Z",
-   "quem": "Perplexity",
-   "texto": "Perplexity entregou: checklist QoL P0-P2 com fontes e riscos GBA."
+   "hora": "2026-12-20T18:58:19.289Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAI bloqueada deslogada. FreeLLMAPI local entra pra terminar a parte do Kimi."
   },
   {
-   "hora": "2026-12-20T18:45:21.396Z",
-   "quem": "Claude",
-   "texto": "Claude recebeu a tarefa: roteiro Ato I cena a cena (verificando sessão real)."
+   "hora": "2026-12-20T18:58:19.324Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "OneAIAPIKey travou — FreeLLMAPI local acionado pra terminar a parte pendente (127.0.0.1:3001 nesta máquina, modelo auto, grátis sem chave tua). O projeto não fi"
   },
   {
-   "hora": "2026-12-20T18:45:21.465Z",
-   "quem": "ChatGPT",
-   "texto": "ChatGPT recebeu a tarefa: estrutura 60h+ por capítulos (verificando sessão real)."
+   "hora": "2026-12-20T18:58:19.383Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI local acionado via 127.0.0.1:3001 p/ parte do Kimi."
   },
   {
-   "hora": "2026-12-20T18:45:21.514Z",
-   "quem": "NotebookLM",
-   "texto": "NotebookLM entregou: índice GDD, dependências e riscos."
+   "hora": "2026-12-20T19:00:56.212Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina recebeu a tarefa: sprites 4 personagens (verificando créditos)."
   },
   {
-   "hora": "2026-12-20T18:46:52.039Z",
-   "quem": "Kimi",
-   "texto": "Kimi recebeu a tarefa: missões/facções/Zona Zero (kimi.ai, verificando sessão)."
+   "hora": "2026-12-20T19:00:56.279Z",
+   "quem": "Krea AI",
+   "texto": "Krea recebeu a tarefa: referência tileset/UI estilo3 (verificando sessão/créditos)."
   },
   {
-   "hora": "2026-12-20T18:46:52.158Z",
-   "quem": "GLM (Z.ai)",
-   "texto": "GLM recebeu a tarefa: auditoria GBA/ROM/flags (chat.z.ai, verificando sessão)."
+   "hora": "2026-12-20T19:00:56.335Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI travou 502 (timeout+429). Mestre cobre a parte na síntese."
   },
   {
-   "hora": "2026-12-20T18:46:52.261Z",
-   "quem": "Qwen",
-   "texto": "Qwen recebeu a tarefa: produção código/config por sistema (verificando sessão)."
+   "hora": "2026-12-20T19:00:56.388Z",
+   "quem": "Mestre",
+   "texto": "FreeLLMAPI travou e a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatGPT → Qwen → Kimi → GLM (Z.a"
   },
   {
-   "hora": "2026-12-20T18:46:52.366Z",
-   "quem": "ChatGPT",
-   "texto": "ChatGPT entregou: 64h planejadas (48 campanha + 16 postgame)."
+   "hora": "2026-12-20T19:00:56.443Z",
+   "quem": "Kling AI",
+   "texto": "Kling recebeu a tarefa: animação glitch referência (verificando créditos)."
   },
   {
-   "hora": "2026-12-20T18:46:52.470Z",
-   "quem": "Claude",
-   "texto": "Claude entregou: Ato I cena a cena com variantes Haruki/Santos."
+   "hora": "2026-12-20T19:00:56.513Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse recebeu a tarefa: transição/overworld glitch (verificando créditos)."
   }
  ]
 }
