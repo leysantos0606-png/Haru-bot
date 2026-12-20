@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T02:29:18.060378Z",
+ "atualizadoEm": "2026-12-20T02:33:40.473120Z",
  "missao": {
   "id": 37,
   "status": "concluida",
@@ -25,7 +25,7 @@
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Itens/equipamentos v4: máx12 novos reserva, wearable/raridade/preço/receita, sem duplicar ",
+   "tarefa": "Itens/equipamentos v4: máx12 novos reserva, wearable/raridade/preço/receita, sem duplicar",
    "status": "entregue",
    "url": "https://chatgpt.com"
   },
@@ -122,7 +122,7 @@
   {
    "id": 37,
    "status": "concluida",
-   "titulo": "SantsCraft RPG v4 — ordem nova do Lucas: implementar TODOS os sistemas do RPG de WhatsApp "
+   "titulo": "SantsCraft RPG v4 — ordem nova do Lucas: implementar TODOS os sistemas do RPG de WhatsApp"
   },
   {
    "id": 36,
@@ -157,23 +157,18 @@
   {
    "id": 30,
    "status": "concluida",
-   "titulo": "SantsCraft RPG — só Google Flow, função 9 Arte/texturas (único que não entregou na missão "
+   "titulo": "SantsCraft RPG — só Google Flow, função 9 Arte/texturas (único que não entregou na missão"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T02:17:49.913Z",
-   "quem": "Kling AI",
-   "texto": "Kling recebeu a tarefa: vídeo boss/caravana 16:9."
-  },
-  {
    "hora": "2026-12-20T02:19:22.504Z",
-   "quem": "Kling AI",
+   "quem": "kling ai",
    "texto": "Kling bloqueado 14<18 créditos. Dreamina fallback mídia."
   },
   {
    "hora": "2026-12-20T02:19:22.557Z",
-   "quem": "Kling AI",
+   "quem": "kling ai",
    "texto": "Login do Kling AI desmarcado automaticamente: a sessão dele caiu de verdade nesta missão (deslogado/suspenso/captcha) e o painel não vai fingir que está pronto."
   },
   {
@@ -210,6 +205,11 @@
    "hora": "2026-12-20T02:25:24.995Z",
    "quem": "Mestre",
    "texto": "Missão cumprida. Resultado final no painel."
+  },
+  {
+   "hora": "2026-12-20T02:33:40.414253Z",
+   "quem": "Mestre",
+   "texto": "v8 SEM COMANDOS: ordem pronta pras 13 IAs (lojas físicas, mochila, arcanas, mapa, teleporter, teleporte comprável, templo/altar) aguardando despacho — próxima m"
   }
  ]
 }
