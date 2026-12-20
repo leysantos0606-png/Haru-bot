@@ -1,11 +1,11 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T02:24:35.540527Z",
+ "atualizadoEm": "2026-12-20T02:27:06.949117Z",
  "missao": {
   "id": 37,
   "status": "executando",
-  "titulo": "SantsCraft v7 ANIMAÇÕES executando — tudo com animação própria, efeitos e sons, nada duro parecendo PNG (integ",
+  "titulo": "SantsCraft v7.1 ANIMAÇÕES PRONTO — tudo com animação, efeito e som próprios, nada duro",
   "inicio": "2026-12-20T02:01:04.654Z",
   "fim": null,
   "entregaram": 8,
@@ -162,11 +162,6 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T02:16:40.910Z",
-   "quem": "Krea AI",
-   "texto": "Krea recebeu a tarefa: arte 32x32/skins v4."
-  },
-  {
    "hora": "2026-12-20T02:17:48.910Z",
    "quem": "Krea AI",
    "texto": "Krea entregou sprite sheet 4x4 v4."
@@ -210,6 +205,11 @@
    "hora": "2026-12-20T02:24:31Z",
    "quem": "Mestre",
    "texto": "v7 animações: entidades/itens/blocos/portal/habilidades com animação, efeito e som próprios — integrando agora"
+  },
+  {
+   "hora": "2026-12-20T02:27:06.949117Z",
+   "quem": "Mestre",
+   "texto": "v7.1 pronto e validado: 53 entidades animação+habilidade+som próprios, itens/blocos animados, 23 ambientes com atividade própria"
   }
  ]
 }
