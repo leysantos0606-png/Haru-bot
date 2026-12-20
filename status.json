@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T23:03:08.580369Z",
+ "atualizadoEm": "2026-12-20T23:07:14.750564Z",
  "missao": {
   "id": 46,
   "status": "executando",
@@ -9,8 +9,8 @@
   "inicio": "2026-12-20T22:58:17.158Z",
   "fim": null,
   "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 12
+  "travaram": 1,
+  "trabalhando": 13
  },
  "ias": [
   {
@@ -57,8 +57,8 @@
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Finalizar parte do Kimi (missões/facções/postgame) — Step 5/Qwen4 grátis",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -73,8 +73,8 @@
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "nao_acionado",
+   "tarefa": "Terminar parte do Kimi: missões/facções Véu-Circuito-Reboot/postgame Zona Zero c/ custo co",
+   "status": "trabalhando",
    "url": ""
   },
   {
@@ -170,21 +170,6 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T22:58:44.674Z",
-   "quem": "Perplexity",
-   "texto": "Perplexity recebeu a tarefa: pesquisa com fontes p/ cirurgia da história."
-  },
-  {
-   "hora": "2026-12-20T22:58:44.726Z",
-   "quem": "Kimi",
-   "texto": "Kimi recebeu a tarefa: missões/facções/postgame."
-  },
-  {
-   "hora": "2026-12-20T22:58:44.774Z",
-   "quem": "Claude",
-   "texto": "Claude recebeu a tarefa: liderar história/diálogo do Ato I."
-  },
-  {
    "hora": "2026-12-20T22:58:44.823Z",
    "quem": "ChatGPT",
    "texto": "ChatGPT recebeu a tarefa: Atos II-III cena a cena."
@@ -218,6 +203,21 @@
    "hora": "2026-12-20T22:58:47.751Z",
    "quem": "Dreamina",
    "texto": "Dreamina recebeu a tarefa: mockup Sants cedo."
+  },
+  {
+   "hora": "2026-12-20T23:06:45.567Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAI travou (404). FreeLLMAPI local entra pra terminar."
+  },
+  {
+   "hora": "2026-12-20T23:06:45.627Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "OneAIAPIKey travou — FreeLLMAPI local acionado pra terminar a parte pendente (127.0.0.1:3001 nesta máquina, modelo auto, grátis sem chave tua). O projeto não fi"
+  },
+  {
+   "hora": "2026-12-20T23:07:04.263Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI local recebeu a parte pendente do Kimi."
   }
  ]
 }
