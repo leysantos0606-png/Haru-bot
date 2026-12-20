@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T18:40:14.076309Z",
+ "atualizadoEm": "2026-12-20T18:42:34.887661Z",
  "missao": {
-  "id": 43,
-  "status": "concluida",
-  "titulo": "POKÉMON GBA NOCTERVA — Lucas: 'Coloque todo mundo pra trabalhar nesse projeto'",
-  "inicio": "2026-12-20T18:29:37.040Z",
-  "fim": "2026-12-20T18:39:10.428Z",
-  "entregaram": 9,
-  "travaram": 5,
+  "id": 44,
+  "status": "executando",
+  "titulo": "NOCTERVA GDD v0",
+  "inicio": "2026-12-20T18:42:32.246Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
   "trabalhando": 0
  },
  "ias": [
@@ -17,116 +17,121 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "História original de Nocterva: premissa, atos, vilões (opções), Haru 1º líder e Sants últi",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Estrutura de mapas/cidades/rotas/ginásios de Nocterva (Haru primeiro, Sants por último, ti",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Missões secundárias, Mission Log e postgame de Nocterva (kimi.ai)",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Código/config pokeemerald-expansion: onde configurar QoL, escolha Haruki/Santos, líderes —",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Mecânicas estilo Unbound mapeadas para a pokeemerald-expansion: o que já vem, o que config",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "FINALIZADORA: terminar parte do FreeLLMAPI (502) — opções de iniciais úteis no começo + vi",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Balanceamento: dificuldades, level caps por ginásio, curva XP/economia Nocterva",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "RESERVA mídia: prompts/roteiros finais animação glitch (Kling sem créditos) + sprites Sant",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Referência visual pixel art: tileset cidade sombria glitch Nocterva + UI GBA",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Referência de animação glitch/batalha Pokémon GBA (vídeo curto ou prompt final se sem créd",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Sprites/referência Haruki (pai) e Santos (mãe) pixel art GBA",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Sprites/referência Sants e Haru líderes de ginásio pixel art GBA",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Pesquisa QoL/mecânicas estilo Pokémon Unbound com fontes (referência, sem copiar conteúdo)",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklist de produção e viabilidade GBA 240x160 para Nocterva na pokeemerald-expansion",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
+  {
+   "id": 44,
+   "status": "executando",
+   "titulo": "NOCTERVA GDD v0"
+  },
   {
    "id": 43,
    "status": "concluida",
@@ -161,63 +166,28 @@
    "id": 37,
    "status": "concluida",
    "titulo": "SantsCraft RPG v4 — ordem nova do Lucas: implementar TODOS os sistemas do RPG de WhatsApp "
-  },
-  {
-   "id": 36,
-   "status": "concluida",
-   "titulo": "SantsCraft RPG v3 — MUNDO VIVO E VASTO, expansão aditiva da v2"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T18:37:46.959Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "Kling AI travou e a OneAIAPIKey já está fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, modelo auto, grát"
-  },
-  {
-   "hora": "2026-12-20T18:37:47.063Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse travou sem créditos (1<5). FreeLLMAPI fecha o prompt."
-  },
-  {
-   "hora": "2026-12-20T18:37:47.155Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "PixVerse travou e a OneAIAPIKey já está fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, modelo auto, grát"
-  },
-  {
-   "hora": "2026-12-20T18:37:47.269Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina gerou sprite do Haruki (Santos parcial)."
-  },
-  {
-   "hora": "2026-12-20T18:37:47.367Z",
-   "quem": "Krea AI",
-   "texto": "Krea gerou referência de tileset Nocterva."
-  },
-  {
-   "hora": "2026-12-20T18:37:49.580Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI local recebeu os prompts finais de mídia."
-  },
-  {
-   "hora": "2026-12-20T18:39:03.612Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI travou 502 nos prompts; Mestre cobriu."
-  },
-  {
-   "hora": "2026-12-20T18:39:03.641Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI desmarcado como local ativo: a reserva local não respondeu nesta missão (Chamada prompts mídia: HTTP 502 (timeout kilo + upstream aihorde sem worker)"
-  },
-  {
-   "hora": "2026-12-20T18:39:03.657Z",
+   "hora": "2026-12-20T18:42:32.478Z",
    "quem": "Mestre",
-   "texto": "FreeLLMAPI travou e a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatGPT → Qwen → Kimi → GLM (Z.a"
+   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
   },
   {
-   "hora": "2026-12-20T18:39:10.411Z",
+   "hora": "2026-12-20T18:42:32.490Z",
+   "quem": "",
+   "texto": "Follow-up da missão #43 recebido: NOCTERVA GDD v0.2 FECHADO — Lucas aprovou propostas da missão #43. TODAS as 14 IAs, funções distintas, verificar sessão realme"
+  },
+  {
+   "hora": "2026-12-20T18:42:32.501Z",
    "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "texto": "Mestre conectado. Recebendo a ordem..."
+  },
+  {
+   "hora": "2026-12-20T18:42:32.584Z",
+   "quem": "Mestre",
+   "texto": "Mestre acordou e assumiu o comando da equipe."
   }
  ]
 }
