@@ -1,14 +1,14 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T16:12:55.324095Z",
+ "atualizadoEm": "2026-12-20T18:29:40.170050Z",
  "missao": {
-  "id": 42,
-  "status": "concluida",
-  "titulo": "GERAR TAMBÉM em https://free",
-  "inicio": "2026-12-20T16:04:11.228Z",
-  "fim": "2026-12-20T16:10:59.427Z",
-  "entregaram": 2,
+  "id": 43,
+  "status": "executando",
+  "titulo": "POKÉMON GBA NOCTERVA — Lucas: 'Coloque todo mundo pra trabalhar nesse projeto'",
+  "inicio": "2026-12-20T18:29:37.040Z",
+  "fim": null,
+  "entregaram": 0,
   "travaram": 0,
   "trabalhando": 0
  },
@@ -18,7 +18,7 @@
    "nome": "Claude",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "nao_acionado",
+   "status": "aguardando",
    "url": "https://claude.ai"
   },
   {
@@ -26,7 +26,7 @@
    "nome": "ChatGPT",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "nao_acionado",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
@@ -34,7 +34,7 @@
    "nome": "Kimi",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "nao_acionado",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "nao_acionado",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -50,7 +50,7 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "nao_acionado",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
@@ -58,7 +58,7 @@
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "nao_acionado",
+   "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -66,7 +66,7 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "nao_acionado",
+   "status": "aguardando",
    "url": "https://gemini.google.com"
   },
   {
@@ -74,15 +74,15 @@
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "nao_acionado",
+   "status": "aguardando",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Pré-checagem de sessão em krea.ai; se logado e grátis, gerar a cena portal glitch 16:9 com",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,15 +90,15 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "",
-   "status": "nao_acionado",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Pré-checagem de sessão em dreamina.capcut.com; se logado e com créditos grátis, gerar a ce",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,7 +106,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "",
-   "status": "nao_acionado",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
   },
   {
@@ -114,7 +114,7 @@
    "nome": "Perplexity",
    "esquadrao": "organizar",
    "tarefa": "",
-   "status": "nao_acionado",
+   "status": "aguardando",
    "url": "https://www.perplexity.ai"
   },
   {
@@ -122,11 +122,16 @@
    "nome": "NotebookLM",
    "esquadrao": "organizar",
    "tarefa": "",
-   "status": "nao_acionado",
+   "status": "aguardando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
+  {
+   "id": 43,
+   "status": "executando",
+   "titulo": "POKÉMON GBA NOCTERVA — Lucas: 'Coloque todo mundo pra trabalhar nesse projeto'"
+  },
   {
    "id": 42,
    "status": "concluida",
@@ -161,63 +166,28 @@
    "id": 36,
    "status": "concluida",
    "titulo": "SantsCraft RPG v3 — MUNDO VIVO E VASTO, expansão aditiva da v2"
-  },
-  {
-   "id": 35,
-   "status": "concluida",
-   "titulo": "SantsCraft RPG v2 — portar TUDO do RPG da Sants pro Minecraft Bedrock ("
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T16:04:11.470Z",
-   "quem": "",
-   "texto": "Ordem recebida: GERAR TAMBÉM em https://free.theresanaiforthat.com/ (Lucas mandou link e 'faça nesse site também / manda prompt no site'). Usar Video generator "
+   "hora": "2026-12-20T18:29:37.272Z",
+   "quem": "Mestre",
+   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
   },
   {
-   "hora": "2026-12-20T16:04:11.482Z",
+   "hora": "2026-12-20T18:29:37.284Z",
+   "quem": "",
+   "texto": "Ordem recebida: POKÉMON GBA NOCTERVA — Lucas: 'Coloque todo mundo pra trabalhar nesse projeto'. TODAS as 14 IAs, funções distintas, verificar sessão realmente l"
+  },
+  {
+   "hora": "2026-12-20T18:29:37.296Z",
    "quem": "Mestre",
    "texto": "Mestre conectado. Recebendo a ordem..."
   },
   {
-   "hora": "2026-12-20T16:04:11.567Z",
+   "hora": "2026-12-20T18:29:37.419Z",
    "quem": "Mestre",
    "texto": "Mestre acordou e assumiu o comando da equipe."
-  },
-  {
-   "hora": "2026-12-20T16:04:15.808Z",
-   "quem": "Mestre",
-   "texto": "Missão #42 iniciada: gerar também no free.theresanaiforthat.com, Free/Quality, 16:9, prompt PT verbatim."
-  },
-  {
-   "hora": "2026-12-20T16:04:17.586Z",
-   "quem": "Mestre",
-   "texto": "Plano fechado. Despachando o ecossistema."
-  },
-  {
-   "hora": "2026-12-20T16:04:28.674Z",
-   "quem": "Krea AI",
-   "texto": "Krea AI recebeu a tarefa: pré-checagem + gerar cena se sessão utilizável (site principal da ordem: free.theresanaiforthat.com)."
-  },
-  {
-   "hora": "2026-12-20T16:04:29.877Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina recebeu a tarefa: pré-checagem + gerar cena se sessão utilizável (site principal da ordem: free.theresanaiforthat.com)."
-  },
-  {
-   "hora": "2026-12-20T16:10:54.223Z",
-   "quem": "Krea AI",
-   "texto": "Krea AI entregou: vídeo real 928x512, 4,81s, com áudio, baixado e verificado."
-  },
-  {
-   "hora": "2026-12-20T16:10:55.651Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina entregou: vídeo real 1344x768, 5,18s, com áudio, baixado e verificado."
-  },
-  {
-   "hora": "2026-12-20T16:10:59.410Z",
-   "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
