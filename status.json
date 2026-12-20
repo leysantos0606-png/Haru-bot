@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T23:31:47.632076Z",
+ "atualizadoEm": "2026-12-20T23:37:07.807146Z",
  "missao": {
   "id": 47,
   "status": "executando",
   "titulo": "MISSÃO #47 NOCTERVA — SEGUNDA CIRURGIA DA HISTÓRIA",
   "inicio": "2026-12-20T23:22:25.758Z",
   "fim": null,
-  "entregaram": 4,
-  "travaram": 0,
-  "trabalhando": 4
+  "entregaram": 7,
+  "travaram": 2,
+  "trabalhando": 5
  },
  "ias": [
   {
@@ -34,7 +34,7 @@
    "nome": "Kimi",
    "esquadrao": "complexo",
    "tarefa": "Sants Caps 4/6/7 + Beatriz antes do final (kimi.ai)",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://kimi.ai"
   },
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "Entidade descoberta + 8.4 sobreviver N turnos GBA",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -50,7 +50,7 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "Auditoria continuidade/contradição/clichê",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.z.ai"
   },
   {
@@ -58,7 +58,7 @@
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
    "tarefa": "Finalizadora grátis Step5/Qwen4",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -66,7 +66,7 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "Balanceamento 8.4 + puzzles coop reaproveitando sistema",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
@@ -74,7 +74,7 @@
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
    "tarefa": "Reserva local — só se OneAI travar",
-   "status": "nao_acionado",
+   "status": "entregue",
    "url": ""
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "Referência visual Entidade/Sants estilo 3",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "Mídia se grátis couber; senão prompt salvo",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Mockup se grátis couber; senão prompt salvo",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,7 +106,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Mídia se grátis couber; senão prompt salvo",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
@@ -153,6 +153,11 @@
    "hora": "2026-12-20T23:28:25Z",
    "quem": "Mestre",
    "texto": "Progresso #47: Claude, ChatGPT, Perplexity e NotebookLM entregaram; Kimi, Qwen, OneAI e GLM trabalhando."
+  },
+  {
+   "hora": "2026-12-20T23:35:47Z",
+   "quem": "Mestre",
+   "texto": "Progresso #47: Qwen, GLM e FreeLLMAPI entregaram; Kimi cota e OneAI deslogada travaram; mídia e Gemini trabalhando."
   }
  ]
 }
