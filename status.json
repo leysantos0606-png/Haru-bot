@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T02:13:34.175582Z",
+ "atualizadoEm": "2026-12-20T02:24:35.540527Z",
  "missao": {
   "id": 37,
   "status": "executando",
-  "titulo": "SantsCraft RPG v4 — ordem nova do Lucas: implementar TODOS os sistemas do RPG de WhatsApp da Sants no Minecraf",
+  "titulo": "SantsCraft v7 ANIMAÇÕES executando — tudo com animação própria, efeitos e sons, nada duro parecendo PNG (integ",
   "inicio": "2026-12-20T02:01:04.654Z",
   "fim": null,
-  "entregaram": 5,
-  "travaram": 1,
+  "entregaram": 8,
+  "travaram": 3,
   "trabalhando": 1
  },
  "ias": [
@@ -49,8 +49,8 @@
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Mecânicas/times/economia functions v4 + fallback bosses/Hall (OneAI deslogou)",
+   "status": "entregue",
    "url": "https://chat.z.ai"
   },
   {
@@ -58,7 +58,7 @@
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
    "tarefa": "Parte própria: bosses/Hall v4 máx4 reserva, fases HP, prêmio teto diário — prompt curto St",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -73,32 +73,32 @@
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Arte 32x32/skins v4: sprite sheet caravana/times/Hall sem texto, grátis",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Vídeo boss/caravana 16:9 grátis, conferir créditos antes gerar",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Interface/guia PT v4 + fallback mídia Kling: gerar 1 imagem/vídeo caravana/boss grátis",
+   "status": "entregue",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Clipe 9:16 caravana/boss grátis sem postar, conferir créditos antes",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
@@ -162,54 +162,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T02:08:05.856Z",
-   "quem": "OneAIAPIKey",
-   "texto": "OneAI travou no balanceamento (Thinking 4m). Mestre cobriu com cálculo do código."
+   "hora": "2026-12-20T02:16:40.910Z",
+   "quem": "Krea AI",
+   "texto": "Krea recebeu a tarefa: arte 32x32/skins v4."
   },
   {
-   "hora": "2026-12-20T02:08:07.273Z",
-   "quem": "Claude",
-   "texto": "Claude recebeu a tarefa: arquitetura/interfaces v4."
+   "hora": "2026-12-20T02:17:48.910Z",
+   "quem": "Krea AI",
+   "texto": "Krea entregou sprite sheet 4x4 v4."
   },
   {
-   "hora": "2026-12-20T02:09:18.010Z",
-   "quem": "Claude",
-   "texto": "Claude entregou arquitetura/anti-farm/caravana."
+   "hora": "2026-12-20T02:17:49.913Z",
+   "quem": "Kling AI",
+   "texto": "Kling recebeu a tarefa: vídeo boss/caravana 16:9."
   },
   {
-   "hora": "2026-12-20T02:09:23.884Z",
-   "quem": "ChatGPT",
-   "texto": "ChatGPT recebeu a tarefa: itens/equipamentos v4."
+   "hora": "2026-12-20T02:19:22.504Z",
+   "quem": "Kling AI",
+   "texto": "Kling bloqueado 14<18 créditos. Dreamina fallback mídia."
   },
   {
-   "hora": "2026-12-20T02:09:57.210Z",
-   "quem": "ChatGPT",
-   "texto": "ChatGPT entregou 12 itens reserva (6 aproveitáveis após corte)."
+   "hora": "2026-12-20T02:19:22.557Z",
+   "quem": "Kling AI",
+   "texto": "Login do Kling AI desmarcado automaticamente: a sessão dele caiu de verdade nesta missão (deslogado/suspenso/captcha) e o painel não vai fingir que está pronto."
   },
   {
-   "hora": "2026-12-20T02:09:59.812Z",
-   "quem": "Kimi",
-   "texto": "Kimi recebeu a tarefa: mobs/NPCs/pets v4."
+   "hora": "2026-12-20T02:19:22.574Z",
+   "quem": "Mestre",
+   "texto": "Kling AI travou e a OneAIAPIKey também está fora nesta missão — entra o fallback do esquadrão (Krea AI → Dreamina → PixVerse) ou o Mestre cobre na síntese."
   },
   {
-   "hora": "2026-12-20T02:11:02.471Z",
-   "quem": "Kimi",
-   "texto": "Kimi entregou 8 mobs/NPCs/pets reserva."
+   "hora": "2026-12-20T02:19:23.809Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina recebeu a tarefa: interface/guia PT + fallback vídeo."
   },
   {
-   "hora": "2026-12-20T02:11:04.370Z",
-   "quem": "Qwen",
-   "texto": "Qwen recebeu a tarefa: blocos/caravana v4."
+   "hora": "2026-12-20T02:21:20.344Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina entregou key art + guia PT v4."
   },
   {
-   "hora": "2026-12-20T02:13:01.496Z",
-   "quem": "Qwen",
-   "texto": "Qwen entregou 10 blocos caravana reserva."
+   "hora": "2026-12-20T02:21:21.898Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse recebeu a tarefa: clipe 9:16 sem postar."
   },
   {
-   "hora": "2026-12-20T02:13:04.027Z",
-   "quem": "OneAIAPIKey",
-   "texto": "OneAI recebeu a tarefa: bosses/Hall v4."
+   "hora": "2026-12-20T02:24:31Z",
+   "quem": "Mestre",
+   "texto": "v7 animações: entidades/itens/blocos/portal/habilidades com animação, efeito e som próprios — integrando agora"
   }
  ]
 }
