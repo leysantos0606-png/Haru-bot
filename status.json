@@ -1,13 +1,13 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T23:11:53.058470Z",
+ "atualizadoEm": "2026-12-20T23:12:20.314641Z",
  "missao": {
   "id": 46,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "MISSÃO #46 NOCTERVA — CIRURGIA DA HISTÓRIA",
   "inicio": "2026-12-20T22:58:17.158Z",
-  "fim": null,
+  "fim": "2026-12-20T23:12:13.572Z",
   "entregaram": 9,
   "travaram": 5,
   "trabalhando": 0
@@ -129,7 +129,7 @@
  "historico": [
   {
    "id": 46,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "MISSÃO #46 NOCTERVA — CIRURGIA DA HISTÓRIA"
   },
   {
@@ -169,11 +169,6 @@
   }
  ],
  "eventos": [
-  {
-   "hora": "2026-12-20T23:09:25.084Z",
-   "quem": "Perplexity",
-   "texto": "Perplexity entregou: pesquisa com fontes."
-  },
   {
    "hora": "2026-12-20T23:09:29.099Z",
    "quem": "PixVerse",
@@ -218,6 +213,11 @@
    "hora": "2026-12-20T23:09:56.450Z",
    "quem": "FreeLLMAPI (reserva)",
    "texto": "FreeLLMAPI entregou a parte pendente. Mestre sintetizando."
+  },
+  {
+   "hora": "2026-12-20T23:12:13.558Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
