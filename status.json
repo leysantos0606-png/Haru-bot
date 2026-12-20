@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T18:38:16.947897Z",
+ "atualizadoEm": "2026-12-20T18:40:14.076309Z",
  "missao": {
   "id": 43,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "POKÉMON GBA NOCTERVA — Lucas: 'Coloque todo mundo pra trabalhar nesse projeto'",
   "inicio": "2026-12-20T18:29:37.040Z",
-  "fim": null,
+  "fim": "2026-12-20T18:39:10.428Z",
   "entregaram": 9,
-  "travaram": 4,
-  "trabalhando": 1
+  "travaram": 5,
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -74,7 +74,7 @@
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
    "tarefa": "RESERVA mídia: prompts/roteiros finais animação glitch (Kling sem créditos) + sprites Sant",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": ""
   },
   {
@@ -129,7 +129,7 @@
  "historico": [
   {
    "id": 43,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "POKÉMON GBA NOCTERVA — Lucas: 'Coloque todo mundo pra trabalhar nesse projeto'"
   },
   {
@@ -170,26 +170,6 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T18:33:15.797Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI local recebeu a parte do GLM."
-  },
-  {
-   "hora": "2026-12-20T18:33:49.840Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI terminou a parte do GLM (com correção do Mestre)."
-  },
-  {
-   "hora": "2026-12-20T18:33:49.869Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI marcado como local ativo: ele entregou de verdade nesta missão Equipe Real, então o serviço local (127.0.0.1:3001) está respondendo nesta máquina. Nã"
-  },
-  {
-   "hora": "2026-12-20T18:37:46.886Z",
-   "quem": "Kling AI",
-   "texto": "Kling travou sem créditos (14<18). FreeLLMAPI fecha o prompt."
-  },
-  {
    "hora": "2026-12-20T18:37:46.959Z",
    "quem": "FreeLLMAPI (reserva)",
    "texto": "Kling AI travou e a OneAIAPIKey já está fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, modelo auto, grát"
@@ -218,6 +198,26 @@
    "hora": "2026-12-20T18:37:49.580Z",
    "quem": "FreeLLMAPI (reserva)",
    "texto": "FreeLLMAPI local recebeu os prompts finais de mídia."
+  },
+  {
+   "hora": "2026-12-20T18:39:03.612Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI travou 502 nos prompts; Mestre cobriu."
+  },
+  {
+   "hora": "2026-12-20T18:39:03.641Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI desmarcado como local ativo: a reserva local não respondeu nesta missão (Chamada prompts mídia: HTTP 502 (timeout kilo + upstream aihorde sem worker)"
+  },
+  {
+   "hora": "2026-12-20T18:39:03.657Z",
+   "quem": "Mestre",
+   "texto": "FreeLLMAPI travou e a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatGPT → Qwen → Kimi → GLM (Z.a"
+  },
+  {
+   "hora": "2026-12-20T18:39:10.411Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
