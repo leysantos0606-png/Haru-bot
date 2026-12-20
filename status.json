@@ -1,56 +1,56 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T18:44:03.896564Z",
+ "atualizadoEm": "2026-12-20T18:49:28.408460Z",
  "missao": {
   "id": 44,
   "status": "executando",
   "titulo": "NOCTERVA GDD v0",
   "inicio": "2026-12-20T18:42:32.246Z",
   "fim": null,
-  "entregaram": 0,
+  "entregaram": 4,
   "travaram": 0,
-  "trabalhando": 2
+  "trabalhando": 3
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Roteiro detalhado Ato I cena a cena, variantes Haruki/Santos, diálogos Haru",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Estrutura 60h+: capítulos/cidades/rotas/ginásios com horas por trecho",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Missões/facções/postgame Zona Zero detalhado p/ GDD v0.2",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Lista produção código/config por sistema + ordem implementação (sem compilar)",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Auditoria viabilidade GBA/ROM/flags do GDD v0.2",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
@@ -114,7 +114,7 @@
    "nome": "Perplexity",
    "esquadrao": "organizar",
    "tarefa": "Checklist QoL Unbound adaptável ao GDD v0.2 com fontes, ordem de implementação",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
@@ -122,7 +122,7 @@
    "nome": "NotebookLM",
    "esquadrao": "organizar",
    "tarefa": "Organizar GDD v0.2: índice de seções, dependências e riscos de produção",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -170,44 +170,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T18:42:32.478Z",
-   "quem": "Mestre",
-   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
-  },
-  {
-   "hora": "2026-12-20T18:42:32.490Z",
-   "quem": "",
-   "texto": "Follow-up da missão #43 recebido: NOCTERVA GDD v0.2 FECHADO — Lucas aprovou propostas da missão #43. TODAS as 14 IAs, funções distintas, verificar sessão realme"
-  },
-  {
-   "hora": "2026-12-20T18:42:32.501Z",
-   "quem": "Mestre",
-   "texto": "Mestre conectado. Recebendo a ordem..."
-  },
-  {
-   "hora": "2026-12-20T18:42:32.584Z",
-   "quem": "Mestre",
-   "texto": "Mestre acordou e assumiu o comando da equipe."
-  },
-  {
-   "hora": "2026-12-20T18:42:40.651Z",
-   "quem": "Mestre",
-   "texto": "Missão #44 iniciada: fechando GDD v0.2 Nocterva com as 14 IAs, sem compilar/push/ROM."
-  },
-  {
-   "hora": "2026-12-20T18:42:45.712Z",
-   "quem": "Mestre",
-   "texto": "Plano fechado. Despachando o ecossistema."
-  },
-  {
-   "hora": "2026-12-20T18:42:52.488Z",
-   "quem": "Perplexity",
-   "texto": "Perplexity recebeu a tarefa: checklist QoL com fontes p/ GDD v0.2 (verificando sessão real)."
-  },
-  {
    "hora": "2026-12-20T18:42:52.535Z",
    "quem": "NotebookLM",
    "texto": "NotebookLM recebeu a tarefa: índice/dependências/riscos do GDD v0.2 (verificando sessão real)."
+  },
+  {
+   "hora": "2026-12-20T18:45:21.339Z",
+   "quem": "Perplexity",
+   "texto": "Perplexity entregou: checklist QoL P0-P2 com fontes e riscos GBA."
+  },
+  {
+   "hora": "2026-12-20T18:45:21.396Z",
+   "quem": "Claude",
+   "texto": "Claude recebeu a tarefa: roteiro Ato I cena a cena (verificando sessão real)."
+  },
+  {
+   "hora": "2026-12-20T18:45:21.465Z",
+   "quem": "ChatGPT",
+   "texto": "ChatGPT recebeu a tarefa: estrutura 60h+ por capítulos (verificando sessão real)."
+  },
+  {
+   "hora": "2026-12-20T18:45:21.514Z",
+   "quem": "NotebookLM",
+   "texto": "NotebookLM entregou: índice GDD, dependências e riscos."
+  },
+  {
+   "hora": "2026-12-20T18:46:52.039Z",
+   "quem": "Kimi",
+   "texto": "Kimi recebeu a tarefa: missões/facções/Zona Zero (kimi.ai, verificando sessão)."
+  },
+  {
+   "hora": "2026-12-20T18:46:52.158Z",
+   "quem": "GLM (Z.ai)",
+   "texto": "GLM recebeu a tarefa: auditoria GBA/ROM/flags (chat.z.ai, verificando sessão)."
+  },
+  {
+   "hora": "2026-12-20T18:46:52.261Z",
+   "quem": "Qwen",
+   "texto": "Qwen recebeu a tarefa: produção código/config por sistema (verificando sessão)."
+  },
+  {
+   "hora": "2026-12-20T18:46:52.366Z",
+   "quem": "ChatGPT",
+   "texto": "ChatGPT entregou: 64h planejadas (48 campanha + 16 postgame)."
+  },
+  {
+   "hora": "2026-12-20T18:46:52.470Z",
+   "quem": "Claude",
+   "texto": "Claude entregou: Ato I cena a cena com variantes Haruki/Santos."
   }
  ]
 }
