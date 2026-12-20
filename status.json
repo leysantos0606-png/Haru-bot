@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T23:42:32.561676Z",
+ "atualizadoEm": "2026-12-20T23:51:50.462414Z",
  "missao": {
   "id": 47,
   "status": "concluida",
@@ -33,7 +33,7 @@
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Sants Caps 4/6/7 + Beatriz antes do final (kimi.ai)",
+   "tarefa": "Sants corpo Caps4/6/7 + Beatriz antes do final (kimi.ai)",
    "status": "bloqueado",
    "url": "https://kimi.ai"
   },
@@ -41,7 +41,7 @@
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Entidade descoberta + 8.4 sobreviver N turnos GBA",
+   "tarefa": "Entidade descoberta sementes/rosto/voz + 8.4 GBA sobreviver N turnos",
    "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
@@ -49,7 +49,7 @@
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria continuidade/contradição/clichê",
+   "tarefa": "Auditoria continuidade/contradição/clichê, sacrifício repetido",
    "status": "entregue",
    "url": "https://chat.z.ai"
   },
@@ -57,7 +57,7 @@
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Finalizadora grátis Step5/Qwen4",
+   "tarefa": "Finalizar a parte de Kimi que travou (Contexto longo, pesquisa, documentos/slides): Sants ",
    "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
@@ -65,7 +65,7 @@
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Balanceamento 8.4 + puzzles coop reaproveitando sistema",
+   "tarefa": "Balanceamento 8.4 sobreviver N turnos + puzzles coop reaproveitando sistema",
    "status": "entregue",
    "url": "https://gemini.google.com"
   },
@@ -73,7 +73,7 @@
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local — só se OneAI travar",
+   "tarefa": "Reserva terminar mídia travada Kling/Dreamina/PixVerse: prompts/config finais",
    "status": "entregue",
    "url": ""
   },
@@ -81,7 +81,7 @@
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Referência visual Entidade/Sants estilo 3",
+   "tarefa": "Referência visual Entidade rosto/marca + Sants Caps4/6/7 estilo3",
    "status": "entregue",
    "url": "https://www.krea.ai"
   },
@@ -89,7 +89,7 @@
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Mídia se grátis couber; senão prompt salvo",
+   "tarefa": "Vídeo só se crédito grátis couber; senão prompt salvo",
    "status": "bloqueado",
    "url": "https://klingai.com"
   },
@@ -97,7 +97,7 @@
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Mockup se grátis couber; senão prompt salvo",
+   "tarefa": "Mockup Entidade/Sants se créditos grátis; senão prompt salvo",
    "status": "bloqueado",
    "url": "https://dreamina.capcut.com"
   },
@@ -105,7 +105,7 @@
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Mídia se grátis couber; senão prompt salvo",
+   "tarefa": "Clipe só se crédito grátis couber; senão prompt salvo",
    "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
@@ -136,33 +136,73 @@
    "id": 46,
    "status": "concluida",
    "titulo": "MISSÃO #46 NOCTERVA — CIRURGIA DA HISTÓRIA"
+  },
+  {
+   "id": 45,
+   "status": "concluida",
+   "titulo": "MISSÃO #45 NOCTERVA MULTIPLAYER — Lucas: 'qualquer coisa peça ajuda no painel, quero esse "
+  },
+  {
+   "id": 44,
+   "status": "concluida",
+   "titulo": "NOCTERVA GDD v0"
+  },
+  {
+   "id": 43,
+   "status": "concluida",
+   "titulo": "POKÉMON GBA NOCTERVA — Lucas: 'Coloque todo mundo pra trabalhar nesse projeto'"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T23:22:36.503Z",
-   "quem": "Mestre",
-   "texto": "Missão #47 iniciada. Briefing, GDD v0.3 e roteiros I-III lidos."
+   "hora": "2026-12-20T23:40:01.559Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina falhou geração, créditos reembolsados. Prompt salvo."
   },
   {
-   "hora": "2026-12-20T23:22:44.480Z",
-   "quem": "Mestre",
-   "texto": "Plano fechado. Despachando o ecossistema."
+   "hora": "2026-12-20T23:40:01.589Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "Dreamina travou e a OneAIAPIKey já está fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, modelo auto, grát"
   },
   {
-   "hora": "2026-12-20T23:28:25Z",
-   "quem": "Mestre",
-   "texto": "Progresso #47: Claude, ChatGPT, Perplexity e NotebookLM entregaram; Kimi, Qwen, OneAI e GLM trabalhando."
+   "hora": "2026-12-20T23:40:01.641Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse bloqueado sem sessão. Prompt salvo."
   },
   {
-   "hora": "2026-12-20T23:35:47Z",
-   "quem": "Mestre",
-   "texto": "Progresso #47: Qwen, GLM e FreeLLMAPI entregaram; Kimi cota e OneAI deslogada travaram; mídia e Gemini trabalhando."
+   "hora": "2026-12-20T23:40:01.668Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "PixVerse travou e a OneAIAPIKey já está fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, modelo auto, grát"
   },
   {
-   "hora": "2026-12-20T23:41:58Z",
+   "hora": "2026-12-20T23:40:01.712Z",
+   "quem": "Kling AI",
+   "texto": "Kling bloqueado sem crédito suficiente. Prompt salvo."
+  },
+  {
+   "hora": "2026-12-20T23:40:01.738Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "Kling AI travou e a OneAIAPIKey já está fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, modelo auto, grát"
+  },
+  {
+   "hora": "2026-12-20T23:40:01.776Z",
+   "quem": "Krea AI",
+   "texto": "Krea gerou referência Entidade+Sants."
+  },
+  {
+   "hora": "2026-12-20T23:40:04.323Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI finalizando prompts de mídia travada."
+  },
+  {
+   "hora": "2026-12-20T23:40:17.361Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "Reserva entregou prompts mídia. Síntese do Mestre começando."
+  },
+  {
+   "hora": "2026-12-20T23:41:58.161Z",
    "quem": "Mestre",
-   "texto": "Missão #47 concluída: GDD v0.4, roteiros revisados e falas reais entregues. Nota honesta 8/10 no papel."
+   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
