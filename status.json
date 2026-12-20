@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T03:11:22.086780Z",
+ "atualizadoEm": "2026-12-20T03:13:34.829575Z",
  "missao": {
   "id": 39,
   "status": "executando",
@@ -9,7 +9,7 @@
   "inicio": "2026-12-20T03:04:25.152Z",
   "fim": null,
   "entregaram": 5,
-  "travaram": 1,
+  "travaram": 2,
   "trabalhando": 1
  },
  "ias": [
@@ -49,8 +49,8 @@
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Lojas/altar saldo-duplicação (Gold grátis 0.., caravana spam, loop mercado) + fallback lei",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
@@ -58,7 +58,7 @@
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
    "tarefa": "FINALIZADORA NotebookLM (balanceamento) + parte própria leilão: pescar lote, duplicar excl",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -162,16 +162,6 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T03:06:15.016Z",
-   "quem": "OneAIAPIKey",
-   "texto": "NotebookLM travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
-  },
-  {
-   "hora": "2026-12-20T03:06:16.952Z",
-   "quem": "Claude",
-   "texto": "Claude recebeu a tarefa: arquitetura auto-start/tick/survival v8.3 com achados locais reais."
-  },
-  {
    "hora": "2026-12-20T03:07:20.568Z",
    "quem": "Claude",
    "texto": "Claude entregou: setup gate, tags separadas c/ retry limitado, tickingarea 2 retângulos + sentinela, template .mctemplate."
@@ -210,6 +200,16 @@
    "hora": "2026-12-20T03:10:51.151Z",
    "quem": "OneAIAPIKey",
    "texto": "OneAI recebeu a tarefa: finalizar balanceamento (NotebookLM bloqueado) + auditoria do leilão."
+  },
+  {
+   "hora": "2026-12-20T03:11:23.421Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAI bloqueada de novo: Sign in to start chatting (Step 5 free selecionado, sem sessão). Fallback GLM cobre leilão+balanceamento."
+  },
+  {
+   "hora": "2026-12-20T03:11:24.703Z",
+   "quem": "GLM (Z.ai)",
+   "texto": "GLM recebeu a tarefa: lojas/altar anti-duplicação + fallback leilão/balanceamento."
   }
  ]
 }
