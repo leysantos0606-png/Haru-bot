@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
- "versao": "3.5.0",
- "atualizadoEm": "2026-12-20T05:26:39.359368Z",
+ "versao": "3.6.0",
+ "atualizadoEm": "2026-12-20T15:41:57.129128Z",
  "missao": {
   "id": 40,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "Haruki-SC TV v1",
   "inicio": "2026-12-20T05:25:23.237Z",
-  "fim": null,
-  "entregaram": 0,
-  "travaram": 0,
+  "fim": "2026-12-20T05:31:48.226Z",
+  "entregaram": 9,
+  "travaram": 4,
   "trabalhando": 0
  },
  "ias": [
@@ -17,111 +17,119 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Revisar HarukiLiveWallpaperService: Movie/MediaPlayer/bitmap/widgets, vazamentos e FPS TV ",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Voz PT na TV, atalhos D-pad, UX wallpaper sem trocar launcher",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Backup agora/exportar + limpar automático: riscos de perda de dados na TV",
+   "status": "entregue",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Segurança ADB + atualizar layouts: comandos shell, injeção, rede local",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Raciocínio: cmd wallpaper set-live-wallpaper vs WallpaperManager, permissões",
+   "status": "entregue",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Finalizar a parte de NotebookLM que travou (Organiza fontes/documentos, resumos e áudio ov",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Revisão final complexo/organizar: furos v1.5.0 antes da síntese",
+   "status": "entregue",
    "url": "https://gemini.google.com"
+  },
+  {
+   "id": "freellmapi",
+   "nome": "FreeLLMAPI (reserva)",
+   "esquadrao": "complexo",
+   "tarefa": "Reserva local grátis sem chave — só quando outra travar (depois da OneAI)",
+   "status": "pronto",
+   "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Arte wallpaper TV 16:9 tema Haruki vermelho/preto (grátis, sem cartão)",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Vídeo wallpaper loop curto 16:9 leve p/ TV fraca (grátis/marca d'água)",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Imagem/GIF wallpaper tema vermelho/preto leve (créditos grátis)",
+   "status": "entregue",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Clipe wallpaper 16:9 540p grátis loop sutil",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Pesquisar com fontes: cmd wallpaper set-live-wallpaper Android TV/Google TV, launchers que",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Organizar matriz de riscos v1.5.0: wallpaper/launcher/voz/memória/ADB",
+   "status": "bloqueado",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
    "id": 40,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "Haruki-SC TV v1"
   },
   {
@@ -162,24 +170,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T05:25:23.455Z",
-   "quem": "Mestre",
-   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
+   "hora": "2026-12-20T05:26:58.709Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAI bloqueada: Step 5 e Qwen4 pedem login. Mestre cobre as partes pendentes."
   },
   {
-   "hora": "2026-12-20T05:25:23.467Z",
-   "quem": "",
-   "texto": "Ordem recebida: Haruki-SC TV v1.5.0 revisão (Lucas: faça tudo + wallpaper no launcher que já tem na TV, sem trocar se der). APK já compilado ~/workspace/Haruki-"
+   "hora": "2026-12-20T05:27:40.055Z",
+   "quem": "Gemini",
+   "texto": "Gemini entregou (guest): reboot, update launcher, overscan, D-pad, RAM/vídeo."
   },
   {
-   "hora": "2026-12-20T05:25:23.483Z",
-   "quem": "Mestre",
-   "texto": "Mestre conectado. Recebendo a ordem..."
+   "hora": "2026-12-20T05:28:34.058Z",
+   "quem": "Krea AI",
+   "texto": "Krea entregou wallpaper 16:9 vermelho/preto gerado de verdade."
   },
   {
-   "hora": "2026-12-20T05:25:23.623Z",
+   "hora": "2026-12-20T05:28:51.049Z",
+   "quem": "Kling AI",
+   "texto": "Kling bloqueado: 14 créditos, precisa 18. Krea já cobriu a arte."
+  },
+  {
+   "hora": "2026-12-20T05:28:51.070Z",
    "quem": "Mestre",
-   "texto": "Mestre acordou e assumiu o comando da equipe."
+   "texto": "Kling AI travou e a OneAIAPIKey também está fora nesta missão — entra o fallback do esquadrão (Krea AI → Dreamina → PixVerse) ou o Mestre cobre na síntese."
+  },
+  {
+   "hora": "2026-12-20T05:29:05.091Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina entregou wallpaper 2560x1440 (selo AI no canto)."
+  },
+  {
+   "hora": "2026-12-20T05:31:10.399Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse bloqueado: saldo 1, precisa 30. Arte já coberta Krea/Dreamina."
+  },
+  {
+   "hora": "2026-12-20T05:31:10.413Z",
+   "quem": "Mestre",
+   "texto": "PixVerse travou e a OneAIAPIKey também está fora nesta missão — entra o fallback do esquadrão (Dreamina → Krea AI → Kling AI) ou o Mestre cobre na síntese."
+  },
+  {
+   "hora": "2026-12-20T05:31:38.060Z",
+   "quem": "GLM (Z.ai)",
+   "texto": "GLM entregou: shell aplica sem UI, app precisa confirmação, detectar pelo Engine."
+  },
+  {
+   "hora": "2026-12-20T05:31:48.213Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel. APK v1.5.0 revisado: testar na TV na ordem segura."
   }
  ]
 }
