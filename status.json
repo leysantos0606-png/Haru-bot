@@ -1,72 +1,72 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T01:56:25.606159Z",
+ "atualizadoEm": "2026-12-21T02:00:47.211649Z",
  "missao": {
   "id": 52,
   "status": "executando",
   "titulo": "MISSÃO #52 — Nocterva apoio (arte/balanceamento/textos/sons)",
   "inicio": "2026-12-21T01:56:20.924Z",
   "fim": null,
-  "entregaram": 0,
+  "entregaram": 2,
   "travaram": 0,
-  "trabalhando": 0
+  "trabalhando": 11
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Fiolume/Velbrasa/Sonarim + evos 16/36, total base ~310, cobertura Gin1/Gin2.",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Espécie/nv/item/moves + virada de cada líder, nenhum entrega item de enredo.",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Raizmort, flashback briga frase travada, Ferrugem, perda da voz.",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Descrições PT-BR, itens, canais/loop/MIDI menu/batalha/ambiente.",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Checagem numérica: nenhum inicial apanha feio do Haru, caps respeitados.",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Finalizadora universal, só modelos grátis testados.",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Revisar balanceamento/falas/sons, sem spoiler custo final.",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
@@ -81,48 +81,48 @@
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Overworld+batalha frente/costas, designs travados, pixel art GBA anime vibrante.",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Arte/vídeo conceito tileset, prompt final se travar.",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Fiolume/Velbrasa/Sonarim e evos, estilo 3 pixel art GBA.",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Menu crepúsculo glitch PT-BR, prompt final se travar.",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Pesquisa com citações: sprite/paleta/áudio GBA, QoL fangame, sem copiar assets.",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Organizar limites GBA em checklist de produção arte/áudio.",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -170,24 +170,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T01:56:21.347Z",
-   "quem": "Mestre",
-   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
+   "hora": "2026-12-21T01:56:55.364Z",
+   "quem": "Krea AI",
+   "texto": "Krea recebeu a tarefa: arte estilo 3 Haruki/Santos/Sants/Haru."
   },
   {
-   "hora": "2026-12-21T01:56:21.403Z",
-   "quem": "",
-   "texto": "Ordem recebida: MISSÃO #52 — Nocterva apoio (arte/balanceamento/textos/sons). NÃO compilar nem mexer na ROM. GDD v0.7 congelado: região Nocterva crepúsculo glit"
+   "hora": "2026-12-21T01:56:55.428Z",
+   "quem": "Kling AI",
+   "texto": "Kling recebeu a tarefa: tilesets Vila Alvorada/Porto Cinzento crepúsculo glitch."
   },
   {
-   "hora": "2026-12-21T01:56:21.418Z",
-   "quem": "Mestre",
-   "texto": "Mestre conectado. Recebendo a ordem..."
+   "hora": "2026-12-21T01:56:55.519Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAIAPIKey de prontidão: finaliza qualquer parte travada (Step 5 → Qwen4 grátis)."
   },
   {
-   "hora": "2026-12-21T01:56:21.703Z",
-   "quem": "Mestre",
-   "texto": "Mestre acordou e assumiu o comando da equipe."
+   "hora": "2026-12-21T01:56:55.625Z",
+   "quem": "Qwen",
+   "texto": "Qwen recebeu a tarefa: Pokédex iniciais + itens novos + spec de sons GBA."
+  },
+  {
+   "hora": "2026-12-21T01:56:55.703Z",
+   "quem": "GLM (Z.ai)",
+   "texto": "GLM (chat.z.ai) recebeu a tarefa: auditar balanceamento/cobertura Gin1-Gin4."
+  },
+  {
+   "hora": "2026-12-21T01:56:58.352Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse recebeu a tarefa: UI/menu Nocterva conceito animado."
+  },
+  {
+   "hora": "2026-12-21T01:56:58.404Z",
+   "quem": "Gemini",
+   "texto": "Gemini recebeu a tarefa: revisão final complexo/organizar, fechar furos."
+  },
+  {
+   "hora": "2026-12-21T01:56:58.467Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina recebeu a tarefa: arte iniciais Trio do Sinal + evoluções."
+  },
+  {
+   "hora": "2026-12-21T02:00:04.893Z",
+   "quem": "NotebookLM",
+   "texto": "NotebookLM entregou: checklist de produção GBA organizado."
+  },
+  {
+   "hora": "2026-12-21T02:00:04.934Z",
+   "quem": "Perplexity",
+   "texto": "Perplexity entregou: limites GBA com 15 fontes."
   }
  ]
 }
