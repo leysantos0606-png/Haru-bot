@@ -1,39 +1,39 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T18:36:36.084059Z",
+ "atualizadoEm": "2026-12-21T18:39:58.249454Z",
  "missao": {
   "id": 59,
-  "status": "trabalhando",
+  "status": "concluida",
   "titulo": "MISSAO #59 NOCTERVA 24 HORAS — falas postgame, estrutura Cap9, correcao traducao, auditoria #58, balanceamento",
   "inicio": "2026-12-21T18:36:35.996531Z",
-  "fim": null,
-  "entregaram": 0,
-  "travaram": 4,
-  "trabalhando": 10
+  "fim": "2026-12-21T18:39:58.070105Z",
+  "entregaram": 4,
+  "travaram": 6,
+  "trabalhando": 0
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Falas postgame despachadas.",
-   "status": "trabalhando",
+   "tarefa": "Falas postgame entregues.",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Estrutura Cap9 mecanica despachada.",
-   "status": "trabalhando",
+   "tarefa": "Estrutura Cap9 mecanica entregue.",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Quota gratis ate 2027-01-18 conferida.",
+   "tarefa": "Quota gratis ate 2027-01-18. Mestre cobriu.",
    "status": "bloqueado",
    "url": "https://kimi.ai"
   },
@@ -41,48 +41,48 @@
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Correcao traducao #58 + Pokedex despachada.",
-   "status": "trabalhando",
+   "tarefa": "Correcao traducao parcial, nomes a confirmar.",
+   "status": "parcial",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria #58 despachada.",
-   "status": "trabalhando",
+   "tarefa": "Protocolo auditoria #58 parcial.",
+   "status": "parcial",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Reserva acionada p/ frente Kimi.",
-   "status": "trabalhando",
+   "tarefa": "Sem sessao, nao forcada.",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Balanceamento Cap5-6 despachado.",
-   "status": "trabalhando",
+   "tarefa": "Balanceamento Cap5-6 parcial proposta.",
+   "status": "parcial",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local custo 0 apos OneAI.",
-   "status": "trabalhando",
+   "tarefa": "Reserva local /v1 401.",
+   "status": "bloqueado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Arte Haruki+Santos sem texto despachada.",
-   "status": "trabalhando",
+   "tarefa": "Haruki+Santos sem texto entregue.",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
@@ -97,7 +97,7 @@
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Cinzalia 30 creditos. Decisao Lucas.",
+   "tarefa": "Cinzalia 30 creditos p/ continuar. Decisao Lucas.",
    "status": "bloqueado",
    "url": "https://dreamina.capcut.com"
   },
@@ -113,16 +113,16 @@
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Multiplayer/coop fontes despachado.",
-   "status": "trabalhando",
+   "tarefa": "Multiplayer parcial, coop a confirmar.",
+   "status": "parcial",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklist #58 + QA Cap6 despachado.",
-   "status": "trabalhando",
+   "tarefa": "Checklist #58 + QA Cap6 entregue.",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -145,9 +145,9 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T18:36:35.996531Z",
+   "hora": "2026-12-21T18:39:58.070105Z",
    "quem": "Mestre",
-   "texto": "Missao #59 despachada ao painel ao vivo. Sem compilar, nada pago, sem spoiler."
+   "texto": "Missao #59 concluida: 4 entregaram, 4 parciais, travas registradas. Sem compilar, nada pago."
   }
  ]
 }
