@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T01:16:36.760982Z",
+ "atualizadoEm": "2026-12-21T01:56:25.606159Z",
  "missao": {
-  "id": 51,
-  "status": "concluida",
-  "titulo": "MISSÃO #51 NOCTERVA — AJUSTES FINAIS E CONGELAMENTO DO ROTEIRO",
-  "inicio": "2026-12-21T01:03:30.573Z",
-  "fim": "2026-12-21T01:16:19.381Z",
-  "entregaram": 10,
-  "travaram": 4,
+  "id": 52,
+  "status": "executando",
+  "titulo": "MISSÃO #52 — Nocterva apoio (arte/balanceamento/textos/sons)",
+  "inicio": "2026-12-21T01:56:20.924Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
   "trabalhando": 0
  },
  "ias": [
@@ -17,116 +17,121 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Diálogo Marta/eco 9.4/exposição 2.5",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Regras ancoragem/ações 9.4/tabela combinações",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Varredura ramos 8.1/8.2 (kimi.ai)",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Flags GBA combinações/luto",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria contradição",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Finalizadora grátis se travar",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Encenação 6.4/9.4",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local se OneAI travar",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "nao_acionado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Imagem Entidade testemunhada",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Mídia só crédito grátis",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Mídia só crédito grátis",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Mídia só crédito grátis",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Pesquisa regra por ação/luto",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Índice dependências 8 itens",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
+  {
+   "id": 52,
+   "status": "executando",
+   "titulo": "MISSÃO #52 — Nocterva apoio (arte/balanceamento/textos/sons)"
+  },
   {
    "id": 51,
    "status": "concluida",
@@ -135,14 +140,54 @@
   {
    "id": 50,
    "status": "concluida",
-   "titulo": "MISSÃO #50 NOCTERVA — CONTINUAÇÃO DA #49"
+   "titulo": "MISSÃO #49 NOCTERVA — CONTINUAÇÃO APÓS INTERRUPÇÃO"
+  },
+  {
+   "id": 49,
+   "status": "erro",
+   "titulo": "MISSÃO #49 NOCTERVA — CORREÇÕES FINAIS DE TEXTO"
+  },
+  {
+   "id": 48,
+   "status": "concluida",
+   "titulo": "MISSÃO #48 NOCTERVA — TERCEIRA CIRURGIA DA HISTÓRIA"
+  },
+  {
+   "id": 47,
+   "status": "concluida",
+   "titulo": "MISSÃO #47 NOCTERVA — SEGUNDA CIRURGIA DA HISTÓRIA"
+  },
+  {
+   "id": 46,
+   "status": "concluida",
+   "titulo": "MISSÃO #46 NOCTERVA — CIRURGIA DA HISTÓRIA"
+  },
+  {
+   "id": 45,
+   "status": "concluida",
+   "titulo": "MISSÃO #45 NOCTERVA MULTIPLAYER — Lucas: 'qualquer coisa peça ajuda no painel, quero esse "
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T01:16:19Z",
+   "hora": "2026-12-21T01:56:21.347Z",
    "quem": "Mestre",
-   "texto": "Missão #51 concluída. GDD v0.7 CONGELADO, 8/8 itens, auditoria limpa."
+   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
+  },
+  {
+   "hora": "2026-12-21T01:56:21.403Z",
+   "quem": "",
+   "texto": "Ordem recebida: MISSÃO #52 — Nocterva apoio (arte/balanceamento/textos/sons). NÃO compilar nem mexer na ROM. GDD v0.7 congelado: região Nocterva crepúsculo glit"
+  },
+  {
+   "hora": "2026-12-21T01:56:21.418Z",
+   "quem": "Mestre",
+   "texto": "Mestre conectado. Recebendo a ordem..."
+  },
+  {
+   "hora": "2026-12-21T01:56:21.703Z",
+   "quem": "Mestre",
+   "texto": "Mestre acordou e assumiu o comando da equipe."
   }
  ]
 }
