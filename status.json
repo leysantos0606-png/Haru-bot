@@ -1,148 +1,148 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T10:43:30.781453Z",
+ "atualizadoEm": "2026-12-21T12:36:43.327430Z",
  "missao": {
-  "id": 55,
-  "status": "trabalhando",
-  "titulo": "MISSÃO #55 NOCTERVA 24 HORAS — falas Cap5, estrutura Cap7, tradução restante, auditoria #54, balanceamento Gin",
-  "inicio": "2026-12-21T10:43:24.060446Z",
-  "fim": null,
-  "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 14
+  "id": 56,
+  "status": "concluida",
+  "titulo": "MISSÃO #56 NOCTERVA 24 HORAS — falas Cap6, estrutura Cap8, auditoria #55, balanceamento Gin8, sons, arte",
+  "inicio": "2026-12-21T12:23:00Z",
+  "fim": "2026-12-21T12:35:14.495239Z",
+  "entregaram": 7,
+  "travaram": 6,
+  "trabalhando": 0
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Falas Cap5 PT-BR cena a cena, variantes Haruki/Santos e coop.",
-   "status": "trabalhando",
+   "tarefa": "Falas Cap6 C1-C8, variantes e coop.",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Estrutura jogável Cap7: mapas, flags C7_, puzzle, treinadores, softlocks.",
-   "status": "trabalhando",
+   "tarefa": "Estrutura Cap8 completa, 15 mapas, flags C8_.",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Missões secundárias Cap7 (quota até 2027-01-18 na #54).",
-   "status": "trabalhando",
+   "tarefa": "Quota grátis até 2027-01-18. Frente coberta pelo Mestre.",
+   "status": "bloqueado",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Tradução PT-BR interiores/cable club/TV/match call + consistência #54.",
-   "status": "trabalhando",
+   "tarefa": "Parcial: menus batalha + glossário; Pokédex aguarda material.",
+   "status": "parcial",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria entregas #54 contra GDD v0.7.",
-   "status": "trabalhando",
+   "tarefa": "Auditoria #55 visitante + checklist aceite #56.",
+   "status": "entregue",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Reserva grátis das frentes travadas.",
-   "status": "trabalhando",
+   "tarefa": "Sem sessão, pede login. Não forçado.",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Balanceamento Gin7 Penélope cap58 + curva Cap6-7.",
-   "status": "trabalhando",
+   "tarefa": "Balanceamento Gin8 Sants + curva Cap7-8.",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local custo 0 depois da OneAI.",
-   "status": "trabalhando",
+   "tarefa": "Reserva local /v1 401. Frentes cobertas pelo Mestre.",
+   "status": "bloqueado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Refazer Morgana+Lívia lado a lado, sem texto, estilo 3.",
-   "status": "trabalhando",
+   "tarefa": "Penélope+Norberto lado a lado, sem texto, estilo 3.",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Clipe Cap5 farol Abissal se grátis; senão prompt salvo.",
-   "status": "trabalhando",
+   "tarefa": "Saldo 14 < custo 30 clipe Cap7. Prompt salvo.",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Conferir tileset Cinzália #54; gerar Vitra se concluiu.",
-   "status": "trabalhando",
+   "tarefa": "Cinzália incompleta, 30 créditos p/ continuar. Decisão do Lucas.",
+   "status": "bloqueado",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Clipe Cap6 Tempestade se saldo cobrir; senão prompt salvo.",
-   "status": "trabalhando",
+   "tarefa": "Saldo 6 < custo 40 clipe Cap8. Prompt salvo.",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Pesquisa com fontes: multiplayer/coop pokeemerald-expansion.",
-   "status": "trabalhando",
+   "tarefa": "Sons/música GBA pokeemerald com 15 fontes.",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklist QA Cap0-2 + integração entregas #54.",
-   "status": "trabalhando",
+   "tarefa": "Checklist integração #55 + QA Cap3 planejado.",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
+   "id": 55,
+   "status": "concluida",
+   "titulo": "MISSÃO #55 NOCTERVA 24 HORAS"
+  },
+  {
    "id": 54,
    "status": "concluida",
    "titulo": "MISSÃO #54 NOCTERVA 24 HORAS"
-  },
-  {
-   "id": 53,
-   "status": "concluida",
-   "titulo": "MISSÃO #53 NOCTERVA 24 HORAS"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T10:43:24.060446Z",
+   "hora": "2026-12-21T12:35:14.495239Z",
    "quem": "Mestre",
-   "texto": "Missão #55 despachada: falas Cap5, Cap7, tradução, auditoria, Gin7, multiplayer, arte. Sem compilar."
+   "texto": "Missão #56: 7 entregaram, 1 parcial (Qwen), 6 travaram/reserva; Dreamina aguarda decisão do Lucas. Frentes travadas cobertas pelo Mestre."
   }
  ]
 }
