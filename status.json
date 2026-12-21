@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T00:34:00.868112Z",
+ "atualizadoEm": "2026-12-21T00:39:09.266492Z",
  "missao": {
   "id": 50,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "MISSÃO #49 NOCTERVA — CONTINUAÇÃO APÓS INTERRUPÇÃO",
   "inicio": "2026-12-21T00:27:00Z",
-  "fim": null,
-  "entregaram": 1,
-  "travaram": 4,
-  "trabalhando": 9
+  "fim": "2026-12-21T00:38:07Z",
+  "entregaram": 8,
+  "travaram": 6,
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -18,7 +18,7 @@
    "nome": "Claude",
    "esquadrao": "complexo",
    "tarefa": "Diálogo 8.1/8.3/9.4",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
@@ -26,7 +26,7 @@
    "nome": "ChatGPT",
    "esquadrao": "complexo",
    "tarefa": "Cadeia de itens e auditoria",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "Flags GBA",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -50,7 +50,7 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "Auditoria padrões",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://chat.z.ai"
   },
   {
@@ -58,7 +58,7 @@
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
    "tarefa": "404 comprovado",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -66,7 +66,7 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "Cap9/ramos",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
@@ -74,7 +74,7 @@
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
    "tarefa": "Reserva local parte Kimi",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": ""
   },
   {
@@ -114,7 +114,7 @@
    "nome": "Perplexity",
    "esquadrao": "organizar",
    "tarefa": "Pesquisa com fontes",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
@@ -122,14 +122,14 @@
    "nome": "NotebookLM",
    "esquadrao": "organizar",
    "tarefa": "Índice de dependências",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
    "id": 50,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "MISSÃO #49 NOCTERVA — CONTINUAÇÃO APÓS INTERRUPÇÃO"
   },
   {
@@ -140,9 +140,9 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T00:30:38Z",
+   "hora": "2026-12-21T00:38:07Z",
    "quem": "Mestre",
-   "texto": "Krea entregou; Kling/Dreamina/PixVerse travaram e OneAI foi acionada."
+   "texto": "Missão #49 concluída via continuação #50; auditoria final e pacote sem spoiler prontos."
   }
  ]
 }
