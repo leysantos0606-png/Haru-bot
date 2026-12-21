@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T02:08:25.936214Z",
+ "atualizadoEm": "2026-12-21T04:25:45.763612Z",
  "missao": {
-  "id": 52,
-  "status": "concluida",
-  "titulo": "MISSÃO #52 — Nocterva apoio (arte/balanceamento/textos/sons)",
-  "inicio": "2026-12-21T01:56:20.924Z",
-  "fim": "2026-12-21T02:05:08.509Z",
-  "entregaram": 8,
-  "travaram": 6,
+  "id": 53,
+  "status": "executando",
+  "titulo": "MISSÃO #53 NOCTERVA 24 HORAS — Lucas: 'Quero todo mundo trabalhando no projeto 24 horas'",
+  "inicio": "2026-12-21T04:25:37.560Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
   "trabalhando": 0
  },
  "ias": [
@@ -17,116 +17,121 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Fiolume/Velbrasa/Sonarim + evos 16/36, total base ~310, cobertura Gin1/Gin2.",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Espécie/nv/item/moves + virada de cada líder, nenhum entrega item de enredo.",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Raizmort, flashback briga frase travada, Ferrugem, perda da voz.",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Descrições PT-BR, itens, canais/loop/MIDI menu/batalha/ambiente.",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Checagem numérica: nenhum inicial apanha feio do Haru, caps respeitados.",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Finalizar a parte de PixVerse que travou (Clipes verticais virais): Menu crepúsculo glitch",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Revisar balanceamento/falas/sons, sem spoiler custo final.",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local 127.0.0.1:3001 modelo auto, 1 tentativa, timeout generoso.",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Overworld+batalha frente/costas, designs travados, pixel art GBA anime vibrante.",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Arte/vídeo conceito tileset, prompt final se travar.",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Fiolume/Velbrasa/Sonarim e evos, estilo 3 pixel art GBA.",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Menu crepúsculo glitch PT-BR, prompt final se travar.",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Pesquisa com citações: sprite/paleta/áudio GBA, QoL fangame, sem copiar assets.",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Organizar limites GBA em checklist de produção arte/áudio.",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
+  {
+   "id": 53,
+   "status": "executando",
+   "titulo": "MISSÃO #53 NOCTERVA 24 HORAS — Lucas: 'Quero todo mundo trabalhando no projeto 24 horas'"
+  },
   {
    "id": 52,
    "status": "concluida",
@@ -161,63 +166,28 @@
    "id": 46,
    "status": "concluida",
    "titulo": "MISSÃO #46 NOCTERVA — CIRURGIA DA HISTÓRIA"
-  },
-  {
-   "id": 45,
-   "status": "concluida",
-   "titulo": "MISSÃO #45 NOCTERVA MULTIPLAYER — Lucas: 'qualquer coisa peça ajuda no painel, quero esse "
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T02:01:37.355Z",
+   "hora": "2026-12-21T04:25:37.791Z",
    "quem": "Mestre",
-   "texto": "FreeLLMAPI travou e a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatGPT → Qwen → Kimi → GLM (Z.a"
+   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
   },
   {
-   "hora": "2026-12-21T02:04:52.773Z",
-   "quem": "Claude",
-   "texto": "Claude entregou: evoluções/stats/movesets iniciais."
+   "hora": "2026-12-21T04:25:37.802Z",
+   "quem": "",
+   "texto": "Ordem recebida: MISSÃO #53 NOCTERVA 24 HORAS — Lucas: 'Quero todo mundo trabalhando no projeto 24 horas'. TODAS as 14 IAs em paralelo ao Cap2 na ROM, frentes lo"
   },
   {
-   "hora": "2026-12-21T02:04:52.823Z",
-   "quem": "Gemini",
-   "texto": "Gemini entregou: revisão final, 6 correções."
-  },
-  {
-   "hora": "2026-12-21T02:04:52.875Z",
-   "quem": "GLM (Z.ai)",
-   "texto": "GLM bloqueado: Thinking >5min sem resposta final."
-  },
-  {
-   "hora": "2026-12-21T02:04:52.905Z",
+   "hora": "2026-12-21T04:25:37.813Z",
    "quem": "Mestre",
-   "texto": "GLM (Z.ai) travou e a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatGPT → Qwen → Kimi → Gemini) "
+   "texto": "Mestre conectado. Recebendo a ordem..."
   },
   {
-   "hora": "2026-12-21T02:04:52.965Z",
-   "quem": "ChatGPT",
-   "texto": "ChatGPT entregou: times Gin2-4 + viradas (com ressalvas de tipo)."
-  },
-  {
-   "hora": "2026-12-21T02:04:53.030Z",
-   "quem": "Kimi",
-   "texto": "Kimi bloqueado: quota grátis esgotada até 2027-01-18. OneAI acionada."
-  },
-  {
-   "hora": "2026-12-21T02:04:53.047Z",
+   "hora": "2026-12-21T04:25:37.933Z",
    "quem": "Mestre",
-   "texto": "Kimi travou e a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Qwen → Claude → ChatGPT → GLM (Z.ai) → Gemini) "
-  },
-  {
-   "hora": "2026-12-21T02:04:53.132Z",
-   "quem": "Qwen",
-   "texto": "Qwen entregou: Pokédex + 8 itens + spec sons (2 itens violam regra)."
-  },
-  {
-   "hora": "2026-12-21T02:05:08.485Z",
-   "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "texto": "Mestre acordou e assumiu o comando da equipe."
   }
  ]
 }
