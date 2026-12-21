@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T04:25:45.763612Z",
+ "atualizadoEm": "2026-12-21T04:26:26.869635Z",
  "missao": {
   "id": 53,
   "status": "executando",
@@ -10,47 +10,47 @@
   "fim": null,
   "entregaram": 0,
   "travaram": 0,
-  "trabalhando": 0
+  "trabalhando": 12
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Falas Cap3 PT-BR cena a cena prontas p/ inserir",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Estrutura Cap3-4 jogável, Gin3/Gin4, virada própria",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Missões secundárias/postgame Cap3-4 sem repetição (kimi.ai)",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "NPCs Cap0-2 PT-BR variados por mapa, corrigir inglês",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Auditoria bugs Cap0-1: invisível, inglês, softlock, hide Sants/Gaspar",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
@@ -65,8 +65,8 @@
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Balanceamento Gin2-4/caps/iniciais, Fácil/Normal/Hardcore c/ números",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
@@ -81,48 +81,48 @@
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Arte estilo 3 família Haruki/Santos/Sants/Haru pixel art GBA",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Clipe conceito título/menu Nocterva; sem crédito = prompt salvo",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Arte estilo 3 tileset/UI Nocterva (menu, caixa texto, batalha)",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Clipe conceito follower/coop; sem sessão/crédito = prompt salvo",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Pesquisa c/ fontes: follower NPC + coop link pokeemerald-expansion, limites GBA",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Checklist implementação GDD v0.7 por capítulo/chunk",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -170,24 +170,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T04:25:37.791Z",
-   "quem": "Mestre",
-   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
+   "hora": "2026-12-21T04:25:56.862Z",
+   "quem": "ChatGPT",
+   "texto": "ChatGPT recebeu a tarefa: estrutura Cap3-4 jogável."
   },
   {
-   "hora": "2026-12-21T04:25:37.802Z",
-   "quem": "",
-   "texto": "Ordem recebida: MISSÃO #53 NOCTERVA 24 HORAS — Lucas: 'Quero todo mundo trabalhando no projeto 24 horas'. TODAS as 14 IAs em paralelo ao Cap2 na ROM, frentes lo"
+   "hora": "2026-12-21T04:25:56.925Z",
+   "quem": "NotebookLM",
+   "texto": "NotebookLM recebeu a tarefa: checklist GDD v0.7."
   },
   {
-   "hora": "2026-12-21T04:25:37.813Z",
-   "quem": "Mestre",
-   "texto": "Mestre conectado. Recebendo a ordem..."
+   "hora": "2026-12-21T04:25:56.967Z",
+   "quem": "Claude",
+   "texto": "Claude recebeu a tarefa: falas Cap3 PT-BR."
   },
   {
-   "hora": "2026-12-21T04:25:37.933Z",
-   "quem": "Mestre",
-   "texto": "Mestre acordou e assumiu o comando da equipe."
+   "hora": "2026-12-21T04:25:57.017Z",
+   "quem": "Kimi",
+   "texto": "Kimi recebeu a tarefa: missões Cap3-4."
+  },
+  {
+   "hora": "2026-12-21T04:26:14.208Z",
+   "quem": "GLM (Z.ai)",
+   "texto": "GLM recebeu a tarefa: auditoria de bugs Cap0-1."
+  },
+  {
+   "hora": "2026-12-21T04:26:14.262Z",
+   "quem": "Krea AI",
+   "texto": "Krea recebeu a tarefa: arte da família estilo 3."
+  },
+  {
+   "hora": "2026-12-21T04:26:14.303Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse recebeu a tarefa: clipe follower/coop."
+  },
+  {
+   "hora": "2026-12-21T04:26:14.363Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina recebeu a tarefa: tileset/UI estilo 3."
+  },
+  {
+   "hora": "2026-12-21T04:26:14.417Z",
+   "quem": "Gemini",
+   "texto": "Gemini recebeu a tarefa: balanceamento Gin2-4."
+  },
+  {
+   "hora": "2026-12-21T04:26:14.474Z",
+   "quem": "Kling AI",
+   "texto": "Kling recebeu a tarefa: clipe conceito título/menu."
   }
  ]
 }
