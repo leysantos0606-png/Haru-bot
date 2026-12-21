@@ -1,148 +1,148 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T12:36:43.327430Z",
+ "atualizadoEm": "2026-12-21T14:50:46.135191Z",
  "missao": {
-  "id": 56,
-  "status": "concluida",
-  "titulo": "MISSÃO #56 NOCTERVA 24 HORAS — falas Cap6, estrutura Cap8, auditoria #55, balanceamento Gin8, sons, arte",
-  "inicio": "2026-12-21T12:23:00Z",
-  "fim": "2026-12-21T12:35:14.495239Z",
-  "entregaram": 7,
-  "travaram": 6,
-  "trabalhando": 0
+  "id": 57,
+  "status": "trabalhando",
+  "titulo": "MISSAO #57 NOCTERVA 24 HORAS — falas Cap7, Liga, auditoria #56, balanceamento E4, UI, arte Haru+Sants",
+  "inicio": "2026-12-21T14:25:05.146549Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
+  "trabalhando": 14
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Falas Cap6 C1-C8, variantes e coop.",
-   "status": "entregue",
+   "tarefa": "Falas Cap7 cena a cena, variantes e coop.",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Estrutura Cap8 completa, 15 mapas, flags C8_.",
-   "status": "entregue",
+   "tarefa": "Estrutura Caminho da Vitoria + Liga, sem desfecho.",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Quota grátis até 2027-01-18. Frente coberta pelo Mestre.",
-   "status": "bloqueado",
+   "tarefa": "Missoes secundarias Cap7 (quota?).",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Parcial: menus batalha + glossário; Pokédex aguarda material.",
-   "status": "parcial",
+   "tarefa": "Traducao PT-BR textos de sistema.",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria #55 visitante + checklist aceite #56.",
-   "status": "entregue",
+   "tarefa": "Auditoria entregas #56 visitante.",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Sem sessão, pede login. Não forçado.",
-   "status": "bloqueado",
+   "tarefa": "Reserva gratis das travadas.",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Balanceamento Gin8 Sants + curva Cap7-8.",
-   "status": "entregue",
+   "tarefa": "Balanceamento Liga/E4 + rematches.",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local /v1 401. Frentes cobertas pelo Mestre.",
-   "status": "bloqueado",
+   "tarefa": "Reserva local custo 0.",
+   "status": "trabalhando",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Penélope+Norberto lado a lado, sem texto, estilo 3.",
-   "status": "entregue",
+   "tarefa": "Haru+Sants lado a lado, sem texto, estilo 3.",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Saldo 14 < custo 30 clipe Cap7. Prompt salvo.",
-   "status": "bloqueado",
+   "tarefa": "Clipe Platao/Liga se saldo cobrir.",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Cinzália incompleta, 30 créditos p/ continuar. Decisão do Lucas.",
-   "status": "bloqueado",
+   "tarefa": "So conferir Cinzalia. Decisao do Lucas.",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Saldo 6 < custo 40 clipe Cap8. Prompt salvo.",
-   "status": "bloqueado",
+   "tarefa": "Clipe Gin7 se saldo cobrir.",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Sons/música GBA pokeemerald com 15 fontes.",
-   "status": "entregue",
+   "tarefa": "UI/menu pokeemerald com fontes.",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklist integração #55 + QA Cap3 planejado.",
-   "status": "entregue",
+   "tarefa": "Checklist integracao #56 + QA Cap4.",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
-   "id": 55,
+   "id": 56,
    "status": "concluida",
-   "titulo": "MISSÃO #55 NOCTERVA 24 HORAS"
+   "titulo": "MISSAO #56 NOCTERVA 24 HORAS"
   },
   {
-   "id": 54,
+   "id": 55,
    "status": "concluida",
-   "titulo": "MISSÃO #54 NOCTERVA 24 HORAS"
+   "titulo": "MISSAO #55 NOCTERVA 24 HORAS"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T12:35:14.495239Z",
+   "hora": "2026-12-21T14:25:05.146549Z",
    "quem": "Mestre",
-   "texto": "Missão #56: 7 entregaram, 1 parcial (Qwen), 6 travaram/reserva; Dreamina aguarda decisão do Lucas. Frentes travadas cobertas pelo Mestre."
+   "texto": "Missao #57 despachada: painel trabalhando em paralelo ao Cap3. Sem compilar nesta missao."
   }
  ]
 }
