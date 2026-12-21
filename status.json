@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T00:26:44.268912Z",
+ "atualizadoEm": "2026-12-21T00:34:00.868112Z",
  "missao": {
   "id": 50,
   "status": "executando",
   "titulo": "MISSÃO #49 NOCTERVA — CONTINUAÇÃO APÓS INTERRUPÇÃO",
   "inicio": "2026-12-21T00:27:00Z",
   "fim": null,
-  "entregaram": 0,
-  "travaram": 2,
-  "trabalhando": 12
+  "entregaram": 1,
+  "travaram": 4,
+  "trabalhando": 9
  },
  "ias": [
   {
@@ -58,7 +58,7 @@
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
    "tarefa": "404 comprovado",
-   "status": "bloqueado",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "Referência visual",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "Prompt mídia",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Prompt mídia",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,7 +106,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Prompt mídia",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
@@ -140,9 +140,9 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T00:27:00Z",
+   "hora": "2026-12-21T00:30:38Z",
    "quem": "Mestre",
-   "texto": "Continuação despachada após interrupção; auditando edições parciais."
+   "texto": "Krea entregou; Kling/Dreamina/PixVerse travaram e OneAI foi acionada."
   }
  ]
 }
