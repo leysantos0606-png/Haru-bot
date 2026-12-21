@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T00:13:16.234751Z",
+ "atualizadoEm": "2026-12-21T00:26:44.268912Z",
  "missao": {
-  "id": 49,
+  "id": 50,
   "status": "executando",
-  "titulo": "MISSÃO #49 NOCTERVA — CORREÇÕES FINAIS DE TEXTO",
-  "inicio": "2026-12-21T00:10:42.687Z",
+  "titulo": "MISSÃO #49 NOCTERVA — CONTINUAÇÃO APÓS INTERRUPÇÃO",
+  "inicio": "2026-12-21T00:27:00Z",
   "fim": null,
   "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 13
+  "travaram": 2,
+  "trabalhando": 12
  },
  "ias": [
   {
@@ -33,15 +33,15 @@
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Luto e twist",
-   "status": "trabalhando",
+   "tarefa": "Cota kimi.ai",
+   "status": "bloqueado",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Flags e viabilidade GBA",
+   "tarefa": "Flags GBA",
    "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
@@ -49,7 +49,7 @@
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria de padrões",
+   "tarefa": "Auditoria padrões",
    "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
@@ -57,15 +57,15 @@
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Finalizadora de prontidão",
-   "status": "trabalhando",
+   "tarefa": "404 comprovado",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Revisão Cap9/ramos",
+   "tarefa": "Cap9/ramos",
    "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
@@ -73,8 +73,8 @@
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local",
-   "status": "nao_acionado",
+   "tarefa": "Reserva local parte Kimi",
+   "status": "trabalhando",
    "url": ""
   },
   {
@@ -89,7 +89,7 @@
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Prompt de mídia",
+   "tarefa": "Prompt mídia",
    "status": "trabalhando",
    "url": "https://klingai.com"
   },
@@ -97,7 +97,7 @@
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Prompt de mídia",
+   "tarefa": "Prompt mídia",
    "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
@@ -105,7 +105,7 @@
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Prompt de mídia",
+   "tarefa": "Prompt mídia",
    "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
@@ -128,21 +128,21 @@
  ],
  "historico": [
   {
-   "id": 49,
+   "id": 50,
    "status": "executando",
-   "titulo": "MISSÃO #49 NOCTERVA — CORREÇÕES FINAIS DE TEXTO"
+   "titulo": "MISSÃO #49 NOCTERVA — CONTINUAÇÃO APÓS INTERRUPÇÃO"
   },
   {
-   "id": 48,
-   "status": "concluida",
-   "titulo": "MISSÃO #48 NOCTERVA — TERCEIRA CIRURGIA DA HISTÓRIA"
+   "id": 49,
+   "status": "erro",
+   "titulo": "MISSÃO #49 NOCTERVA — CORREÇÕES FINAIS DE TEXTO"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T00:11:42Z",
+   "hora": "2026-12-21T00:27:00Z",
    "quem": "Mestre",
-   "texto": "Missão #49 despachada para as 14 IAs; auditoria final obrigatória antes da entrega."
+   "texto": "Continuação despachada após interrupção; auditando edições parciais."
   }
  ]
 }
