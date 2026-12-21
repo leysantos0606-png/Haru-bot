@@ -1,223 +1,148 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T04:33:09.418703Z",
+ "atualizadoEm": "2026-12-21T10:43:30.781453Z",
  "missao": {
-  "id": 53,
-  "status": "concluida",
-  "titulo": "MISSÃO #53 NOCTERVA 24 HORAS — Lucas: 'Quero todo mundo trabalhando no projeto 24 horas'",
-  "inicio": "2026-12-21T04:25:37.560Z",
-  "fim": "2026-12-21T04:31:52.648Z",
-  "entregaram": 10,
-  "travaram": 4,
-  "trabalhando": 0
+  "id": 55,
+  "status": "trabalhando",
+  "titulo": "MISSÃO #55 NOCTERVA 24 HORAS — falas Cap5, estrutura Cap7, tradução restante, auditoria #54, balanceamento Gin",
+  "inicio": "2026-12-21T10:43:24.060446Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
+  "trabalhando": 14
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Falas Cap3 PT-BR cena a cena prontas p/ inserir",
-   "status": "entregue",
+   "tarefa": "Falas Cap5 PT-BR cena a cena, variantes Haruki/Santos e coop.",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Estrutura Cap3-4 jogável, Gin3/Gin4, virada própria",
-   "status": "entregue",
+   "tarefa": "Estrutura jogável Cap7: mapas, flags C7_, puzzle, treinadores, softlocks.",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Missões secundárias/postgame Cap3-4 sem repetição (kimi.ai)",
-   "status": "bloqueado",
+   "tarefa": "Missões secundárias Cap7 (quota até 2027-01-18 na #54).",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "NPCs Cap0-2 PT-BR variados por mapa, corrigir inglês",
-   "status": "entregue",
+   "tarefa": "Tradução PT-BR interiores/cable club/TV/match call + consistência #54.",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria bugs Cap0-1: invisível, inglês, softlock, hide Sants/Gaspar",
-   "status": "entregue",
+   "tarefa": "Auditoria entregas #54 contra GDD v0.7.",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Finalizar a parte de Kling AI que travou (Vídeo cinematográfico): Clipe conceito título/me",
-   "status": "bloqueado",
+   "tarefa": "Reserva grátis das frentes travadas.",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Balanceamento Gin2-4/caps/iniciais, Fácil/Normal/Hardcore c/ números",
-   "status": "entregue",
+   "tarefa": "Balanceamento Gin7 Penélope cap58 + curva Cap6-7.",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local: terminar missões/postgame Cap3-4 (parte do Kimi, OneAI travou)",
-   "status": "bloqueado",
+   "tarefa": "Reserva local custo 0 depois da OneAI.",
+   "status": "trabalhando",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Arte estilo 3 família Haruki/Santos/Sants/Haru pixel art GBA",
-   "status": "entregue",
+   "tarefa": "Refazer Morgana+Lívia lado a lado, sem texto, estilo 3.",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Clipe conceito título/menu Nocterva; sem crédito = prompt salvo",
-   "status": "bloqueado",
+   "tarefa": "Clipe Cap5 farol Abissal se grátis; senão prompt salvo.",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Arte estilo 3 tileset/UI Nocterva (menu, caixa texto, batalha)",
-   "status": "entregue",
+   "tarefa": "Conferir tileset Cinzália #54; gerar Vitra se concluiu.",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Clipe conceito follower/coop; sem sessão/crédito = prompt salvo",
-   "status": "entregue",
+   "tarefa": "Clipe Cap6 Tempestade se saldo cobrir; senão prompt salvo.",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Pesquisa c/ fontes: follower NPC + coop link pokeemerald-expansion, limites GBA",
-   "status": "entregue",
+   "tarefa": "Pesquisa com fontes: multiplayer/coop pokeemerald-expansion.",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklist implementação GDD v0.7 por capítulo/chunk",
-   "status": "entregue",
+   "tarefa": "Checklist QA Cap0-2 + integração entregas #54.",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
+   "id": 54,
+   "status": "concluida",
+   "titulo": "MISSÃO #54 NOCTERVA 24 HORAS"
+  },
+  {
    "id": 53,
    "status": "concluida",
-   "titulo": "MISSÃO #53 NOCTERVA 24 HORAS — Lucas: 'Quero todo mundo trabalhando no projeto 24 horas'"
-  },
-  {
-   "id": 52,
-   "status": "concluida",
-   "titulo": "MISSÃO #52 — Nocterva apoio (arte/balanceamento/textos/sons)"
-  },
-  {
-   "id": 51,
-   "status": "concluida",
-   "titulo": "MISSÃO #51 NOCTERVA — AJUSTES FINAIS E CONGELAMENTO DO ROTEIRO"
-  },
-  {
-   "id": 50,
-   "status": "concluida",
-   "titulo": "MISSÃO #49 NOCTERVA — CONTINUAÇÃO APÓS INTERRUPÇÃO"
-  },
-  {
-   "id": 49,
-   "status": "erro",
-   "titulo": "MISSÃO #49 NOCTERVA — CORREÇÕES FINAIS DE TEXTO"
-  },
-  {
-   "id": 48,
-   "status": "concluida",
-   "titulo": "MISSÃO #48 NOCTERVA — TERCEIRA CIRURGIA DA HISTÓRIA"
-  },
-  {
-   "id": 47,
-   "status": "concluida",
-   "titulo": "MISSÃO #47 NOCTERVA — SEGUNDA CIRURGIA DA HISTÓRIA"
-  },
-  {
-   "id": 46,
-   "status": "concluida",
-   "titulo": "MISSÃO #46 NOCTERVA — CIRURGIA DA HISTÓRIA"
+   "titulo": "MISSÃO #53 NOCTERVA 24 HORAS"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T04:29:48.764Z",
+   "hora": "2026-12-21T10:43:24.060446Z",
    "quem": "Mestre",
-   "texto": "FreeLLMAPI travou e a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatGPT → Qwen → Kimi → GLM (Z.a"
-  },
-  {
-   "hora": "2026-12-21T04:29:48.815Z",
-   "quem": "Qwen",
-   "texto": "Qwen entregou NPCs Cap0-2 PT-BR."
-  },
-  {
-   "hora": "2026-12-21T04:29:48.861Z",
-   "quem": "ChatGPT",
-   "texto": "ChatGPT entregou estrutura Cap3-4 jogável."
-  },
-  {
-   "hora": "2026-12-21T04:29:48.916Z",
-   "quem": "GLM (Z.ai)",
-   "texto": "GLM entregou auditoria de bugs Cap0-1."
-  },
-  {
-   "hora": "2026-12-21T04:29:55.782Z",
-   "quem": "Krea AI",
-   "texto": "Krea entregou arte da família estilo 3."
-  },
-  {
-   "hora": "2026-12-21T04:30:46.386Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse entregou clipe follower/coop."
-  },
-  {
-   "hora": "2026-12-21T04:30:46.432Z",
-   "quem": "PixVerse",
-   "texto": "Login do PixVerse marcado automaticamente: ele entregou de verdade nesta missão Equipe Real, então a sessão está viva no navegador das missões."
-  },
-  {
-   "hora": "2026-12-21T04:30:58.859Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina entregou tileset/UI estilo 3."
-  },
-  {
-   "hora": "2026-12-21T04:31:37.434Z",
-   "quem": "Claude",
-   "texto": "Claude entregou falas Cap3 cena a cena."
-  },
-  {
-   "hora": "2026-12-21T04:31:52.624Z",
-   "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "texto": "Missão #55 despachada: falas Cap5, Cap7, tradução, auditoria, Gin7, multiplayer, arte. Sem compilar."
   }
  ]
 }
