@@ -1,120 +1,120 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-20T23:52:42.765844Z",
+ "atualizadoEm": "2026-12-21T00:01:15.681678Z",
  "missao": {
   "id": 48,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "MISSÃO #48 NOCTERVA — TERCEIRA CIRURGIA DA HISTÓRIA",
   "inicio": "2026-12-20T23:51:24.839Z",
-  "fim": null,
-  "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 13
+  "fim": "2026-12-20T23:59:25.657Z",
+  "entregaram": 9,
+  "travaram": 5,
+  "trabalhando": 0
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Cena 8.1 com ramos + 8.3 rubrica + vozes",
-   "status": "trabalhando",
+   "tarefa": "8.1 ramos + 8.3 rubrica + vozes",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Regras únicas + auditoria + evento/capítulo",
-   "status": "trabalhando",
+   "tarefa": "Regras únicas + eventos",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Caps 4-7 com fala (kimi.ai)",
-   "status": "trabalhando",
+   "tarefa": "Caps 4-7 (cota kimi.ai)",
+   "status": "bloqueado",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Entidade escalada + flags GBA",
-   "status": "trabalhando",
+   "tarefa": "Entidade escalada + flags",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria repetição e voz",
-   "status": "trabalhando",
+   "tarefa": "Auditoria repetição/voz",
+   "status": "entregue",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Finalizadora de prontidão (grátis)",
-   "status": "trabalhando",
+   "tarefa": "Finalizadora deslogada",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Cap9 luto jogável + ramos",
-   "status": "trabalhando",
+   "tarefa": "Cap9 luto/ramos",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local de prontidão",
-   "status": "nao_acionado",
+   "tarefa": "Reserva local fraco/marcado",
+   "status": "entregue",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Visual Entidade/café estilo 3",
-   "status": "trabalhando",
+   "tarefa": "Visual Entidade/café",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Mídia café do luto se couber",
-   "status": "trabalhando",
+   "tarefa": "Mídia sem sessão",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Mídia Entidade se couber",
-   "status": "trabalhando",
+   "tarefa": "Geração travada",
+   "status": "bloqueado",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Clipe se crédito couber",
-   "status": "trabalhando",
+   "tarefa": "Sem sessão",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Pesquisa com fontes: ramo/luto/desejo vilão",
-   "status": "trabalhando",
+   "tarefa": "Pesquisa com fontes",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
@@ -122,14 +122,14 @@
    "nome": "NotebookLM",
    "esquadrao": "organizar",
    "tarefa": "Índice regras/contradições",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
    "id": 48,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "MISSÃO #48 NOCTERVA — TERCEIRA CIRURGIA DA HISTÓRIA"
   },
   {
@@ -140,9 +140,9 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-20T23:51:37.761Z",
+   "hora": "2026-12-20T23:59:25.628Z",
    "quem": "Mestre",
-   "texto": "Missão #48 iniciada. Plano fechado, ecossistema despachado."
+   "texto": "Missão #48 cumprida. 9 entregaram, 5 travaram."
   }
  ]
 }
