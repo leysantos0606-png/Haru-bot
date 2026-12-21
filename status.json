@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T00:39:09.266492Z",
+ "atualizadoEm": "2026-12-21T01:03:43.166742Z",
  "missao": {
-  "id": 50,
-  "status": "concluida",
-  "titulo": "MISSÃO #49 NOCTERVA — CONTINUAÇÃO APÓS INTERRUPÇÃO",
-  "inicio": "2026-12-21T00:27:00Z",
-  "fim": "2026-12-21T00:38:07Z",
-  "entregaram": 8,
-  "travaram": 6,
+  "id": 51,
+  "status": "executando",
+  "titulo": "MISSÃO #51 NOCTERVA — AJUSTES FINAIS E CONGELAMENTO DO ROTEIRO",
+  "inicio": "2026-12-21T01:03:30.573Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
   "trabalhando": 0
  },
  "ias": [
@@ -17,132 +17,132 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Diálogo 8.1/8.3/9.4",
-   "status": "entregue",
+   "tarefa": "Diálogo Marta/eco 9.4/exposição 2.5",
+   "status": "aguardando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Cadeia de itens e auditoria",
-   "status": "entregue",
+   "tarefa": "Regras ancoragem/ações 9.4/tabela combinações",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Cota kimi.ai",
-   "status": "bloqueado",
+   "tarefa": "Varredura ramos 8.1/8.2 (kimi.ai)",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Flags GBA",
-   "status": "entregue",
+   "tarefa": "Flags GBA combinações/luto",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria padrões",
-   "status": "bloqueado",
+   "tarefa": "Auditoria contradição",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "404 comprovado",
-   "status": "bloqueado",
+   "tarefa": "Finalizadora grátis se travar",
+   "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Cap9/ramos",
-   "status": "entregue",
+   "tarefa": "Encenação 6.4/9.4",
+   "status": "aguardando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local parte Kimi",
-   "status": "entregue",
+   "tarefa": "Reserva local se OneAI travar",
+   "status": "nao_acionado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Referência visual",
-   "status": "entregue",
+   "tarefa": "Imagem Entidade testemunhada",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Prompt mídia",
-   "status": "bloqueado",
+   "tarefa": "Mídia só crédito grátis",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Prompt mídia",
-   "status": "bloqueado",
+   "tarefa": "Mídia só crédito grátis",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Prompt mídia",
-   "status": "bloqueado",
+   "tarefa": "Mídia só crédito grátis",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Pesquisa com fontes",
-   "status": "entregue",
+   "tarefa": "Pesquisa regra por ação/luto",
+   "status": "aguardando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Índice de dependências",
-   "status": "entregue",
+   "tarefa": "Índice dependências 8 itens",
+   "status": "aguardando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
-   "id": 50,
-   "status": "concluida",
-   "titulo": "MISSÃO #49 NOCTERVA — CONTINUAÇÃO APÓS INTERRUPÇÃO"
+   "id": 51,
+   "status": "executando",
+   "titulo": "MISSÃO #51 NOCTERVA — AJUSTES FINAIS E CONGELAMENTO DO ROTEIRO"
   },
   {
-   "id": 49,
-   "status": "erro",
-   "titulo": "MISSÃO #49 NOCTERVA — CORREÇÕES FINAIS DE TEXTO"
+   "id": 50,
+   "status": "concluida",
+   "titulo": "MISSÃO #50 NOCTERVA — CONTINUAÇÃO DA #49"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T00:38:07Z",
+   "hora": "2026-12-21T01:03:34Z",
    "quem": "Mestre",
-   "texto": "Missão #49 concluída via continuação #50; auditoria final e pacote sem spoiler prontos."
+   "texto": "Missão #51 iniciada. Lendo briefing e auditando GDD v0.6."
   }
  ]
 }
