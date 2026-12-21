@@ -1,39 +1,39 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T20:23:52.200119Z",
+ "atualizadoEm": "2026-12-21T20:35:39.488641Z",
  "missao": {
   "id": 60,
-  "status": "trabalhando",
+  "status": "concluida",
   "titulo": "MISSAO #60 NOCTERVA 24 HORAS — falas Cap9, plano Cap6, descricoes PT-BR, auditoria #59, balanceamento Cap7-8, ",
   "inicio": "2026-12-21T20:23:52.097723Z",
-  "fim": null,
-  "entregaram": 0,
-  "travaram": 4,
-  "trabalhando": 10
+  "fim": "2026-12-21T20:35:39.378398Z",
+  "entregaram": 5,
+  "travaram": 6,
+  "trabalhando": 0
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Falas Cap9 pre-final despachadas.",
-   "status": "trabalhando",
+   "tarefa": "Falas Cap9 pre-final entregues.",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Plano integracao Cap6 despachado.",
-   "status": "trabalhando",
+   "tarefa": "Plano integracao Cap6 entregue.",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Quota gratis ate 2027-01-18 conferida.",
+   "tarefa": "Quota gratis ate 2027-01-18. Mestre cobriu.",
    "status": "bloqueado",
    "url": "https://kimi.ai"
   },
@@ -41,48 +41,48 @@
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Descricoes PT-BR + glossario despachados.",
-   "status": "trabalhando",
+   "tarefa": "Descricoes parcial, falta colar listas.",
+   "status": "parcial",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria #59 despachada.",
-   "status": "trabalhando",
+   "tarefa": "Protocolo auditoria #59 parcial.",
+   "status": "parcial",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Reserva acionada p/ frente travada.",
-   "status": "trabalhando",
+   "tarefa": "Sem sessao, nao forcada.",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Balanceamento Cap7-8 despachado.",
-   "status": "trabalhando",
+   "tarefa": "Balanceamento Cap7-8 proposta entregue.",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local custo 0 apos OneAI.",
-   "status": "trabalhando",
+   "tarefa": "Local /v1 401 sem chave unificada.",
+   "status": "bloqueado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Arte cidade Cap6 sem texto despachada.",
-   "status": "trabalhando",
+   "tarefa": "Arte cidade Cap6 sem texto entregue.",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
@@ -113,16 +113,16 @@
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Follower fontes primarias despachado.",
-   "status": "trabalhando",
+   "tarefa": "Follower parcial c/ fontes.",
+   "status": "parcial",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklist #59 + QA Cap7 despachado.",
-   "status": "trabalhando",
+   "tarefa": "Checklist #59 + QA Cap7 entregue.",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -148,6 +148,11 @@
    "hora": "2026-12-21T20:23:52.097723Z",
    "quem": "Mestre",
    "texto": "Missao #60 despachada ao painel ao vivo. Sem compilar, nada pago, sem spoiler."
+  },
+  {
+   "hora": "2026-12-21T20:35:39.378398Z",
+   "quem": "Mestre",
+   "texto": "Missao #60 concluida: 5 entregaram, 3 parciais, 6 travaram. Sem compilar, nada pago, sem spoiler."
   }
  ]
 }
