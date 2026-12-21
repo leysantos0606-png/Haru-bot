@@ -1,39 +1,39 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T16:34:43.265150Z",
+ "atualizadoEm": "2026-12-21T18:36:36.084059Z",
  "missao": {
-  "id": 58,
-  "status": "concluida",
-  "titulo": "MISSAO #58 NOCTERVA 24 HORAS — falas Cap8, postgame, auditoria #57, balanceamento postgame, sons, arte Haru+Sa",
-  "inicio": "2026-12-21T16:25:08.264142Z",
-  "fim": "2026-12-21T16:34:43.202630Z",
-  "entregaram": 7,
-  "travaram": 6,
-  "trabalhando": 0
+  "id": 59,
+  "status": "trabalhando",
+  "titulo": "MISSAO #59 NOCTERVA 24 HORAS — falas postgame, estrutura Cap9, correcao traducao, auditoria #58, balanceamento",
+  "inicio": "2026-12-21T18:36:35.996531Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 4,
+  "trabalhando": 10
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Falas Cap8 entregues, nomes a confirmar.",
-   "status": "entregue",
+   "tarefa": "Falas postgame despachadas.",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Postgame entregue, validar vs GDD.",
-   "status": "entregue",
+   "tarefa": "Estrutura Cap9 mecanica despachada.",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Quota gratis ate 2027-01-18. Mestre cobriu.",
+   "tarefa": "Quota gratis ate 2027-01-18 conferida.",
    "status": "bloqueado",
    "url": "https://kimi.ai"
   },
@@ -41,48 +41,48 @@
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Traducao entregue c/ erros a corrigir.",
-   "status": "entregue",
+   "tarefa": "Correcao traducao #58 + Pokedex despachada.",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Protocolo auditoria #57 entregue.",
-   "status": "entregue",
+   "tarefa": "Auditoria #58 despachada.",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Sem sessao, nao forcada.",
-   "status": "bloqueado",
+   "tarefa": "Reserva acionada p/ frente Kimi.",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Postgame nv85-95 entregue.",
-   "status": "entregue",
+   "tarefa": "Balanceamento Cap5-6 despachado.",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local /v1 401.",
-   "status": "bloqueado",
+   "tarefa": "Reserva local custo 0 apos OneAI.",
+   "status": "trabalhando",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Haru+Sants sem texto entregue.",
-   "status": "entregue",
+   "tarefa": "Arte Haruki+Santos sem texto despachada.",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
@@ -97,7 +97,7 @@
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Cinzalia 30 creditos p/ continuar. Decisao Lucas.",
+   "tarefa": "Cinzalia 30 creditos. Decisao Lucas.",
    "status": "bloqueado",
    "url": "https://dreamina.capcut.com"
   },
@@ -113,20 +113,25 @@
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Sons GBA parcial, sem fonte primaria SFX.",
-   "status": "parcial",
+   "tarefa": "Multiplayer/coop fontes despachado.",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklist #57 + QA Cap5 22 casos.",
-   "status": "entregue",
+   "tarefa": "Checklist #58 + QA Cap6 despachado.",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
+  {
+   "id": 58,
+   "status": "concluida",
+   "titulo": "MISSAO #58 NOCTERVA 24 HORAS"
+  },
   {
    "id": 57,
    "status": "concluida",
@@ -136,18 +141,13 @@
    "id": 56,
    "status": "concluida",
    "titulo": "MISSAO #56 NOCTERVA 24 HORAS"
-  },
-  {
-   "id": 55,
-   "status": "concluida",
-   "titulo": "MISSAO #55 NOCTERVA 24 HORAS"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T16:34:43.202630Z",
+   "hora": "2026-12-21T18:36:35.996531Z",
    "quem": "Mestre",
-   "texto": "Missao #58 concluida: 7 entregaram, 1 parcial, travas registradas. Sem compilar, nada pago."
+   "texto": "Missao #59 despachada ao painel ao vivo. Sem compilar, nada pago, sem spoiler."
   }
  ]
 }
