@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T00:10:46.981742Z",
+ "atualizadoEm": "2026-12-21T00:13:16.234751Z",
  "missao": {
   "id": 49,
   "status": "executando",
@@ -10,70 +10,70 @@
   "fim": null,
   "entregaram": 0,
   "travaram": 0,
-  "trabalhando": 0
+  "trabalhando": 13
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Diálogo 8.1/8.3/9.4",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Cadeia de itens e auditoria",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Luto e twist",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Flags e viabilidade GBA",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Auditoria de padrões",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Finalizadora de prontidão",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Revisão Cap9/ramos",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "",
+   "tarefa": "Reserva local",
    "status": "nao_acionado",
    "url": ""
   },
@@ -81,48 +81,48 @@
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Referência visual",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Prompt de mídia",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Prompt de mídia",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Prompt de mídia",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Pesquisa com fontes",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Índice de dependências",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -136,58 +136,13 @@
    "id": 48,
    "status": "concluida",
    "titulo": "MISSÃO #48 NOCTERVA — TERCEIRA CIRURGIA DA HISTÓRIA"
-  },
-  {
-   "id": 47,
-   "status": "concluida",
-   "titulo": "MISSÃO #47 NOCTERVA — SEGUNDA CIRURGIA DA HISTÓRIA"
-  },
-  {
-   "id": 46,
-   "status": "concluida",
-   "titulo": "MISSÃO #46 NOCTERVA — CIRURGIA DA HISTÓRIA"
-  },
-  {
-   "id": 45,
-   "status": "concluida",
-   "titulo": "MISSÃO #45 NOCTERVA MULTIPLAYER — Lucas: 'qualquer coisa peça ajuda no painel, quero esse "
-  },
-  {
-   "id": 44,
-   "status": "concluida",
-   "titulo": "NOCTERVA GDD v0"
-  },
-  {
-   "id": 43,
-   "status": "concluida",
-   "titulo": "POKÉMON GBA NOCTERVA — Lucas: 'Coloque todo mundo pra trabalhar nesse projeto'"
-  },
-  {
-   "id": 42,
-   "status": "concluida",
-   "titulo": "GERAR TAMBÉM em https://free"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T00:10:42.932Z",
+   "hora": "2026-12-21T00:11:42Z",
    "quem": "Mestre",
-   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
-  },
-  {
-   "hora": "2026-12-21T00:10:42.946Z",
-   "quem": "",
-   "texto": "Ordem recebida: MISSÃO #49 NOCTERVA — CORREÇÕES FINAIS DE TEXTO. Leia e execute integralmente ~/workspace/pokemon-gba-haruki/entregas-missao-nocterva-historia-v"
-  },
-  {
-   "hora": "2026-12-21T00:10:42.961Z",
-   "quem": "Mestre",
-   "texto": "Mestre conectado. Recebendo a ordem..."
-  },
-  {
-   "hora": "2026-12-21T00:10:43.046Z",
-   "quem": "Mestre",
-   "texto": "Mestre acordou e assumiu o comando da equipe."
+   "texto": "Missão #49 despachada para as 14 IAs; auditoria final obrigatória antes da entrega."
   }
  ]
 }
