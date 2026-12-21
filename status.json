@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T04:26:26.869635Z",
+ "atualizadoEm": "2026-12-21T04:29:01.804634Z",
  "missao": {
   "id": 53,
   "status": "executando",
   "titulo": "MISSÃO #53 NOCTERVA 24 HORAS — Lucas: 'Quero todo mundo trabalhando no projeto 24 horas'",
   "inicio": "2026-12-21T04:25:37.560Z",
   "fim": null,
-  "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 12
+  "entregaram": 3,
+  "travaram": 3,
+  "trabalhando": 8
  },
  "ias": [
   {
@@ -34,7 +34,7 @@
    "nome": "Kimi",
    "esquadrao": "complexo",
    "tarefa": "Missões secundárias/postgame Cap3-4 sem repetição (kimi.ai)",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://kimi.ai"
   },
   {
@@ -57,8 +57,8 @@
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Finalizar a parte de Kling AI que travou (Vídeo cinematográfico): Clipe conceito título/me",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -66,15 +66,15 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "Balanceamento Gin2-4/caps/iniciais, Fácil/Normal/Hardcore c/ números",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Reserva local: terminar missões/postgame Cap3-4 (parte do Kimi, OneAI travou)",
+   "status": "trabalhando",
    "url": ""
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "Clipe conceito título/menu Nocterva; sem crédito = prompt salvo",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
@@ -114,7 +114,7 @@
    "nome": "Perplexity",
    "esquadrao": "organizar",
    "tarefa": "Pesquisa c/ fontes: follower NPC + coop link pokeemerald-expansion, limites GBA",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
@@ -122,7 +122,7 @@
    "nome": "NotebookLM",
    "esquadrao": "organizar",
    "tarefa": "Checklist implementação GDD v0.7 por capítulo/chunk",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -170,54 +170,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T04:25:56.862Z",
-   "quem": "ChatGPT",
-   "texto": "ChatGPT recebeu a tarefa: estrutura Cap3-4 jogável."
+   "hora": "2026-12-21T04:27:23.392Z",
+   "quem": "OneAIAPIKey",
+   "texto": "Kimi travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
   },
   {
-   "hora": "2026-12-21T04:25:56.925Z",
-   "quem": "NotebookLM",
-   "texto": "NotebookLM recebeu a tarefa: checklist GDD v0.7."
+   "hora": "2026-12-21T04:27:24.277Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAIAPIKey recebeu a tarefa: finalizar missões Cap3-4 do Kimi."
   },
   {
-   "hora": "2026-12-21T04:25:56.967Z",
-   "quem": "Claude",
-   "texto": "Claude recebeu a tarefa: falas Cap3 PT-BR."
-  },
-  {
-   "hora": "2026-12-21T04:25:57.017Z",
-   "quem": "Kimi",
-   "texto": "Kimi recebeu a tarefa: missões Cap3-4."
-  },
-  {
-   "hora": "2026-12-21T04:26:14.208Z",
-   "quem": "GLM (Z.ai)",
-   "texto": "GLM recebeu a tarefa: auditoria de bugs Cap0-1."
-  },
-  {
-   "hora": "2026-12-21T04:26:14.262Z",
-   "quem": "Krea AI",
-   "texto": "Krea recebeu a tarefa: arte da família estilo 3."
-  },
-  {
-   "hora": "2026-12-21T04:26:14.303Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse recebeu a tarefa: clipe follower/coop."
-  },
-  {
-   "hora": "2026-12-21T04:26:14.363Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina recebeu a tarefa: tileset/UI estilo 3."
-  },
-  {
-   "hora": "2026-12-21T04:26:14.417Z",
+   "hora": "2026-12-21T04:27:32.390Z",
    "quem": "Gemini",
-   "texto": "Gemini recebeu a tarefa: balanceamento Gin2-4."
+   "texto": "Gemini entregou balanceamento Gin2-4 com números."
   },
   {
-   "hora": "2026-12-21T04:26:14.474Z",
+   "hora": "2026-12-21T04:27:37.039Z",
    "quem": "Kling AI",
-   "texto": "Kling recebeu a tarefa: clipe conceito título/menu."
+   "texto": "Kling travou: app em tela preta. Prompt final salvo."
+  },
+  {
+   "hora": "2026-12-21T04:27:37.084Z",
+   "quem": "OneAIAPIKey",
+   "texto": "Kling AI travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
+  },
+  {
+   "hora": "2026-12-21T04:27:50.834Z",
+   "quem": "NotebookLM",
+   "texto": "NotebookLM entregou checklist resumido (parcial, Mestre completa)."
+  },
+  {
+   "hora": "2026-12-21T04:28:13.994Z",
+   "quem": "OneAIAPIKey",
+   "texto": "OneAI travou: pede sign-in. FreeLLMAPI local entra pra terminar."
+  },
+  {
+   "hora": "2026-12-21T04:28:14.038Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "OneAIAPIKey travou — FreeLLMAPI local acionado pra terminar a parte pendente (127.0.0.1:3001 nesta máquina, modelo auto, grátis sem chave tua). O projeto não fi"
+  },
+  {
+   "hora": "2026-12-21T04:28:15.129Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI recebeu a tarefa: terminar missões Cap3-4 via API local."
+  },
+  {
+   "hora": "2026-12-21T04:28:40.911Z",
+   "quem": "Perplexity",
+   "texto": "Perplexity entregou pesquisa follower/coop com 30 fontes."
   }
  ]
 }
