@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T04:29:01.804634Z",
+ "atualizadoEm": "2026-12-21T04:32:52.528587Z",
  "missao": {
   "id": 53,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "MISSÃO #53 NOCTERVA 24 HORAS — Lucas: 'Quero todo mundo trabalhando no projeto 24 horas'",
   "inicio": "2026-12-21T04:25:37.560Z",
-  "fim": null,
-  "entregaram": 3,
-  "travaram": 3,
-  "trabalhando": 8
+  "fim": "2026-12-21T04:31:52.648Z",
+  "entregaram": 10,
+  "travaram": 4,
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -18,7 +18,7 @@
    "nome": "Claude",
    "esquadrao": "complexo",
    "tarefa": "Falas Cap3 PT-BR cena a cena prontas p/ inserir",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
@@ -26,7 +26,7 @@
    "nome": "ChatGPT",
    "esquadrao": "complexo",
    "tarefa": "Estrutura Cap3-4 jogável, Gin3/Gin4, virada própria",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "NPCs Cap0-2 PT-BR variados por mapa, corrigir inglês",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -50,7 +50,7 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "Auditoria bugs Cap0-1: invisível, inglês, softlock, hide Sants/Gaspar",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.z.ai"
   },
   {
@@ -74,7 +74,7 @@
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
    "tarefa": "Reserva local: terminar missões/postgame Cap3-4 (parte do Kimi, OneAI travou)",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": ""
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "Arte estilo 3 família Haruki/Santos/Sants/Haru pixel art GBA",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Arte estilo 3 tileset/UI Nocterva (menu, caixa texto, batalha)",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,7 +106,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Clipe conceito follower/coop; sem sessão/crédito = prompt salvo",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://pixverse.ai"
   },
   {
@@ -129,7 +129,7 @@
  "historico": [
   {
    "id": 53,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "MISSÃO #53 NOCTERVA 24 HORAS — Lucas: 'Quero todo mundo trabalhando no projeto 24 horas'"
   },
   {
@@ -170,54 +170,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T04:27:23.392Z",
-   "quem": "OneAIAPIKey",
-   "texto": "Kimi travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
+   "hora": "2026-12-21T04:29:48.764Z",
+   "quem": "Mestre",
+   "texto": "FreeLLMAPI travou e a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatGPT → Qwen → Kimi → GLM (Z.a"
   },
   {
-   "hora": "2026-12-21T04:27:24.277Z",
-   "quem": "OneAIAPIKey",
-   "texto": "OneAIAPIKey recebeu a tarefa: finalizar missões Cap3-4 do Kimi."
+   "hora": "2026-12-21T04:29:48.815Z",
+   "quem": "Qwen",
+   "texto": "Qwen entregou NPCs Cap0-2 PT-BR."
   },
   {
-   "hora": "2026-12-21T04:27:32.390Z",
-   "quem": "Gemini",
-   "texto": "Gemini entregou balanceamento Gin2-4 com números."
+   "hora": "2026-12-21T04:29:48.861Z",
+   "quem": "ChatGPT",
+   "texto": "ChatGPT entregou estrutura Cap3-4 jogável."
   },
   {
-   "hora": "2026-12-21T04:27:37.039Z",
-   "quem": "Kling AI",
-   "texto": "Kling travou: app em tela preta. Prompt final salvo."
+   "hora": "2026-12-21T04:29:48.916Z",
+   "quem": "GLM (Z.ai)",
+   "texto": "GLM entregou auditoria de bugs Cap0-1."
   },
   {
-   "hora": "2026-12-21T04:27:37.084Z",
-   "quem": "OneAIAPIKey",
-   "texto": "Kling AI travou — OneAIAPIKey acionada pra terminar a parte dele (Step 5/Qwen4 daquele site, só grátis). O projeto não fica incompleto por causa disso."
+   "hora": "2026-12-21T04:29:55.782Z",
+   "quem": "Krea AI",
+   "texto": "Krea entregou arte da família estilo 3."
   },
   {
-   "hora": "2026-12-21T04:27:50.834Z",
-   "quem": "NotebookLM",
-   "texto": "NotebookLM entregou checklist resumido (parcial, Mestre completa)."
+   "hora": "2026-12-21T04:30:46.386Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse entregou clipe follower/coop."
   },
   {
-   "hora": "2026-12-21T04:28:13.994Z",
-   "quem": "OneAIAPIKey",
-   "texto": "OneAI travou: pede sign-in. FreeLLMAPI local entra pra terminar."
+   "hora": "2026-12-21T04:30:46.432Z",
+   "quem": "PixVerse",
+   "texto": "Login do PixVerse marcado automaticamente: ele entregou de verdade nesta missão Equipe Real, então a sessão está viva no navegador das missões."
   },
   {
-   "hora": "2026-12-21T04:28:14.038Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "OneAIAPIKey travou — FreeLLMAPI local acionado pra terminar a parte pendente (127.0.0.1:3001 nesta máquina, modelo auto, grátis sem chave tua). O projeto não fi"
+   "hora": "2026-12-21T04:30:58.859Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina entregou tileset/UI estilo 3."
   },
   {
-   "hora": "2026-12-21T04:28:15.129Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI recebeu a tarefa: terminar missões Cap3-4 via API local."
+   "hora": "2026-12-21T04:31:37.434Z",
+   "quem": "Claude",
+   "texto": "Claude entregou falas Cap3 cena a cena."
   },
   {
-   "hora": "2026-12-21T04:28:40.911Z",
-   "quem": "Perplexity",
-   "texto": "Perplexity entregou pesquisa follower/coop com 30 fontes."
+   "hora": "2026-12-21T04:31:52.624Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
