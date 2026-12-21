@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T01:12:24.460881Z",
+ "atualizadoEm": "2026-12-21T01:16:36.760982Z",
  "missao": {
   "id": 51,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "MISSÃO #51 NOCTERVA — AJUSTES FINAIS E CONGELAMENTO DO ROTEIRO",
   "inicio": "2026-12-21T01:03:30.573Z",
-  "fim": null,
-  "entregaram": 5,
-  "travaram": 1,
-  "trabalhando": 7
+  "fim": "2026-12-21T01:16:19.381Z",
+  "entregaram": 10,
+  "travaram": 4,
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -50,7 +50,7 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "Auditoria contradição",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.z.ai"
   },
   {
@@ -58,7 +58,7 @@
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
    "tarefa": "Finalizadora grátis se travar",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -66,7 +66,7 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "Encenação 6.4/9.4",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
@@ -74,7 +74,7 @@
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
    "tarefa": "Reserva local se OneAI travar",
-   "status": "nao_acionado",
+   "status": "entregue",
    "url": ""
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "Imagem Entidade testemunhada",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "Mídia só crédito grátis",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Mídia só crédito grátis",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,7 +106,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Mídia só crédito grátis",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
@@ -129,7 +129,7 @@
  "historico": [
   {
    "id": 51,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "MISSÃO #51 NOCTERVA — AJUSTES FINAIS E CONGELAMENTO DO ROTEIRO"
   },
   {
@@ -140,9 +140,9 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T01:07:53Z",
+   "hora": "2026-12-21T01:16:19Z",
    "quem": "Mestre",
-   "texto": "5 entregaram, Kimi cota kimi.ai, OneAI finalizando; GLM/Gemini/mídia trabalhando."
+   "texto": "Missão #51 concluída. GDD v0.7 CONGELADO, 8/8 itens, auditoria limpa."
   }
  ]
 }
