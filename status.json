@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T01:06:10.668609Z",
+ "atualizadoEm": "2026-12-21T01:12:24.460881Z",
  "missao": {
   "id": 51,
   "status": "executando",
   "titulo": "MISSÃO #51 NOCTERVA — AJUSTES FINAIS E CONGELAMENTO DO ROTEIRO",
   "inicio": "2026-12-21T01:03:30.573Z",
   "fim": null,
-  "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 6
+  "entregaram": 5,
+  "travaram": 1,
+  "trabalhando": 7
  },
  "ias": [
   {
@@ -18,7 +18,7 @@
    "nome": "Claude",
    "esquadrao": "complexo",
    "tarefa": "Diálogo Marta/eco 9.4/exposição 2.5",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
@@ -26,7 +26,7 @@
    "nome": "ChatGPT",
    "esquadrao": "complexo",
    "tarefa": "Regras ancoragem/ações 9.4/tabela combinações",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
@@ -34,7 +34,7 @@
    "nome": "Kimi",
    "esquadrao": "complexo",
    "tarefa": "Varredura ramos 8.1/8.2 (kimi.ai)",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://kimi.ai"
   },
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "Flags GBA combinações/luto",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -50,7 +50,7 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "Auditoria contradição",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
@@ -58,7 +58,7 @@
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
    "tarefa": "Finalizadora grátis se travar",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -66,7 +66,7 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "Encenação 6.4/9.4",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "Imagem Entidade testemunhada",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "Mídia só crédito grátis",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Mídia só crédito grátis",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,7 +106,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Mídia só crédito grátis",
-   "status": "aguardando",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
@@ -114,7 +114,7 @@
    "nome": "Perplexity",
    "esquadrao": "organizar",
    "tarefa": "Pesquisa regra por ação/luto",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
@@ -122,7 +122,7 @@
    "nome": "NotebookLM",
    "esquadrao": "organizar",
    "tarefa": "Índice dependências 8 itens",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -140,9 +140,9 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T01:03:51Z",
+   "hora": "2026-12-21T01:07:53Z",
    "quem": "Mestre",
-   "texto": "Plano fechado. Perplexity, NotebookLM, Claude, ChatGPT, Kimi e Qwen trabalhando."
+   "texto": "5 entregaram, Kimi cota kimi.ai, OneAI finalizando; GLM/Gemini/mídia trabalhando."
   }
  ]
 }
