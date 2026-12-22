@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T15:47:07.164625Z",
+ "atualizadoEm": "2026-12-22T15:54:31.910622Z",
  "missao": {
   "id": 65,
   "status": "executando",
   "titulo": "MISSAO #76 NOCTERVA trilha T2 piloto audivel + T3/QoL preparo",
   "inicio": "2026-12-22T15:41:35.859Z",
   "fim": null,
-  "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 13
+  "entregaram": 10,
+  "travaram": 4,
+  "trabalhando": 1
  },
  "ias": [
   {
@@ -18,7 +18,7 @@
    "nome": "Claude",
    "esquadrao": "complexo",
    "tarefa": "Auditoria risco T2: mapa piloto/noite/savedMusic/TransitionMapMusic",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
@@ -26,7 +26,7 @@
    "nome": "ChatGPT",
    "esquadrao": "complexo",
    "tarefa": "PT-BR UI DexNav strings curtas GBA",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
@@ -34,7 +34,7 @@
    "nome": "Kimi",
    "esquadrao": "complexo",
    "tarefa": "Só sessão kimi.ai, cota até 2027-01-18, zero gasto",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://kimi.ai"
   },
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "T3 sub-lotes por região Cap0-3/4-6/7-9 + surf 656, ordem/risco",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -50,7 +50,7 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "QoL P0/P1/P2 pós-T2 com custo/risco save",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.z.ai"
   },
   {
@@ -58,7 +58,7 @@
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
    "tarefa": "Só sessão/saldo grátis, finalizadora se travar, zero gasto",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -66,15 +66,15 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "Drama só cena-chave + guia volume/timbre p/ Lucas julgar T2",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "nao_acionado",
+   "tarefa": "Reserva local cobrir finalizadora após OneAI bloqueado",
+   "status": "bloqueado",
    "url": ""
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "1 conceito grátis capa T2 crepúsculo roxo/ciano sem texto, se sessão",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "Só sessão/saldo, zero gasto",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Só sessão/saldo, zero gasto",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,15 +106,15 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Só sessão/saldo, zero gasto",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
    "id": "aifree",
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "nao_acionado",
+   "tarefa": "Assumir a parte de FreeLLMAPI que travou (RESERVA LOCAL: só entra se o AIFreeForever e a O",
+   "status": "trabalhando",
    "url": "https://aifreeforever.com/chat"
   },
   {
@@ -122,7 +122,7 @@
    "nome": "Perplexity",
    "esquadrao": "organizar",
    "tarefa": "Fontes QoL GBA save-safe (DexNav/rematch/dificuldade/repel/exp), fonte por item",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
@@ -130,7 +130,7 @@
    "nome": "NotebookLM",
    "esquadrao": "organizar",
    "tarefa": "Checklist playtest T2 My Boy! + regressão save v2.6→v2.7",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -178,54 +178,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-22T15:45:54.892Z",
-   "quem": "Claude",
-   "texto": "Claude recebeu a tarefa: auditoria risco T2."
+   "hora": "2026-12-22T15:54:09.700Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "Kling AI travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: GPT-6.3 Astra pro roteiro/prompt fin"
   },
   {
-   "hora": "2026-12-22T15:45:54.959Z",
-   "quem": "GLM (Z.ai)",
-   "texto": "GLM recebeu a tarefa: QoL P0/P1/P2."
-  },
-  {
-   "hora": "2026-12-22T15:45:55.034Z",
-   "quem": "Kimi",
-   "texto": "Kimi recebeu a tarefa: só conferir sessão/cota."
-  },
-  {
-   "hora": "2026-12-22T15:45:55.078Z",
-   "quem": "Perplexity",
-   "texto": "Perplexity recebeu a tarefa: fontes QoL save-safe."
-  },
-  {
-   "hora": "2026-12-22T15:45:55.122Z",
-   "quem": "Qwen",
-   "texto": "Qwen recebeu a tarefa: T3 sub-lotes."
-  },
-  {
-   "hora": "2026-12-22T15:45:57.116Z",
-   "quem": "Krea AI",
-   "texto": "Krea recebeu a tarefa: conceito T2 sem texto."
-  },
-  {
-   "hora": "2026-12-22T15:45:57.175Z",
+   "hora": "2026-12-22T15:54:09.781Z",
    "quem": "PixVerse",
-   "texto": "PixVerse recebeu a tarefa: só sessão/saldo."
+   "texto": "PixVerse bloqueado sem sessão, zero gasto."
   },
   {
-   "hora": "2026-12-22T15:45:57.256Z",
-   "quem": "Gemini",
-   "texto": "Gemini recebeu a tarefa: drama gate + volume/timbre."
+   "hora": "2026-12-22T15:54:09.821Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "PixVerse travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: GPT-6.3 Astra pro roteiro/prompt fin"
   },
   {
-   "hora": "2026-12-22T15:45:57.303Z",
-   "quem": "Kling AI",
-   "texto": "Kling recebeu a tarefa: só sessão/saldo."
-  },
-  {
-   "hora": "2026-12-22T15:45:57.350Z",
+   "hora": "2026-12-22T15:54:09.873Z",
    "quem": "Dreamina",
-   "texto": "Dreamina recebeu a tarefa: só sessão/saldo."
+   "texto": "Dreamina conferido logado, zero gasto."
+  },
+  {
+   "hora": "2026-12-22T15:54:09.928Z",
+   "quem": "Krea AI",
+   "texto": "Krea entregou conceito capa T2 sem texto."
+  },
+  {
+   "hora": "2026-12-22T15:54:09.973Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI local acionado após OneAI travar."
+  },
+  {
+   "hora": "2026-12-22T15:54:10.027Z",
+   "quem": "Gemini",
+   "texto": "Gemini entregou guia volume/timbre + gate drama."
+  },
+  {
+   "hora": "2026-12-22T15:54:12.242Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "AIFreeForever manual não acionado (ordem #76)."
+  },
+  {
+   "hora": "2026-12-22T15:54:12.316Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI bloqueado 401 /v1; Mestre cobre."
+  },
+  {
+   "hora": "2026-12-22T15:54:12.356Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "FreeLLMAPI travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: Claude Opus 5.5 (código/texto long"
   }
  ]
 }
