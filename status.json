@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T16:28:06.857156Z",
+ "atualizadoEm": "2026-12-22T16:28:37.157059Z",
  "missao": {
   "id": 66,
   "status": "concluida",
   "titulo": "MISSAO #77 NOCTERVA todo mundo trabalhando 24h, Lucas mandou continuar",
   "inicio": "2026-12-22T16:15:26.141Z",
-  "fim": "2026-12-22T16:28:06.781155Z",
-  "entregaram": 0,
-  "travaram": 15,
+  "fim": "2026-12-22T16:22:24.061Z",
+  "entregaram": 9,
+  "travaram": 6,
   "trabalhando": 0
  },
  "ias": [
@@ -17,39 +17,39 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
-   "status": "bloqueado",
+   "tarefa": "Auditoria risco T4 batalha 648-651/vitoria 657-659/fanfarra 660-663",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
-   "status": "bloqueado",
+   "tarefa": "Rotulos graficos DexNav PT-BR curtos p/ GBA, sem search level",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
-   "status": "bloqueado",
+   "tarefa": "So sessao kimi.ai (cota 2027-01-18); se voltar, regras coop/link sem spoiler",
+   "status": "entregue",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
-   "status": "bloqueado",
+   "tarefa": "Diagnostico turno batalha link aguardando + plano teste fiel 2 instancias",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "tarefa": "Regressao G3 cave>generic>facility: indice/frames/paleta P0/P1",
    "status": "bloqueado",
    "url": "https://chat.z.ai"
   },
@@ -57,7 +57,7 @@
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "tarefa": "Finalizadora gratis se outra travar; so sessao/saldo gratis Step5/Qwen4",
    "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
@@ -65,15 +65,15 @@
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
-   "status": "bloqueado",
+   "tarefa": "Gate drama T3 Cap4-6/T4 + guia volume/timbre batalha/vitoria/fanfarra",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "tarefa": "",
    "status": "bloqueado",
    "url": ""
   },
@@ -81,15 +81,15 @@
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
-   "status": "bloqueado",
+   "tarefa": "1 conceito gratis tiles G3 cave roxo/ciano sem texto/personagem, se sessao ok",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "tarefa": "So sessao/saldo gratis, zero gasto; clipe promo so se gratis confirmado",
    "status": "bloqueado",
    "url": "https://klingai.com"
   },
@@ -97,15 +97,15 @@
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
-   "status": "bloqueado",
+   "tarefa": "So sessao/saldo gratis, zero gasto",
+   "status": "entregue",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "tarefa": "So sessao/saldo gratis, zero gasto",
    "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
@@ -113,7 +113,7 @@
    "id": "aifree",
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
-   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "tarefa": "Assumir a parte de GLM (Z.ai) que travou (Código e raciocínio longo — substituto do DeepSe",
    "status": "bloqueado",
    "url": "https://aifreeforever.com/chat"
   },
@@ -121,23 +121,23 @@
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
-   "status": "bloqueado",
+   "tarefa": "Fontes 2024-2026 coop/link GBA emulador + DexNav QoL, testavel sem hardware",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
-   "status": "bloqueado",
+   "tarefa": "Checklist v2.8 My Boy! T3 Cap0-3+surf, G2, DexNav, link troca/batalha, save",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
    "id": 66,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "MISSAO #77 NOCTERVA todo mundo trabalhando 24h, Lucas mandou continuar"
   },
   {
@@ -178,29 +178,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-22T16:15:26.517Z",
-   "quem": "Mestre",
-   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
+   "hora": "2026-12-22T16:21:57.757Z",
+   "quem": "Krea AI",
+   "texto": "Krea entregou conceito G3 cave."
   },
   {
-   "hora": "2026-12-22T16:15:26.532Z",
-   "quem": "",
-   "texto": "Ordem recebida: MISSAO #77 NOCTERVA todo mundo trabalhando 24h, Lucas mandou continuar. Briefing obrigatorio ~/workspace/pokemon-gba-haruki/entregas-missao-77/B"
+   "hora": "2026-12-22T16:22:01.256Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI bloqueado 401 local."
   },
   {
-   "hora": "2026-12-22T16:15:26.548Z",
-   "quem": "Mestre",
-   "texto": "Mestre conectado. Recebendo a ordem..."
+   "hora": "2026-12-22T16:22:01.373Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "FreeLLMAPI travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: Claude Opus 5.5 (código/texto long"
   },
   {
-   "hora": "2026-12-22T16:15:26.710Z",
-   "quem": "Mestre",
-   "texto": "Mestre acordou e assumiu o comando da equipe."
+   "hora": "2026-12-22T16:22:01.496Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "AIFreeForever nao acionado: manual."
   },
   {
-   "hora": "2026-12-22T16:28:06.781155Z",
+   "hora": "2026-12-22T16:22:01.593Z",
+   "quem": "Gemini",
+   "texto": "Gemini entregou gate drama T3/T4."
+  },
+  {
+   "hora": "2026-12-22T16:22:17.078Z",
    "quem": "Mestre",
-   "texto": "#77 fechada local honesto: painel id 66 sem artifact.invoke_action neste subagente, nenhuma IA externa entregou aqui; reservas OneAI sem sessao, FreeLLMAPI /v1 "
+   "texto": "Missao cumprida. Resultado final no painel."
+  },
+  {
+   "hora": "2026-12-22T16:22:17.158Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "Fechamento segurado: OneAIAPIKey, GLM (Z.ai), Kling AI, PixVerse, FreeLLMAPI local travou e o plugin AIFreeForever ainda não assumiu a parte pendente. Despacha "
+  },
+  {
+   "hora": "2026-12-22T16:22:20.892Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "AIFreeForever bloqueado: manual, nao automatizar."
+  },
+  {
+   "hora": "2026-12-22T16:22:20.960Z",
+   "quem": "Mestre",
+   "texto": "AIFreeForever travou e o AIFreeForever top 10, a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatG"
+  },
+  {
+   "hora": "2026-12-22T16:22:23.990Z",
+   "quem": "Mestre",
+   "texto": "Missao cumprida. Resultado final no painel."
   }
  ]
 }
