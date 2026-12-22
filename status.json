@@ -1,140 +1,165 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T06:38:04.538345Z",
+ "atualizadoEm": "2026-12-22T13:47:54.859711Z",
  "missao": {
-  "id": 55,
-  "status": "concluida",
-  "titulo": "MISSAO #66 NOCTERVA — Lucas 2026-12-22 03:11: \"Esquece foca todo mundo no Nocterva\" / \"Vou dormir quando acord",
-  "inicio": "2026-12-22T06:22:03.343Z",
-  "fim": "2026-12-22T06:36:09.602Z",
-  "entregaram": 9,
-  "travaram": 6,
-  "trabalhando": 0
+  "id": 60,
+  "status": "executando",
+  "titulo": "MISSAO #71 NOCTERVA todo mundo trabalhando",
+  "inicio": "2026-12-22T13:47:03.478Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
+  "trabalhando": 13
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Piloto arte Haruki lote 1: spec executável frame a frame walk 9f 16x32, front 64x64, palet",
-   "status": "entregue",
+   "tarefa": "Balance gin7-8 reancorado ás 58/65, curva natural sem boost",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "PT-BR lote 2 pronto pra aplicar: descrições golpes/itens prioritárias, limite caracteres/l",
-   "status": "entregue",
+   "tarefa": "PT-BR lote4 Pokédex: 10 entradas difíceis, 4 linhas ≤40 chars",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Conferir sessão/quota no kimi.ai (quota conhecida até 2027-01-18); sem enviar prompt se qu",
-   "status": "bloqueado",
+   "tarefa": "Só conferir cota/sessão kimi.ai, sem prompt se bloqueado",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Charset ampliado: matriz ã/õ/ç/á/é/í/ó/ú maiúsc+minúsc, códigos charmap livres, overflow, ",
-   "status": "entregue",
+   "tarefa": "Follower NPC plano de código: arquivos, structs, riscos (sem implementar)",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Matriz regressão próximo chunk: gate virando checklist executável por cenário (arte/PT-BR/",
-   "status": "entregue",
+   "tarefa": "Auditoria v1.7/v1.8: o que conferir quando v1.8 sair, P0/P1",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Conferir sessão; só grátis Step 5/Qwen4 se logada. Sem sessão = bloqueado, login é do Luca",
-   "status": "bloqueado",
+   "tarefa": "Só conferir sessão grátis (finalizadora de prontidão)",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Balanceamento por ginásio sem boost Cap0-Cap9+postgame: onde trava, ajuste numérico mínimo",
-   "status": "entregue",
+   "tarefa": "Sons P0 spec implementável: cidade inicial, gin1, gin8, Zona Zero",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Finalizar a parte de AIFreeForever que travou (PLUGIN SUBSTITUTO: travou uma IA, ele assum",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "nao_acionado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Haru+Sants estilo 3 sem texto, fundo neutro sólido (corrigir gradiente #65), referência sp",
-   "status": "entregue",
+   "tarefa": "Arte lote4: referência tileset interior ginásio crepuscular estilo3 sem texto (1 imagem gr",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Conferir saldo (conhecido 14<30); insuficiente = prompt salvo, nada pago.",
-   "status": "bloqueado",
+   "tarefa": "Só conferir sessão/saldo, zero gasto/geração",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Só conferir Cinzália; NÃO gastar 30 créditos, decisão do Lucas pendente.",
-   "status": "entregue",
+   "tarefa": "Só conferir sessão/saldo, zero gasto/geração",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Conferir sessão/saldo; sem sessão/saldo = prompt salvo, nada pago.",
-   "status": "bloqueado",
+   "tarefa": "Só conferir sessão/saldo, zero gasto/geração",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "aifree",
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
-   "tarefa": "Assumir a parte de Kling AI que travou (Vídeo cinematográfico: Conferir saldo (conhecido 1",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "nao_acionado",
    "url": "https://aifreeforever.com/chat"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Validar link 2 instâncias com fontes primárias: passos, emuladores/versões, o que prova tr",
-   "status": "entregue",
+   "tarefa": "Follower NPC/líder pokeemerald-expansion: fontes primárias p/ plano de código (object even",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklist pós-#65 sinalizando fonte GDD v0.2 velha (5 conflitos), dependências arte/PT-BR/",
-   "status": "entregue",
+   "tarefa": "Checklist save/link pós-v1.8 ordenado P0, passo a passo",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
+  {
+   "id": 60,
+   "status": "executando",
+   "titulo": "MISSAO #71 NOCTERVA todo mundo trabalhando"
+  },
+  {
+   "id": 59,
+   "status": "concluida",
+   "titulo": "MISSAO #70 NOCTERVA — todo mundo trabalhando 24h, foco 100% jogo do Lucas (PBA/Shougun par"
+  },
+  {
+   "id": 58,
+   "status": "concluida",
+   "titulo": "MISSAO #69 NOCTERVA — todo mundo trabalhando 24h, foco 100% jogo do Lucas (PBA/Shougun par"
+  },
+  {
+   "id": 57,
+   "status": "concluida",
+   "titulo": "MISSAO #68 NOCTERVA — Lucas confirmou compilar arte lote2 Santos + PT-BR lote2 (v1"
+  },
+  {
+   "id": 56,
+   "status": "concluida",
+   "titulo": "MISSAO #67 NOCTERVA todo mundo trabalhando, Lucas reclamou monte IA travou"
+  },
   {
    "id": 55,
    "status": "concluida",
@@ -149,83 +174,58 @@
    "id": 53,
    "status": "concluida",
    "titulo": "MISSÃO #53 NOCTERVA 24 HORAS — Lucas: 'Quero todo mundo trabalhando no projeto 24 horas'"
-  },
-  {
-   "id": 52,
-   "status": "concluida",
-   "titulo": "MISSÃO #52 — Nocterva apoio (arte/balanceamento/textos/sons)"
-  },
-  {
-   "id": 51,
-   "status": "concluida",
-   "titulo": "MISSÃO #51 NOCTERVA — AJUSTES FINAIS E CONGELAMENTO DO ROTEIRO"
-  },
-  {
-   "id": 50,
-   "status": "concluida",
-   "titulo": "MISSÃO #49 NOCTERVA — CONTINUAÇÃO APÓS INTERRUPÇÃO"
-  },
-  {
-   "id": 49,
-   "status": "erro",
-   "titulo": "MISSÃO #49 NOCTERVA — CORREÇÕES FINAIS DE TEXTO"
-  },
-  {
-   "id": 48,
-   "status": "concluida",
-   "titulo": "MISSÃO #48 NOCTERVA — TERCEIRA CIRURGIA DA HISTÓRIA"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-22T06:29:43.854Z",
+   "hora": "2026-12-22T13:47:40.917Z",
+   "quem": "Kimi",
+   "texto": "Kimi: conferência de cota/sessão."
+  },
+  {
+   "hora": "2026-12-22T13:47:41.019Z",
    "quem": "OneAIAPIKey",
-   "texto": "OneAI bloqueada: sem sessão, login é do Lucas."
+   "texto": "OneAI: conferência de sessão grátis."
   },
   {
-   "hora": "2026-12-22T06:29:43.892Z",
-   "quem": "AIFreeForever (reserva manual)",
-   "texto": "OneAIAPIKey travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: Claude Opus 5.5 (código/texto lon"
-  },
-  {
-   "hora": "2026-12-22T06:30:20.607Z",
-   "quem": "GLM (Z.ai)",
-   "texto": "GLM entregou matriz de regressão (com ressalvas de escopo)."
-  },
-  {
-   "hora": "2026-12-22T06:35:11.071Z",
+   "hora": "2026-12-22T13:47:41.071Z",
    "quem": "NotebookLM",
-   "texto": "NotebookLM entregou checklist e sinalizou fonte v0.2 velha."
+   "texto": "NotebookLM recebeu a tarefa: checklist save/link pós-v1.8."
   },
   {
-   "hora": "2026-12-22T06:35:11.125Z",
-   "quem": "Perplexity",
-   "texto": "Perplexity entregou validação de link com fontes e ressalvas."
+   "hora": "2026-12-22T13:47:41.132Z",
+   "quem": "GLM (Z.ai)",
+   "texto": "GLM recebeu a tarefa: auditoria v1.7/v1.8."
   },
   {
-   "hora": "2026-12-22T06:35:43.571Z",
-   "quem": "AIFreeForever (reserva manual)",
-   "texto": "AIFreeForever: manual sem automatizar, cobertura do Mestre vale."
+   "hora": "2026-12-22T13:47:41.195Z",
+   "quem": "Claude",
+   "texto": "Claude recebeu a tarefa: balance gin7-8 caps 58/65."
   },
   {
-   "hora": "2026-12-22T06:35:43.604Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "AIFreeForever travou e o AIFreeForever e a OneAIAPIKey já estão fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta má"
+   "hora": "2026-12-22T13:47:43.424Z",
+   "quem": "Kling AI",
+   "texto": "Kling: conferência sessão/saldo."
   },
   {
-   "hora": "2026-12-22T06:35:43.663Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI bloqueado: /v1 401 sem chave unificada."
+   "hora": "2026-12-22T13:47:43.496Z",
+   "quem": "Krea AI",
+   "texto": "Krea recebeu a tarefa: arte lote4 tileset ginásio."
   },
   {
-   "hora": "2026-12-22T06:35:43.678Z",
-   "quem": "Mestre",
-   "texto": "FreeLLMAPI travou e o AIFreeForever top 10, a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatGPT "
+   "hora": "2026-12-22T13:47:43.584Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina: conferência sessão/saldo."
   },
   {
-   "hora": "2026-12-22T06:36:09.587Z",
-   "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "hora": "2026-12-22T13:47:43.676Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse: conferência sessão/saldo."
+  },
+  {
+   "hora": "2026-12-22T13:47:43.766Z",
+   "quem": "Gemini",
+   "texto": "Gemini recebeu a tarefa: sons P0."
   }
  ]
 }
