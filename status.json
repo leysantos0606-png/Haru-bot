@@ -1,96 +1,96 @@
 {
  "painel": "Haruki-SC",
- "versao": "3.6.0",
- "atualizadoEm": "2026-12-21T22:41:36.304465Z",
+ "versao": "3.7.0",
+ "atualizadoEm": "2026-12-22T00:24:32.213787Z",
  "missao": {
-  "id": 61,
-  "status": "concluida",
-  "titulo": "MISSAO #61 NOCTERVA 24 HORAS — Cap7 preparacao, auditoria v1",
-  "inicio": "2026-12-21T22:25:00Z",
-  "fim": "2026-12-21T22:40:28Z",
-  "entregaram": 6,
-  "travaram": 6,
-  "trabalhando": 0
+  "id": 62,
+  "status": "trabalhando",
+  "titulo": "MISSAO #62 NOCTERVA 24 HORAS — postgame, auditoria v1",
+  "inicio": "2026-12-22T00:24:32.094887Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
+  "trabalhando": 15
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Falas Vale Fragmentado entregues",
-   "status": "entregue",
+   "tarefa": "Falas Capital pos-Cap8",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Plano integracao Cap7 entregue",
-   "status": "entregue",
+   "tarefa": "Plano integracao postgame",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Quota ate 2027-01-18. Mestre cobriu",
-   "status": "bloqueado",
+   "tarefa": "Missoes Capital/postgame",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Descricoes PT-BR entregues",
-   "status": "entregue",
+   "tarefa": "Descricoes PT-BR Cap7-8",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria v1.1 entregue",
-   "status": "entregue",
+   "tarefa": "Auditoria faltas v1.2/v1.3",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Sem sessao, nao forcada",
-   "status": "bloqueado",
+   "tarefa": "Reserva gratis",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Gin7 parcial, tipo ja travado no GDD",
-   "status": "parcial",
+   "tarefa": "Balanceamento Liga/E4 rematches",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Local /v1 401",
-   "status": "bloqueado",
+   "tarefa": "Reserva local custo 0",
+   "status": "trabalhando",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Arte Vale sem texto entregue",
-   "status": "entregue",
+   "tarefa": "Arte Capital estilo3 sem texto",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Saldo 14 < 30. Prompt salvo",
-   "status": "bloqueado",
+   "tarefa": "Clipe Capital ou prompt",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
@@ -98,51 +98,59 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Cinzalia decisao Lucas",
-   "status": "bloqueado",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Saldo 6 < 40. Prompt salvo",
-   "status": "bloqueado",
+   "tarefa": "Clipe Liga ou prompt",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
+  },
+  {
+   "id": "aifreeforever",
+   "nome": "AIFreeForever (reserva manual)",
+   "esquadrao": "complexo",
+   "tarefa": "Reserva manual top10",
+   "status": "trabalhando",
+   "url": "https://aifreeforever.com/chat"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Save/flags c/ fontes entregue",
-   "status": "entregue",
+   "tarefa": "Arte estilo3 GBA c/ fontes",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklist parcial, fonte v0.2 antiga",
-   "status": "parcial",
+   "tarefa": "Checklist #61 + QA Cap9",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
+   "id": 61,
+   "status": "concluida",
+   "titulo": "MISSAO #61 NOCTERVA 24 HORAS"
+  },
+  {
    "id": 60,
    "status": "concluida",
    "titulo": "MISSAO #60 NOCTERVA 24 HORAS"
-  },
-  {
-   "id": 59,
-   "status": "concluida",
-   "titulo": "MISSAO #59 NOCTERVA 24 HORAS"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-21T22:40:28Z",
+   "hora": "2026-12-22T00:24:32.094887Z",
    "quem": "Mestre",
-   "texto": "Missao #61 concluida: 6 entregaram, 2 parciais, 6 travaram. Sem compilar, nada pago, sem spoiler."
+   "texto": "Missao #62 despachada: Cap7 v1.2 e Cap8 v1.3 prontos/provados, Cap9 com worker do chat principal. Painel prepara postgame/QA/arte sem compilar."
   }
  ]
 }
