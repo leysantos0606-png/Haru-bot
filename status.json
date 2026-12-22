@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T16:20:00.428882Z",
+ "atualizadoEm": "2026-12-22T16:28:06.857156Z",
  "missao": {
   "id": 66,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "MISSAO #77 NOCTERVA todo mundo trabalhando 24h, Lucas mandou continuar",
   "inicio": "2026-12-22T16:15:26.141Z",
-  "fim": null,
+  "fim": "2026-12-22T16:28:06.781155Z",
   "entregaram": 0,
-  "travaram": 0,
+  "travaram": 15,
   "trabalhando": 0
  },
  "ias": [
@@ -17,120 +17,120 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "status": "bloqueado",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "status": "bloqueado",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "status": "bloqueado",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "status": "bloqueado",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "status": "bloqueado",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "status": "bloqueado",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "nao_acionado",
+   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "status": "bloqueado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "status": "bloqueado",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "status": "bloqueado",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
    "id": "aifree",
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "nao_acionado",
+   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "status": "bloqueado",
    "url": "https://aifreeforever.com/chat"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "status": "bloqueado",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Painel sem invoke/sessao neste subagente - Mestre cobriu local, ver relatorio-final-77",
+   "status": "bloqueado",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -196,6 +196,11 @@
    "hora": "2026-12-22T16:15:26.710Z",
    "quem": "Mestre",
    "texto": "Mestre acordou e assumiu o comando da equipe."
+  },
+  {
+   "hora": "2026-12-22T16:28:06.781155Z",
+   "quem": "Mestre",
+   "texto": "#77 fechada local honesto: painel id 66 sem artifact.invoke_action neste subagente, nenhuma IA externa entregou aqui; reservas OneAI sem sessao, FreeLLMAPI /v1 "
   }
  ]
 }
