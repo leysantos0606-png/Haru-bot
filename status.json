@@ -1,13 +1,13 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T15:22:31.821278Z",
+ "atualizadoEm": "2026-12-22T15:28:42.001334Z",
  "missao": {
   "id": 64,
-  "status": "executando",
-  "titulo": "MISSAO #75 NOCTERVA + HARUKI-CODE todo mundo trabalhando",
+  "status": "concluida",
+  "titulo": "MISSAO #75 NOCTERVA v2",
   "inicio": "2026-12-22T15:20:55.227Z",
-  "fim": null,
+  "fim": "2026-12-22T15:28:41.920711Z",
   "entregaram": 0,
   "travaram": 0,
   "trabalhando": 0
@@ -18,7 +18,7 @@
    "nome": "Claude",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://claude.ai"
   },
   {
@@ -26,7 +26,7 @@
    "nome": "ChatGPT",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://chatgpt.com"
   },
   {
@@ -34,7 +34,7 @@
    "nome": "Kimi",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://kimi.ai"
   },
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -50,7 +50,7 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://chat.z.ai"
   },
   {
@@ -58,7 +58,7 @@
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -66,7 +66,7 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://gemini.google.com"
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://klingai.com"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,7 +106,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://pixverse.ai"
   },
   {
@@ -122,7 +122,7 @@
    "nome": "Perplexity",
    "esquadrao": "organizar",
    "tarefa": "",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://www.perplexity.ai"
   },
   {
@@ -130,15 +130,15 @@
    "nome": "NotebookLM",
    "esquadrao": "organizar",
    "tarefa": "",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
    "id": 64,
-   "status": "executando",
-   "titulo": "MISSAO #75 NOCTERVA + HARUKI-CODE todo mundo trabalhando"
+   "status": "concluida",
+   "titulo": "MISSAO #75 NOCTERVA v2"
   },
   {
    "id": 63,
@@ -206,6 +206,11 @@
    "hora": "2026-12-22T15:21:14.184Z",
    "quem": "Mestre",
    "texto": "Plano fechado. Despachando o ecossistema."
+  },
+  {
+   "hora": "2026-12-22T15:28:41.920711Z",
+   "quem": "Mestre",
+   "texto": "Nocterva v2.6 auditoria final concluida: boot/save antigo, menu, OBJETIVO, cartao, Pokedex, coop/DexNav, save+reload OK. Falta real: trilha gatilhos, tiles G2/G"
   }
  ]
 }
