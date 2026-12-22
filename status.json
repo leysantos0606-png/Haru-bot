@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T14:02:52.753234Z",
+ "atualizadoEm": "2026-12-22T14:24:08.380181Z",
  "missao": {
-  "id": 60,
-  "status": "concluida",
-  "titulo": "MISSAO #71 NOCTERVA todo mundo trabalhando",
-  "inicio": "2026-12-22T13:47:03.478Z",
-  "fim": "2026-12-22T14:02:50.200Z",
-  "entregaram": 10,
-  "travaram": 5,
+  "id": 62,
+  "status": "executando",
+  "titulo": "MISSAO #73 NOCTERVA todo mundo trabalhando 24h, foco 100% jogo do Lucas (PBA/Shougun parados)",
+  "inicio": "2026-12-22T14:23:48.750Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
   "trabalhando": 0
  },
  "ias": [
@@ -17,124 +17,134 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Balance gin7-8 reancorado ás 58/65, curva natural sem boost",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "PT-BR lote4 Pokédex: 10 entradas difíceis, 4 linhas ≤40 chars",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Só conferir cota/sessão kimi.ai, sem prompt se bloqueado",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Follower NPC plano de código: arquivos, structs, riscos (sem implementar)",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria v1.7/v1.8: o que conferir quando v1.8 sair, P0/P1",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Só conferir sessão grátis (finalizadora de prontidão)",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Sons P0 spec implementável: cidade inicial, gin1, gin8, Zona Zero",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Terminar partes travadas após AIFree/OneAI fora",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "nao_acionado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Arte lote4: referência tileset interior ginásio crepuscular estilo3 sem texto (1 imagem gr",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Só conferir sessão/saldo, zero gasto/geração",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Só conferir sessão/saldo, zero gasto/geração",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Só conferir sessão/saldo, zero gasto/geração",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "aifree",
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
-   "tarefa": "Assumir partes travadas OneAI/Kling/PixVerse (só conferência sessão/saldo)",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "nao_acionado",
    "url": "https://aifreeforever.com/chat"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Follower NPC/líder pokeemerald-expansion: fontes primárias p/ plano de código (object even",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklist save/link pós-v1.8 ordenado P0, passo a passo",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
+  {
+   "id": 62,
+   "status": "executando",
+   "titulo": "MISSAO #73 NOCTERVA todo mundo trabalhando 24h, foco 100% jogo do Lucas (PBA/Shougun parad"
+  },
+  {
+   "id": 61,
+   "status": "concluida",
+   "titulo": "MISSAO #72 NOCTERVA TRILHA SONORA TOTALMENTE NOVA ordem Lucas: musicas originais, nada cop"
+  },
   {
    "id": 60,
    "status": "concluida",
@@ -164,68 +174,28 @@
    "id": 55,
    "status": "concluida",
    "titulo": "MISSAO #66 NOCTERVA — Lucas 2026-12-22 03:11: \"Esquece foca todo mundo no Nocterva\" / \"Vou"
-  },
-  {
-   "id": 54,
-   "status": "concluida",
-   "titulo": "MISSÃO #65 NOCTERVA — Lucas: 'Quero todo mundo trabalhando no jogo'"
-  },
-  {
-   "id": 53,
-   "status": "concluida",
-   "titulo": "MISSÃO #53 NOCTERVA 24 HORAS — Lucas: 'Quero todo mundo trabalhando no projeto 24 horas'"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-22T14:02:30.096Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI local fora; Mestre cobre."
-  },
-  {
-   "hora": "2026-12-22T14:02:37.801Z",
+   "hora": "2026-12-22T14:23:49.044Z",
    "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
   },
   {
-   "hora": "2026-12-22T14:02:37.860Z",
-   "quem": "AIFreeForever (reserva manual)",
-   "texto": "Fechamento segurado: OneAIAPIKey, Kling AI, PixVerse travou e o plugin AIFreeForever ainda não assumiu a parte pendente. Despacha nele (aifreeforever.com/chat) "
+   "hora": "2026-12-22T14:23:49.057Z",
+   "quem": "",
+   "texto": "Ordem recebida: MISSAO #73 NOCTERVA todo mundo trabalhando 24h, foco 100% jogo do Lucas (PBA/Shougun parados). Briefing obrigatorio: ~/workspace/pokemon-gba-har"
   },
   {
-   "hora": "2026-12-22T14:02:43.344Z",
-   "quem": "AIFreeForever (reserva manual)",
-   "texto": "AIFreeForever acionado pelas travas; verificando disponibilidade manual."
-  },
-  {
-   "hora": "2026-12-22T14:02:44.672Z",
-   "quem": "AIFreeForever (reserva manual)",
-   "texto": "AIFreeForever indisponível: plugin manual, sem automatizar."
-  },
-  {
-   "hora": "2026-12-22T14:02:44.778Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "AIFreeForever travou e o AIFreeForever e a OneAIAPIKey já estão fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta má"
-  },
-  {
-   "hora": "2026-12-22T14:02:46.574Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI local acionado; conferindo serviço."
-  },
-  {
-   "hora": "2026-12-22T14:02:48.138Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI local fora do ar; Mestre cobre."
-  },
-  {
-   "hora": "2026-12-22T14:02:48.155Z",
+   "hora": "2026-12-22T14:23:49.070Z",
    "quem": "Mestre",
-   "texto": "FreeLLMAPI travou e o AIFreeForever top 10, a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatGPT "
+   "texto": "Mestre conectado. Recebendo a ordem..."
   },
   {
-   "hora": "2026-12-22T14:02:50.181Z",
+   "hora": "2026-12-22T14:23:49.152Z",
    "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "texto": "Mestre acordou e assumiu o comando da equipe."
   }
  ]
 }
