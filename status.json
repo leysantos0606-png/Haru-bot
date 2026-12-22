@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T15:38:58.985553Z",
+ "atualizadoEm": "2026-12-22T15:40:52.075267Z",
  "missao": {
   "id": 64,
   "status": "concluida",
@@ -179,53 +179,53 @@
  "eventos": [
   {
    "hora": "2026-12-22T15:34:25.485Z",
-   "quem": "",
-   "texto": "AIFreeForever (reserva manual): Kling AI travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: GPT-"
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "Kling AI travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: GPT-6.3 Astra pro roteiro/prompt fin"
   },
   {
    "hora": "2026-12-22T15:34:25.544Z",
-   "quem": "",
-   "texto": "Dreamina: Dreamina sessao ok, zero gasto."
+   "quem": "Dreamina",
+   "texto": "Dreamina sessao ok, zero gasto."
   },
   {
    "hora": "2026-12-22T15:34:25.612Z",
-   "quem": "",
-   "texto": "PixVerse: PixVerse sem sessao, zero gasto."
+   "quem": "PixVerse",
+   "texto": "PixVerse sem sessao, zero gasto."
   },
   {
    "hora": "2026-12-22T15:34:25.641Z",
-   "quem": "",
-   "texto": "AIFreeForever (reserva manual): PixVerse travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: GPT-"
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "PixVerse travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: GPT-6.3 Astra pro roteiro/prompt fin"
   },
   {
    "hora": "2026-12-22T15:34:25.681Z",
-   "quem": "",
-   "texto": "Gemini: Gemini entregou Liga/rematch + trilha T2."
+   "quem": "Gemini",
+   "texto": "Gemini entregou Liga/rematch + trilha T2."
   },
   {
    "hora": "2026-12-22T15:34:29.640Z",
-   "quem": "",
-   "texto": "FreeLLMAPI (reserva): FreeLLMAPI /v1 401, Mestre cobre Gen6."
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI /v1 401, Mestre cobre Gen6."
   },
   {
    "hora": "2026-12-22T15:34:29.750Z",
-   "quem": "",
-   "texto": "AIFreeForever (reserva manual): FreeLLMAPI travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: Cl"
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "FreeLLMAPI travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: Claude Opus 5.5 (código/texto long"
   },
   {
    "hora": "2026-12-22T15:34:29.805Z",
-   "quem": "",
-   "texto": "AIFreeForever (reserva manual): AIFree manual nao aberto por ordem."
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "AIFree manual nao aberto por ordem."
   },
   {
    "hora": "2026-12-22T15:34:29.829Z",
-   "quem": "",
-   "texto": "Mestre: AIFreeForever travou e o AIFreeForever top 10, a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude"
+   "quem": "Mestre",
+   "texto": "AIFreeForever travou e o AIFreeForever top 10, a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatG"
   },
   {
    "hora": "2026-12-22T15:38:08.380Z",
-   "quem": "",
-   "texto": "Mestre: Missão cumprida. Resultado final no painel."
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
