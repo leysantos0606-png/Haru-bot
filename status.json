@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T15:41:49.097950Z",
+ "atualizadoEm": "2026-12-22T15:47:07.164625Z",
  "missao": {
   "id": 65,
   "status": "executando",
@@ -10,63 +10,63 @@
   "fim": null,
   "entregaram": 0,
   "travaram": 0,
-  "trabalhando": 0
+  "trabalhando": 13
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Auditoria risco T2: mapa piloto/noite/savedMusic/TransitionMapMusic",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "PT-BR UI DexNav strings curtas GBA",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Só sessão kimi.ai, cota até 2027-01-18, zero gasto",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "T3 sub-lotes por região Cap0-3/4-6/7-9 + surf 656, ordem/risco",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "QoL P0/P1/P2 pós-T2 com custo/risco save",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Só sessão/saldo grátis, finalizadora se travar, zero gasto",
+   "status": "trabalhando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Drama só cena-chave + guia volume/timbre p/ Lucas julgar T2",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
@@ -81,32 +81,32 @@
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "1 conceito grátis capa T2 crepúsculo roxo/ciano sem texto, se sessão",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Só sessão/saldo, zero gasto",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Só sessão/saldo, zero gasto",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Só sessão/saldo, zero gasto",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
@@ -121,16 +121,16 @@
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Fontes QoL GBA save-safe (DexNav/rematch/dificuldade/repel/exp), fonte por item",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Checklist playtest T2 My Boy! + regressão save v2.6→v2.7",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -178,24 +178,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-22T15:41:36.574Z",
-   "quem": "Mestre",
-   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
+   "hora": "2026-12-22T15:45:54.892Z",
+   "quem": "Claude",
+   "texto": "Claude recebeu a tarefa: auditoria risco T2."
   },
   {
-   "hora": "2026-12-22T15:41:36.590Z",
-   "quem": "",
-   "texto": "Ordem recebida: MISSAO #76 NOCTERVA trilha T2 piloto audivel + T3/QoL preparo. Lucas confirmou compilar v2.7 T2 local; PAINEL NAO COMPILA, nao mexe ROM/codigo, "
+   "hora": "2026-12-22T15:45:54.959Z",
+   "quem": "GLM (Z.ai)",
+   "texto": "GLM recebeu a tarefa: QoL P0/P1/P2."
   },
   {
-   "hora": "2026-12-22T15:41:36.656Z",
-   "quem": "Mestre",
-   "texto": "Mestre conectado. Recebendo a ordem..."
+   "hora": "2026-12-22T15:45:55.034Z",
+   "quem": "Kimi",
+   "texto": "Kimi recebeu a tarefa: só conferir sessão/cota."
   },
   {
-   "hora": "2026-12-22T15:41:36.956Z",
-   "quem": "Mestre",
-   "texto": "Mestre acordou e assumiu o comando da equipe."
+   "hora": "2026-12-22T15:45:55.078Z",
+   "quem": "Perplexity",
+   "texto": "Perplexity recebeu a tarefa: fontes QoL save-safe."
+  },
+  {
+   "hora": "2026-12-22T15:45:55.122Z",
+   "quem": "Qwen",
+   "texto": "Qwen recebeu a tarefa: T3 sub-lotes."
+  },
+  {
+   "hora": "2026-12-22T15:45:57.116Z",
+   "quem": "Krea AI",
+   "texto": "Krea recebeu a tarefa: conceito T2 sem texto."
+  },
+  {
+   "hora": "2026-12-22T15:45:57.175Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse recebeu a tarefa: só sessão/saldo."
+  },
+  {
+   "hora": "2026-12-22T15:45:57.256Z",
+   "quem": "Gemini",
+   "texto": "Gemini recebeu a tarefa: drama gate + volume/timbre."
+  },
+  {
+   "hora": "2026-12-22T15:45:57.303Z",
+   "quem": "Kling AI",
+   "texto": "Kling recebeu a tarefa: só sessão/saldo."
+  },
+  {
+   "hora": "2026-12-22T15:45:57.350Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina recebeu a tarefa: só sessão/saldo."
   }
  ]
 }
