@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T14:39:08.981165Z",
+ "atualizadoEm": "2026-12-22T14:41:16.528677Z",
  "missao": {
-  "id": 62,
-  "status": "concluida",
-  "titulo": "MISSAO #73 NOCTERVA todo mundo trabalhando 24h, foco 100% jogo do Lucas",
-  "inicio": "2026-12-22T14:23:48.750Z",
-  "fim": "2026-12-22T14:38:52.827Z",
-  "entregaram": 9,
-  "travaram": 6,
+  "id": 63,
+  "status": "executando",
+  "titulo": "MISSAO #74 NOCTERVA todo mundo trabalhando 24h",
+  "inicio": "2026-12-22T14:41:10.670Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
   "trabalhando": 0
  },
  "ias": [
@@ -17,145 +17,185 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Plano integracao trilha #72",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "PT-BR lote5 Gen4",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "So sessao/cota kimi.ai",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Plano follower detalhado",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria v1.9 P0/P1",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "So sessao/saldo/cota",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Balance Liga/E4+rematches",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local lacuna follower NPC",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "nao_acionado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Arte lote5 UI sem texto",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "So sessao/saldo",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "So sessao/saldo",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "So sessao/saldo",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "aifree",
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva manual nao automatizada",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "nao_acionado",
    "url": "https://aifreeforever.com/chat"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "QoL hack ROMs com fontes",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklist playtest v1.9 P0",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
+   "id": 63,
+   "status": "executando",
+   "titulo": "MISSAO #74 NOCTERVA todo mundo trabalhando 24h"
+  },
+  {
    "id": 62,
    "status": "concluida",
-   "titulo": "MISSAO #73 NOCTERVA todo mundo trabalhando 24h"
+   "titulo": "MISSAO #73 NOCTERVA todo mundo trabalhando 24h, foco 100% jogo do Lucas (PBA/Shougun parad"
   },
   {
    "id": 61,
    "status": "concluida",
-   "titulo": "MISSAO #72 NOCTERVA TRILHA SONORA TOTALMENTE NOVA"
+   "titulo": "MISSAO #72 NOCTERVA TRILHA SONORA TOTALMENTE NOVA ordem Lucas: musicas originais, nada cop"
   },
   {
    "id": 60,
    "status": "concluida",
    "titulo": "MISSAO #71 NOCTERVA todo mundo trabalhando"
+  },
+  {
+   "id": 59,
+   "status": "concluida",
+   "titulo": "MISSAO #70 NOCTERVA — todo mundo trabalhando 24h, foco 100% jogo do Lucas (PBA/Shougun par"
+  },
+  {
+   "id": 58,
+   "status": "concluida",
+   "titulo": "MISSAO #69 NOCTERVA — todo mundo trabalhando 24h, foco 100% jogo do Lucas (PBA/Shougun par"
+  },
+  {
+   "id": 57,
+   "status": "concluida",
+   "titulo": "MISSAO #68 NOCTERVA — Lucas confirmou compilar arte lote2 Santos + PT-BR lote2 (v1"
+  },
+  {
+   "id": 56,
+   "status": "concluida",
+   "titulo": "MISSAO #67 NOCTERVA todo mundo trabalhando, Lucas reclamou monte IA travou"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-22T14:38:52.827Z",
+   "hora": "2026-12-22T14:41:10.931Z",
    "quem": "Mestre",
-   "texto": "Missao cumprida. Resultado final no painel. 9 entregaram, 6 travaram so checagem/reserva."
+   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
+  },
+  {
+   "hora": "2026-12-22T14:41:10.943Z",
+   "quem": "",
+   "texto": "Ordem recebida: MISSAO #74 NOCTERVA todo mundo trabalhando 24h. Lucas confirmou compilar PT-BR lote5 Gen4 (v2.0 local separada, painel nao compila/mexe codigo)."
+  },
+  {
+   "hora": "2026-12-22T14:41:10.955Z",
+   "quem": "Mestre",
+   "texto": "Mestre conectado. Recebendo a ordem..."
+  },
+  {
+   "hora": "2026-12-22T14:41:11.041Z",
+   "quem": "Mestre",
+   "texto": "Mestre acordou e assumiu o comando da equipe."
   }
  ]
 }
