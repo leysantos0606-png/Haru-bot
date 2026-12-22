@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T14:41:16.528677Z",
+ "atualizadoEm": "2026-12-22T14:43:20.777409Z",
  "missao": {
   "id": 63,
   "status": "executando",
@@ -10,23 +10,23 @@
   "fim": null,
   "entregaram": 0,
   "travaram": 0,
-  "trabalhando": 0
+  "trabalhando": 4
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Revisão PT-BR Gen4: termos/categorias, riscos de tradução",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "PT-BR lote6 Gen5: amostra difícil 10 entradas 4 linhas ≤40",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
@@ -121,16 +121,16 @@
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "DexNav-like em GBA (pokeemerald): viabilidade técnica com fontes",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Checklist playtest v2.0 PT-BR Gen4 (Pokédex)",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   }
  ],
@@ -196,6 +196,36 @@
    "hora": "2026-12-22T14:41:11.041Z",
    "quem": "Mestre",
    "texto": "Mestre acordou e assumiu o comando da equipe."
+  },
+  {
+   "hora": "2026-12-22T14:41:23.325Z",
+   "quem": "Mestre",
+   "texto": "Missão #74 Nocterva: briefing lido, app publicado no despacho (11:41 -03). Pré-checagem de sessão na tela antes de cada despacho."
+  },
+  {
+   "hora": "2026-12-22T14:41:25.073Z",
+   "quem": "Mestre",
+   "texto": "Plano fechado. Despachando o ecossistema."
+  },
+  {
+   "hora": "2026-12-22T14:41:30.037Z",
+   "quem": "Perplexity",
+   "texto": "Perplexity recebeu a tarefa: viabilidade DexNav-like GBA com fontes."
+  },
+  {
+   "hora": "2026-12-22T14:41:30.095Z",
+   "quem": "ChatGPT",
+   "texto": "ChatGPT recebeu a tarefa: amostra PT-BR Gen5 difícil."
+  },
+  {
+   "hora": "2026-12-22T14:41:30.146Z",
+   "quem": "Claude",
+   "texto": "Claude recebeu a tarefa: revisão de termos PT-BR Gen4."
+  },
+  {
+   "hora": "2026-12-22T14:41:30.196Z",
+   "quem": "NotebookLM",
+   "texto": "NotebookLM recebeu a tarefa: checklist v2.0 Gen4."
   }
  ]
 }
