@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T20:17:34.454190Z",
+ "atualizadoEm": "2026-12-22T20:30:24.668360Z",
  "missao": {
   "id": 80,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "MISSAO #80 NOCTERVA TERMINAR 100% T5 link coop balance arte UI",
   "inicio": "2026-12-22T20:17:34.390716Z",
-  "fim": null,
+  "fim": "2026-12-22T20:30:24.602570Z",
   "entregaram": 0,
   "travaram": 0,
-  "trabalhando": 5
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -18,7 +18,7 @@
    "nome": "Claude",
    "esquadrao": "complexo",
    "tarefa": "T5 drama cenas-chave",
-   "status": "trabalhando",
+   "status": "entregou",
    "url": "https://claude.ai"
   },
   {
@@ -26,7 +26,7 @@
    "nome": "ChatGPT",
    "esquadrao": "complexo",
    "tarefa": "Batalha link turno diagnostico",
-   "status": "trabalhando",
+   "status": "entregou",
    "url": "https://chatgpt.com"
   },
   {
@@ -34,7 +34,7 @@
    "nome": "Kimi",
    "esquadrao": "complexo",
    "tarefa": "So conferencia cota",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://kimi.ai"
   },
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "Coop link prototipo",
-   "status": "trabalhando",
+   "status": "entregou",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -50,7 +50,7 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "Balance natural",
-   "status": "trabalhando",
+   "status": "entregou",
    "url": "https://chat.z.ai"
   },
   {
@@ -58,7 +58,7 @@
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
    "tarefa": "Reserva gratis",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -66,7 +66,7 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "Arte UI final",
-   "status": "trabalhando",
+   "status": "entregou",
    "url": "https://gemini.google.com"
   },
   {
@@ -74,7 +74,7 @@
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
    "tarefa": "Reserva local",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": ""
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "Arte conceito",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "So conferencia",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://klingai.com"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "So conferencia",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,7 +106,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "So conferencia",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://pixverse.ai"
   },
   {
@@ -114,7 +114,7 @@
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
    "tarefa": "Reserva manual",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://aifreeforever.com/chat"
   },
   {
@@ -122,7 +122,7 @@
    "nome": "Perplexity",
    "esquadrao": "organizar",
    "tarefa": "Fontes link GBA",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://www.perplexity.ai"
   },
   {
@@ -130,14 +130,14 @@
    "nome": "NotebookLM",
    "esquadrao": "organizar",
    "tarefa": "Checklist final",
-   "status": "aguardando",
+   "status": "nao_acionado",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
    "id": 80,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "MISSAO #80 NOCTERVA TERMINAR"
   },
   {
