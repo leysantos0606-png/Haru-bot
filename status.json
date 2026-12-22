@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T15:21:05.784554Z",
+ "atualizadoEm": "2026-12-22T15:22:31.821278Z",
  "missao": {
   "id": 64,
   "status": "executando",
@@ -196,6 +196,16 @@
    "hora": "2026-12-22T15:20:55.853Z",
    "quem": "Mestre",
    "texto": "Mestre acordou e assumiu o comando da equipe."
+  },
+  {
+   "hora": "2026-12-22T15:21:12.535Z",
+   "quem": "Mestre",
+   "texto": "Missão #75 Nocterva+Haruki-Code iniciada. Lendo briefing, sem compilar ROM nem mexer código."
+  },
+  {
+   "hora": "2026-12-22T15:21:14.184Z",
+   "quem": "Mestre",
+   "texto": "Plano fechado. Despachando o ecossistema."
   }
  ]
 }
