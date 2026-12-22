@@ -1,39 +1,39 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T18:43:01.070164Z",
+ "atualizadoEm": "2026-12-22T20:17:34.454190Z",
  "missao": {
-  "id": 79,
+  "id": 80,
   "status": "executando",
-  "titulo": "MISSAO #79 NOCTERVA v3-1 preparo/auditoria painel nao compila - T4 aceite DexNav PT-BR link turno rematch chec",
-  "inicio": "2026-12-22T18:43:01.000881Z",
+  "titulo": "MISSAO #80 NOCTERVA TERMINAR 100% T5 link coop balance arte UI",
+  "inicio": "2026-12-22T20:17:34.390716Z",
   "fim": null,
   "entregaram": 0,
   "travaram": 0,
-  "trabalhando": 0
+  "trabalhando": 5
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria de aceite T4 batalha/vitoria/fanfarra v3-1",
-   "status": "aguardando",
+   "tarefa": "T5 drama cenas-chave",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Checklist DexNav grafico PT-BR rotulos e largura",
-   "status": "aguardando",
+   "tarefa": "Batalha link turno diagnostico",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "So conferencia de sessao/saldo - cota ate 2027-01-18",
+   "tarefa": "So conferencia cota",
    "status": "aguardando",
    "url": "https://kimi.ai"
   },
@@ -41,23 +41,23 @@
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Protocolo executavel batalha link por turno 2 instancias",
-   "status": "aguardando",
+   "tarefa": "Coop link prototipo",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Revisao cruzada frentes 1-3 so com sessao real",
-   "status": "aguardando",
+   "tarefa": "Balance natural",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Reserva so gratis - so entra se outra travar",
+   "tarefa": "Reserva gratis",
    "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
@@ -65,23 +65,23 @@
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Balance rematch pos-Cap9 com numeros e teto anti-farm",
-   "status": "aguardando",
+   "tarefa": "Arte UI final",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local gratis - segura fechamento se OneAI travar",
-   "status": "nao_acionado",
+   "tarefa": "Reserva local",
+   "status": "aguardando",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Arte conceito estilo 3 sem texto camada gratis",
+   "tarefa": "Arte conceito",
    "status": "aguardando",
    "url": "https://www.krea.ai"
   },
@@ -89,7 +89,7 @@
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "So conferencia sessao/saldo zero gasto",
+   "tarefa": "So conferencia",
    "status": "aguardando",
    "url": "https://klingai.com"
   },
@@ -97,7 +97,7 @@
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "So conferencia - Cinzalia aguarda decisao do Lucas",
+   "tarefa": "So conferencia",
    "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
@@ -105,7 +105,7 @@
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "So conferencia sessao/saldo zero gasto",
+   "tarefa": "So conferencia",
    "status": "aguardando",
    "url": "https://pixverse.ai"
   },
@@ -113,15 +113,15 @@
    "id": "aifree",
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva manual AIFreeForever - nunca automatizar o site",
-   "status": "nao_acionado",
+   "tarefa": "Reserva manual",
+   "status": "aguardando",
    "url": "https://aifreeforever.com/chat"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Fontes citadas tilemap/fonte DexNav e link por turno",
+   "tarefa": "Fontes link GBA",
    "status": "aguardando",
    "url": "https://www.perplexity.ai"
   },
@@ -129,38 +129,28 @@
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklist My Boy v3-1 curto na ordem de uso",
+   "tarefa": "Checklist final",
    "status": "aguardando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
+   "id": 80,
+   "status": "executando",
+   "titulo": "MISSAO #80 NOCTERVA TERMINAR"
+  },
+  {
    "id": 79,
    "status": "executando",
-   "titulo": "MISSAO #79 NOCTERVA v3-1 preparo/auditoria painel nao compila"
-  },
-  {
-   "id": 78,
-   "status": "executando 9 entregaram 6 travaram fechamento pendente",
-   "titulo": "MISSAO #78 NOCTERVA preparo pos-v2-9 painel nao compila"
-  },
-  {
-   "id": 77,
-   "status": "concluida",
-   "titulo": "MISSAO #77 NOCTERVA preparo painel nao compila"
+   "titulo": "MISSAO #79 NOCTERVA v3-1"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-22T18:43:01.000881Z",
-   "quem": "Mestre",
-   "texto": "Missao #79 Nocterva v3-1: briefing criado em entregas-missao-79, frentes aguardando despacho e conferencia de sessao real"
-  },
-  {
-   "hora": "2026-12-22T18:43:01.000881Z",
-   "quem": "Mestre",
-   "texto": "Missao #78: 9 entregaram 6 travaram no endpoint as 18:42Z, fechamento ainda pendente - nao repetir frentes"
+   "hora": "2026-12-22T20:17:34.390716Z",
+   "quem": "",
+   "texto": "Missao 80 despachada todo mundo Nocterva"
   }
  ]
 }
