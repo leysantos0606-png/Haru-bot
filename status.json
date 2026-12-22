@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T18:24:26.287132Z",
+ "atualizadoEm": "2026-12-22T18:25:39.771315Z",
  "missao": {
   "id": 67,
   "status": "executando",
@@ -196,6 +196,16 @@
    "hora": "2026-12-22T18:24:03.073Z",
    "quem": "Mestre",
    "texto": "Mestre acordou e assumiu o comando da equipe."
+  },
+  {
+   "hora": "2026-12-22T18:24:55.752Z",
+   "quem": "Mestre",
+   "texto": "Missão #78 Nocterva iniciada. Briefing lido; pré-checagem de sessões antes de despachar."
+  },
+  {
+   "hora": "2026-12-22T18:25:04.737Z",
+   "quem": "Mestre",
+   "texto": "Plano fechado. Despachando o ecossistema."
   }
  ]
 }
