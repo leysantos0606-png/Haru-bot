@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T15:57:52.793485Z",
+ "atualizadoEm": "2026-12-22T16:15:06.293714Z",
  "missao": {
   "id": 65,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "MISSAO #76 NOCTERVA trilha T2 piloto audivel + T3/QoL preparo",
   "inicio": "2026-12-22T15:41:35.859Z",
-  "fim": null,
+  "fim": "2026-12-22T15:57:51.685Z",
   "entregaram": 10,
-  "travaram": 4,
-  "trabalhando": 1
+  "travaram": 5,
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -114,7 +114,7 @@
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
    "tarefa": "Assumir a parte de FreeLLMAPI que travou (RESERVA LOCAL: só entra se o AIFreeForever e a O",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://aifreeforever.com/chat"
   },
   {
@@ -137,7 +137,7 @@
  "historico": [
   {
    "id": 65,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "MISSAO #76 NOCTERVA trilha T2 piloto audivel + T3/QoL preparo"
   },
   {
@@ -178,31 +178,6 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-22T15:54:09.700Z",
-   "quem": "AIFreeForever (reserva manual)",
-   "texto": "Kling AI travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: GPT-6.3 Astra pro roteiro/prompt fin"
-  },
-  {
-   "hora": "2026-12-22T15:54:09.781Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse bloqueado sem sessão, zero gasto."
-  },
-  {
-   "hora": "2026-12-22T15:54:09.821Z",
-   "quem": "AIFreeForever (reserva manual)",
-   "texto": "PixVerse travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: GPT-6.3 Astra pro roteiro/prompt fin"
-  },
-  {
-   "hora": "2026-12-22T15:54:09.873Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina conferido logado, zero gasto."
-  },
-  {
-   "hora": "2026-12-22T15:54:09.928Z",
-   "quem": "Krea AI",
-   "texto": "Krea entregou conceito capa T2 sem texto."
-  },
-  {
    "hora": "2026-12-22T15:54:09.973Z",
    "quem": "FreeLLMAPI (reserva)",
    "texto": "FreeLLMAPI local acionado após OneAI travar."
@@ -226,6 +201,31 @@
    "hora": "2026-12-22T15:54:12.356Z",
    "quem": "AIFreeForever (reserva manual)",
    "texto": "FreeLLMAPI travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: Claude Opus 5.5 (código/texto long"
+  },
+  {
+   "hora": "2026-12-22T15:57:46.891Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
+  },
+  {
+   "hora": "2026-12-22T15:57:46.909Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "Fechamento segurado: OneAIAPIKey, Kling AI, PixVerse, FreeLLMAPI local travou e o plugin AIFreeForever ainda não assumiu a parte pendente. Despacha nele (aifree"
+  },
+  {
+   "hora": "2026-12-22T15:57:49.075Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "AIFreeForever bloqueado p/ automação (manual, ordem #76)."
+  },
+  {
+   "hora": "2026-12-22T15:57:49.096Z",
+   "quem": "Mestre",
+   "texto": "AIFreeForever travou e o AIFreeForever top 10, a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatG"
+  },
+  {
+   "hora": "2026-12-22T15:57:51.653Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
