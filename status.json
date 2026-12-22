@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T15:40:52.075267Z",
+ "atualizadoEm": "2026-12-22T15:41:49.097950Z",
  "missao": {
-  "id": 64,
-  "status": "concluida",
-  "titulo": "MISSAO #75 NOCTERVA + HARUKI-CODE todo mundo trabalhando",
-  "inicio": "2026-12-22T15:20:55.227Z",
-  "fim": "2026-12-22T15:38:08.400Z",
-  "entregaram": 8,
-  "travaram": 7,
+  "id": 65,
+  "status": "executando",
+  "titulo": "MISSAO #76 NOCTERVA trilha T2 piloto audivel + T3/QoL preparo",
+  "inicio": "2026-12-22T15:41:35.859Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
   "trabalhando": 0
  },
  "ias": [
@@ -17,124 +17,129 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Arquitetura Haruki-Code: proximas features legitimas priorizadas + riscos",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "PT-BR Pokedex Gen6 amostra dificil 10 entradas, 4 linhas <=40 chars",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "So sessao kimi.ai (cota ate 2027-01-18), zero gasto",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Coop/link proximo passo GBA OU seguranca GUI Haruki-Code - declarar escolha",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria regressao v2.2-v2.5 P0/P1 pelos relatorios",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "So sessao/saldo gratis, zero gasto (finalizadora se travar)",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Balance Liga/rematch/postgame + trilha T2 drama/suspense/medo so onde precisa",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local terminar Gen6 apos ChatGPT/OneAI travarem",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "nao_acionado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "1 imagem gratis tiles building crepusculo roxo/ciano sem texto",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "So sessao/saldo, zero gasto",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "So sessao/saldo, zero gasto",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "So sessao/saldo, zero gasto",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "aifree",
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva manual - nao automatizar site (ordem briefing #75)",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "nao_acionado",
    "url": "https://aifreeforever.com/chat"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Fontes: tiles secundarios G3/G2 building GBA + provedores OpenAI-compat/Ollama Haruki-Code",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklists playtest v2.5 tiles G1 My Boy! + GUI Haruki-Code v0.6",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
+  {
+   "id": 65,
+   "status": "executando",
+   "titulo": "MISSAO #76 NOCTERVA trilha T2 piloto audivel + T3/QoL preparo"
+  },
   {
    "id": 64,
    "status": "concluida",
@@ -169,63 +174,28 @@
    "id": 58,
    "status": "concluida",
    "titulo": "MISSAO #69 NOCTERVA — todo mundo trabalhando 24h, foco 100% jogo do Lucas (PBA/Shougun par"
-  },
-  {
-   "id": 57,
-   "status": "concluida",
-   "titulo": "MISSAO #68 NOCTERVA — Lucas confirmou compilar arte lote2 Santos + PT-BR lote2 (v1"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-22T15:34:25.485Z",
-   "quem": "AIFreeForever (reserva manual)",
-   "texto": "Kling AI travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: GPT-6.3 Astra pro roteiro/prompt fin"
-  },
-  {
-   "hora": "2026-12-22T15:34:25.544Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina sessao ok, zero gasto."
-  },
-  {
-   "hora": "2026-12-22T15:34:25.612Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse sem sessao, zero gasto."
-  },
-  {
-   "hora": "2026-12-22T15:34:25.641Z",
-   "quem": "AIFreeForever (reserva manual)",
-   "texto": "PixVerse travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: GPT-6.3 Astra pro roteiro/prompt fin"
-  },
-  {
-   "hora": "2026-12-22T15:34:25.681Z",
-   "quem": "Gemini",
-   "texto": "Gemini entregou Liga/rematch + trilha T2."
-  },
-  {
-   "hora": "2026-12-22T15:34:29.640Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI /v1 401, Mestre cobre Gen6."
-  },
-  {
-   "hora": "2026-12-22T15:34:29.750Z",
-   "quem": "AIFreeForever (reserva manual)",
-   "texto": "FreeLLMAPI travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: Claude Opus 5.5 (código/texto long"
-  },
-  {
-   "hora": "2026-12-22T15:34:29.805Z",
-   "quem": "AIFreeForever (reserva manual)",
-   "texto": "AIFree manual nao aberto por ordem."
-  },
-  {
-   "hora": "2026-12-22T15:34:29.829Z",
+   "hora": "2026-12-22T15:41:36.574Z",
    "quem": "Mestre",
-   "texto": "AIFreeForever travou e o AIFreeForever top 10, a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatG"
+   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
   },
   {
-   "hora": "2026-12-22T15:38:08.380Z",
+   "hora": "2026-12-22T15:41:36.590Z",
+   "quem": "",
+   "texto": "Ordem recebida: MISSAO #76 NOCTERVA trilha T2 piloto audivel + T3/QoL preparo. Lucas confirmou compilar v2.7 T2 local; PAINEL NAO COMPILA, nao mexe ROM/codigo, "
+  },
+  {
+   "hora": "2026-12-22T15:41:36.656Z",
    "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "texto": "Mestre conectado. Recebendo a ordem..."
+  },
+  {
+   "hora": "2026-12-22T15:41:36.956Z",
+   "quem": "Mestre",
+   "texto": "Mestre acordou e assumiu o comando da equipe."
   }
  ]
 }
