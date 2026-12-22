@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T13:47:54.859711Z",
+ "atualizadoEm": "2026-12-22T14:02:52.753234Z",
  "missao": {
   "id": 60,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "MISSAO #71 NOCTERVA todo mundo trabalhando",
   "inicio": "2026-12-22T13:47:03.478Z",
-  "fim": null,
-  "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 13
+  "fim": "2026-12-22T14:02:50.200Z",
+  "entregaram": 10,
+  "travaram": 5,
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -18,7 +18,7 @@
    "nome": "Claude",
    "esquadrao": "complexo",
    "tarefa": "Balance gin7-8 reancorado ás 58/65, curva natural sem boost",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
@@ -26,7 +26,7 @@
    "nome": "ChatGPT",
    "esquadrao": "complexo",
    "tarefa": "PT-BR lote4 Pokédex: 10 entradas difíceis, 4 linhas ≤40 chars",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
@@ -34,7 +34,7 @@
    "nome": "Kimi",
    "esquadrao": "complexo",
    "tarefa": "Só conferir cota/sessão kimi.ai, sem prompt se bloqueado",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://kimi.ai"
   },
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "Follower NPC plano de código: arquivos, structs, riscos (sem implementar)",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -50,7 +50,7 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "Auditoria v1.7/v1.8: o que conferir quando v1.8 sair, P0/P1",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.z.ai"
   },
   {
@@ -58,7 +58,7 @@
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
    "tarefa": "Só conferir sessão grátis (finalizadora de prontidão)",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -66,15 +66,15 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "Sons P0 spec implementável: cidade inicial, gin1, gin8, Zona Zero",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "nao_acionado",
+   "tarefa": "Terminar partes travadas após AIFree/OneAI fora",
+   "status": "bloqueado",
    "url": ""
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "Arte lote4: referência tileset interior ginásio crepuscular estilo3 sem texto (1 imagem gr",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "Só conferir sessão/saldo, zero gasto/geração",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Só conferir sessão/saldo, zero gasto/geração",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,15 +106,15 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Só conferir sessão/saldo, zero gasto/geração",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
    "id": "aifree",
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "nao_acionado",
+   "tarefa": "Assumir partes travadas OneAI/Kling/PixVerse (só conferência sessão/saldo)",
+   "status": "bloqueado",
    "url": "https://aifreeforever.com/chat"
   },
   {
@@ -122,7 +122,7 @@
    "nome": "Perplexity",
    "esquadrao": "organizar",
    "tarefa": "Follower NPC/líder pokeemerald-expansion: fontes primárias p/ plano de código (object even",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
@@ -130,14 +130,14 @@
    "nome": "NotebookLM",
    "esquadrao": "organizar",
    "tarefa": "Checklist save/link pós-v1.8 ordenado P0, passo a passo",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
   {
    "id": 60,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "MISSAO #71 NOCTERVA todo mundo trabalhando"
   },
   {
@@ -178,54 +178,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-22T13:47:40.917Z",
-   "quem": "Kimi",
-   "texto": "Kimi: conferência de cota/sessão."
+   "hora": "2026-12-22T14:02:30.096Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI local fora; Mestre cobre."
   },
   {
-   "hora": "2026-12-22T13:47:41.019Z",
-   "quem": "OneAIAPIKey",
-   "texto": "OneAI: conferência de sessão grátis."
+   "hora": "2026-12-22T14:02:37.801Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   },
   {
-   "hora": "2026-12-22T13:47:41.071Z",
-   "quem": "NotebookLM",
-   "texto": "NotebookLM recebeu a tarefa: checklist save/link pós-v1.8."
+   "hora": "2026-12-22T14:02:37.860Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "Fechamento segurado: OneAIAPIKey, Kling AI, PixVerse travou e o plugin AIFreeForever ainda não assumiu a parte pendente. Despacha nele (aifreeforever.com/chat) "
   },
   {
-   "hora": "2026-12-22T13:47:41.132Z",
-   "quem": "GLM (Z.ai)",
-   "texto": "GLM recebeu a tarefa: auditoria v1.7/v1.8."
+   "hora": "2026-12-22T14:02:43.344Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "AIFreeForever acionado pelas travas; verificando disponibilidade manual."
   },
   {
-   "hora": "2026-12-22T13:47:41.195Z",
-   "quem": "Claude",
-   "texto": "Claude recebeu a tarefa: balance gin7-8 caps 58/65."
+   "hora": "2026-12-22T14:02:44.672Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "AIFreeForever indisponível: plugin manual, sem automatizar."
   },
   {
-   "hora": "2026-12-22T13:47:43.424Z",
-   "quem": "Kling AI",
-   "texto": "Kling: conferência sessão/saldo."
+   "hora": "2026-12-22T14:02:44.778Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "AIFreeForever travou e o AIFreeForever e a OneAIAPIKey já estão fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta má"
   },
   {
-   "hora": "2026-12-22T13:47:43.496Z",
-   "quem": "Krea AI",
-   "texto": "Krea recebeu a tarefa: arte lote4 tileset ginásio."
+   "hora": "2026-12-22T14:02:46.574Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI local acionado; conferindo serviço."
   },
   {
-   "hora": "2026-12-22T13:47:43.584Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina: conferência sessão/saldo."
+   "hora": "2026-12-22T14:02:48.138Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI local fora do ar; Mestre cobre."
   },
   {
-   "hora": "2026-12-22T13:47:43.676Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse: conferência sessão/saldo."
+   "hora": "2026-12-22T14:02:48.155Z",
+   "quem": "Mestre",
+   "texto": "FreeLLMAPI travou e o AIFreeForever top 10, a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatGPT "
   },
   {
-   "hora": "2026-12-22T13:47:43.766Z",
-   "quem": "Gemini",
-   "texto": "Gemini recebeu a tarefa: sons P0."
+   "hora": "2026-12-22T14:02:50.181Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
