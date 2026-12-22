@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T04:24:17.214496Z",
+ "atualizadoEm": "2026-12-22T04:36:08.917128Z",
  "missao": {
   "id": 64,
-  "status": "trabalhando",
+  "status": "concluida",
   "titulo": "MISSAO #64 NOCTERVA 24 HORAS — postgame v1",
   "inicio": "2026-12-22T04:24:17.141001Z",
-  "fim": null,
-  "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 15
+  "fim": "2026-12-22T04:36:08.823613Z",
+  "entregaram": 6,
+  "travaram": 7,
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -18,7 +18,7 @@
    "nome": "Claude",
    "esquadrao": "complexo",
    "tarefa": "Falas rematches/cameos postgame",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
@@ -26,7 +26,7 @@
    "nome": "ChatGPT",
    "esquadrao": "complexo",
    "tarefa": "Plano integracao arte estilo 3",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
@@ -34,7 +34,7 @@
    "nome": "Kimi",
    "esquadrao": "complexo",
    "tarefa": "Missoes postgame onda 2",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://kimi.ai"
   },
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "PT-BR telas menores/descricoes",
-   "status": "trabalhando",
+   "status": "parcial",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -50,7 +50,7 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "Auditoria checklist entrega v1.5",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.z.ai"
   },
   {
@@ -58,7 +58,7 @@
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
    "tarefa": "Reserva gratis",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -66,7 +66,7 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "Curva natural Cap0-postgame",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
@@ -74,7 +74,7 @@
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
    "tarefa": "Reserva local custo 0",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": ""
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "Arte Zona Zero estilo3 sem texto",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "Clipe postgame ou prompt",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Cinzalia decisao Lucas",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,7 +106,7 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Clipe Zona Zero ou prompt",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
@@ -114,7 +114,7 @@
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
    "tarefa": "Reserva manual top10",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://aifreeforever.com/chat"
   },
   {
@@ -122,7 +122,7 @@
    "nome": "Perplexity",
    "esquadrao": "organizar",
    "tarefa": "Sons/musica GBA c/ fontes",
-   "status": "trabalhando",
+   "status": "parcial",
    "url": "https://www.perplexity.ai"
   },
   {
@@ -130,11 +130,16 @@
    "nome": "NotebookLM",
    "esquadrao": "organizar",
    "tarefa": "Checklist #63 + lacunas v1.5",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
   }
  ],
  "historico": [
+  {
+   "id": 64,
+   "status": "concluida",
+   "titulo": "MISSAO #64 NOCTERVA 24 HORAS"
+  },
   {
    "id": 63,
    "status": "concluida",
@@ -144,11 +149,6 @@
    "id": 62,
    "status": "concluida",
    "titulo": "MISSAO #62 NOCTERVA 24 HORAS"
-  },
-  {
-   "id": 61,
-   "status": "concluida",
-   "titulo": "MISSAO #61 NOCTERVA 24 HORAS"
   }
  ],
  "eventos": [
@@ -156,6 +156,11 @@
    "hora": "2026-12-22T04:24:17.141001Z",
    "quem": "Mestre",
    "texto": "Missao #64 despachada: postgame v1.5 com worker principal em playtest ativo, sem relatorio ainda. Painel prepara arte/PT-BR/curva/QA sem compilar."
+  },
+  {
+   "hora": "2026-12-22T04:36:08.823613Z",
+   "quem": "Mestre",
+   "texto": "Missao #64 concluida: 6 entregaram, 2 parciais, 7 travaram/so conferidos. Frente do Kimi coberta pelo Mestre. v1.5 segue em playtest, sem relatorio. Sem compila"
   }
  ]
 }
