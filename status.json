@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T04:36:08.917128Z",
+ "atualizadoEm": "2026-12-22T05:27:52.103272Z",
  "missao": {
-  "id": 64,
-  "status": "concluida",
-  "titulo": "MISSAO #64 NOCTERVA 24 HORAS — postgame v1",
-  "inicio": "2026-12-22T04:24:17.141001Z",
-  "fim": "2026-12-22T04:36:08.823613Z",
-  "entregaram": 6,
-  "travaram": 7,
+  "id": 54,
+  "status": "executando",
+  "titulo": "MISSÃO #65 NOCTERVA — Lucas: 'Quero todo mundo trabalhando no jogo'",
+  "inicio": "2026-12-22T05:27:47.771Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
   "trabalhando": 0
  },
  "ias": [
@@ -17,150 +17,185 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Falas rematches/cameos postgame",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Plano integracao arte estilo 3",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Missoes postgame onda 2",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "PT-BR telas menores/descricoes",
-   "status": "parcial",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria checklist entrega v1.5",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Reserva gratis",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Curva natural Cap0-postgame",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local custo 0",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "nao_acionado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Arte Zona Zero estilo3 sem texto",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Clipe postgame ou prompt",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Cinzalia decisao Lucas",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Clipe Zona Zero ou prompt",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
-  },
-  {
-   "id": "aifreeforever",
-   "nome": "AIFreeForever (reserva manual)",
-   "esquadrao": "complexo",
-   "tarefa": "Reserva manual top10",
-   "status": "bloqueado",
-   "url": "https://aifreeforever.com/chat"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Sons/musica GBA c/ fontes",
-   "status": "parcial",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklist #63 + lacunas v1.5",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://notebooklm.google.com"
+  },
+  {
+   "id": "aifree",
+   "nome": "aifree",
+   "esquadrao": "complexo",
+   "tarefa": "",
+   "status": "nao_acionado",
+   "url": ""
   }
  ],
  "historico": [
   {
-   "id": 64,
-   "status": "concluida",
-   "titulo": "MISSAO #64 NOCTERVA 24 HORAS"
+   "id": 54,
+   "status": "executando",
+   "titulo": "MISSÃO #65 NOCTERVA — Lucas: 'Quero todo mundo trabalhando no jogo'"
   },
   {
-   "id": 63,
+   "id": 53,
    "status": "concluida",
-   "titulo": "MISSAO #63 NOCTERVA 24 HORAS"
+   "titulo": "MISSÃO #53 NOCTERVA 24 HORAS — Lucas: 'Quero todo mundo trabalhando no projeto 24 horas'"
   },
   {
-   "id": 62,
+   "id": 52,
    "status": "concluida",
-   "titulo": "MISSAO #62 NOCTERVA 24 HORAS"
+   "titulo": "MISSÃO #52 — Nocterva apoio (arte/balanceamento/textos/sons)"
+  },
+  {
+   "id": 51,
+   "status": "concluida",
+   "titulo": "MISSÃO #51 NOCTERVA — AJUSTES FINAIS E CONGELAMENTO DO ROTEIRO"
+  },
+  {
+   "id": 50,
+   "status": "concluida",
+   "titulo": "MISSÃO #49 NOCTERVA — CONTINUAÇÃO APÓS INTERRUPÇÃO"
+  },
+  {
+   "id": 49,
+   "status": "erro",
+   "titulo": "MISSÃO #49 NOCTERVA — CORREÇÕES FINAIS DE TEXTO"
+  },
+  {
+   "id": 48,
+   "status": "concluida",
+   "titulo": "MISSÃO #48 NOCTERVA — TERCEIRA CIRURGIA DA HISTÓRIA"
+  },
+  {
+   "id": 47,
+   "status": "concluida",
+   "titulo": "MISSÃO #47 NOCTERVA — SEGUNDA CIRURGIA DA HISTÓRIA"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-22T04:24:17.141001Z",
+   "hora": "2026-12-22T05:27:48.168Z",
    "quem": "Mestre",
-   "texto": "Missao #64 despachada: postgame v1.5 com worker principal em playtest ativo, sem relatorio ainda. Painel prepara arte/PT-BR/curva/QA sem compilar."
+   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
   },
   {
-   "hora": "2026-12-22T04:36:08.823613Z",
+   "hora": "2026-12-22T05:27:48.186Z",
+   "quem": "",
+   "texto": "Ordem recebida: MISSÃO #65 NOCTERVA — Lucas: 'Quero todo mundo trabalhando no jogo'. Postgame v1.5 entregue; próxima frente arte estilo 3 + PT-BR total + multip"
+  },
+  {
+   "hora": "2026-12-22T05:27:48.205Z",
    "quem": "Mestre",
-   "texto": "Missao #64 concluida: 6 entregaram, 2 parciais, 7 travaram/so conferidos. Frente do Kimi coberta pelo Mestre. v1.5 segue em playtest, sem relatorio. Sem compila"
+   "texto": "Mestre conectado. Recebendo a ordem..."
+  },
+  {
+   "hora": "2026-12-22T05:27:48.321Z",
+   "quem": "Mestre",
+   "texto": "Mestre acordou e assumiu o comando da equipe."
   }
  ]
 }
