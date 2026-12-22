@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T06:37:39.692868Z",
+ "atualizadoEm": "2026-12-22T06:38:04.538345Z",
  "missao": {
   "id": 55,
   "status": "concluida",
@@ -110,6 +110,14 @@
    "url": "https://pixverse.ai"
   },
   {
+   "id": "aifree",
+   "nome": "AIFreeForever (reserva manual)",
+   "esquadrao": "complexo",
+   "tarefa": "Assumir a parte de Kling AI que travou (Vídeo cinematográfico: Conferir saldo (conhecido 1",
+   "status": "bloqueado",
+   "url": "https://aifreeforever.com/chat"
+  },
+  {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
@@ -124,14 +132,6 @@
    "tarefa": "Checklist pós-#65 sinalizando fonte GDD v0.2 velha (5 conflitos), dependências arte/PT-BR/",
    "status": "entregue",
    "url": "https://notebooklm.google.com"
-  },
-  {
-   "id": "aifree",
-   "nome": "aifree",
-   "esquadrao": "complexo",
-   "tarefa": "Assumir a parte de Kling AI que travou (Vídeo cinematográfico: Conferir saldo (conhecido 1",
-   "status": "bloqueado",
-   "url": ""
   }
  ],
  "historico": [
@@ -184,7 +184,7 @@
   },
   {
    "hora": "2026-12-22T06:29:43.892Z",
-   "quem": "aifree",
+   "quem": "AIFreeForever (reserva manual)",
    "texto": "OneAIAPIKey travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: Claude Opus 5.5 (código/texto lon"
   },
   {
@@ -204,7 +204,7 @@
   },
   {
    "hora": "2026-12-22T06:35:43.571Z",
-   "quem": "aifree",
+   "quem": "AIFreeForever (reserva manual)",
    "texto": "AIFreeForever: manual sem automatizar, cobertura do Mestre vale."
   },
   {
