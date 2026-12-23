@@ -105,6 +105,14 @@ teste('personalidade própria, sem agir igual à Sants', () => {
   assert.match(prompt, /Se ele mandar, você obedece/);
   assert.match(montarPromptHaru({ papel: 'membro' }), /bem mais escroto, debochado, egoísta, zueiro e travesso/);
 });
+teste('time: Haru Corinthians, Sants Flamengo', () => {
+  const prompt = montarPromptHaru({ papel: 'membro' });
+  assert.match(prompt, /Seu time favorito é o Corinthians/);
+  assert.match(prompt, /time da Sants é o Flamengo/);
+  assert.match(respostaConhecida('qual é o seu time?', 'dono'), /Corinthians/);
+  assert.match(respostaConhecida('qual o time da Sants?'), /Flamengo/);
+  assert.match(respostaConhecida('qual o time da sua irmã?'), /Flamengo/);
+});
 teste('frases próprias quando a irmã entra e sai', () => {
   assert.match(fraseIrmaEntra(), /irmã|Sants|fantasminha/i);
   assert.match(fraseIrmaSai(), /irmã|Sants|fantasminha/i);
