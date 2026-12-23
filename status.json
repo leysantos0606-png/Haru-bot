@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
- "versao": "3.7.0",
- "atualizadoEm": "2026-12-22T20:30:24.668360Z",
+ "versao": "3.8.0",
+ "atualizadoEm": "2026-12-23T02:43:22.068787Z",
  "missao": {
-  "id": 80,
+  "id": 67,
   "status": "concluida",
-  "titulo": "MISSAO #80 NOCTERVA TERMINAR 100% T5 link coop balance arte UI",
-  "inicio": "2026-12-22T20:17:34.390716Z",
-  "fim": "2026-12-22T20:30:24.602570Z",
-  "entregaram": 0,
-  "travaram": 0,
+  "titulo": "MISSAO #78 NOCTERVA todo mundo trabalhando 24h, foco 100% jogo do Lucas (PBA/Shougun parados)",
+  "inicio": "2026-12-22T18:24:02.707Z",
+  "fim": "2026-12-22T18:42:57.819Z",
+  "entregaram": 9,
+  "travaram": 6,
   "trabalhando": 0
  },
  "ias": [
@@ -17,140 +17,231 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "T5 drama cenas-chave",
-   "status": "entregou",
+   "tarefa": "Auditoria v2.9 + tabela T3 Cap7-9/postgame",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Batalha link turno diagnostico",
-   "status": "entregou",
+   "tarefa": "Plano T4 batalha/vitoria/fanfarra com aceite",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "So conferencia cota",
-   "status": "nao_acionado",
+   "tarefa": "So conferencia sessao/cota kimi.ai",
+   "status": "entregue",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Coop link prototipo",
-   "status": "entregou",
+   "tarefa": "Protocolo link turno + coop link",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Balance natural",
-   "status": "entregou",
+   "tarefa": "G3 generic_building se sessao real",
+   "status": "bloqueado",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Reserva gratis",
-   "status": "nao_acionado",
+   "tarefa": "So conferencia sessao/saldo, zero gasto",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Arte UI final",
-   "status": "entregou",
+   "tarefa": "Balance rematch/E4 pos-Cap9 sem boost",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva local",
-   "status": "nao_acionado",
+   "tarefa": "Finalizar a parte de AIFreeForever que travou (PLUGIN SUBSTITUTO: travou uma IA, ele assum",
+   "status": "bloqueado",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Arte conceito",
-   "status": "nao_acionado",
+   "tarefa": "Conceito arte Cap7-9 sem texto, gratis",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "So conferencia",
-   "status": "nao_acionado",
+   "tarefa": "So conferencia sessao/saldo zero gasto",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "So conferencia",
-   "status": "nao_acionado",
+   "tarefa": "So conferencia sessao/saldo zero gasto",
+   "status": "entregue",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "So conferencia",
-   "status": "nao_acionado",
+   "tarefa": "So conferencia sessao/saldo zero gasto",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
    "id": "aifree",
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
-   "tarefa": "Reserva manual",
-   "status": "nao_acionado",
+   "tarefa": "Assumir a parte de OneAIAPIKey que travou (FINALIZADORA: travou o AIFreeForever, ela termi",
+   "status": "bloqueado",
    "url": "https://aifreeforever.com/chat"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Fontes link GBA",
-   "status": "nao_acionado",
+   "tarefa": "Fontes QoL/DexNav grafico GBA + link emulador 2 instancias",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklist final",
-   "status": "nao_acionado",
+   "tarefa": "Checklist My Boy! v2.9",
+   "status": "entregue",
    "url": "https://notebooklm.google.com"
+  },
+  {
+   "id": "antigravity",
+   "nome": "Antigravity",
+   "esquadrao": "complexo",
+   "tarefa": "CLI local logado — revisão código/bugs, reserva após FreeLLMAPI",
+   "status": "pronto",
+   "url": "https://antigravity.google"
+  },
+  {
+   "id": "opencode",
+   "nome": "OpenCode",
+   "esquadrao": "complexo",
+   "tarefa": "Agente código local via FreeLLMAPI grátis — reserva final",
+   "status": "pronto",
+   "url": ""
   }
  ],
  "historico": [
   {
-   "id": 80,
+   "id": 67,
    "status": "concluida",
-   "titulo": "MISSAO #80 NOCTERVA TERMINAR"
+   "titulo": "MISSAO #78 NOCTERVA todo mundo trabalhando 24h, foco 100% jogo do Lucas (PBA/Shougun parad"
   },
   {
-   "id": 79,
-   "status": "executando",
-   "titulo": "MISSAO #79 NOCTERVA v3-1"
+   "id": 66,
+   "status": "concluida",
+   "titulo": "MISSAO #77 NOCTERVA todo mundo trabalhando 24h, Lucas mandou continuar"
+  },
+  {
+   "id": 65,
+   "status": "concluida",
+   "titulo": "MISSAO #76 NOCTERVA trilha T2 piloto audivel + T3/QoL preparo"
+  },
+  {
+   "id": 64,
+   "status": "concluida",
+   "titulo": "MISSAO #75 NOCTERVA + HARUKI-CODE todo mundo trabalhando"
+  },
+  {
+   "id": 63,
+   "status": "concluida",
+   "titulo": "MISSAO #74 NOCTERVA todo mundo trabalhando 24h"
+  },
+  {
+   "id": 62,
+   "status": "concluida",
+   "titulo": "MISSAO #73 NOCTERVA todo mundo trabalhando 24h, foco 100% jogo do Lucas (PBA/Shougun parad"
+  },
+  {
+   "id": 61,
+   "status": "concluida",
+   "titulo": "MISSAO #72 NOCTERVA TRILHA SONORA TOTALMENTE NOVA ordem Lucas: musicas originais, nada cop"
+  },
+  {
+   "id": 60,
+   "status": "concluida",
+   "titulo": "MISSAO #71 NOCTERVA todo mundo trabalhando"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-22T20:17:34.390716Z",
-   "quem": "",
-   "texto": "Missao 80 despachada todo mundo Nocterva"
+   "hora": "2026-12-22T18:40:54.851Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse recebeu a tarefa: conferencia."
+  },
+  {
+   "hora": "2026-12-22T18:40:59.432Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse bloqueado sem sessao."
+  },
+  {
+   "hora": "2026-12-22T18:40:59.462Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "PixVerse travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: GPT-6.3 Astra pro roteiro/prompt fin"
+  },
+  {
+   "hora": "2026-12-22T18:41:03.536Z",
+   "quem": "Gemini",
+   "texto": "Gemini recebeu a tarefa: balance."
+  },
+  {
+   "hora": "2026-12-22T18:41:10.513Z",
+   "quem": "Gemini",
+   "texto": "Gemini entregou balance rematch/E4."
+  },
+  {
+   "hora": "2026-12-22T18:41:15.771Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "AIFreeForever manual nao automatizado; Mestre cobre."
+  },
+  {
+   "hora": "2026-12-22T18:41:15.824Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "AIFreeForever travou e o AIFreeForever e a OneAIAPIKey já estão fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta má"
+  },
+  {
+   "hora": "2026-12-22T18:41:21.520Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI bloqueado 401; Mestre cobre."
+  },
+  {
+   "hora": "2026-12-22T18:41:21.563Z",
+   "quem": "Mestre",
+   "texto": "FreeLLMAPI travou e o AIFreeForever top 10, a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatGPT "
+  },
+  {
+   "hora": "2026-12-22T18:42:57.805Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
