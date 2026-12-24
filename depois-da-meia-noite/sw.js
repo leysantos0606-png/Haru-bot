@@ -1,5 +1,5 @@
 const CACHE = "meia-noite-v11";
-const ARQUIVOS = ["./", "index.html", "styles.css", "app.js", "peerjs.min.js", "manifest.webmanifest", "icons/icon.svg"];
+const ARQUIVOS = ["index.html", "styles.css", "app.js", "peerjs.min.js", "manifest.webmanifest", "icons/icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
 });
