@@ -1,7 +1,7 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.8.0",
- "atualizadoEm": "2026-12-24T04:48:57.584038Z",
+ "atualizadoEm": "2026-12-24T04:49:48.115690Z",
  "missao": {
   "id": 69,
   "status": "executando",
@@ -9,48 +9,48 @@
   "inicio": "2026-12-24T04:48:48.949Z",
   "fim": null,
   "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 0
+  "travaram": 1,
+  "trabalhando": 14
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Auditar título/intro Emerald remanescente (intro vanilla, Rayquaza, logo) e plano de troca",
+   "status": "trabalhando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Campanha Cap0-9/postgame: rotas/warps/scripts, riscos de softlock e como provar.",
+   "status": "trabalhando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Duplicatas NPC/eventos/textos/itens: método de detecção e prioridades.",
+   "status": "trabalhando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Performance/travadas/crashes Calvin+parceira/coop/link: hipóteses e testes de prova.",
+   "status": "trabalhando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Menus/save/dex: riscos e checklist de prova (save antigo, dex 1025).",
+   "status": "trabalhando",
    "url": "https://chat.z.ai"
   },
   {
@@ -65,8 +65,8 @@
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Revisão furos QA: o que falta provar antes de declarar pronto.",
+   "status": "trabalhando",
    "url": "https://gemini.google.com"
   },
   {
@@ -81,72 +81,72 @@
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Pré-checagem sessão; se utilizável, conceito preview tela título Nocterva (não aplicar sem",
+   "status": "trabalhando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Pré-checagem sessão; conceito intro Nocterva só se utilizável sem pagar.",
+   "status": "trabalhando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Pré-checagem sessão; conceito título Nocterva só se utilizável sem pagar.",
+   "status": "trabalhando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Pré-checagem sessão; conceito intro Nocterva só se utilizável sem pagar.",
+   "status": "trabalhando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "aifree",
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Assumir a parte de Antigravity que travou (Revisão de código, bugs e diálogo — CLI 1.6.2 l",
+   "status": "trabalhando",
    "url": "https://aifreeforever.com/chat"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Checklist QA hack GBA/pokeemerald com fontes: warps, scripts, duplicatas, crash parceiro.",
+   "status": "trabalhando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Organizar checklist playthrough novo jogo Haruki+Santos até Calvin + fronteiras.",
+   "status": "trabalhando",
    "url": "https://notebooklm.google.com"
   },
   {
    "id": "antigravity",
    "nome": "Antigravity",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "CLI local: revisão bugs/diálogo QA (somente leitura).",
+   "status": "bloqueado",
    "url": "https://antigravity.google"
   },
   {
    "id": "opencode",
    "nome": "OpenCode",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Local via FreeLLMAPI: revisão código QA (somente leitura).",
+   "status": "trabalhando",
    "url": ""
   }
  ],
@@ -194,29 +194,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-24T04:48:49.188Z",
-   "quem": "Mestre",
-   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
+   "hora": "2026-12-24T04:49:17.129Z",
+   "quem": "Claude",
+   "texto": "Claude recebeu a tarefa: título/intro Emerald."
   },
   {
-   "hora": "2026-12-24T04:48:49.201Z",
-   "quem": "",
-   "texto": "Ordem recebida: MISSAO #82 NOCTERVA QA TOTAL todo mundo testando, ordem Lucas. Briefing obrigatorio ~/workspace/pokemon-gba-haruki/entregas-missao-82/BRIEFING.m"
+   "hora": "2026-12-24T04:49:17.166Z",
+   "quem": "Gemini",
+   "texto": "Gemini recebeu a tarefa: revisão de furos."
   },
   {
-   "hora": "2026-12-24T04:48:49.212Z",
-   "quem": "Mestre",
-   "texto": "Mestre conectado. Recebendo a ordem..."
+   "hora": "2026-12-24T04:49:19.414Z",
+   "quem": "Antigravity",
+   "texto": "Antigravity recebeu a tarefa: revisão local."
   },
   {
-   "hora": "2026-12-24T04:48:49.320Z",
-   "quem": "Mestre",
-   "texto": "Mestre acordou e assumiu o comando da equipe."
+   "hora": "2026-12-24T04:49:19.461Z",
+   "quem": "Kling AI",
+   "texto": "Kling recebeu a tarefa: conceito intro."
   },
   {
-   "hora": "2026-12-24T04:48:53.762Z",
-   "quem": "Mestre",
-   "texto": "Missão #82 QA total Nocterva v6.4: briefing lido. Auditando local + despachando frentes distintas. Sem compilar/editar ROM pelo painel."
+   "hora": "2026-12-24T04:49:19.502Z",
+   "quem": "OpenCode",
+   "texto": "OpenCode recebeu a tarefa: revisão local."
+  },
+  {
+   "hora": "2026-12-24T04:49:19.547Z",
+   "quem": "PixVerse",
+   "texto": "PixVerse recebeu a tarefa: conceito intro."
+  },
+  {
+   "hora": "2026-12-24T04:49:19.588Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina recebeu a tarefa: conceito título."
+  },
+  {
+   "hora": "2026-12-24T04:49:19.626Z",
+   "quem": "Krea AI",
+   "texto": "Krea recebeu a tarefa: preview título."
+  },
+  {
+   "hora": "2026-12-24T04:49:42.278Z",
+   "quem": "Antigravity",
+   "texto": "Antigravity bloqueado: auth required. AIFreeForever assume."
+  },
+  {
+   "hora": "2026-12-24T04:49:42.356Z",
+   "quem": "AIFreeForever (reserva manual)",
+   "texto": "Antigravity travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: Claude Opus 5.5 (código/texto lon"
   }
  ]
 }
