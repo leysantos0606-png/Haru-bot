@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.8.0",
- "atualizadoEm": "2026-12-23T02:43:22.068787Z",
+ "atualizadoEm": "2026-12-24T02:12:12.908861Z",
  "missao": {
-  "id": 67,
-  "status": "concluida",
-  "titulo": "MISSAO #78 NOCTERVA todo mundo trabalhando 24h, foco 100% jogo do Lucas (PBA/Shougun parados)",
-  "inicio": "2026-12-22T18:24:02.707Z",
-  "fim": "2026-12-22T18:42:57.819Z",
-  "entregaram": 9,
-  "travaram": 6,
+  "id": 68,
+  "status": "executando",
+  "titulo": "MISSAO #81 APP CASAIS A DISTANCIA todo mundo trabalhando, ordem Lucas todo mundo mesmo",
+  "inicio": "2026-12-24T02:11:51.214Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
   "trabalhando": 0
  },
  "ias": [
@@ -17,140 +17,145 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Auditoria v2.9 + tabela T3 Cap7-9/postgame",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Plano T4 batalha/vitoria/fanfarra com aceite",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "So conferencia sessao/cota kimi.ai",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Protocolo link turno + coop link",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "G3 generic_building se sessao real",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "So conferencia sessao/saldo, zero gasto",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Balance rematch/E4 pos-Cap9 sem boost",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Finalizar a parte de AIFreeForever que travou (PLUGIN SUBSTITUTO: travou uma IA, ele assum",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Conceito arte Cap7-9 sem texto, gratis",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "So conferencia sessao/saldo zero gasto",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "So conferencia sessao/saldo zero gasto",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "So conferencia sessao/saldo zero gasto",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "aifree",
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
-   "tarefa": "Assumir a parte de OneAIAPIKey que travou (FINALIZADORA: travou o AIFreeForever, ela termi",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://aifreeforever.com/chat"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Fontes QoL/DexNav grafico GBA + link emulador 2 instancias",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Checklist My Boy! v2.9",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://notebooklm.google.com"
   },
   {
    "id": "antigravity",
    "nome": "Antigravity",
    "esquadrao": "complexo",
-   "tarefa": "CLI local logado — revisão código/bugs, reserva após FreeLLMAPI",
-   "status": "pronto",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://antigravity.google"
   },
   {
    "id": "opencode",
    "nome": "OpenCode",
    "esquadrao": "complexo",
-   "tarefa": "Agente código local via FreeLLMAPI grátis — reserva final",
-   "status": "pronto",
+   "tarefa": "",
+   "status": "aguardando",
    "url": ""
   }
  ],
  "historico": [
+  {
+   "id": 68,
+   "status": "executando",
+   "titulo": "MISSAO #81 APP CASAIS A DISTANCIA todo mundo trabalhando, ordem Lucas todo mundo mesmo"
+  },
   {
    "id": 67,
    "status": "concluida",
@@ -185,63 +190,33 @@
    "id": 61,
    "status": "concluida",
    "titulo": "MISSAO #72 NOCTERVA TRILHA SONORA TOTALMENTE NOVA ordem Lucas: musicas originais, nada cop"
-  },
-  {
-   "id": 60,
-   "status": "concluida",
-   "titulo": "MISSAO #71 NOCTERVA todo mundo trabalhando"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-22T18:40:54.851Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse recebeu a tarefa: conferencia."
-  },
-  {
-   "hora": "2026-12-22T18:40:59.432Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse bloqueado sem sessao."
-  },
-  {
-   "hora": "2026-12-22T18:40:59.462Z",
-   "quem": "AIFreeForever (reserva manual)",
-   "texto": "PixVerse travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: GPT-6.3 Astra pro roteiro/prompt fin"
-  },
-  {
-   "hora": "2026-12-22T18:41:03.536Z",
-   "quem": "Gemini",
-   "texto": "Gemini recebeu a tarefa: balance."
-  },
-  {
-   "hora": "2026-12-22T18:41:10.513Z",
-   "quem": "Gemini",
-   "texto": "Gemini entregou balance rematch/E4."
-  },
-  {
-   "hora": "2026-12-22T18:41:15.771Z",
-   "quem": "AIFreeForever (reserva manual)",
-   "texto": "AIFreeForever manual nao automatizado; Mestre cobre."
-  },
-  {
-   "hora": "2026-12-22T18:41:15.824Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "AIFreeForever travou e o AIFreeForever e a OneAIAPIKey já estão fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta má"
-  },
-  {
-   "hora": "2026-12-22T18:41:21.520Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI bloqueado 401; Mestre cobre."
-  },
-  {
-   "hora": "2026-12-22T18:41:21.563Z",
+   "hora": "2026-12-24T02:11:52.002Z",
    "quem": "Mestre",
-   "texto": "FreeLLMAPI travou e o AIFreeForever top 10, a OneAIAPIKey e o FreeLLMAPI local também estão fora nesta missão — entra o fallback do esquadrão (Claude → ChatGPT "
+   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
   },
   {
-   "hora": "2026-12-22T18:42:57.805Z",
+   "hora": "2026-12-24T02:11:52.019Z",
+   "quem": "",
+   "texto": "Ordem recebida: MISSAO #81 APP CASAIS A DISTANCIA todo mundo trabalhando, ordem Lucas todo mundo mesmo. Briefing obrigatorio ~/workspace/casais-distancia-painel"
+  },
+  {
+   "hora": "2026-12-24T02:11:52.082Z",
    "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "texto": "Mestre conectado. Recebendo a ordem..."
+  },
+  {
+   "hora": "2026-12-24T02:11:52.507Z",
+   "quem": "Mestre",
+   "texto": "Mestre acordou e assumiu o comando da equipe."
+  },
+  {
+   "hora": "2026-12-24T02:11:58.880Z",
+   "quem": "Mestre",
+   "texto": "Missão #81 casais à distância: briefing lido, pré-checando sessões ao vivo antes de despachar."
   }
  ]
 }
