@@ -1,16 +1,16 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.8.0",
- "atualizadoEm": "2026-12-24T04:49:48.115690Z",
+ "atualizadoEm": "2026-12-24T05:00:07.722921Z",
  "missao": {
   "id": 69,
-  "status": "executando",
+  "status": "concluida",
   "titulo": "MISSAO #82 NOCTERVA QA TOTAL todo mundo testando, ordem Lucas",
   "inicio": "2026-12-24T04:48:48.949Z",
-  "fim": null,
-  "entregaram": 0,
-  "travaram": 1,
-  "trabalhando": 14
+  "fim": "2026-12-24T04:58:55.547Z",
+  "entregaram": 8,
+  "travaram": 9,
+  "trabalhando": 0
  },
  "ias": [
   {
@@ -18,7 +18,7 @@
    "nome": "Claude",
    "esquadrao": "complexo",
    "tarefa": "Auditar título/intro Emerald remanescente (intro vanilla, Rayquaza, logo) e plano de troca",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
@@ -26,7 +26,7 @@
    "nome": "ChatGPT",
    "esquadrao": "complexo",
    "tarefa": "Campanha Cap0-9/postgame: rotas/warps/scripts, riscos de softlock e como provar.",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
@@ -34,7 +34,7 @@
    "nome": "Kimi",
    "esquadrao": "complexo",
    "tarefa": "Duplicatas NPC/eventos/textos/itens: método de detecção e prioridades.",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://kimi.ai"
   },
   {
@@ -42,7 +42,7 @@
    "nome": "Qwen",
    "esquadrao": "complexo",
    "tarefa": "Performance/travadas/crashes Calvin+parceira/coop/link: hipóteses e testes de prova.",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
@@ -50,15 +50,15 @@
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
    "tarefa": "Menus/save/dex: riscos e checklist de prova (save antigo, dex 1025).",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Terminar revisão bugs/diálogo+código QA (Step 5 primeiro; Qwen4 35B se ocupado). Só grátis",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
@@ -66,15 +66,15 @@
    "nome": "Gemini",
    "esquadrao": "complexo",
    "tarefa": "Revisão furos QA: o que falta provar antes de declarar pronto.",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Finalizar a parte de PixVerse que travou (Clipes verticais virais: Pré-checagem sessão; co",
+   "status": "entregue",
    "url": ""
   },
   {
@@ -82,7 +82,7 @@
    "nome": "Krea AI",
    "esquadrao": "imagem",
    "tarefa": "Pré-checagem sessão; se utilizável, conceito preview tela título Nocterva (não aplicar sem",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
@@ -90,7 +90,7 @@
    "nome": "Kling AI",
    "esquadrao": "imagem",
    "tarefa": "Pré-checagem sessão; conceito intro Nocterva só se utilizável sem pagar.",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
@@ -98,7 +98,7 @@
    "nome": "Dreamina",
    "esquadrao": "imagem",
    "tarefa": "Pré-checagem sessão; conceito título Nocterva só se utilizável sem pagar.",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://dreamina.capcut.com"
   },
   {
@@ -106,15 +106,15 @@
    "nome": "PixVerse",
    "esquadrao": "imagem",
    "tarefa": "Pré-checagem sessão; conceito intro Nocterva só se utilizável sem pagar.",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
    "id": "aifree",
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
-   "tarefa": "Assumir a parte de Antigravity que travou (Revisão de código, bugs e diálogo — CLI 1.6.2 l",
-   "status": "trabalhando",
+   "tarefa": "Assumir a parte de OpenCode que travou (Agente de código e revisão — instalado local nesta",
+   "status": "bloqueado",
    "url": "https://aifreeforever.com/chat"
   },
   {
@@ -122,7 +122,7 @@
    "nome": "Perplexity",
    "esquadrao": "organizar",
    "tarefa": "Checklist QA hack GBA/pokeemerald com fontes: warps, scripts, duplicatas, crash parceiro.",
-   "status": "trabalhando",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
@@ -130,7 +130,7 @@
    "nome": "NotebookLM",
    "esquadrao": "organizar",
    "tarefa": "Organizar checklist playthrough novo jogo Haruki+Santos até Calvin + fronteiras.",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": "https://notebooklm.google.com"
   },
   {
@@ -146,14 +146,14 @@
    "nome": "OpenCode",
    "esquadrao": "complexo",
    "tarefa": "Local via FreeLLMAPI: revisão código QA (somente leitura).",
-   "status": "trabalhando",
+   "status": "bloqueado",
    "url": ""
   }
  ],
  "historico": [
   {
    "id": 69,
-   "status": "executando",
+   "status": "concluida",
    "titulo": "MISSAO #82 NOCTERVA QA TOTAL todo mundo testando, ordem Lucas"
   },
   {
@@ -194,54 +194,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-24T04:49:17.129Z",
+   "hora": "2026-12-24T04:58:24.638Z",
+   "quem": "Kimi",
+   "texto": "Kimi bloqueado: cota até 2027-01-18. Mestre cobre."
+  },
+  {
+   "hora": "2026-12-24T04:58:24.670Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "Kimi travou e o AIFreeForever e a OneAIAPIKey já estão fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, mo"
+  },
+  {
+   "hora": "2026-12-24T04:58:24.706Z",
+   "quem": "Perplexity",
+   "texto": "Perplexity entregou checklist QA com fontes."
+  },
+  {
+   "hora": "2026-12-24T04:58:24.742Z",
    "quem": "Claude",
-   "texto": "Claude recebeu a tarefa: título/intro Emerald."
+   "texto": "Claude entregou plano título/intro."
   },
   {
-   "hora": "2026-12-24T04:49:17.166Z",
-   "quem": "Gemini",
-   "texto": "Gemini recebeu a tarefa: revisão de furos."
+   "hora": "2026-12-24T04:58:33.964Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   },
   {
-   "hora": "2026-12-24T04:49:19.414Z",
-   "quem": "Antigravity",
-   "texto": "Antigravity recebeu a tarefa: revisão local."
+   "hora": "2026-12-24T04:58:33.981Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "Fechamento segurado: NotebookLM, Kimi, OneAIAPIKey, Kling AI, Dreamina, PixVerse, AIFreeForever, Antigravity, OpenCode travou e o FreeLLMAPI local ainda não ter"
   },
   {
-   "hora": "2026-12-24T04:49:19.461Z",
-   "quem": "Kling AI",
-   "texto": "Kling recebeu a tarefa: conceito intro."
+   "hora": "2026-12-24T04:58:35.902Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   },
   {
-   "hora": "2026-12-24T04:49:19.502Z",
-   "quem": "OpenCode",
-   "texto": "OpenCode recebeu a tarefa: revisão local."
+   "hora": "2026-12-24T04:58:35.917Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "Fechamento segurado: NotebookLM, Kimi, OneAIAPIKey, Kling AI, Dreamina, PixVerse, AIFreeForever, Antigravity, OpenCode travou e o FreeLLMAPI local ainda não ter"
   },
   {
-   "hora": "2026-12-24T04:49:19.547Z",
-   "quem": "PixVerse",
-   "texto": "PixVerse recebeu a tarefa: conceito intro."
+   "hora": "2026-12-24T04:58:53.178Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "FreeLLMAPI cobriu NotebookLM/Kimi/mídia bloqueados."
   },
   {
-   "hora": "2026-12-24T04:49:19.588Z",
-   "quem": "Dreamina",
-   "texto": "Dreamina recebeu a tarefa: conceito título."
-  },
-  {
-   "hora": "2026-12-24T04:49:19.626Z",
-   "quem": "Krea AI",
-   "texto": "Krea recebeu a tarefa: preview título."
-  },
-  {
-   "hora": "2026-12-24T04:49:42.278Z",
-   "quem": "Antigravity",
-   "texto": "Antigravity bloqueado: auth required. AIFreeForever assume."
-  },
-  {
-   "hora": "2026-12-24T04:49:42.356Z",
-   "quem": "AIFreeForever (reserva manual)",
-   "texto": "Antigravity travou — plugin AIFreeForever acionado pra assumir a parte dele na hora com o top 10 principais (melhor pro papel: Claude Opus 5.5 (código/texto lon"
+   "hora": "2026-12-24T04:58:55.530Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
   }
  ]
 }
