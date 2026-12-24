@@ -1,15 +1,15 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.8.0",
- "atualizadoEm": "2026-12-24T05:00:07.722921Z",
+ "atualizadoEm": "2026-12-24T05:01:19.779379Z",
  "missao": {
-  "id": 69,
-  "status": "concluida",
-  "titulo": "MISSAO #82 NOCTERVA QA TOTAL todo mundo testando, ordem Lucas",
-  "inicio": "2026-12-24T04:48:48.949Z",
-  "fim": "2026-12-24T04:58:55.547Z",
-  "entregaram": 8,
-  "travaram": 9,
+  "id": 70,
+  "status": "executando",
+  "titulo": "MISSAO #83 NOCTERVA GODOT APK MULTIPLAYER, divisao Lucas: painel nesta parte, local nos bugs GBA",
+  "inicio": "2026-12-24T05:00:23.334Z",
+  "fim": null,
+  "entregaram": 0,
+  "travaram": 0,
   "trabalhando": 0
  },
  "ias": [
@@ -17,140 +17,145 @@
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "Auditar título/intro Emerald remanescente (intro vanilla, Rayquaza, logo) e plano de troca",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "Campanha Cap0-9/postgame: rotas/warps/scripts, riscos de softlock e como provar.",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "Duplicatas NPC/eventos/textos/itens: método de detecção e prioridades.",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "Performance/travadas/crashes Calvin+parceira/coop/link: hipóteses e testes de prova.",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "Menus/save/dex: riscos e checklist de prova (save antigo, dex 1025).",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "Terminar revisão bugs/diálogo+código QA (Step 5 primeiro; Qwen4 35B se ocupado). Só grátis",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "Revisão furos QA: o que falta provar antes de declarar pronto.",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "Finalizar a parte de PixVerse que travou (Clipes verticais virais: Pré-checagem sessão; co",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "Pré-checagem sessão; se utilizável, conceito preview tela título Nocterva (não aplicar sem",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "Pré-checagem sessão; conceito intro Nocterva só se utilizável sem pagar.",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "Pré-checagem sessão; conceito título Nocterva só se utilizável sem pagar.",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "Pré-checagem sessão; conceito intro Nocterva só se utilizável sem pagar.",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://pixverse.ai"
   },
   {
    "id": "aifree",
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
-   "tarefa": "Assumir a parte de OpenCode que travou (Agente de código e revisão — instalado local nesta",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://aifreeforever.com/chat"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "Checklist QA hack GBA/pokeemerald com fontes: warps, scripts, duplicatas, crash parceiro.",
-   "status": "entregue",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "Organizar checklist playthrough novo jogo Haruki+Santos até Calvin + fronteiras.",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://notebooklm.google.com"
   },
   {
    "id": "antigravity",
    "nome": "Antigravity",
    "esquadrao": "complexo",
-   "tarefa": "CLI local: revisão bugs/diálogo QA (somente leitura).",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": "https://antigravity.google"
   },
   {
    "id": "opencode",
    "nome": "OpenCode",
    "esquadrao": "complexo",
-   "tarefa": "Local via FreeLLMAPI: revisão código QA (somente leitura).",
-   "status": "bloqueado",
+   "tarefa": "",
+   "status": "aguardando",
    "url": ""
   }
  ],
  "historico": [
+  {
+   "id": 70,
+   "status": "executando",
+   "titulo": "MISSAO #83 NOCTERVA GODOT APK MULTIPLAYER, divisao Lucas: painel nesta parte, local nos bu"
+  },
   {
    "id": 69,
    "status": "concluida",
@@ -185,63 +190,28 @@
    "id": 63,
    "status": "concluida",
    "titulo": "MISSAO #74 NOCTERVA todo mundo trabalhando 24h"
-  },
-  {
-   "id": 62,
-   "status": "concluida",
-   "titulo": "MISSAO #73 NOCTERVA todo mundo trabalhando 24h, foco 100% jogo do Lucas (PBA/Shougun parad"
   }
  ],
  "eventos": [
   {
-   "hora": "2026-12-24T04:58:24.638Z",
-   "quem": "Kimi",
-   "texto": "Kimi bloqueado: cota até 2027-01-18. Mestre cobre."
-  },
-  {
-   "hora": "2026-12-24T04:58:24.670Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "Kimi travou e o AIFreeForever e a OneAIAPIKey já estão fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina, mo"
-  },
-  {
-   "hora": "2026-12-24T04:58:24.706Z",
-   "quem": "Perplexity",
-   "texto": "Perplexity entregou checklist QA com fontes."
-  },
-  {
-   "hora": "2026-12-24T04:58:24.742Z",
-   "quem": "Claude",
-   "texto": "Claude entregou plano título/intro."
-  },
-  {
-   "hora": "2026-12-24T04:58:33.964Z",
+   "hora": "2026-12-24T05:00:23.586Z",
    "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
   },
   {
-   "hora": "2026-12-24T04:58:33.981Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "Fechamento segurado: NotebookLM, Kimi, OneAIAPIKey, Kling AI, Dreamina, PixVerse, AIFreeForever, Antigravity, OpenCode travou e o FreeLLMAPI local ainda não ter"
+   "hora": "2026-12-24T05:00:23.597Z",
+   "quem": "",
+   "texto": "Ordem recebida: MISSAO #83 NOCTERVA GODOT APK MULTIPLAYER, divisao Lucas: painel nesta parte, local nos bugs GBA. Briefing ~/workspace/nocterva-godot/docs/BRIEF"
   },
   {
-   "hora": "2026-12-24T04:58:35.902Z",
+   "hora": "2026-12-24T05:00:23.611Z",
    "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "texto": "Mestre conectado. Recebendo a ordem..."
   },
   {
-   "hora": "2026-12-24T04:58:35.917Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "Fechamento segurado: NotebookLM, Kimi, OneAIAPIKey, Kling AI, Dreamina, PixVerse, AIFreeForever, Antigravity, OpenCode travou e o FreeLLMAPI local ainda não ter"
-  },
-  {
-   "hora": "2026-12-24T04:58:53.178Z",
-   "quem": "FreeLLMAPI (reserva)",
-   "texto": "FreeLLMAPI cobriu NotebookLM/Kimi/mídia bloqueados."
-  },
-  {
-   "hora": "2026-12-24T04:58:55.530Z",
+   "hora": "2026-12-24T05:00:23.752Z",
    "quem": "Mestre",
-   "texto": "Missão cumprida. Resultado final no painel."
+   "texto": "Mestre acordou e assumiu o comando da equipe."
   }
  ]
 }
