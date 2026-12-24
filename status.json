@@ -1,152 +1,152 @@
 {
  "painel": "Haruki-SC",
  "versao": "3.8.0",
- "atualizadoEm": "2026-12-24T05:01:19.779379Z",
+ "atualizadoEm": "2026-12-24T05:10:36.627594Z",
  "missao": {
   "id": 70,
   "status": "executando",
   "titulo": "MISSAO #83 NOCTERVA GODOT APK MULTIPLAYER, divisao Lucas: painel nesta parte, local nos bugs GBA",
   "inicio": "2026-12-24T05:00:23.334Z",
   "fim": null,
-  "entregaram": 0,
-  "travaram": 0,
-  "trabalhando": 0
+  "entregaram": 7,
+  "travaram": 9,
+  "trabalhando": 1
  },
  "ias": [
   {
    "id": "claude",
    "nome": "Claude",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Arquitetura coop andando: autoridade, sync posição/mapa, RPC",
+   "status": "entregue",
    "url": "https://claude.ai"
   },
   {
    "id": "chatgpt",
    "nome": "ChatGPT",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Sala código/link redes diferentes sem servidor pago, limites honestos",
+   "status": "entregue",
    "url": "https://chatgpt.com"
   },
   {
    "id": "kimi",
    "nome": "Kimi",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Reconexão + save versionado/migração",
+   "status": "bloqueado",
    "url": "https://kimi.ai"
   },
   {
    "id": "qwen",
    "nome": "Qwen",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Protocolo batalha coop 2v2 + troca segura",
+   "status": "entregue",
    "url": "https://chat.qwen.ai"
   },
   {
    "id": "glm",
    "nome": "GLM (Z.ai)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Anti-duplicação troca/captura: UUID, transação, idempotência",
+   "status": "entregue",
    "url": "https://chat.z.ai"
   },
   {
    "id": "oneai",
    "nome": "OneAIAPIKey",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Finalizar a parte de AIFreeForever que travou (PLUGIN SUBSTITUTO: travou uma IA, ele assum",
+   "status": "bloqueado",
    "url": "https://oneaiapikey.com"
   },
   {
    "id": "gemini",
    "nome": "Gemini",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Revisão furos arquitetura multiplayer grátis",
+   "status": "entregue",
    "url": "https://gemini.google.com"
   },
   {
    "id": "freellmapi",
    "nome": "FreeLLMAPI (reserva)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Finalizar a parte de OpenCode que travou (Agente de código e revisão — instalado local nes",
+   "status": "trabalhando",
    "url": ""
   },
   {
    "id": "krea",
    "nome": "Krea AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Preview sprite/retrato sheets, sem aplicar",
+   "status": "entregue",
    "url": "https://www.krea.ai"
   },
   {
    "id": "kling",
    "nome": "Kling AI",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Preview visual sheets, sem aplicar",
+   "status": "bloqueado",
    "url": "https://klingai.com"
   },
   {
    "id": "dreamina",
    "nome": "Dreamina",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Preview visual sheets, sem aplicar",
+   "status": "bloqueado",
    "url": "https://dreamina.capcut.com"
   },
   {
    "id": "pixverse",
    "nome": "PixVerse",
    "esquadrao": "imagem",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Preview visual sheets, sem aplicar",
+   "status": "bloqueado",
    "url": "https://pixverse.ai"
   },
   {
    "id": "aifree",
    "nome": "AIFreeForever (reserva manual)",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Assumir a parte de Antigravity que travou (Revisão de código, bugs e diálogo — CLI 1.6.2 l",
+   "status": "bloqueado",
    "url": "https://aifreeforever.com/chat"
   },
   {
    "id": "perplexity",
    "nome": "Perplexity",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Pesquisa fontes: ENet vs WebRTC vs WebSocket Android redes diferentes, signaling/TURN grát",
+   "status": "entregue",
    "url": "https://www.perplexity.ai"
   },
   {
    "id": "notebooklm",
    "nome": "NotebookLM",
    "esquadrao": "organizar",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Organizar checklist Etapa1 multiplayer",
+   "status": "bloqueado",
    "url": "https://notebooklm.google.com"
   },
   {
    "id": "antigravity",
    "nome": "Antigravity",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Revisão local código Etapa1 + riscos multiplayer/save",
+   "status": "bloqueado",
    "url": "https://antigravity.google"
   },
   {
    "id": "opencode",
    "nome": "OpenCode",
    "esquadrao": "complexo",
-   "tarefa": "",
-   "status": "aguardando",
+   "tarefa": "Export APK armeabi-v7a + performance Redmi A3 32-bit",
+   "status": "bloqueado",
    "url": ""
   }
  ],
@@ -194,24 +194,54 @@
  ],
  "eventos": [
   {
-   "hora": "2026-12-24T05:00:23.586Z",
-   "quem": "Mestre",
-   "texto": "Rota Ecossistema completo: Perplexity → NotebookLM → Claude → ChatGPT → Kimi → Qwen → OneAIAPIKey → GLM (Z.ai) → Krea AI → Kling AI → Dreamina → PixVerse → Gemi"
+   "hora": "2026-12-24T05:05:08.424Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "PixVerse travou e o AIFreeForever e a OneAIAPIKey já estão fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina"
   },
   {
-   "hora": "2026-12-24T05:00:23.597Z",
-   "quem": "",
-   "texto": "Ordem recebida: MISSAO #83 NOCTERVA GODOT APK MULTIPLAYER, divisao Lucas: painel nesta parte, local nos bugs GBA. Briefing ~/workspace/nocterva-godot/docs/BRIEF"
+   "hora": "2026-12-24T05:05:08.459Z",
+   "quem": "Dreamina",
+   "texto": "Dreamina gerou mas imagem não carregou: não válido."
   },
   {
-   "hora": "2026-12-24T05:00:23.611Z",
-   "quem": "Mestre",
-   "texto": "Mestre conectado. Recebendo a ordem..."
+   "hora": "2026-12-24T05:05:08.484Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "Dreamina travou e o AIFreeForever e a OneAIAPIKey já estão fora nesta missão — FreeLLMAPI local acionado pra terminar a parte dele (127.0.0.1:3001 nesta máquina"
   },
   {
-   "hora": "2026-12-24T05:00:23.752Z",
+   "hora": "2026-12-24T05:05:08.519Z",
+   "quem": "Krea AI",
+   "texto": "Krea entregou preview (cabelo marrom, corrigir)."
+  },
+  {
+   "hora": "2026-12-24T05:05:08.555Z",
+   "quem": "Gemini",
+   "texto": "Gemini entregou revisão de furos."
+  },
+  {
+   "hora": "2026-12-24T05:05:08.591Z",
+   "quem": "GLM (Z.ai)",
+   "texto": "GLM entregou anti-duplicação."
+  },
+  {
+   "hora": "2026-12-24T05:05:12.032Z",
    "quem": "Mestre",
-   "texto": "Mestre acordou e assumiu o comando da equipe."
+   "texto": "Missão cumprida. Resultado final no painel."
+  },
+  {
+   "hora": "2026-12-24T05:05:12.045Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "Fechamento segurado: NotebookLM, Kimi, OneAIAPIKey, Kling AI, Dreamina, PixVerse, AIFreeForever, Antigravity, OpenCode travou e o FreeLLMAPI local ainda não ter"
+  },
+  {
+   "hora": "2026-12-24T05:05:14.911Z",
+   "quem": "Mestre",
+   "texto": "Missão cumprida. Resultado final no painel."
+  },
+  {
+   "hora": "2026-12-24T05:05:14.924Z",
+   "quem": "FreeLLMAPI (reserva)",
+   "texto": "Fechamento segurado: NotebookLM, Kimi, OneAIAPIKey, Kling AI, Dreamina, PixVerse, AIFreeForever, Antigravity, OpenCode travou e o FreeLLMAPI local ainda não ter"
   }
  ]
 }
