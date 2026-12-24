@@ -1,0 +1,162 @@
+html{-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0d0410;--card:#1c0a24;--txt:#f7eef2;--mut:#b9a3b8;--acc:#a4133c;--acc2:#5b21b6;--rose:#e8a2b4;--gold:#c9a35c;--line:#c9a35c55;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{margin:0;font-family:var(--sans);color:var(--txt);min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 18px calc(28px + env(safe-area-inset-bottom));background:radial-gradient(130% 70% at 50% -10%,#4a1030 0%,#240818 42%,var(--bg) 78%)}
+header{max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 14px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;line-height:1.5}
+.logo em{font-style:normal;color:var(--rose)}
+.lua{font-size:30px;color:var(--rose)}
+.presenca{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border:1px solid #ffffff33;border-radius:999px;padding:7px 12px;white-space:nowrap;background:#00000033}
+.presenca.on{color:#b7e4c7;border-color:#4ade8066}
+.tela{max-width:560px;margin:0 auto}
+.escondido{display:none!important}
+.kicker{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;margin:26px 0 10px}
+h1{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1.04;margin:8px 0 18px}
+h1 em,h2 em{color:var(--rose);font-style:italic}
+h2{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.12;margin:10px 0 12px}
+h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:22px 0 8px}
+.sub{color:var(--mut);line-height:1.55;font-size:15px}
+.card{background:linear-gradient(160deg,#2a0f2e,#16081f);border:1px solid var(--line);border-radius:6px;padding:18px;margin:16px 0}
+.aviso{text-align:center;letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:var(--rose)}
+label{display:block;margin:18px 0;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+input,select,textarea{width:100%;margin-top:8px;padding:15px 16px;border-radius:6px;border:1px solid #ffffff2b;background:#12061a;color:#fff;font-size:17px;font-family:var(--sans);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+label.check{display:flex;gap:12px;align-items:flex-start;font-weight:500;letter-spacing:0;text-transform:none;font-size:15px;color:var(--txt);line-height:1.45}
+label.check input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--acc)}
+button{border:1px solid #ffffff2b;border-radius:6px;padding:15px 16px;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;background:#1c0a24;color:#fff;cursor:pointer;min-height:56px;font-family:var(--sans);transition:transform .12s}
+button:active{transform:scale(.985)}
+button:disabled{opacity:.45}
+.primario{background:linear-gradient(180deg,#8e1236,#5c0a24);border-color:#e8a2b466;box-shadow:inset 0 1px 0 #ffffff2b,0 12px 28px #00000055}
+.grande{width:100%;margin:7px 0}
+.miniBtn{min-height:34px;padding:6px 12px;font-size:10px;border-radius:999px}
+.ou{text-align:center;color:var(--mut);margin:20px 0 2px;font-family:var(--serif);font-style:italic}
+.status{color:var(--rose);min-height:22px;line-height:1.5}
+.mini{color:var(--mut);font-size:12px}
+.barraSala{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0 4px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+.barraSala strong{color:var(--txt)}
+.abas{display:flex;gap:2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.aba{flex:1;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:14px 2px;font-size:10px;letter-spacing:.18em;min-height:48px;color:var(--mut)}
+.aba.ativa{background:none;color:#fff;border-bottom-color:var(--rose)}
+.roletaWrap{position:relative;width:min(82vw,360px);aspect-ratio:1;margin:26px auto 14px;filter:drop-shadow(0 24px 44px #00000088)}
+.roleta{position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);outline:6px solid #16081f;box-shadow:0 0 0 7px var(--line),inset 0 0 60px #00000066;transition:transform 4.2s cubic-bezier(.12,.8,.08,1);overflow:hidden}
+.ponteiro{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:26px;z-index:3;color:var(--rose);text-shadow:0 2px 8px #000}
+.roletaCentro{position:absolute;inset:37%;background:radial-gradient(circle at 40% 35%,#2b1038,#0d0410);border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;color:var(--rose);z-index:2;box-shadow:0 0 0 5px #16081f}
+.fatiaRotulo{position:absolute;left:50%;top:50%;width:128px;margin-left:-64px;margin-top:-18px;text-align:center;font-family:var(--serif);font-size:15px;line-height:17px;font-weight:700;color:#fff;text-shadow:0 2px 6px #000,0 0 10px #000;pointer-events:none;transform:rotate(var(--a)) translateY(calc(min(82vw,360px) * -0.345)) rotate(90deg)}
+.fatiaRotulo.virado{transform:rotate(var(--a)) translateY(calc(min(82vw,360px) * -0.345)) rotate(-90deg)}
+.menuTxt{flex:1;display:flex;flex-direction:column;gap:4px}
+.menuTxt strong{font-family:var(--serif);font-weight:400;font-size:25px}
+.menuTxt small{color:var(--mut);font-size:13px}
+.chatMsgs{height:48vh;overflow-y:auto;background:#12061acc;border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:18px}
+.msg{max-width:82%;padding:12px 15px;border-radius:16px 16px 16px 4px;margin:9px 0;background:#2b1438;border:1px solid #ffffff1f;line-height:1.5;word-wrap:break-word}
+.msg.eu{margin-left:auto;background:linear-gradient(160deg,#7f1236,#4a0f3a);border-color:#e8a2b444;border-radius:16px 16px 4px 16px}
+.msg small{display:block;opacity:.7;font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:4px}
+.msgStatus{display:block;text-align:right;font-size:10px;opacity:.8;margin-top:5px}
+.chatEnviar{display:flex;gap:10px;margin-top:12px}
+.chatEnviar input{margin:0;flex:1;border-radius:999px;padding-left:20px}
+.chatEnviar button{border-radius:999px}
+video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000;aspect-ratio:4/3;object-fit:cover;margin:10px 0}
+#videoLocal{width:38%;aspect-ratio:3/4}
+@media (max-width:420px){h1{font-size:44px}h2{font-size:33px}.menuTxt strong{font-size:22px}#cartaTexto{font-size:23px}.fatiaRotulo{font-size:13px;width:112px;margin-left:-56px}}
+
+.badge{background:#a4133c;color:#fff;border-radius:999px;padding:1px 7px;font-size:10px;letter-spacing:0}
+#chamadaRecebida{text-align:center}
+
+/* chamada premium */
+.chamadaPainel{padding-bottom:8px}
+.chamadaTitulo .kicker{margin-top:22px}
+.chamadaTitulo h2{margin-bottom:6px}
+.chamadaTitulo .sub{max-width:470px;margin:0 0 18px}
+.palcoChamada{position:relative;isolation:isolate;overflow:hidden;min-height:520px;border:1px solid #c9a35c88;border-radius:28px;background:radial-gradient(90% 58% at 50% 18%,#6d123d 0%,#35102f 42%,#10051a 78%);box-shadow:0 0 0 5px #16081f,0 0 0 6px #c9a35c33,0 30px 70px #000a,inset 0 1px 0 #fff3}
+.palcoChamada:before,.palcoChamada:after{content:"";position:absolute;border:1px solid #e8a2b42b;border-radius:50%;z-index:0}
+.palcoChamada:before{width:390px;height:390px;left:50%;top:58px;transform:translateX(-50%)}
+.palcoChamada:after{width:285px;height:285px;left:50%;top:112px;transform:translateX(-50%);border-color:#c9a35c38}
+#videoRemoto{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;object-fit:cover;opacity:0;transition:opacity .45s;z-index:1;background:#09030f}
+.palcoChamada.comVideoRemoto #videoRemoto{opacity:1}
+.palcoVelo{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,#09030fb8 0%,transparent 28%,transparent 52%,#09030fe8 100%);pointer-events:none}
+.palcoTopo{position:absolute;z-index:5;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.seloPrivado,.duracaoChamada{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #ffffff2e;border-radius:999px;background:#0d0410a8;backdrop-filter:blur(12px);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f4d9df}
+.seloPrivado i{width:7px;height:7px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 12px #7ee2a8}
+.duracaoChamada{font-variant-numeric:tabular-nums;color:#fff}
+.identidadeChamada{position:relative;z-index:4;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:82px 28px 112px;transition:opacity .35s,transform .35s}
+.palcoChamada.comVideoRemoto .identidadeChamada{opacity:0;transform:translateY(8px);pointer-events:none}
+.anelAvatar{position:relative;width:132px;height:132px;border-radius:50%;padding:5px;background:conic-gradient(from 210deg,#c9a35c,#e8a2b4,#7c3aed,#a4133c,#c9a35c);box-shadow:0 22px 55px #000b,0 0 45px #a4133c66}
+.anelAvatar:before{content:"";position:absolute;inset:-13px;border:1px solid #e8a2b455;border-radius:50%;animation:pulsoChamada 2.4s ease-out infinite}
+.avatarPar{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:4px solid #1b071f;border-radius:50%;background:radial-gradient(circle at 38% 28%,#7f1d4d,#2b1038 62%,#12061a);font-family:var(--serif);font-size:54px;color:#fff;text-shadow:0 4px 18px #000}
+@keyframes pulsoChamada{0%{transform:scale(.92);opacity:.9}70%,100%{transform:scale(1.16);opacity:0}}
+.estado-idle .anelAvatar:before,.estado-ativa .anelAvatar:before{animation:none;opacity:.35}
+.rotuloChamada{margin:26px 0 4px;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.34em;text-transform:uppercase}
+.identidadeChamada h3{margin:0;font-size:42px;line-height:1.05;text-shadow:0 5px 24px #000}
+.ondasVoz{height:34px;display:flex;align-items:center;gap:5px;margin:18px 0 8px}
+.ondasVoz span{display:block;width:4px;height:8px;border-radius:99px;background:linear-gradient(#f3c6d0,#a4133c);opacity:.55}
+.estado-chamando .ondasVoz span,.estado-recebida .ondasVoz span,.estado-conectando .ondasVoz span,.estado-ativa .ondasVoz span{animation:ondaVoz 1s ease-in-out infinite alternate}
+.ondasVoz span:nth-child(2){animation-delay:.12s}.ondasVoz span:nth-child(3){animation-delay:.24s}.ondasVoz span:nth-child(4){animation-delay:.36s}.ondasVoz span:nth-child(5){animation-delay:.24s}.ondasVoz span:nth-child(6){animation-delay:.12s}.ondasVoz span:nth-child(7){animation-delay:.3s}
+@keyframes ondaVoz{from{height:7px;opacity:.45}to{height:30px;opacity:1}}
+.statusChamada{max-width:390px;margin:4px 0 0;color:#eadce8;font-size:15px;line-height:1.5;text-shadow:0 2px 12px #000}
+.miniLocal{position:absolute;z-index:6;right:16px;bottom:16px;width:104px;overflow:hidden;border:1px solid #c9a35caa;border-radius:18px;background:#09030f;box-shadow:0 18px 38px #000b}
+#videoLocal{width:100%;aspect-ratio:3/4;margin:0;border:0;border-radius:0;object-fit:cover;display:block}
+.miniLocal span{position:absolute;left:7px;right:7px;bottom:7px;padding:5px 7px;border-radius:99px;background:#09030fb8;text-align:center;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.recebidaCard{position:absolute;z-index:8;left:14px;right:14px;bottom:14px;padding:18px 14px 14px;border:1px solid #c9a35c88;border-radius:24px;background:linear-gradient(165deg,#2b1038ee,#12061af2);box-shadow:0 24px 55px #000c;backdrop-filter:blur(16px);text-align:center}
+.recebidaKicker{margin:0 0 5px;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase}
+.recebidaCard strong{font-family:var(--serif);font-size:24px;font-weight:400}
+.acoesRecebida{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.acaoChamada,.controleChamada{min-height:92px;padding:10px 5px;border-radius:20px;background:#ffffff0d;border-color:#ffffff24;letter-spacing:.08em;text-transform:none}
+.acaoChamada small,.controleChamada small{display:block;margin-top:8px;font-size:11px;line-height:1.25;color:#f7eef2}
+.iconeChamada{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto;border-radius:50%;background:#ffffff18;border:1px solid #ffffff30;font-size:24px;line-height:1}
+.acaoChamada.atender .iconeChamada{background:linear-gradient(160deg,#35b978,#147a4b);box-shadow:0 12px 28px #147a4b66}
+.acaoChamada.cameraAtender .iconeChamada{background:linear-gradient(160deg,#a4133c,#5b21b6);box-shadow:0 12px 28px #a4133c66}
+.acaoChamada.recusar .iconeChamada,.controleChamada.desligar .iconeChamada{background:linear-gradient(160deg,#e11d48,#7f1d1d);transform:rotate(135deg);box-shadow:0 12px 28px #e11d4866}
+.inicioChamada{display:grid;gap:11px;margin-top:16px}
+.opcaoLigar{width:100%;min-height:82px;display:flex;align-items:center;gap:15px;padding:14px 17px;border-radius:20px;text-align:left;letter-spacing:0;text-transform:none;background:linear-gradient(155deg,#24102f,#14071e);border-color:#c9a35c55}
+.opcaoLigar.primaria{background:linear-gradient(135deg,#8e1236,#3b0f4f);border-color:#e8a2b466}
+.opcaoIcone{display:flex;align-items:center;justify-content:center;flex:none;width:52px;height:52px;border-radius:50%;background:#ffffff14;border:1px solid #ffffff2b;font-size:24px}
+.opcaoLigar>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:3px}
+.opcaoLigar strong{font-family:var(--serif);font-size:22px;font-weight:400}
+.opcaoLigar small{color:var(--mut);font-size:13px}
+.opcaoLigar b{font-size:28px;color:var(--rose)}
+.controlesChamada{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:16px;padding:12px;border:1px solid #c9a35c55;border-radius:26px;background:linear-gradient(165deg,#21102c,#10051a);box-shadow:0 22px 48px #0008}
+.controleChamada.desligar{background:linear-gradient(160deg,#5c0a24,#2b0715);border-color:#e8a2b455}
+.controleChamada.desligado{border-color:#e8a2b488;background:#a4133c33}
+.controleChamada.desligado .iconeChamada{background:#e11d48;box-shadow:0 10px 26px #e11d4855}
+.notaChamada{text-align:center;color:var(--mut);font-size:12px;letter-spacing:.08em;margin:14px 0 0}
+@media (max-width:420px){.palcoChamada,.identidadeChamada{min-height:500px}.identidadeChamada h3{font-size:37px}.anelAvatar{width:118px;height:118px}.miniLocal{width:92px}.acaoChamada,.controleChamada{min-height:86px}.iconeChamada{width:48px;height:48px}}
+@media (prefers-reduced-motion:reduce){.anelAvatar:before,.ondasVoz span{animation:none!important}}
+
+/* v2 — convite, resultado e editor de fatias */
+.acoesSala{display:flex;gap:7px;flex-wrap:wrap}
+.destaqueMini{background:linear-gradient(180deg,#8e1236,#5c0a24);border-color:#e8a2b466}
+.nomesSala{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--rose);text-align:center;margin:10px 0 2px}
+.statusConvite,.statusRoleta{color:var(--mut);line-height:1.5;text-align:center;min-height:22px;margin:8px 0}
+.resultado{background:linear-gradient(165deg,#2b1038,#15071e);border:1px solid var(--gold);border-radius:8px;padding:22px;margin:18px 0 4px;box-shadow:0 0 0 5px #16081f,0 0 0 6px var(--line),0 24px 50px #00000066;text-align:center}
+.resultado .kicker{margin:0 0 8px}
+#resultadoTexto{font-family:var(--serif);font-style:italic;font-size:29px;line-height:1.38;margin:10px 0;overflow-wrap:anywhere}
+.roletaSecao{text-align:center}
+.roletaSecao .kicker{margin-top:20px}
+.editor{margin-top:34px;padding-top:8px;border-top:1px solid var(--line)}
+.editorTopo{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.contador{margin-top:30px;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--rose);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.fatiaItem{display:grid;grid-template-columns:34px 1fr auto;gap:8px 10px;align-items:center;background:linear-gradient(160deg,#24102f,#14071e);border:1px solid var(--line);border-radius:8px;padding:13px;margin:10px 0}
+.fatiaNum{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--gold);text-align:center}
+.fatiaItem input[type="text"],.fatiaItem>input{margin:0;min-width:0}
+.marcarFatia{grid-column:2;display:flex;align-items:center;gap:8px;margin:0;font-size:11px;letter-spacing:.16em}
+.marcarFatia input{width:21px;height:21px;margin:0;accent-color:var(--acc)}
+.apagarFatia{grid-column:3;grid-row:1/3;min-height:44px;padding:8px 11px;font-size:10px}
+.chatVazio{text-align:center;padding:28px 10px}
+@media (max-width:420px){#resultadoTexto{font-size:25px}.fatiaItem{grid-template-columns:28px 1fr}.apagarFatia{grid-column:2;grid-row:auto;justify-self:start}.marcarFatia{grid-column:2}}
+
+/* v2.1 — fotos no chat */
+.chatAcoes{display:flex;gap:8px;margin-top:12px}
+.chatAcoes .miniBtn{min-height:40px;padding:8px 16px;font-size:11px}
+.statusFoto{color:var(--rose);font-size:13px;min-height:18px;margin:8px 0 0}
+.fotoPreview{margin-top:12px;padding:12px;border:1px solid var(--gold);border-radius:12px;background:linear-gradient(165deg,#2b1038,#15071e)}
+.fotoPreviewImgs{display:flex;gap:10px;flex-wrap:wrap}
+.fotoPreviewImgs img{width:104px;height:104px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.fotoPreviewAcoes{display:flex;gap:10px;margin-top:12px}
+.fotoPreviewAcoes button{flex:1;border-radius:999px}
+.msg.comFoto{padding:8px 8px 10px}
+.msg.comFoto small{padding:2px 6px 0}
+.fotoChat{display:block;width:100%;max-width:300px;border-radius:12px;cursor:pointer}
+.msgTexto{display:block;padding:7px 6px 0}
+.fotoAguardando{display:block;color:var(--mut);font-style:italic;padding:6px}
+.visorFoto{position:fixed;inset:0;z-index:50;background:#050208f2;display:flex;align-items:center;justify-content:center;padding:18px}
+.visorFoto img{max-width:100%;max-height:100%;border-radius:10px;border:1px solid var(--line)}
+.visorFechar{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:48px;height:48px;min-height:48px;border-radius:50%;padding:0;font-size:18px;background:#1c0a24cc}
