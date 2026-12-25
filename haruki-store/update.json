@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 38,
-  "versionName": "4.23.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.23.0.apk.b64",
-  "sha256": "b8592c7368a7c3a746fdab2aaa5c4bf40f9d9776b3eb44eb6f66b2a596c80d9b",
-  "notes": "Haru com 10 animações novas aprovadas: dançando, dormindo, comendo ramen, lendo (livro certo), jogando, tobogã no card, pulando corda, acenando com as duas mãos, girando e sentado pensando. Junto ao ciclo atual, sem andar de costas."
+  "versionCode": 39,
+  "versionName": "4.24.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.24.0.apk.b64",
+  "sha256": "9114a60ee54e67246705a9c5da7ad103683bca25b050edbed2c8954bf882d3bc",
+  "notes": "Entrou a Haruki Nuvem 1.0.0 nos Apps do Haruki-SC: nuvem pessoal cifrada (senhas, fotos, mídias, músicas e arquivos), mesma conta do site, biometria/PIN, trava automática e backup cifrado."
 }
