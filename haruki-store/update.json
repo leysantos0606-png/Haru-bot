@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 41,
-  "versionName": "4.26.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.26.0.apk.b64",
-  "sha256": "e47c551afff6466116cda0f56a3a43852deea8c2fe341ec1763dbef9337b479b",
-  "notes": "Card da Haruki Nuvem atualizado pra 1.1.0."
+  "versionCode": 42,
+  "versionName": "4.27.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.27.0.apk.b64",
+  "sha256": "841b9ad1417794272d7621ffc775de1f749cb0f03938b26db86f199c94889784",
+  "notes": "Haruki Nuvem 1.2.0 visual RGB premium."
 }
