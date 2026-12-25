@@ -3,7 +3,7 @@
   "package": "com.haruki.store",
   "versionName": "4.2.0",
   "versionCode": 17,
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store.apk.b64",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.2.0.apk.b64",
   "sha256": "023bea1dade051cb287064622c071fd7068a0b8d41ed3990ab4ae3a65b96eff9",
   "notes": "Correção da autoatualização: progresso visível na tela (% e tamanho), botão INSTALAR AGORA, instalador abre sozinho quando termina, notificação de download e fila que reinicia ao tocar de novo.",
   "published": "2026-12-25"
