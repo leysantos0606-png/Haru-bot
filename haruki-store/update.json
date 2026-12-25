@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 39,
-  "versionName": "4.24.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.24.0.apk.b64",
-  "sha256": "9114a60ee54e67246705a9c5da7ad103683bca25b050edbed2c8954bf882d3bc",
-  "notes": "Entrou a Haruki Nuvem 1.0.0 nos Apps do Haruki-SC: nuvem pessoal cifrada (senhas, fotos, mídias, músicas e arquivos), mesma conta do site, biometria/PIN, trava automática e backup cifrado."
+  "versionCode": 40,
+  "versionName": "4.25.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.25.0.apk.b64",
+  "sha256": "551898e3a6e71a9c56cc5822a14aa6742c9d3744967c40c8c0b039271d5de8e9",
+  "notes": "Haruki Nuvem 1.0.1 com ícone novo (nuvem cristal RGB com escudo, escolhido pelo Lucas), no app e no card da loja."
 }
