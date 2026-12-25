@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 27,
-  "versionName": "4.12.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.12.0.apk.b64",
-  "sha256": "e155aea6398b111c36e6ae86b2acdcb409899b9e321a26506416ac431ec34c09",
-  "notes": "Nada pago na loja: removidos do catálogo todos os apps/jogos pagos (Minecraft, GTA San Andreas, Stardew, Terraria, Balatro, Slay the Spire, Dead Cells, Limbo, Don't Starve, Bloons TD 6, Poweramp, Solid Explorer e Andy and Leyley) e todas as alternativas ALT. GRÁTIS com a seção Grátis pra comunidade. Ficou só o que é grátis legítimo e baixa direto aqui, sem selo PAGO e sem trocar o que você quer por parecido."
+  "versionCode": 28,
+  "versionName": "4.13.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.13.0.apk.b64",
+  "sha256": "1a17fc27695ef103e132399f71967418589ce4c9e5909db5ea23c1b55c0308df",
+  "notes": "Correção do INSTALAR: acabou o diálogo vazio sem opção clicável (era o que travava Namida e todos os apps do GitHub). Agora a loja escolhe sozinha o arquivo certo pro teu aparelho e baixa direto, sem diálogo e sem segundo toque. Se houver empate de verdade, aparece a lista clicável com nome e tamanho de cada arquivo. Continua sem nada pago e sem alternativa."
 }
