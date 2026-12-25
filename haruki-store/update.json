@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 28,
-  "versionName": "4.13.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.13.0.apk.b64",
-  "sha256": "1a17fc27695ef103e132399f71967418589ce4c9e5909db5ea23c1b55c0308df",
-  "notes": "Correção do INSTALAR: acabou o diálogo vazio sem opção clicável (era o que travava Namida e todos os apps do GitHub). Agora a loja escolhe sozinha o arquivo certo pro teu aparelho e baixa direto, sem diálogo e sem segundo toque. Se houver empate de verdade, aparece a lista clicável com nome e tamanho de cada arquivo. Continua sem nada pago e sem alternativa."
+  "versionCode": 29,
+  "versionName": "4.14.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.14.0.apk.b64",
+  "sha256": "a7ede69e42481c110cc3bddc501f048a8624b04c0048285e623c803729ff637d",
+  "notes": "Correção do Anime Mugen e dos MUGEN/fan games que falhavam com 'não achei download direto': a loja agora procura também no APKPure pelo pacote exato e na página do autor do fan game, além de Aptoide e Uptodown melhorados (pacote exato conferido). Baixa direto dentro da loja, sem abrir página. Continua sem nada pago e sem alternativa."
 }
