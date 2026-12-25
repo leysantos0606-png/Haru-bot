@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 53,
-  "versionName": "4.38.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.38.0.apk.b64",
-  "sha256": "90549370ab2b58991b4a4871b2158962333bfcdce584a41f59417a3882853458",
-  "notes": "Haruki Music 1.9.0: busca geek corrigida (AniRap/Flash Beats acham de verdade), pesquisa rapida em paralelo e tocar no artista abre as musicas dele."
+  "versionCode": 54,
+  "versionName": "4.39.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.39.0.apk.b64",
+  "sha256": "ff4b0cae2091f86a5cd5381fdb9f6b996ac013dc64c876adeef53be910a789b8",
+  "notes": "Haruki Music 2.0.0: letra certa em PT (titulo E artista tem que casar, sem espanhol de outra musica no geek) e geek oficial explica offline/segundo plano no app."
 }
