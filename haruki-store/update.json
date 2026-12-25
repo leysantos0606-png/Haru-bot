@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 30,
-  "versionName": "4.15.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.15.0.apk.b64",
-  "sha256": "f4cd036b4eea4e481293cc2279bbc503c7cc89673181dd07d24150949deea071",
-  "notes": "MUGEN tudo desbloqueado, sem moedinha: saíram Anime Mugen (anúncio/moeda), Naruto Senki (personagem comprado com moeda na loja do jogo) e One Piece MUGEN (sem fonte que baixa). Ficaram só os MUGEN de roster inteiro já aberto: Bleach vs Naruto, Jump Force, crossovers BVN, Dragon Ball Starblast, MUGEN Mobile e Ikemen GO — descrição de cada um avisa TUDO LIBERADO. Continua sem nada pago e sem alternativa."
+  "versionCode": 31,
+  "versionName": "4.16.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.16.0.apk.b64",
+  "sha256": "df00d59356c1937755f443dafbfd15bca9bcec416038054092237238a8b898e2",
+  "notes": "Novidades úteis, primeira leva do que a comunidade mais quer agora: seção nova na tela inicial com PineDrama, gov.br, Melolo, Rotate Rings, Light Wars AR, Block Blast Lite, Tidy Room!, Dola e os livres novos Futon, Obtainium, DevToys e 2FAS. Só grátis de verdade, baixando direto dentro da loja na versão mais nova, explicação em português. Continua sem nada pago e sem alternativa."
 }
