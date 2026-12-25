@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 26,
-  "versionName": "4.11.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.11.0.apk.b64",
-  "sha256": "6a3e9ba021149125eaa6f48a3583b8f776571616f80a8772315187b9e1a667b4",
-  "notes": "Removidas TODAS as alternativas ALT. GRÁTIS e a seção Grátis pra comunidade: nada de trocar o jogo que você quer por um parecido. Os originais ficam como eles mesmos (Limbo é Limbo); jogo pago mostra PAGO, sem botão de alternativa e sem APK pirata."
+  "versionCode": 27,
+  "versionName": "4.12.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.12.0.apk.b64",
+  "sha256": "e155aea6398b111c36e6ae86b2acdcb409899b9e321a26506416ac431ec34c09",
+  "notes": "Nada pago na loja: removidos do catálogo todos os apps/jogos pagos (Minecraft, GTA San Andreas, Stardew, Terraria, Balatro, Slay the Spire, Dead Cells, Limbo, Don't Starve, Bloons TD 6, Poweramp, Solid Explorer e Andy and Leyley) e todas as alternativas ALT. GRÁTIS com a seção Grátis pra comunidade. Ficou só o que é grátis legítimo e baixa direto aqui, sem selo PAGO e sem trocar o que você quer por parecido."
 }
