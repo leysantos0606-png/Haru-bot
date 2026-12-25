@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 37,
-  "versionName": "4.22.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.22.0.apk.b64",
-  "sha256": "003bbf3a3c25808aea7faf2b30cd3e1c2ec6988228f5f61b8b0f56bfd99370ce",
-  "notes": "Haru igualzinho ao vídeo: corre, tropeça, escala o aplicativo, senta no card, pendura balançando, escorrega, espia, boceja e comemora. Única correção: nunca anda de costas, sempre olhando pra direção do movimento. Nada mais mudou."
+  "versionCode": 38,
+  "versionName": "4.23.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.23.0.apk.b64",
+  "sha256": "b8592c7368a7c3a746fdab2aaa5c4bf40f9d9776b3eb44eb6f66b2a596c80d9b",
+  "notes": "Haru com 10 animações novas aprovadas: dançando, dormindo, comendo ramen, lendo (livro certo), jogando, tobogã no card, pulando corda, acenando com as duas mãos, girando e sentado pensando. Junto ao ciclo atual, sem andar de costas."
 }
