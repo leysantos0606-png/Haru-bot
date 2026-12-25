@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 52,
-  "versionName": "4.37.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.37.0.apk.b64",
-  "sha256": "d133f8cf99a8ab9af624defc6a1060785a27f596612923174a14897d80a31b8d",
-  "notes": "Haruki Music 1.8.0: qualquer artista como favorito (busca com foto, nao so geek), geek tocando dentro do app sem sair e sem erro de video indisponivel (so entra o que toca no app), letra geek com mais fontes, botoes sem corte."
+  "versionCode": 53,
+  "versionName": "4.38.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.38.0.apk.b64",
+  "sha256": "90549370ab2b58991b4a4871b2158962333bfcdce584a41f59417a3882853458",
+  "notes": "Haruki Music 1.9.0: busca geek corrigida (AniRap/Flash Beats acham de verdade), pesquisa rapida em paralelo e tocar no artista abre as musicas dele."
 }
