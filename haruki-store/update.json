@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 32,
-  "versionName": "4.17.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.17.0.apk.b64",
-  "sha256": "fd0d1e9cadc91bfd31aff10b2eedfc669a91606f990368909835ab6a1c94662e",
-  "notes": "Todas as IAs + IA da loja: seção nova na tela inicial e categoria IA com 46 IAs — chat (ChatGPT, Gemini, Claude, Grok, DeepSeek, Qwen, Kimi, Poe, Luzia, Dola, Manus, NotebookLM), imagem (Leonardo, Designer, Adobe Express/Firefly, Dream, FaceApp, Remini, Canva), vídeo (Kling, Dreamina, PixVerse, Hailuo, Runway, Viggle), voz e música (Suno, ElevenLabs), código (Replit) e estudo (Photomath, Socratic, Grammarly, ELSA, Gamma). 30 novas, só grátis de verdade, baixando direto dentro da loja na versão mais nova, explicação em português. E a IA da loja embutida na aba IA, em português, cuidando do aplicativo offline com o catálogo real. Nada pago, nenhuma alternativa."
+  "versionCode": 33,
+  "versionName": "4.18.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.18.0.apk.b64",
+  "sha256": "524194ca187d79fa2728f6ebf8d488f08193bd49e7f4a79483edb4cea3b401b3",
+  "notes": "O Haru chegou: a IA da loja agora é o boneco do Haru (gorro e cachecol vermelho, sem pokébola, arte do Lucas) se mexendo dentro do aplicativo — anda pela tela, para, pula e fala com balãozinho. Toca nele em qualquer tela pra conversar: recomenda aplicativo só do catálogo real, responde pergunta, explica o que cada app faz, avisa atualização da loja e dos apps e organiza favoritos e biblioteca. Offline, sem chave; provedor grátis do usuário opcional. Nada pago, nenhuma alternativa."
 }
