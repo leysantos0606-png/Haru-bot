@@ -1,10 +1,10 @@
 {
   "app": "Haruki Store",
   "package": "com.haruki.store",
-  "versionName": "4.3.0",
-  "versionCode": 18,
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.3.0.apk.b64",
-  "sha256": "68cf1502f4f7eb27400f476622bec223b8a014e0c17ac77d61bf3ad45cb1c5ae",
-  "notes": "Correção do instalador: split (Disney+ e outros) agora abre a confirmação do Android em vez de voltar pra tela inicial; fila de downloads não apaga mais o botão INSTALAR do app pronto, dedupe por app, cancelar download e tentar de novo de verdade.",
+  "versionName": "4.4.0",
+  "versionCode": 19,
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.4.0.apk.b64",
+  "sha256": "d39c7c5a27e622ac6b9dd18c67f7e38fe05647c1be02df27aa82459af76a0fb1",
+  "notes": "Entrou The Coffin of Andy and Leyley, o jogo dos irmãos psicopatas canibais Andrew e Ashley, na seção de fan games com explicação completa em português. Honesto: é jogo pago de PC (Steam), sem Android oficial e sem português oficial ainda — APK 'em português' que circula é pirata e não entra. Quando sair tradução PT-BR legítima, entra baixando direto.",
   "published": "2026-12-25"
 }
