@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 48,
-  "versionName": "4.33.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.33.0.apk.b64",
-  "sha256": "eaf1bb428e68af69d4b0dca1d26766b45c96bf914c7b3ece80bd6a7b5d51955d",
-  "notes": "Haruki Music 1.4.0: baixar musicas pra ouvir offline so se quiser, aba Offline, letra sincronizada, capa em todas e barrinha igual Spotify."
+  "versionCode": 49,
+  "versionName": "4.34.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.34.0.apk.b64",
+  "sha256": "1a6051ba5ee2172218c232205993da12f11437b74e3754cd72ad5b5139204272",
+  "notes": "Haruki Music 1.5.0: barrinha igual Spotify corrigida (permissao de notificacao pedida junto, canal novo, barrinha imediata ao tocar e botao Ativar barrinha), letra sincronizada, capa em todas e offline."
 }
