@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 35,
-  "versionName": "4.20.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.20.0.apk.b64",
-  "sha256": "e590b9f453e2e4811769fe921b119d2fe72c3519d7651267903322422b8fdb02",
-  "notes": "Haru novo aprovado pelo Lucas: boneco menor, corpo inteiro com contorno branco de sticker, sem pokébola, 9 animações — idle respirando, andando, pulando, acenando, apontando, comemorando, dançando, sentado e dormindo — só na faixa inferior, sem tampar conteúdo. Toca nele pra conversar com a IA da loja. Nada pago, nenhuma alternativa."
+  "versionCode": 36,
+  "versionName": "4.21.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.21.0.apk.b64",
+  "sha256": "28a10104ad365b868f34936b9d1daa0b37daadb4a3b1abe061aeae2e85cb02ef",
+  "notes": "Haru do estilo aprovado, só andar/correr arrumados com física: acelera, corre inclinando pra frente, freia até parar; volta andando e para no lugar. Nada mais mudou."
 }
