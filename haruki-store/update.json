@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 44,
-  "versionName": "4.29.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.29.0.apk.b64",
-  "sha256": "12fa09f0214ddd7249c6d395e45e83fe82e9d613b8a9240932db66d189b9e049",
-  "notes": "Card da Haruki Nuvem atualizado pra 1.4.0: login uma vez, sessao guardada, abrir so biometria/PIN."
+  "versionCode": 45,
+  "versionName": "4.30.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.30.0.apk.b64",
+  "sha256": "e1c446ebcf605f9f544515aca5515e9a56f4fcf5eec0611776180ab8afd0e07b",
+  "notes": "Haruki Music 1.0.0 nos Apps do Haruki-SC: player estilo Spotify/OpenTune, top Brasil, busca, radios, livres, letras e favoritas."
 }
