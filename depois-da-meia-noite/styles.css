@@ -160,3 +160,39 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000;
 .visorFoto{position:fixed;inset:0;z-index:50;background:#050208f2;display:flex;align-items:center;justify-content:center;padding:18px}
 .visorFoto img{max-width:100%;max-height:100%;border-radius:10px;border:1px solid var(--line)}
 .visorFechar{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:48px;height:48px;min-height:48px;border-radius:50%;padding:0;font-size:18px;background:#1c0a24cc}
+
+/* v2.2 — áudios de voz no chat */
+.audioBarra{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;padding:12px;border:1px solid var(--gold);border-radius:14px;background:linear-gradient(165deg,#2b1038,#15071e)}
+.audioPonto{width:12px;height:12px;border-radius:50%;background:var(--gold);flex:none}
+.audioPonto.gravando{background:#e11d48;box-shadow:0 0 14px #e11d48;animation:pulsoAudio 1s ease-in-out infinite alternate}
+@keyframes pulsoAudio{from{transform:scale(.8);opacity:.6}to{transform:scale(1.15);opacity:1}}
+.audioTempo{font-variant-numeric:tabular-nums;font-weight:800;min-width:42px}
+.audioBarraTexto{flex:1;color:var(--mut);font-size:13px;line-height:1.4;min-width:120px}
+.audioMsg{display:flex;align-items:center;gap:10px;padding:6px 2px;min-width:min(260px,62vw)}
+.audioPlay{flex:none;width:46px;height:46px;min-height:46px;border-radius:50%;padding:0;font-size:16px;letter-spacing:0;background:linear-gradient(160deg,#a4133c,#5b21b6);border-color:#e8a2b466}
+.audioOnda{position:relative;flex:1;height:26px;border-radius:99px;background:repeating-linear-gradient(90deg,#ffffff38 0 3px,transparent 3px 8px);overflow:hidden}
+.audioProgresso{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(90deg,#e8a2b4 0 3px,transparent 3px 8px)}
+.audioDuracao{font-variant-numeric:tabular-nums;font-size:12px;opacity:.85;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.audioPonto.gravando{animation:none}}
+
+/* v2.2 — jogos sincronizados */
+.jogoCard{background:linear-gradient(165deg,#24102f,#14071e);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.jogoTopo{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.jogoTopo h3{margin:0}
+.jogoTopo .contador{margin-top:4px;white-space:normal;text-align:center}
+.statusJogo{color:var(--rose);line-height:1.5;min-height:24px;margin:12px 0}
+.pptOpcoes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pptBtn{min-height:96px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;letter-spacing:.1em;background:linear-gradient(160deg,#2b1438,#16081f)}
+.pptBtn span{font-size:40px;line-height:1}
+.pptBtn small{font-size:11px;color:var(--mut)}
+.pptBtn.escolhido{border-color:var(--gold);background:linear-gradient(160deg,#7f1236,#3b0f4f);box-shadow:0 0 0 2px #c9a35c66,0 14px 30px #0008}
+.pptBtn:disabled{opacity:.55}
+.pptBtn.escolhido:disabled{opacity:1}
+.jogoUltimo{margin:12px 0 0;line-height:1.5}
+.velhaGrade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:340px;margin:14px auto}
+.velhaCasa{aspect-ratio:1;min-height:0;border-radius:16px;font-size:52px;line-height:1;padding:0;background:linear-gradient(160deg,#2b1438,#16081f)}
+.velhaCasa.x{color:var(--rose)}
+.velhaCasa.o{color:var(--gold)}
+.velhaCasa.venceu{border-color:var(--gold);background:linear-gradient(160deg,#7f1236,#3b0f4f);box-shadow:0 0 0 2px #c9a35c66}
+.velhaCasa:disabled{opacity:1}
+.velhaCasa:empty:disabled{opacity:.55}

@@ -1,4 +1,4 @@
-// Depois da Meia-Noite v2.1 — roleta personalizável + chat com fotos + chamada.
+// Depois da Meia-Noite v2.2 — roleta personalizável + chat com fotos e áudios + chamada.
 // Sala privada para 2 pessoas, sincronizada via PeerJS/WebRTC.
 "use strict";
 const PREFIXO = "dmn-meianoite-";
@@ -17,7 +17,8 @@ function estadoInicial(code, nomeHost, comFatias) {
     nomes: [nomeHost || "Jogador 1", ""],
     fatias: comFatias ? [0,1,2,3,4,5].map(i =>
       novaFatia("slot-" + code + "-" + i, "", true, i, 0, agora)) : [],
-    chat: [], angulo: 0, giro: null, resultado: null
+    chat: [], angulo: 0, giro: null, resultado: null,
+    jogos: jogosIniciais()
   };
 }
 function fatiasVisiveis(state) {
@@ -55,13 +56,35 @@ function fotoValida(foto) {
   return typeof foto==="string" &&
     /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(foto);
 }
+// Áudio de voz: MP4/AAC primeiro (iPhone grava e Android toca), depois
+// WebM/Opus (Android). Teto de tamanho pra caber na fila e no aparelho.
+const MAX_AUDIO_CHARS = 950000; // ~700 KB de bytes ≈ 2 min a 48 kbps
+const MAX_AUDIO_SEG = 120;
+function audioValido(audio) {
+  return typeof audio==="string" && audio.length<=MAX_AUDIO_CHARS &&
+    /^data:audio\/(mp4|mpeg|aac|x-m4a|webm|ogg|wav);base64,[A-Za-z0-9+/=]+$/.test(audio);
+}
+function mimeAudioPreferido(suporta) {
+  const candidatos=["audio/mp4;codecs=mp4a.40.2","audio/mp4","audio/aac",
+    "audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus","audio/ogg"];
+  for (const m of candidatos) { try { if (suporta(m)) return m; } catch(e){} }
+  return "";
+}
+function formatarTempoAudio(seg) {
+  seg=Math.max(0,Math.round(seg||0));
+  return Math.floor(seg/60)+":"+String(seg%60).padStart(2,"0");
+}
 function combinarMsg(atual,msg) {
   if (!atual) return msg;
   const comFoto=fotoValida(msg.foto)?msg:(fotoValida(atual.foto)?atual:msg);
+  const comAudio=audioValido(msg.audio)?msg:(audioValido(atual.audio)?atual:msg);
   const entregue=atual.status==="entregue"||msg.status==="entregue";
-  return Object.assign({},atual,msg,comFoto,{
+  return Object.assign({},atual,msg,comFoto,comAudio,{
     foto:fotoValida(comFoto.foto)?comFoto.foto:null,
     temFoto:!!(atual.temFoto||msg.temFoto||fotoValida(atual.foto)||fotoValida(msg.foto)),
+    audio:audioValido(comAudio.audio)?comAudio.audio:null,
+    temAudio:!!(atual.temAudio||msg.temAudio||audioValido(atual.audio)||audioValido(msg.audio)),
+    duracaoAudio:comAudio.duracaoAudio||atual.duracaoAudio||msg.duracaoAudio||0,
     status:entregue?"entregue":(msg.status||atual.status)
   });
 }
@@ -73,13 +96,15 @@ function mesclarChat(a,b) {
   });
   return Object.values(m).sort((x,y)=>x.ts-y.ts).slice(-100);
 }
-// O estado sincronizado não carrega os bytes das fotos (senão cada giro/
-// mensagem retransmitiria todas): a foto viaja uma vez na fila do chat,
-// com confirmação e reenvio; no estado vai só a marca temFoto.
+// O estado sincronizado não carrega os bytes das fotos/áudios (senão cada
+// giro/mensagem retransmitiria todos): a mídia viaja uma vez na fila do
+// chat, com confirmação e reenvio; no estado vai só a marca temFoto/temAudio.
 function estadoParaEnviar(state) {
   if (!state) return state;
   return Object.assign({},state,{chat:(state.chat||[]).map(m=>
-    m.foto?Object.assign({},m,{foto:null,temFoto:true}):m)});
+    (m.foto||m.audio)?Object.assign({},m,{
+      foto:null,temFoto:!!(m.temFoto||m.foto),
+      audio:null,temAudio:!!(m.temAudio||m.audio)}):m)});
 }
 function dimensionarFoto(w,h,maxLado) {
   maxLado=maxLado||1440;
@@ -115,6 +140,7 @@ function mesclarEstados(local, remoto) {
   });
   m.fatias=Object.values(porId);
   m.chat=mesclarChat(local.chat,remoto.chat);
+  m.jogos=mesclarJogos(local.jogos,remoto.jogos);
   const giroNovo=(remoto.giro&&remoto.giro.inicio||0)>(local.giro&&local.giro.inicio||0)?remoto:local;
   m.giro=giroNovo.giro; m.angulo=giroNovo.angulo||0; m.resultado=giroNovo.resultado;
   return m;
@@ -168,12 +194,128 @@ function textoConvite(code,url){
   return txt;
 }
 
+// ---------- jogos sincronizados: pedra-papel-tesoura + jogo da velha ----------
+// Placar derivado do histórico (união por rodada/partida no merge), então
+// os dois celulares convergem sem contar ponto duas vezes.
+function jogosIniciais() {
+  return {
+    ppt:{rodada:1,escolhas:[null,null],historico:[],updatedAt:0},
+    velha:{partida:1,tabuleiro:[null,null,null,null,null,null,null,null,null],
+      historico:[],updatedAt:0}
+  };
+}
+function garantirJogos(state) {
+  if (!state.jogos) state.jogos=jogosIniciais();
+  if (!state.jogos.ppt) state.jogos.ppt=jogosIniciais().ppt;
+  if (!state.jogos.velha) state.jogos.velha=jogosIniciais().velha;
+  return state.jogos;
+}
+const PPT_GANHA_DE={pedra:"tesoura",papel:"pedra",tesoura:"papel"};
+function vencedorPPT(a,b) {
+  if (!PPT_GANHA_DE[a]||!PPT_GANHA_DE[b]) return null;
+  if (a===b) return -1;
+  return PPT_GANHA_DE[a]===b?0:1;
+}
+function placarDeHistorico(historico) {
+  const p=[0,0];
+  (historico||[]).forEach(h=>{if(h.vencedor===0||h.vencedor===1)p[h.vencedor]++;});
+  return p;
+}
+function fecharRodadaPPT(ppt) {
+  if (ppt.escolhas[0]&&ppt.escolhas[1]&&
+      !ppt.historico.some(h=>h.rodada===ppt.rodada)) {
+    ppt.historico.push({rodada:ppt.rodada,escolhas:ppt.escolhas.slice(),
+      vencedor:vencedorPPT(ppt.escolhas[0],ppt.escolhas[1])});
+    ppt.historico.sort((a,b)=>a.rodada-b.rodada);
+    ppt.rodada++; ppt.escolhas=[null,null];
+    return true;
+  }
+  return false;
+}
+function mesclarPPT(a,b) {
+  a=a||jogosIniciais().ppt; b=b||jogosIniciais().ppt;
+  const porRodada={};
+  (a.historico||[]).concat(b.historico||[]).forEach(h=>{
+    if (!porRodada[h.rodada]||
+        JSON.stringify(h)<JSON.stringify(porRodada[h.rodada])) porRodada[h.rodada]=h;
+  });
+  const historico=Object.values(porRodada).sort((x,y)=>x.rodada-y.rodada);
+  const rodada=Math.max(a.rodada||1,b.rodada||1,
+    historico.length?historico[historico.length-1].rodada+1:1);
+  const novo=(b.updatedAt||0)>(a.updatedAt||0)?b:a;
+  const escolhas=[0,1].map(i=>{
+    const va=(a.rodada===rodada)?a.escolhas[i]:null;
+    const vb=(b.rodada===rodada)?b.escolhas[i]:null;
+    if (va&&vb&&va!==vb) return novo.escolhas[i];
+    return va||vb||null;
+  });
+  const ppt={rodada,escolhas,historico,
+    updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0)};
+  fecharRodadaPPT(ppt);
+  return ppt;
+}
+const VELHA_LINHAS=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function vencedorVelha(tabuleiro) {
+  for (const linha of VELHA_LINHAS) {
+    const v=tabuleiro[linha[0]];
+    if (v!==null&&v!==undefined&&v===tabuleiro[linha[1]]&&v===tabuleiro[linha[2]])
+      return {vencedor:v,linha:linha.slice()};
+  }
+  if (tabuleiro.every(c=>c!==null&&c!==undefined))
+    return {vencedor:-1,linha:[]};
+  return null;
+}
+function vezVelha(velha) {
+  const starter=(velha.partida-1)%2;
+  const cont=[0,0];
+  velha.tabuleiro.forEach(c=>{if(c===0||c===1)cont[c]++;});
+  return cont[starter]<=cont[1-starter]?starter:1-starter;
+}
+function fecharPartidaVelha(velha) {
+  const fim=vencedorVelha(velha.tabuleiro);
+  if (fim&&!velha.historico.some(h=>h.partida===velha.partida)) {
+    velha.historico.push({partida:velha.partida,vencedor:fim.vencedor});
+    velha.historico.sort((a,b)=>a.partida-b.partida);
+    return true;
+  }
+  return false;
+}
+function mesclarVelha(a,b) {
+  a=a||jogosIniciais().velha; b=b||jogosIniciais().velha;
+  const porPartida={};
+  (a.historico||[]).concat(b.historico||[]).forEach(h=>{
+    if (!porPartida[h.partida]||
+        JSON.stringify(h)<JSON.stringify(porPartida[h.partida])) porPartida[h.partida]=h;
+  });
+  const historico=Object.values(porPartida).sort((x,y)=>x.partida-y.partida);
+  const partida=Math.max(a.partida||1,b.partida||1);
+  const novo=(b.updatedAt||0)>(a.updatedAt||0)?b:a;
+  const tabuleiro=[0,1,2,3,4,5,6,7,8].map(i=>{
+    const va=(a.partida===partida)?a.tabuleiro[i]:null;
+    const vb=(b.partida===partida)?b.tabuleiro[i]:null;
+    if (va!==null&&va!==undefined&&vb!==null&&vb!==undefined&&va!==vb)
+      return novo.tabuleiro[i];
+    return (va!==null&&va!==undefined)?va:((vb!==null&&vb!==undefined)?vb:null);
+  });
+  const velha={partida,tabuleiro,historico,
+    updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0)};
+  fecharPartidaVelha(velha);
+  return velha;
+}
+function mesclarJogos(a,b) {
+  a=a||jogosIniciais(); b=b||jogosIniciais();
+  return {ppt:mesclarPPT(a.ppt,b.ppt),velha:mesclarVelha(a.velha,b.velha)};
+}
+
 if (typeof module!=="undefined" && typeof document==="undefined") {
   module.exports={MAX_FATIAS,MAX_ATIVAS,novaFatia,estadoInicial,fatiasVisiveis,fatiasAtivas,
     aplicarEstado,mesclarEstados,compararEstados,revDomina,idLugarSala,atrasoReconexao,
     normalizarCodigo,codigoValido,gerarCodigo,sessaoValida,calcularGiro,finalizarGiro,
     mesclarChat,pendentesChat,textoConvite,fotoValida,estadoParaEnviar,
-    dimensionarFoto,proximoBitrate};
+    dimensionarFoto,proximoBitrate,audioValido,mimeAudioPreferido,
+    formatarTempoAudio,MAX_AUDIO_SEG,jogosIniciais,garantirJogos,
+    vencedorPPT,placarDeHistorico,fecharRodadaPPT,mesclarPPT,
+    vencedorVelha,vezVelha,fecharPartidaVelha,mesclarVelha,mesclarJogos};
 }
 
 if (typeof document!=="undefined") {
@@ -248,13 +390,16 @@ async function manterTelaAcordada(){
   }catch(e){wakeLockWeb=null;}
 }
 function liberarTelaAcordada(){try{if(wakeLockWeb)wakeLockWeb.release();}catch(e){}wakeLockWeb=null;}
-function estadoParaSalvar(manterFotos){
-  // localStorage tem cota pequena: guarda os bytes só das fotos recentes;
-  // as antigas ficam com temFoto e podem ser pedidas de novo ao par.
-  let restantes=manterFotos;
+function estadoParaSalvar(manterMidias){
+  // localStorage tem cota pequena: guarda os bytes só das mídias recentes
+  // (fotos e áudios); as antigas ficam com a marca e podem ser pedidas
+  // de novo ao par.
+  let restantes=manterMidias;
   const chat=(state.chat||[]).slice().reverse().map(m=>{
-    if(m.foto&&restantes>0){restantes--;return m;}
-    return m.foto?Object.assign({},m,{foto:null,temFoto:true}):m;
+    if((m.foto||m.audio)&&restantes>0){restantes--;return m;}
+    return (m.foto||m.audio)?Object.assign({},m,{
+      foto:null,temFoto:!!(m.temFoto||m.foto),
+      audio:null,temAudio:!!(m.temAudio||m.audio)}):m;
   }).reverse();
   return Object.assign({},state,{chat});
 }
@@ -285,7 +430,8 @@ function lerSessao(){
 function enviar(msg){try{if(conn&&conn.open){conn.send(msg);return true;}}catch(e){}return false;}
 function enviarEstado(){enviar({kind:"state",state:estadoParaEnviar(state)});salvar();}
 function pedirFotosFaltantes(){
-  const faltam=(state.chat||[]).filter(m=>m.de!==me&&m.temFoto&&!fotoValida(m.foto))
+  const faltam=(state.chat||[]).filter(m=>m.de!==me&&
+    ((m.temFoto&&!fotoValida(m.foto))||(m.temAudio&&!audioValido(m.audio))))
     .map(m=>m.id);
   if(faltam.length)enviar({kind:"pedirFotos",ids:faltam});
 }
@@ -327,7 +473,8 @@ function receber(msg){
   }
   if(msg.kind==="pedirEstado"){enviarEstado();reenviarPendentes();return;}
   if(msg.kind==="pedirFotos"){
-    const msgs=(state.chat||[]).filter(m=>(msg.ids||[]).includes(m.id)&&fotoValida(m.foto));
+    const msgs=(state.chat||[]).filter(m=>(msg.ids||[]).includes(m.id)&&
+      (fotoValida(m.foto)||audioValido(m.audio)));
     if(msgs.length)enviar({kind:"chatFila",msgs});
     return;
   }
@@ -343,7 +490,10 @@ function receber(msg){
   }
   if(msg.kind==="chatFila"){
     const msgs=(msg.msgs||[]).map(m=>Object.assign({},m,{status:"entregue",
-      foto:fotoValida(m.foto)?m.foto:null,temFoto:!!(m.temFoto||fotoValida(m.foto))}));
+      foto:fotoValida(m.foto)?m.foto:null,temFoto:!!(m.temFoto||fotoValida(m.foto)),
+      audio:audioValido(m.audio)?m.audio:null,
+      temAudio:!!(m.temAudio||audioValido(m.audio)),
+      duracaoAudio:Math.min(MAX_AUDIO_SEG,Math.max(0,Number(m.duracaoAudio)||0))}));
     state.chat=mesclarChat(state.chat,msgs);salvar();render();
     enviar({kind:"chatAck",ids:msgs.map(m=>m.id)});enviarEstado();
     return;
@@ -351,14 +501,16 @@ function receber(msg){
   if(msg.kind==="state"){
     if(!msg.state||msg.state.v!==3){
       presenca("par precisa atualizar o app",false);
-      $("statusConvite").textContent="Seu par está numa versão antiga. Peça pra atualizar pra v2.1.0 e entrar de novo.";
+      $("statusConvite").textContent="Seu par está numa versão antiga. Peça pra atualizar pra v2.2.0 e entrar de novo.";
       return;
     }
     const antes=state, aplicado=aplicarEstado(state,msg.state);
-    // Só confirma entrega do que realmente chegou (foto sem bytes não conta).
+    // Só confirma entrega do que realmente chegou (mídia sem bytes não conta).
     const idsPar=(msg.state.chat||[]).filter(m=>m.de!==me&&m.id&&
       (!m.temFoto||fotoValida(m.foto)||
-       (antes.chat||[]).some(x=>x.id===m.id&&fotoValida(x.foto)))).map(m=>m.id);
+       (antes.chat||[]).some(x=>x.id===m.id&&fotoValida(x.foto)))&&
+      (!m.temAudio||audioValido(m.audio)||
+       (antes.chat||[]).some(x=>x.id===m.id&&audioValido(x.audio)))).map(m=>m.id);
     if(idsPar.length)enviar({kind:"chatAck",ids:idsPar});
     if(aplicado!==antes){
       state=aplicado;salvar();render();
@@ -645,7 +797,7 @@ $("btnCompartilhar").onclick=async()=>{
 // ---------- abas ----------
 document.querySelectorAll(".aba").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".aba").forEach(x=>x.classList.toggle("ativa",x===b));
-  ["roleta","chat","chamada"].forEach(a=>
+  ["roleta","jogos","chat","chamada"].forEach(a=>
     $("aba-"+a).classList.toggle("escondido",a!==b.dataset.aba));
   if(b.dataset.aba==="chat"&&state){chatVisto=state.chat.filter(m=>m.de!==me).length;render();}
 });
@@ -771,9 +923,10 @@ function renderEditor(){
 // ---------- chat ----------
 $("btnChat").onclick=enviarChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")enviarChat();});
-function novaMsgChat(texto,foto){
+function novaMsgChat(texto,foto,audio,duracaoAudio){
   return {id:Date.now()+"-"+me+"-"+Math.random().toString(36).slice(2,9),
     de:me,nome:meuNome,texto:texto||"",foto:foto||null,temFoto:!!foto,
+    audio:audio||null,temAudio:!!audio,duracaoAudio:duracaoAudio||0,
     ts:Date.now(),status:"enviando"};
 }
 function enviarChat(){
@@ -868,6 +1021,209 @@ function abrirFoto(src){
 $("visorFoto").onclick=()=>{
   $("visorFoto").classList.add("escondido");
   $("visorFotoImg").removeAttribute("src");
+};
+
+// Áudios de voz: gravar → ouvir → enviar pela mesma fila do chat
+// (confirmação ✓✓ e reenvio automático até o par receber).
+let gravador=null, streamGravacao=null, pedacosAudio=[], inicioGravacao=0;
+let timerGravacao=null, audioPreview=null, cancelandoGravacao=false;
+function barraAudio(modo,tempo,texto){
+  $("audioBarra").classList.toggle("escondido",!modo);
+  $("audioPonto").classList.toggle("gravando",modo==="gravando");
+  $("audioTempo").textContent=formatarTempoAudio(tempo||0);
+  $("audioBarraTexto").textContent=texto||"";
+  $("btnAudioParar").classList.toggle("escondido",modo!=="gravando");
+  $("btnAudioOuvir").classList.toggle("escondido",modo!=="preview");
+  $("btnAudioEnviar").classList.toggle("escondido",modo!=="preview");
+  $("btnAudioCancelar").textContent=modo==="preview"?"Apagar":"Cancelar";
+  $("btnAudioGravar").disabled=!!modo;
+}
+function pararStreamGravacao(){
+  if(streamGravacao)streamGravacao.getTracks().forEach(t=>{try{t.stop();}catch(e){}});
+  streamGravacao=null;
+  if(timerGravacao){clearInterval(timerGravacao);timerGravacao=null;}
+}
+$("btnAudioGravar").onclick=async()=>{
+  if(chamada||chamadaPendente){
+    $("statusFoto").textContent="Encerre a chamada pra gravar um áudio.";
+    return;
+  }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||
+     typeof MediaRecorder==="undefined"){
+    // Aparelho sem gravador no navegador: escolher um áudio pronto.
+    $("statusFoto").textContent="Este aparelho não grava aqui dentro. Escolha um áudio pronto:";
+    $("audioArquivo").click();
+    return;
+  }
+  try{
+    streamGravacao=await navigator.mediaDevices.getUserMedia({audio:{
+      echoCancellation:true,noiseSuppression:true,autoGainControl:true,
+      channelCount:{ideal:1}}});
+  }catch(e){
+    $("statusFoto").textContent=
+      "Microfone bloqueado. Permita o microfone nas configurações e toque em Áudio de novo.";
+    return;
+  }
+  const mime=mimeAudioPreferido(m=>MediaRecorder.isTypeSupported(m));
+  try{
+    gravador=new MediaRecorder(streamGravacao,mime?
+      {mimeType:mime,audioBitsPerSecond:48000}:{audioBitsPerSecond:48000});
+  }catch(e){
+    try{gravador=new MediaRecorder(streamGravacao);}
+    catch(e2){pararStreamGravacao();
+      $("statusFoto").textContent="Não consegui gravar neste aparelho. Escolha um áudio pronto:";
+      $("audioArquivo").click();return;}
+  }
+  pedacosAudio=[];cancelandoGravacao=false;audioPreview=null;
+  gravador.ondataavailable=e=>{if(e.data&&e.data.size)pedacosAudio.push(e.data);};
+  gravador.onstop=aoPararGravacao;
+  inicioGravacao=Date.now();
+  $("statusFoto").textContent="";
+  barraAudio("gravando",0,"Gravando… toque em Parar quando terminar.");
+  timerGravacao=setInterval(()=>{
+    const seg=(Date.now()-inicioGravacao)/1000;
+    $("audioTempo").textContent=formatarTempoAudio(seg);
+    if(seg>=MAX_AUDIO_SEG&&gravador&&gravador.state==="recording")gravador.stop();
+  },250);
+  try{gravador.start(250);}catch(e){
+    pararStreamGravacao();barraAudio(null);
+    $("statusFoto").textContent="Não consegui começar a gravação. Tente de novo.";
+  }
+};
+$("btnAudioParar").onclick=()=>{
+  if(gravador&&gravador.state==="recording")gravador.stop();
+};
+$("btnAudioCancelar").onclick=()=>{
+  if(gravador&&gravador.state==="recording"){
+    cancelandoGravacao=true;gravador.stop();return;
+  }
+  audioPreview=null;barraAudio(null);$("statusFoto").textContent="";
+};
+function blobParaDataUrl(blob,mimeBase){
+  return new Promise((resolve,reject)=>{
+    const leitor=new FileReader();
+    leitor.onload=()=>{
+      const resultado=String(leitor.result||"");
+      const virgula=resultado.indexOf(",");
+      if(virgula<0){reject(new Error("audio"));return;}
+      resolve("data:"+mimeBase+";base64,"+resultado.slice(virgula+1));
+    };
+    leitor.onerror=()=>reject(new Error("audio"));
+    leitor.readAsDataURL(blob);
+  });
+}
+async function aoPararGravacao(){
+  const duracao=Math.min(MAX_AUDIO_SEG,(Date.now()-inicioGravacao)/1000);
+  const tipo=(gravador&&gravador.mimeType)||"audio/webm";
+  pararStreamGravacao();gravador=null;
+  if(cancelandoGravacao){cancelandoGravacao=false;barraAudio(null);return;}
+  if(duracao<0.6||!pedacosAudio.length){
+    barraAudio(null);
+    $("statusFoto").textContent="Áudio muito curto. Toque em Áudio e grave de novo.";
+    return;
+  }
+  const blob=new Blob(pedacosAudio,{type:tipo});pedacosAudio=[];
+  const mimeBase=tipo.split(";")[0].trim().toLowerCase();
+  try{
+    const dataUrl=await blobParaDataUrl(blob,mimeBase);
+    if(!audioValido(dataUrl))throw new Error("grande");
+    audioPreview={dataUrl,duracao:Math.round(duracao)};
+    barraAudio("preview",audioPreview.duracao,"Áudio pronto. Ouça e envie.");
+  }catch(e){
+    barraAudio(null);
+    $("statusFoto").textContent="Esse áudio ficou grande demais. Grave um mais curto.";
+  }
+}
+$("audioArquivo").addEventListener("change",async e=>{
+  const arquivo=e.target.files&&e.target.files[0];e.target.value="";
+  if(!arquivo)return;
+  const mimeBase=(arquivo.type||"").split(";")[0].trim().toLowerCase();
+  if(!/^audio\/(mp4|mpeg|aac|x-m4a|webm|ogg|wav)$/.test(mimeBase)){
+    $("statusFoto").textContent="Esse arquivo não é um áudio que o aplicativo consiga tocar.";
+    return;
+  }
+  try{
+    const dataUrl=await blobParaDataUrl(arquivo,mimeBase);
+    if(!audioValido(dataUrl))throw new Error("grande");
+    const duracao=await duracaoDoAudio(dataUrl);
+    audioPreview={dataUrl,duracao:Math.round(duracao||0)};
+    barraAudio("preview",audioPreview.duracao,"Áudio pronto. Ouça e envie.");
+  }catch(err){
+    $("statusFoto").textContent="Esse áudio é grande demais (máximo de uns 2 minutos).";
+  }
+});
+function duracaoDoAudio(src){
+  return new Promise(resolve=>{
+    const el=new Audio();let pronto=false;
+    const fim=v=>{if(!pronto){pronto=true;resolve(v);}};
+    el.preload="metadata";
+    el.onloadedmetadata=()=>fim(isFinite(el.duration)?el.duration:0);
+    el.onerror=()=>fim(0);
+    setTimeout(()=>fim(0),4000);
+    el.src=src;
+  });
+}
+// Player único: render() pode redesenhar o chat sem cortar o áudio tocando.
+const tocador=typeof Audio!=="undefined"?new Audio():
+  {paused:true,src:"",currentTime:0,duration:0,play(){},pause(){},
+   addEventListener(){}};
+let tocandoId=null, tocandoPreview=false;
+function atualizarPlayerUI(){
+  document.querySelectorAll("[data-audio-play]").forEach(btn=>{
+    const ativo=btn.dataset.audioPlay===tocandoId&&!tocador.paused;
+    btn.textContent=ativo?"❚❚":"▶";
+    btn.setAttribute("aria-label",ativo?"Pausar áudio":"Ouvir áudio");
+  });
+  $("btnAudioOuvir").textContent=tocandoPreview&&!tocador.paused?"❚❚ Pausar":"▶ Ouvir";
+}
+tocador.addEventListener("timeupdate",()=>{
+  if(!tocandoId)return;
+  const total=tocador.duration&&isFinite(tocador.duration)?tocador.duration:0;
+  document.querySelectorAll('[data-audio-barra="'+tocandoId+'"]').forEach(el=>{
+    el.style.width=(total?Math.min(100,tocador.currentTime/total*100):0)+"%";
+  });
+  document.querySelectorAll('[data-audio-tempo="'+tocandoId+'"]').forEach(el=>{
+    el.textContent=formatarTempoAudio(tocador.currentTime)+" / "+
+      formatarTempoAudio(total||Number(el.dataset.duracao)||0);
+  });
+});
+tocador.addEventListener("ended",()=>{tocandoId=null;tocandoPreview=false;render();});
+tocador.addEventListener("pause",atualizarPlayerUI);
+tocador.addEventListener("play",atualizarPlayerUI);
+tocador.addEventListener("error",()=>{
+  if(tocandoId||tocandoPreview)
+    $("statusFoto").textContent="Não consegui tocar esse áudio neste aparelho.";
+  tocandoId=null;tocandoPreview=false;atualizarPlayerUI();
+});
+function tocarAudioMsg(id){
+  const m=(state.chat||[]).find(x=>x.id===id);
+  if(!m||!audioValido(m.audio))return;
+  if(tocandoId===id&&!tocador.paused){tocador.pause();return;}
+  if(tocandoId!==id){tocador.src=m.audio;tocandoId=id;}
+  tocandoPreview=false;
+  const pr=tocador.play();if(pr&&pr.catch)pr.catch(()=>{});
+  atualizarPlayerUI();
+}
+$("btnAudioOuvir").onclick=()=>{
+  if(!audioPreview)return;
+  if(tocandoPreview&&!tocador.paused){tocador.pause();return;}
+  if(!tocandoPreview||tocador.src!==audioPreview.dataUrl){
+    tocador.src=audioPreview.dataUrl;tocandoId=null;
+  }
+  tocandoPreview=true;
+  const pr=tocador.play();if(pr&&pr.catch)pr.catch(()=>{});
+  atualizarPlayerUI();
+};
+$("btnAudioEnviar").onclick=()=>{
+  if(!audioPreview)return;
+  const legenda=$("chatInput").value.trim();
+  const msg=novaMsgChat(legenda,null,audioPreview.dataUrl,audioPreview.duracao);
+  audioPreview=null;$("chatInput").value="";$("statusFoto").textContent="";
+  if(tocandoPreview){tocador.pause();tocandoPreview=false;}
+  barraAudio(null);
+  mutar(s=>{s.chat=s.chat.concat(msg).slice(-100);});
+  if(!enviar({kind:"chatFila",msgs:[msg]}))
+    presenca("áudio guardado — envia ao reconectar",false);
 };
 
 // ---------- chamada ----------
@@ -1238,6 +1594,92 @@ $("btnCamera").onclick=()=>{
   atualizarBotoesChamada();
 };
 
+// ---------- jogos sincronizados ----------
+const PPT_NOME={pedra:"✊ Pedra",papel:"✋ Papel",tesoura:"✌️ Tesoura"};
+document.querySelectorAll("[data-ppt]").forEach(btn=>{
+  btn.onclick=()=>{
+    const jogos=garantirJogos(state);
+    if(jogos.ppt.escolhas[me])return; // já escolheu nesta rodada
+    mutar(s=>{
+      const j=garantirJogos(s);
+      j.ppt.escolhas[me]=btn.dataset.ppt;
+      j.ppt.updatedAt=Date.now();
+      fecharRodadaPPT(j.ppt);
+    });
+    som(520,.18);
+  };
+});
+$("btnVelhaNova").onclick=()=>{
+  mutar(s=>{
+    const j=garantirJogos(s);
+    j.velha.partida++;
+    j.velha.tabuleiro=[null,null,null,null,null,null,null,null,null];
+    j.velha.updatedAt=Date.now();
+  });
+  som(440,.18);
+};
+function jogarVelha(i){
+  const jogos=garantirJogos(state);
+  if(vencedorVelha(jogos.velha.tabuleiro))return;
+  if(jogos.velha.tabuleiro[i]!==null&&jogos.velha.tabuleiro[i]!==undefined)return;
+  if(vezVelha(jogos.velha)!==me)return;
+  mutar(s=>{
+    const j=garantirJogos(s);
+    if(vencedorVelha(j.velha.tabuleiro)||vezVelha(j.velha)!==me)return;
+    if(j.velha.tabuleiro[i]!==null&&j.velha.tabuleiro[i]!==undefined)return;
+    j.velha.tabuleiro[i]=me;
+    j.velha.updatedAt=Date.now();
+    fecharPartidaVelha(j.velha);
+  });
+  som(620,.15);
+}
+function nomeJogador(i){return (state.nomes&&state.nomes[i])||(i===me?"Você":"Seu par");}
+function renderJogos(){
+  const jogos=garantirJogos(state);
+  // Pedra-papel-tesoura: a escolha do par fica escondida até os dois jogarem.
+  const ppt=jogos.ppt, placarPPT=placarDeHistorico(ppt.historico);
+  $("pptPlacar").textContent=nomeJogador(0)+" "+placarPPT[0]+" × "+placarPPT[1]+" "+nomeJogador(1);
+  const minha=ppt.escolhas[me], dele=ppt.escolhas[1-me];
+  $("pptStatus").textContent=!minha?
+    "Rodada "+ppt.rodada+": escolha a sua. "+(dele?"Seu par já escolheu 👀":"Seu par ainda não escolheu."):
+    "Você escolheu "+PPT_NOME[minha]+". "+
+    (dele?"Revelando…":"Aguardando seu par escolher…");
+  document.querySelectorAll("[data-ppt]").forEach(btn=>{
+    btn.disabled=!!minha;
+    btn.classList.toggle("escolhido",btn.dataset.ppt===minha);
+  });
+  const ultimo=ppt.historico[ppt.historico.length-1];
+  $("pptUltimo").textContent=ultimo?
+    "Rodada "+ultimo.rodada+": "+nomeJogador(0)+" "+PPT_NOME[ultimo.escolhas[0]]+
+    " × "+PPT_NOME[ultimo.escolhas[1]]+" "+nomeJogador(1)+" — "+
+    (ultimo.vencedor===-1?"empate!":nomeJogador(ultimo.vencedor)+" venceu 🎉"):"";
+  // Jogo da velha
+  const velha=jogos.velha, placarVelha=placarDeHistorico(velha.historico);
+  $("velhaPlacar").textContent=nomeJogador(0)+" "+placarVelha[0]+" × "+placarVelha[1]+" "+nomeJogador(1);
+  const fim=vencedorVelha(velha.tabuleiro);
+  const meuSimbolo=me===0?"✕":"○", simboloPar=me===0?"○":"✕";
+  $("velhaStatus").textContent=fim?
+    (fim.vencedor===-1?"Empate! Toque em Nova partida.":
+     fim.vencedor===me?"Você venceu 🎉 Toque em Nova partida.":
+     nomeJogador(fim.vencedor)+" venceu. Toque em Nova partida."):
+    vezVelha(velha)===me?
+      "Sua vez ("+meuSimbolo+"). Toque numa casa vazia.":
+      "Vez de "+nomeJogador(1-me)+" ("+simboloPar+")…";
+  const grade=$("velhaGrade");grade.innerHTML="";
+  velha.tabuleiro.forEach((casa,i)=>{
+    const btn=document.createElement("button");
+    btn.className="velhaCasa"+(casa===0?" x":casa===1?" o":"")+
+      (fim&&fim.linha.includes(i)?" venceu":"");
+    btn.textContent=casa===0?"✕":casa===1?"○":"";
+    btn.disabled=!!fim||casa!==null&&casa!==undefined||vezVelha(velha)!==me;
+    btn.setAttribute("aria-label","Casa "+(i+1)+
+      (casa===0?", X":casa===1?", O":", vazia"));
+    btn.onclick=()=>jogarVelha(i);
+    grade.appendChild(btn);
+  });
+  $("btnVelhaNova").textContent=fim?"Nova partida":"Reiniciar partida";
+}
+
 // ---------- render ----------
 function render(){
   if(!state)return;
@@ -1248,7 +1690,7 @@ function render(){
     atualizarPalcoChamada(estadoVisualChamada==="erro"?"erro":"idle",
       estadoVisualChamada==="erro"?$("rotuloChamada").textContent:"Pronto para ligar",
       $("statusChamada").textContent||"Escolha voz ou câmera.");
-  desenharRoleta();renderEditor();
+  desenharRoleta();renderEditor();renderJogos();
   const ativas=fatiasAtivas(state), emGiro=girando();
   $("btnGirar").disabled=emGiro||ativas.length<2||ativas.length>MAX_ATIVAS;
   $("btnGirar").textContent=emGiro?"Roleta girando…":"Girar a roleta";
@@ -1274,6 +1716,14 @@ function render(){
     (fotoValida(m.foto)?
       '<img class="fotoChat" src="'+m.foto+'" alt="Foto enviada" data-foto-id="'+esc(m.id)+'">':
       m.temFoto?'<span class="fotoAguardando">Foto aguardando sincronizar…</span>':"")+
+    (audioValido(m.audio)?
+      '<span class="audioMsg"><button class="audioPlay" data-audio-play="'+esc(m.id)+
+      '" aria-label="Ouvir áudio">'+(tocandoId===m.id&&!tocador.paused?"❚❚":"▶")+
+      '</button><span class="audioOnda"><span class="audioProgresso" data-audio-barra="'+
+      esc(m.id)+'"></span></span><span class="audioDuracao" data-audio-tempo="'+esc(m.id)+
+      '" data-duracao="'+(Number(m.duracaoAudio)||0)+'">'+
+      formatarTempoAudio(m.duracaoAudio)+"</span></span>":
+      m.temAudio?'<span class="fotoAguardando">Áudio aguardando sincronizar…</span>':"")+
     (m.texto?'<span class="msgTexto">'+esc(m.texto)+"</span>":"")+
     (m.de===me?'<span class="msgStatus">'+
     (m.status==="entregue"?"✓✓ entregue":"◷ enviando")+"</span>":"")+"</div>"
@@ -1283,6 +1733,9 @@ function render(){
       const m=state.chat.find(x=>x.id===img.dataset.fotoId);
       if(m)abrirFoto(m.foto);
     };
+  });
+  ($("chatMsgs").querySelectorAll?$("chatMsgs").querySelectorAll("[data-audio-play]"):[]).forEach(btn=>{
+    btn.onclick=()=>tocarAudioMsg(btn.dataset.audioPlay);
   });
   $("chatMsgs").scrollTop=$("chatMsgs").scrollHeight;
 }

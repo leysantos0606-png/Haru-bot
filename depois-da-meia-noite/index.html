@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#12060f">
 <title>Depois da Meia-Noite</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meia-Noite">
 <meta name="format-detection" content="telephone=no">
@@ -41,7 +41,7 @@
   </label>
   <button id="btnEntrar" class="grande">Entrar na sala</button>
   <p id="statusSala" class="status" role="status" aria-live="polite"></p>
-  <p class="mini">Versão 2.1.0</p>
+  <p class="mini">Versão 2.2.0</p>
 </section>
 
 <section id="telaJogo" class="tela escondido">
@@ -58,6 +58,7 @@
 
   <nav class="abas" aria-label="Áreas do aplicativo">
     <button data-aba="roleta" class="aba ativa">Roleta</button>
+    <button data-aba="jogos" class="aba">Jogos</button>
     <button data-aba="chat" class="aba">Chat <span id="chatBadge" class="badge escondido">0</span></button>
     <button data-aba="chamada" class="aba">Chamada</button>
   </nav>
@@ -96,6 +97,36 @@
   </section>
   </div>
 
+  <div id="aba-jogos" class="painel escondido">
+    <p class="kicker">Só vocês dois · sincronizado</p>
+    <h2>Jogos <em>a dois</em></h2>
+
+    <section class="jogoCard">
+      <div class="jogoTopo">
+        <h3>Pedra, papel<br><em>ou tesoura</em></h3>
+        <span id="pptPlacar" class="contador">0 × 0</span>
+      </div>
+      <p id="pptStatus" class="statusJogo" role="status" aria-live="polite"></p>
+      <div class="pptOpcoes">
+        <button class="pptBtn" data-ppt="pedra"><span>✊</span><small>Pedra</small></button>
+        <button class="pptBtn" data-ppt="papel"><span>✋</span><small>Papel</small></button>
+        <button class="pptBtn" data-ppt="tesoura"><span>✌️</span><small>Tesoura</small></button>
+      </div>
+      <p id="pptUltimo" class="mini jogoUltimo"></p>
+    </section>
+
+    <section class="jogoCard">
+      <div class="jogoTopo">
+        <h3>Jogo <em>da velha</em></h3>
+        <span id="velhaPlacar" class="contador">0 × 0</span>
+      </div>
+      <p id="velhaStatus" class="statusJogo" role="status" aria-live="polite"></p>
+      <div id="velhaGrade" class="velhaGrade" aria-label="Tabuleiro do jogo da velha"></div>
+      <button id="btnVelhaNova" class="grande">Nova partida</button>
+      <p class="mini">Quem começa alterna a cada partida. O placar fica salvo na sala.</p>
+    </section>
+  </div>
+
   <div id="aba-chat" class="painel escondido">
     <p class="kicker">Só vocês dois</p>
     <h2>Chat <em>privado</em></h2>
@@ -108,11 +139,22 @@
       </div>
     </div>
     <p id="statusFoto" class="statusFoto" role="status" aria-live="polite"></p>
+    <div id="audioBarra" class="audioBarra escondido" role="status" aria-live="polite">
+      <span id="audioPonto" class="audioPonto"></span>
+      <span id="audioTempo" class="audioTempo">0:00</span>
+      <span id="audioBarraTexto" class="audioBarraTexto">Gravando…</span>
+      <button id="btnAudioOuvir" class="miniBtn escondido">▶ Ouvir</button>
+      <button id="btnAudioCancelar" class="miniBtn">Cancelar</button>
+      <button id="btnAudioParar" class="miniBtn destaqueMini">Parar</button>
+      <button id="btnAudioEnviar" class="miniBtn destaqueMini escondido">Enviar áudio</button>
+    </div>
     <div class="chatAcoes">
       <button id="btnFotoGaleria" class="miniBtn">🖼 Galeria</button>
       <button id="btnFotoCamera" class="miniBtn">📷 Câmera</button>
+      <button id="btnAudioGravar" class="miniBtn">🎙 Áudio</button>
       <input id="fotoGaleria" type="file" accept="image/*" multiple class="escondido">
       <input id="fotoCamera" type="file" accept="image/*" capture="environment" class="escondido">
+      <input id="audioArquivo" type="file" accept="audio/*" class="escondido">
     </div>
     <div class="chatEnviar">
       <input id="chatInput" maxlength="500" placeholder="Mensagem pro seu par..." autocomplete="off">
