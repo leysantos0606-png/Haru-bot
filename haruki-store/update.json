@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 33,
-  "versionName": "4.18.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.18.0.apk.b64",
-  "sha256": "524194ca187d79fa2728f6ebf8d488f08193bd49e7f4a79483edb4cea3b401b3",
-  "notes": "O Haru chegou: a IA da loja agora é o boneco do Haru (gorro e cachecol vermelho, sem pokébola, arte do Lucas) se mexendo dentro do aplicativo — anda pela tela, para, pula e fala com balãozinho. Toca nele em qualquer tela pra conversar: recomenda aplicativo só do catálogo real, responde pergunta, explica o que cada app faz, avisa atualização da loja e dos apps e organiza favoritos e biblioteca. Offline, sem chave; provedor grátis do usuário opcional. Nada pago, nenhuma alternativa."
+  "versionCode": 34,
+  "versionName": "4.19.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.19.0.apk.b64",
+  "sha256": "34cfd17955adb20bb4ccff9eee2eecc0cacf0ae41f9d59e81f2c6504535a3638",
+  "notes": "Visual premium refeito: nav inferior em largura total com rotulos inteiros (Inicio, Explorar, Haru, Biblioteca, Atualizar, Buscar), icones reais nos cards dos apps do Haruki-SC (sem letra), Haru menor e inteiro sem faltar pedaco, andando certo na faixa inferior sem tampar botao/texto, com varias animacoes: andar, idle, acenar, comemorar, apontar, pular e sentar. Balao raro e discreto."
 }
