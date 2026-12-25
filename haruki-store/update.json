@@ -1,10 +1,10 @@
 {
   "app": "Haruki Store",
   "package": "com.haruki.store",
-  "versionName": "3.9.0",
-  "versionCode": 14,
+  "versionName": "4.0.0",
+  "versionCode": 15,
   "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store.apk.b64",
-  "sha256": "bb89c32d7712d53855c6fcdab03479a3353e33f2d322f81dcf23d9ba8ca3d30e",
-  "notes": "Comunidade quer agora: 71 apps/jogos novos dos rankings do Brasil e da comunidade oficial e não-oficial. Catálogo com 437 apps.",
+  "sha256": "155a8a7da6cea777a6b78988912d26a4cbe0dcb4db31eceefe0cef10863aa6a4",
+  "notes": "Fan games de Undertale, Hollow Knight e Cuphead — só fan, os melhores: Bonetale, Sans vs Frisk, Undertale Yellow, Cuphead LITE, Cuphead LCD, Hollow Dungeon, Fool's Song e Hollow Knight Demake. Entradas oficiais removidas.",
   "published": "2026-12-25"
 }
