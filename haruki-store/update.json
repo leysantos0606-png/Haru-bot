@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 43,
-  "versionName": "4.28.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.28.0.apk.b64",
-  "sha256": "ec54faad958e674bab3e520e3108e2241a0da34f17a0fa5d8c1f209eaa323220",
-  "notes": "Haruki Nuvem 1.3.0: visualizar foto/video e ouvir musica sem baixar."
+  "versionCode": 44,
+  "versionName": "4.29.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.29.0.apk.b64",
+  "sha256": "12fa09f0214ddd7249c6d395e45e83fe82e9d613b8a9240932db66d189b9e049",
+  "notes": "Card da Haruki Nuvem atualizado pra 1.4.0: login uma vez, sessao guardada, abrir so biometria/PIN."
 }
