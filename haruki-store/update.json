@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 46,
-  "versionName": "4.31.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.31.0.apk.b64",
-  "sha256": "09abdb58e035b878d169ebeceb59618b57501313a515552284c6dcd060a5de39",
-  "notes": "Haruki Music 1.2.0: azul profundo, wallpaper de fundo, musicas completas sem 30s, uma por vez e letra sincronizada."
+  "versionCode": 47,
+  "versionName": "4.32.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.32.0.apk.b64",
+  "sha256": "44d3bcbb1335ea673c6f2dfe5ec466b8c5a39a21d7f934223032d56faef7de2f",
+  "notes": "Haruki Music 1.3.0: letra sincronizada corrigida com secao Com letra verificada, capa em todas (reserva azul) e barrinha de midia igual Spotify tocando em segundo plano."
 }
