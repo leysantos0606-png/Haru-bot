@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 45,
-  "versionName": "4.30.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.30.0.apk.b64",
-  "sha256": "e1c446ebcf605f9f544515aca5515e9a56f4fcf5eec0611776180ab8afd0e07b",
-  "notes": "Haruki Music 1.0.0 nos Apps do Haruki-SC: player estilo Spotify/OpenTune, top Brasil, busca, radios, livres, letras e favoritas."
+  "versionCode": 46,
+  "versionName": "4.31.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.31.0.apk.b64",
+  "sha256": "09abdb58e035b878d169ebeceb59618b57501313a515552284c6dcd060a5de39",
+  "notes": "Haruki Music 1.2.0: azul profundo, wallpaper de fundo, musicas completas sem 30s, uma por vez e letra sincronizada."
 }
