@@ -1,10 +1,10 @@
 {
   "app": "Haruki Store",
   "package": "com.haruki.store",
-  "versionName": "3.7.0",
-  "versionCode": 12,
+  "versionName": "3.8.0",
+  "versionCode": 13,
   "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store.apk.b64",
-  "sha256": "5e148b32f85fe71688ac3c5463420e2aa13839018e651908186b649e84ed7675",
-  "notes": "Autoatualização: a loja verifica, baixa e instala a versão nova por ela mesma.",
+  "sha256": "78db202166de205cf56d85f64c6135dc3c350898d8da78849fdc206587f2b330",
+  "notes": "Baixa tudo direto dentro da loja, sem abrir página. Teclados, launchers e papel de parede animado com personagem mexendo na tela.",
   "published": "2026-12-25"
 }
