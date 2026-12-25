@@ -1,10 +1,10 @@
 {
   "app": "Haruki Store",
   "package": "com.haruki.store",
-  "versionName": "4.5.0",
-  "versionCode": 20,
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.5.0.apk.b64",
-  "sha256": "6caf369500238a27da308711d27d9f2e09030a5b5f6cf1a9a38349037df29b56",
-  "notes": "Ports e fan games dos sites e do YouTube, só os melhores: Sonic Robo Blast 2, Ship of Harkinian (Zelda Ocarina nativo), 2 Ship 2 Harkinian (Majora's Mask), DevilutionX (Diablo), Sonic 3 A.I.R., OpenMW (Morrowind), Fallout 1 e 2 CE e OpenRCT2. Seção renomeada pra Ports, fan games e Hack ROMs PT. Port de jogo comercial precisa da tua cópia/ROM — a loja não distribui jogo pirata.",
+  "versionName": "4.6.0",
+  "versionCode": 21,
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.6.0.apk.b64",
+  "sha256": "f8393a866aa08ada3e29b614d578a4b01863aceef2a962426f30deaa4eb07155",
+  "notes": "MUGEN Android estilo canal Kings_333: Ikemen GO (engine MUGEN de verdade, monta teu roster — exige Android 13 64-bit), Bleach vs Naruto MUGEN leve pro celular fraco, Jump Force Mugen crossover gigante, Anime Mugen e MUGEN Mobile do Tix (adiciona char colando na pasta Chars). Na seção Ports, fan games e Hack ROMs PT.",
   "published": "2026-12-25"
 }
