@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 50,
-  "versionName": "4.35.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.35.0.apk.b64",
-  "sha256": "fdd30d81b16b173b67421057e1c91eb73590abb87c6b005fcc132bc2811b10b4",
-  "notes": "Haruki Music 1.6.0: secao Geek com todas as musicas geek novas e antigas completas no player oficial do YouTube (AniRap, Flash Beats, MHRAP, 7 Minutoz, Tauz e toda a cena; busca tipo Minato acha), playlists tuas, artistas favoritos, textos do acesso rapido corrigidos, letra, capa, barrinha e offline."
+  "versionCode": 51,
+  "versionName": "4.36.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.36.0.apk.b64",
+  "sha256": "d7d4751c3f6b961ea689674d22c2b3533573d40453d6f7be40cb66ccd4ce3a14",
+  "notes": "Haruki Music 1.7.0: perfil personalizavel com foto, nome, bio, cor azul, wallpaper, artistas favoritos, playlists e musicas salvas embaixo igual Spotify; canvas visual na cor da capa, equalizador, grave, crossfade, sleep timer, velocidade e compartilhar/importar playlist por codigo."
 }
