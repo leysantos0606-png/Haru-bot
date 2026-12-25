@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 34,
-  "versionName": "4.19.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.19.0.apk.b64",
-  "sha256": "34cfd17955adb20bb4ccff9eee2eecc0cacf0ae41f9d59e81f2c6504535a3638",
-  "notes": "Visual premium refeito: nav inferior em largura total com rotulos inteiros (Inicio, Explorar, Haru, Biblioteca, Atualizar, Buscar), icones reais nos cards dos apps do Haruki-SC (sem letra), Haru menor e inteiro sem faltar pedaco, andando certo na faixa inferior sem tampar botao/texto, com varias animacoes: andar, idle, acenar, comemorar, apontar, pular e sentar. Balao raro e discreto."
+  "versionCode": 35,
+  "versionName": "4.20.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.20.0.apk.b64",
+  "sha256": "e590b9f453e2e4811769fe921b119d2fe72c3519d7651267903322422b8fdb02",
+  "notes": "Haru novo aprovado pelo Lucas: boneco menor, corpo inteiro com contorno branco de sticker, sem pokébola, 9 animações — idle respirando, andando, pulando, acenando, apontando, comemorando, dançando, sentado e dormindo — só na faixa inferior, sem tampar conteúdo. Toca nele pra conversar com a IA da loja. Nada pago, nenhuma alternativa."
 }
