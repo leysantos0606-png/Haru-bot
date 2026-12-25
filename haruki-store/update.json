@@ -1,10 +1,7 @@
 {
-  "app": "Haruki Store",
-  "package": "com.haruki.store",
-  "versionName": "4.6.0",
-  "versionCode": 21,
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.6.0.apk.b64",
-  "sha256": "f8393a866aa08ada3e29b614d578a4b01863aceef2a962426f30deaa4eb07155",
-  "notes": "MUGEN Android estilo canal Kings_333: Ikemen GO (engine MUGEN de verdade, monta teu roster — exige Android 13 64-bit), Bleach vs Naruto MUGEN leve pro celular fraco, Jump Force Mugen crossover gigante, Anime Mugen e MUGEN Mobile do Tix (adiciona char colando na pasta Chars). Na seção Ports, fan games e Hack ROMs PT.",
-  "published": "2026-12-25"
+  "versionCode": 22,
+  "versionName": "4.7.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.7.0.apk.b64",
+  "sha256": "0a0465472aa433f5643d6750f4b7473d2c581c2ff59ff5b690780a49c74b0cc6",
+  "notes": "Melhores MUGEN Android atuais: Naruto Senki, Anime Crossover War BVN 3.3, Anime Shonen Clash 500+, Mugen Anime/Manga Crossover 2025, One Piece MUGEN, Dragon Ball Starblast V9 e Anime Jump Ultimate Stars."
 }
