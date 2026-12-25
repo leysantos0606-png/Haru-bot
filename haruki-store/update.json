@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 40,
-  "versionName": "4.25.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.25.0.apk.b64",
-  "sha256": "551898e3a6e71a9c56cc5822a14aa6742c9d3744967c40c8c0b039271d5de8e9",
-  "notes": "Haruki Nuvem 1.0.1 com ícone novo (nuvem cristal RGB com escudo, escolhido pelo Lucas), no app e no card da loja."
+  "versionCode": 41,
+  "versionName": "4.26.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.26.0.apk.b64",
+  "sha256": "e47c551afff6466116cda0f56a3a43852deea8c2fe341ec1763dbef9337b479b",
+  "notes": "Card da Haruki Nuvem atualizado pra 1.1.0."
 }
