@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 24,
-  "versionName": "4.9.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.9.0.apk.b64",
-  "sha256": "57e6ae22558a4640ff860fa748e6653cb13f96dd6725f7efa35c6e535e945261",
-  "notes": "Correção do autoupdate: a atualização agora aparece na hora, sem cache segurando (verifica pela API do GitHub sem cache + manifesto corrigido). Inclui tudo da 4.8: grátis pra comunidade, sem selo PAGO, MUGEN, ports e fan games."
+  "versionCode": 25,
+  "versionName": "4.10.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.10.0.apk.b64",
+  "sha256": "00a2ae3557960fd92ca6f92b25d074fdd4246964f2a38924bcd5e4f9fec7ddfc",
+  "notes": "Seção nova Emuladores na tela inicial + categoria própria: 28 emuladores, os melhores de cada console — NetherSX2 (PS2), Eden (Switch, APK oficial), GameNative e GameHub (PC/Steam), RPCSX (PS3), PPSSPP, Dolphin, Azahar (3DS), melonDS/DraStic (DS), My Boy!/Pizza Boy (GBA/GBC), DuckStation (PS1), Flycast/Redream (Dreamcast), Yaba Sanshiro (Saturn), Mupen64Plus FZ (N64), Snes9x, John NESS, MAME4droid (arcade), Daijishō, JoiPlay, Lemuroid e RetroArch. Só o emulador, usa tuas próprias ROMs/jogos."
 }
