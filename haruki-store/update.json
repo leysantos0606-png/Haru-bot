@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 25,
-  "versionName": "4.10.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.10.0.apk.b64",
-  "sha256": "00a2ae3557960fd92ca6f92b25d074fdd4246964f2a38924bcd5e4f9fec7ddfc",
-  "notes": "Seção nova Emuladores na tela inicial + categoria própria: 28 emuladores, os melhores de cada console — NetherSX2 (PS2), Eden (Switch, APK oficial), GameNative e GameHub (PC/Steam), RPCSX (PS3), PPSSPP, Dolphin, Azahar (3DS), melonDS/DraStic (DS), My Boy!/Pizza Boy (GBA/GBC), DuckStation (PS1), Flycast/Redream (Dreamcast), Yaba Sanshiro (Saturn), Mupen64Plus FZ (N64), Snes9x, John NESS, MAME4droid (arcade), Daijishō, JoiPlay, Lemuroid e RetroArch. Só o emulador, usa tuas próprias ROMs/jogos."
+  "versionCode": 26,
+  "versionName": "4.11.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.11.0.apk.b64",
+  "sha256": "6a3e9ba021149125eaa6f48a3583b8f776571616f80a8772315187b9e1a667b4",
+  "notes": "Removidas TODAS as alternativas ALT. GRÁTIS e a seção Grátis pra comunidade: nada de trocar o jogo que você quer por um parecido. Os originais ficam como eles mesmos (Limbo é Limbo); jogo pago mostra PAGO, sem botão de alternativa e sem APK pirata."
 }
