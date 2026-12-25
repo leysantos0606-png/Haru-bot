@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 36,
-  "versionName": "4.21.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.21.0.apk.b64",
-  "sha256": "28a10104ad365b868f34936b9d1daa0b37daadb4a3b1abe061aeae2e85cb02ef",
-  "notes": "Haru do estilo aprovado, só andar/correr arrumados com física: acelera, corre inclinando pra frente, freia até parar; volta andando e para no lugar. Nada mais mudou."
+  "versionCode": 37,
+  "versionName": "4.22.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.22.0.apk.b64",
+  "sha256": "003bbf3a3c25808aea7faf2b30cd3e1c2ec6988228f5f61b8b0f56bfd99370ce",
+  "notes": "Haru igualzinho ao vídeo: corre, tropeça, escala o aplicativo, senta no card, pendura balançando, escorrega, espia, boceja e comemora. Única correção: nunca anda de costas, sempre olhando pra direção do movimento. Nada mais mudou."
 }
