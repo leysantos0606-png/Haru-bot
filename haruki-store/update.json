@@ -1,10 +1,10 @@
 {
   "app": "Haruki Store",
   "package": "com.haruki.store",
-  "versionName": "4.4.0",
-  "versionCode": 19,
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.4.0.apk.b64",
-  "sha256": "d39c7c5a27e622ac6b9dd18c67f7e38fe05647c1be02df27aa82459af76a0fb1",
-  "notes": "Entrou The Coffin of Andy and Leyley, o jogo dos irmãos psicopatas canibais Andrew e Ashley, na seção de fan games com explicação completa em português. Honesto: é jogo pago de PC (Steam), sem Android oficial e sem português oficial ainda — APK 'em português' que circula é pirata e não entra. Quando sair tradução PT-BR legítima, entra baixando direto.",
+  "versionName": "4.5.0",
+  "versionCode": 20,
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.5.0.apk.b64",
+  "sha256": "6caf369500238a27da308711d27d9f2e09030a5b5f6cf1a9a38349037df29b56",
+  "notes": "Ports e fan games dos sites e do YouTube, só os melhores: Sonic Robo Blast 2, Ship of Harkinian (Zelda Ocarina nativo), 2 Ship 2 Harkinian (Majora's Mask), DevilutionX (Diablo), Sonic 3 A.I.R., OpenMW (Morrowind), Fallout 1 e 2 CE e OpenRCT2. Seção renomeada pra Ports, fan games e Hack ROMs PT. Port de jogo comercial precisa da tua cópia/ROM — a loja não distribui jogo pirata.",
   "published": "2026-12-25"
 }
