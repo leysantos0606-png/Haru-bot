@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 29,
-  "versionName": "4.14.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.14.0.apk.b64",
-  "sha256": "a7ede69e42481c110cc3bddc501f048a8624b04c0048285e623c803729ff637d",
-  "notes": "Correção do Anime Mugen e dos MUGEN/fan games que falhavam com 'não achei download direto': a loja agora procura também no APKPure pelo pacote exato e na página do autor do fan game, além de Aptoide e Uptodown melhorados (pacote exato conferido). Baixa direto dentro da loja, sem abrir página. Continua sem nada pago e sem alternativa."
+  "versionCode": 30,
+  "versionName": "4.15.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.15.0.apk.b64",
+  "sha256": "f4cd036b4eea4e481293cc2279bbc503c7cc89673181dd07d24150949deea071",
+  "notes": "MUGEN tudo desbloqueado, sem moedinha: saíram Anime Mugen (anúncio/moeda), Naruto Senki (personagem comprado com moeda na loja do jogo) e One Piece MUGEN (sem fonte que baixa). Ficaram só os MUGEN de roster inteiro já aberto: Bleach vs Naruto, Jump Force, crossovers BVN, Dragon Ball Starblast, MUGEN Mobile e Ikemen GO — descrição de cada um avisa TUDO LIBERADO. Continua sem nada pago e sem alternativa."
 }
