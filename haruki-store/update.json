@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 31,
-  "versionName": "4.16.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.16.0.apk.b64",
-  "sha256": "df00d59356c1937755f443dafbfd15bca9bcec416038054092237238a8b898e2",
-  "notes": "Novidades úteis, primeira leva do que a comunidade mais quer agora: seção nova na tela inicial com PineDrama, gov.br, Melolo, Rotate Rings, Light Wars AR, Block Blast Lite, Tidy Room!, Dola e os livres novos Futon, Obtainium, DevToys e 2FAS. Só grátis de verdade, baixando direto dentro da loja na versão mais nova, explicação em português. Continua sem nada pago e sem alternativa."
+  "versionCode": 32,
+  "versionName": "4.17.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.17.0.apk.b64",
+  "sha256": "fd0d1e9cadc91bfd31aff10b2eedfc669a91606f990368909835ab6a1c94662e",
+  "notes": "IA da loja: assistente embutido na aba IA da loja e no card da tela inicial, em português, cuidando do aplicativo. Acha app pelo que você quer, recomenda só do catálogo real, explica o que cada app faz, avisa atualização da loja e dos apps e organiza favoritos e biblioteca. Funciona offline com o catálogo e os dados do aparelho, sem chave; provedor grátis do usuário é opcional e a chave fica só no aparelho. Nada pago, nenhuma alternativa."
 }
