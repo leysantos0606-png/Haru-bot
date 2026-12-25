@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 51,
-  "versionName": "4.36.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.36.0.apk.b64",
-  "sha256": "d7d4751c3f6b961ea689674d22c2b3533573d40453d6f7be40cb66ccd4ce3a14",
-  "notes": "Haruki Music 1.7.0: perfil personalizavel com foto, nome, bio, cor azul, wallpaper, artistas favoritos, playlists e musicas salvas embaixo igual Spotify; canvas visual na cor da capa, equalizador, grave, crossfade, sleep timer, velocidade e compartilhar/importar playlist por codigo."
+  "versionCode": 52,
+  "versionName": "4.37.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.37.0.apk.b64",
+  "sha256": "d133f8cf99a8ab9af624defc6a1060785a27f596612923174a14897d80a31b8d",
+  "notes": "Haruki Music 1.8.0: qualquer artista como favorito (busca com foto, nao so geek), geek tocando dentro do app sem sair e sem erro de video indisponivel (so entra o que toca no app), letra geek com mais fontes, botoes sem corte."
 }
