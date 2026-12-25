@@ -1,10 +1,10 @@
 {
   "app": "Haruki Store",
   "package": "com.haruki.store",
-  "versionName": "4.0.0",
-  "versionCode": 15,
+  "versionName": "4.1.0",
+  "versionCode": 16,
   "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store.apk.b64",
-  "sha256": "155a8a7da6cea777a6b78988912d26a4cbe0dcb4db31eceefe0cef10863aa6a4",
-  "notes": "Fan games de Undertale, Hollow Knight e Cuphead — só fan, os melhores: Bonetale, Sans vs Frisk, Undertale Yellow, Cuphead LITE, Cuphead LCD, Hollow Dungeon, Fool's Song e Hollow Knight Demake. Entradas oficiais removidas.",
+  "sha256": "021d0bf8d3d9902ef8e502558a822308e48fa37736df677e2e8d1a0bb0edcc0b",
+  "notes": "Fan games de Undertale, Hollow Knight e Cuphead — só fan, os melhores (Bonetale, Sans vs Frisk, Undertale Yellow, Cuphead LITE, Cuphead LCD, Hollow Dungeon, Fool's Song, Hollow Knight Demake), sem entradas oficiais. + Recompa (250+ ports/recomps) e SilksongAndroid (port fan com tua cópia).",
   "published": "2026-12-25"
 }
