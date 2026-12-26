@@ -196,3 +196,23 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000;
 .velhaCasa.venceu{border-color:var(--gold);background:linear-gradient(160deg,#7f1236,#3b0f4f);box-shadow:0 0 0 2px #c9a35c66}
 .velhaCasa:disabled{opacity:1}
 .velhaCasa:empty:disabled{opacity:.55}
+
+/* v2.3 — sala 2 ou 4 pessoas */
+.capacidade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.capBtn{min-height:76px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;letter-spacing:.08em}
+.capBtn small{color:var(--mut);font-size:11px;letter-spacing:.04em;text-transform:none}
+.capBtn.ativa{border-color:var(--gold);background:linear-gradient(160deg,#7f1236,#3b0f4f);box-shadow:0 0 0 2px #c9a35c66}
+.gradeChamada{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#09030f}
+.gradeChamada:has(.tileChamada:only-child){grid-template-columns:1fr}
+.tileChamada{position:relative;overflow:hidden;background:radial-gradient(90% 70% at 50% 30%,#4a1030,#16081f)}
+.tileChamada video{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;object-fit:cover}
+.tileChamada.semVideo video{opacity:0}
+.tileNome{position:absolute;left:10px;bottom:10px;z-index:2;padding:5px 10px;border-radius:99px;background:#09030fb8;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+
+/* v2.3 — efeitos de câmera */
+.efeitosCamera{margin-top:16px;padding:14px;border:1px solid #c9a35c55;border-radius:22px;background:linear-gradient(165deg,#21102c,#10051a)}
+.efeitosTitulo{margin:0 0 10px;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;text-align:center}
+.efeitosGrade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.efeitoBtn{min-height:48px;padding:8px 4px;border-radius:14px;font-size:10px;letter-spacing:.06em;text-transform:none}
+.efeitoBtn.ativa{border-color:var(--gold);background:linear-gradient(160deg,#7f1236,#3b0f4f);box-shadow:0 0 0 2px #c9a35c66}
+@media (max-width:420px){.efeitosGrade{grid-template-columns:repeat(3,1fr)}}

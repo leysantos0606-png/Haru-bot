@@ -1,5 +1,5 @@
-// Depois da Meia-Noite v2.2 — roleta personalizável + chat com fotos e áudios + chamada.
-// Sala privada para 2 pessoas, sincronizada via PeerJS/WebRTC.
+// Depois da Meia-Noite v2.3 — roleta + chat + chamada + jogos.
+// Sala privada para 2 pessoas ou 4 pessoas (2 casais), malha PeerJS/WebRTC.
 "use strict";
 const PREFIXO = "dmn-meianoite-";
 const MAX_FATIAS = 24;
@@ -10,11 +10,14 @@ function novaFatia(id, texto, ativa, ordem, actor, agora) {
     ordem: ordem || 0, actor: actor || 0, criadoEm: agora || Date.now(),
     updatedAt: agora || Date.now(), revItem: 1 };
 }
-function estadoInicial(code, nomeHost, comFatias) {
+function capacidadeValida(c){return c===2||c===4?c:2;}
+function estadoInicial(code, nomeHost, comFatias, capacidade) {
   const agora = Date.now();
   return {
-    v: 3, code, seq: 1, rev: [0, 0], updatedAt: agora, actor: 0,
-    nomes: [nomeHost || "Jogador 1", ""],
+    v: 4, code, seq: 1, rev: [0, 0, 0, 0], updatedAt: agora, actor: 0,
+    capacidade: capacidadeValida(capacidade||2),
+    capacidadeDefinida: !!capacidade,
+    nomes: [nomeHost==null?"Jogador 1":nomeHost, "", "", ""],
     fatias: comFatias ? [0,1,2,3,4,5].map(i =>
       novaFatia("slot-" + code + "-" + i, "", true, i, 0, agora)) : [],
     chat: [], angulo: 0, giro: null, resultado: null,
@@ -29,12 +32,26 @@ function fatiasAtivas(state) {
   return fatiasVisiveis(state).filter(f => f.ativa && String(f.texto || "").trim());
 }
 function revDe(state) {
-  return Array.isArray(state.rev) ? [state.rev[0]||0, state.rev[1]||0] : [state.seq||0,0];
+  const r=Array.isArray(state.rev)?state.rev:[state.seq||0];
+  return [r[0]||0,r[1]||0,r[2]||0,r[3]||0];
+}
+function migrarEstado(state){
+  if(!state)return state;
+  if(state.v===3){
+    state=Object.assign({},state,{v:4,capacidade:2,capacidadeDefinida:true,
+      rev:revDe(state),nomes:[0,1,2,3].map(i=>(state.nomes||[])[i]||"")});
+  }
+  if(state.v===4){
+    state.capacidade=capacidadeValida(state.capacidade);
+    state.rev=revDe(state);
+    state.nomes=[0,1,2,3].map(i=>(state.nomes||[])[i]||"");
+  }
+  return state;
 }
 function pontuacaoEstado(state) {
   if (!state) return -1;
   const r = revDe(state);
-  return Math.max(state.seq||0, r[0]+r[1]);
+  return Math.max(state.seq||0, r[0]+r[1]+r[2]+r[3]);
 }
 function compararEstados(a,b) {
   if (!a) return -1; if (!b) return 1;
@@ -44,7 +61,7 @@ function compararEstados(a,b) {
 }
 function revDomina(a,b) {
   const ra=revDe(a), rb=revDe(b);
-  return ra[0]>=rb[0] && ra[1]>=rb[1] && (ra[0]>rb[0] || ra[1]>rb[1]);
+  return ra.every((v,i)=>v>=rb[i]) && ra.some((v,i)=>v>rb[i]);
 }
 function itemMaisNovo(a,b) {
   if (!a) return b; if (!b) return a;
@@ -130,10 +147,14 @@ function mesclarEstados(local, remoto) {
   const velho = novo===remoto ? local : remoto;
   const rl=revDe(local), rr=revDe(remoto);
   const m=Object.assign({},velho,novo);
-  m.rev=[Math.max(rl[0],rr[0]),Math.max(rl[1],rr[1])];
+  m.rev=[0,1,2,3].map(i=>Math.max(rl[i],rr[i]));
+  m.capacidadeDefinida=!!(local.capacidadeDefinida||remoto.capacidadeDefinida);
+  m.capacidade=m.capacidadeDefinida?
+    Math.min(capacidadeValida(local.capacidade),capacidadeValida(remoto.capacidade)):
+    capacidadeValida(novo.capacidade);
   m.seq=Math.max(local.seq||0,remoto.seq||0);
   m.updatedAt=Math.max(local.updatedAt||0,remoto.updatedAt||0);
-  m.nomes=[0,1].map(i=>novo.nomes[i]||velho.nomes[i]||"");
+  m.nomes=[0,1,2,3].map(i=>novo.nomes[i]||velho.nomes[i]||"");
   const porId={};
   (local.fatias||[]).concat(remoto.fatias||[]).forEach(f=>{
     porId[f.id]=itemMaisNovo(porId[f.id],f);
@@ -146,7 +167,11 @@ function mesclarEstados(local, remoto) {
   return m;
 }
 function aplicarEstado(local, remoto) {
-  if (!local || !remoto || remoto.v!==3 || remoto.code!==local.code) return local;
+  local=migrarEstado(local); remoto=migrarEstado(remoto);
+  if (!local || !remoto || remoto.v!==4 || remoto.code!==local.code) return local;
+  // Provisório (quem entrou sem saber o tamanho) nunca vence o definido.
+  if (!!local.capacidadeDefinida!==!!remoto.capacidadeDefinida)
+    return mesclarEstados(local,remoto);
   if (revDomina(remoto,local)) return remoto;
   if (revDomina(local,remoto)) return local;
   if (JSON.stringify(revDe(local))===JSON.stringify(revDe(remoto)))
@@ -164,8 +189,8 @@ function gerarCodigo(rnd){
   return c;
 }
 function sessaoValida(sessao,agora){
-  if(!sessao||!codigoValido(sessao.code)||(sessao.me!==0&&sessao.me!==1)) return false;
-  if(!sessao.state||sessao.state.v!==3||sessao.state.code!==sessao.code||!sessao.nome) return false;
+  if(!sessao||!codigoValido(sessao.code)||![0,1,2,3].includes(sessao.me)) return false;
+  if(!sessao.state||![3,4].includes(sessao.state.v)||sessao.state.code!==sessao.code||!sessao.nome) return false;
   const idade=(agora||Date.now())-(sessao.updatedAt||0);
   return idade>=-300000 && idade<=24*60*60*1000;
 }
@@ -188,7 +213,7 @@ function finalizarGiro(state,agora){
   g.finalizado=true; state.resultado=g.resultado; return true;
 }
 function textoConvite(code,url){
-  let txt="Entra na minha sala do Depois da Meia-Noite 🌙\nCódigo da sala: "+code+
+  let txt="Entra na minha sala do Depois da Meia-Noite 🌙 (2 ou 4 pessoas)\nCódigo da sala: "+code+
     "\nAbre o aplicativo, toca em Entrar na sala e digita esse código.";
   if(url) txt+="\n"+url;
   return txt;
@@ -199,7 +224,7 @@ function textoConvite(code,url){
 // os dois celulares convergem sem contar ponto duas vezes.
 function jogosIniciais() {
   return {
-    ppt:{rodada:1,escolhas:[null,null],historico:[],updatedAt:0},
+    ppt:{rodada:1,escolhas:[null,null,null,null],participantes:[],historico:[],updatedAt:0},
     velha:{partida:1,tabuleiro:[null,null,null,null,null,null,null,null,null],
       historico:[],updatedAt:0}
   };
@@ -208,6 +233,9 @@ function garantirJogos(state) {
   if (!state.jogos) state.jogos=jogosIniciais();
   if (!state.jogos.ppt) state.jogos.ppt=jogosIniciais().ppt;
   if (!state.jogos.velha) state.jogos.velha=jogosIniciais().velha;
+  const ppt=state.jogos.ppt;
+  ppt.escolhas=[0,1,2,3].map(i=>(ppt.escolhas||[])[i]||null);
+  if(!Array.isArray(ppt.participantes))ppt.participantes=[];
   return state.jogos;
 }
 const PPT_GANHA_DE={pedra:"tesoura",papel:"pedra",tesoura:"papel"};
@@ -217,17 +245,32 @@ function vencedorPPT(a,b) {
   return PPT_GANHA_DE[a]===b?0:1;
 }
 function placarDeHistorico(historico) {
-  const p=[0,0];
-  (historico||[]).forEach(h=>{if(h.vencedor===0||h.vencedor===1)p[h.vencedor]++;});
+  const p=[0,0,0,0];
+  (historico||[]).forEach(h=>{
+    const vs=Array.isArray(h.vencedores)?h.vencedores:
+      (h.vencedor>=0?[h.vencedor]:[]);
+    vs.forEach(v=>{if(v>=0&&v<4)p[v]++;});
+  });
   return p;
 }
+function vencedoresPPT(escolhas,participantes){
+  const tipos=[...new Set(participantes.map(i=>escolhas[i]).filter(Boolean))];
+  if(tipos.length!==2)return [];
+  const ganhador=PPT_GANHA_DE[tipos[0]]===tipos[1]?tipos[0]:tipos[1];
+  return participantes.filter(i=>escolhas[i]===ganhador);
+}
 function fecharRodadaPPT(ppt) {
-  if (ppt.escolhas[0]&&ppt.escolhas[1]&&
+  ppt.escolhas=[0,1,2,3].map(i=>(ppt.escolhas||[])[i]||null);
+  let participantes=(ppt.participantes&&ppt.participantes.length)?
+    ppt.participantes.filter(i=>i>=0&&i<4):[0,1];
+  if (participantes.length>=2&&participantes.every(i=>ppt.escolhas[i])&&
       !ppt.historico.some(h=>h.rodada===ppt.rodada)) {
+    const vencedores=vencedoresPPT(ppt.escolhas,participantes);
     ppt.historico.push({rodada:ppt.rodada,escolhas:ppt.escolhas.slice(),
-      vencedor:vencedorPPT(ppt.escolhas[0],ppt.escolhas[1])});
+      participantes:participantes.slice(),vencedores,
+      vencedor:vencedores.length===1?vencedores[0]:-1});
     ppt.historico.sort((a,b)=>a.rodada-b.rodada);
-    ppt.rodada++; ppt.escolhas=[null,null];
+    ppt.rodada++; ppt.escolhas=[null,null,null,null]; ppt.participantes=[];
     return true;
   }
   return false;
@@ -243,13 +286,17 @@ function mesclarPPT(a,b) {
   const rodada=Math.max(a.rodada||1,b.rodada||1,
     historico.length?historico[historico.length-1].rodada+1:1);
   const novo=(b.updatedAt||0)>(a.updatedAt||0)?b:a;
-  const escolhas=[0,1].map(i=>{
+  const escolhas=[0,1,2,3].map(i=>{
     const va=(a.rodada===rodada)?a.escolhas[i]:null;
     const vb=(b.rodada===rodada)?b.escolhas[i]:null;
     if (va&&vb&&va!==vb) return novo.escolhas[i];
     return va||vb||null;
   });
-  const ppt={rodada,escolhas,historico,
+  const participantes=[...new Set([]
+    .concat(a.rodada===rodada?(a.participantes||[]):[])
+    .concat(b.rodada===rodada?(b.participantes||[]):[])
+    .concat(escolhas.map((e,i)=>e?i:-1).filter(i=>i>=0)))].sort();
+  const ppt={rodada,escolhas,participantes,historico,
     updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0)};
   fecharRodadaPPT(ppt);
   return ppt;
@@ -311,7 +358,7 @@ if (typeof module!=="undefined" && typeof document==="undefined") {
   module.exports={MAX_FATIAS,MAX_ATIVAS,novaFatia,estadoInicial,fatiasVisiveis,fatiasAtivas,
     aplicarEstado,mesclarEstados,compararEstados,revDomina,idLugarSala,atrasoReconexao,
     normalizarCodigo,codigoValido,gerarCodigo,sessaoValida,calcularGiro,finalizarGiro,
-    mesclarChat,pendentesChat,textoConvite,fotoValida,estadoParaEnviar,
+    mesclarChat,pendentesChat,textoConvite,migrarEstado,capacidadeValida,vencedoresPPT,fotoValida,estadoParaEnviar,
     dimensionarFoto,proximoBitrate,audioValido,mimeAudioPreferido,
     formatarTempoAudio,MAX_AUDIO_SEG,jogosIniciais,garantirJogos,
     vencedorPPT,placarDeHistorico,fecharRodadaPPT,mesclarPPT,
@@ -322,15 +369,14 @@ if (typeof document!=="undefined") {
 const $=id=>document.getElementById(id);
 function tocarVideo(el){try{const pr=el.play();if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}}
 let me=0, meuNome=localStorage.getItem("dmn-nome")||"", state=null;
-let peer=null, conn=null, ultimoPing=0, tentativa=0, timerConexao=null;
-let salaAtiva=false, parConhecido=false, geracaoConexao=0, timerReconectar=null;
-let timerPendente=null, entradaNova=false, entradaInicio=0, lugarAlternativoTentado=false;
+let peer=null, tentativa=0, timerConexao=null;
+let salaAtiva=false, geracaoConexao=0, timerReconectar=null;
+let timerPendente=null, entradaNova=false, entradaInicio=0;
 let wakeLockWeb=null, lugarJaAbriu=false, chatVisto=0, assinaturaEditor="";
-let chamada=null, chamadaPendente=null, streamLocal=null, timerChamada=null;
+let streamLocal=null, timerChamada=null;
 let timerDuracaoChamada=null, inicioChamada=0, estadoVisualChamada="idle";
 let chamadaEuLiguei=false, chamadaComCamera=false, timerQualidade=null;
-let bitrateVideo=1500000, ultimaChamadaCaiuEm=0, tentativasReligar=0;
-let timerReligar=null, statsAnterior=null;
+let bitrateVideo=1500000, statsAnterior=null;
 const timersEdicao={};
 
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))
@@ -418,7 +464,7 @@ function salvar(){
 function restaurar(code){
   try{
     const s=JSON.parse(localStorage.getItem("dmn-state-"+code));
-    return s&&s.v===3&&s.code===code?s:null;
+    return s&&[3,4].includes(s.v)&&s.code===code?migrarEstado(s):null;
   }catch(e){return null;}
 }
 function lerSessao(){
@@ -427,7 +473,36 @@ function lerSessao(){
     return sessaoValida(s,Date.now())?s:null;
   }catch(e){return null;}
 }
-function enviar(msg){try{if(conn&&conn.open){conn.send(msg);return true;}}catch(e){}return false;}
+const conns=new Map(); // lugar -> DataConnection (malha: todos com todos)
+const ultimoPingPorLugar={};
+const ultimaTentativaPorLugar={};
+function lugaresSala(){
+  const cap=state&&state.capacidadeDefinida?capacidadeValida(state.capacidade):4;
+  return [0,1,2,3].filter(i=>i<cap&&i!==me);
+}
+function onlineLugares(){
+  return [...conns.entries()].filter(([,c])=>c&&c.open).map(([i])=>i);
+}
+function algumOnline(){return onlineLugares().length>0;}
+function atualizarPresenca(){
+  if(!salaAtiva){presenca("desconectado",false);return;}
+  const cap=state&&state.capacidadeDefinida?capacidadeValida(state.capacidade):4;
+  const online=1+onlineLugares().length;
+  presenca(online+" de "+cap+" online"+(online>1?" ●":" — aguardando…"),online>1);
+}
+function lugarDoPeerId(id){
+  const m=String(id||"").match(/-(\d)$/);
+  return m?Number(m[1]):-1;
+}
+function enviarPara(lugar,msg){
+  try{const c=conns.get(lugar);if(c&&c.open){c.send(msg);return true;}}catch(e){}
+  return false;
+}
+function enviar(msg){
+  let ok=false;
+  for(const lugar of onlineLugares())ok=enviarPara(lugar,msg)||ok;
+  return ok;
+}
 function enviarEstado(){enviar({kind:"state",state:estadoParaEnviar(state)});salvar();}
 function pedirFotosFaltantes(){
   const faltam=(state.chat||[]).filter(m=>m.de!==me&&
@@ -436,46 +511,50 @@ function pedirFotosFaltantes(){
   if(faltam.length)enviar({kind:"pedirFotos",ids:faltam});
 }
 function reenviarPendentes(){
-  if(!state||!(conn&&conn.open))return;
+  if(!state||!algumOnline())return;
   const pend=pendentesChat(state.chat,me);
   if(pend.length)enviar({kind:"chatFila",msgs:pend});
   enviarEstado();
 }
 function mutar(fn){
   fn(state);
-  if(!Array.isArray(state.rev))state.rev=[0,0];
+  if(!Array.isArray(state.rev))state.rev=[0,0,0,0];
   state.rev[me]=(state.rev[me]||0)+1;
   state.seq=Math.max(state.seq||0,pontuacaoEstado(state))+1;
   state.updatedAt=Date.now(); state.actor=me;
   enviarEstado(); render();
 }
-function receber(msg){
+function receber(msg,de){
   if(!msg||!state)return;
-  ultimoPing=Date.now();
-  if(msg.kind==="ping"){presenca("par online ●",true);return;}
-  if(msg.kind==="ausente"){presenca("par fora do app — sala guardada",false);return;}
-  if(msg.kind==="voltou"){presenca("par online ●",true);enviarEstado();return;}
-  if(msg.kind==="chamadaFim"){
-    encerrarChamada(true);
-    atualizarPalcoChamada("idle","Chamada encerrada","Seu par encerrou a chamada.");
+  if(de>=0)ultimoPingPorLugar[de]=Date.now();
+  if(msg.kind==="ping"){atualizarPresenca();return;}
+  if(msg.kind==="ausente"){atualizarPresenca();return;}
+  if(msg.kind==="voltou"){atualizarPresenca();enviarEstado();return;}
+  if(msg.kind==="salaCheia"){
+    const cap=capacidadeValida(msg.capacidade);
+    sairDaSala("Sala cheia: essa sala é pra "+cap+" pessoas. Peça um convite de uma sala de 4.");
     return;
   }
+  if(msg.kind==="chamadaEntrando"){aoEntrarNaChamada(de,msg);return;}
+  if(msg.kind==="chamadaRecusada"){aoRecusaremChamada(de);return;}
+  if(msg.kind==="chamadaFim"){aoSairDaChamada(de);return;}
   if(msg.kind==="saiu"){
-    parConhecido=false;presenca("par saiu da sala",false);
-    $("statusConvite").textContent="Seu par saiu. A roleta continua salva aqui.";
+    atualizarPresenca();
+    $("statusConvite").textContent=((state.nomes[de]||"Alguém"))+
+      " saiu da sala. A roleta continua salva aqui.";
     return;
   }
   if(msg.kind==="ola"){
-    parConhecido=true;
-    if((msg.me===0||msg.me===1)&&msg.me!==me&&state.nomes[msg.me]!==msg.nome)
-      mutar(s=>{s.nomes[msg.me]=msg.nome;});
+    if(de>=0&&de<4&&msg.nome&&state.nomes[de]!==msg.nome)
+      mutar(s=>{s.nomes[de]=msg.nome;});
+    atualizarPresenca();
     return;
   }
   if(msg.kind==="pedirEstado"){enviarEstado();reenviarPendentes();return;}
   if(msg.kind==="pedirFotos"){
     const msgs=(state.chat||[]).filter(m=>(msg.ids||[]).includes(m.id)&&
       (fotoValida(m.foto)||audioValido(m.audio)));
-    if(msgs.length)enviar({kind:"chatFila",msgs});
+    if(msgs.length)enviarPara(de,{kind:"chatFila",msgs});
     return;
   }
   if(msg.kind==="chatAck"){
@@ -495,41 +574,49 @@ function receber(msg){
       temAudio:!!(m.temAudio||audioValido(m.audio)),
       duracaoAudio:Math.min(MAX_AUDIO_SEG,Math.max(0,Number(m.duracaoAudio)||0))}));
     state.chat=mesclarChat(state.chat,msgs);salvar();render();
-    enviar({kind:"chatAck",ids:msgs.map(m=>m.id)});enviarEstado();
+    enviarPara(de,{kind:"chatAck",ids:msgs.map(m=>m.id)});enviarEstado();
     return;
   }
   if(msg.kind==="state"){
-    if(!msg.state||msg.state.v!==3){
-      presenca("par precisa atualizar o app",false);
-      $("statusConvite").textContent="Seu par está numa versão antiga. Peça pra atualizar pra v2.2.0 e entrar de novo.";
+    if(!msg.state||![3,4].includes(msg.state.v)){
+      presenca("alguém precisa atualizar o app",false);
+      $("statusConvite").textContent="Alguém está numa versão antiga. Peça pra atualizar pra v2.3.0 e entrar de novo.";
       return;
     }
     const antes=state, aplicado=aplicarEstado(state,msg.state);
-    // Só confirma entrega do que realmente chegou (mídia sem bytes não conta).
     const idsPar=(msg.state.chat||[]).filter(m=>m.de!==me&&m.id&&
       (!m.temFoto||fotoValida(m.foto)||
        (antes.chat||[]).some(x=>x.id===m.id&&fotoValida(x.foto)))&&
       (!m.temAudio||audioValido(m.audio)||
        (antes.chat||[]).some(x=>x.id===m.id&&audioValido(x.audio)))).map(m=>m.id);
-    if(idsPar.length)enviar({kind:"chatAck",ids:idsPar});
+    if(idsPar.length)enviarPara(de,{kind:"chatAck",ids:idsPar});
     if(aplicado!==antes){
       state=aplicado;salvar();render();
       if(compararEstados(state,msg.state)!==0||
-         JSON.stringify(state.rev)!==JSON.stringify(msg.state.rev))enviarEstado();
+         JSON.stringify(state.rev)!==JSON.stringify(revDe(msg.state)))enviarEstado();
     }else if(compararEstados(state,msg.state)>0)enviarEstado();
+    // Se a sala é de 2 e eu peguei lugar 3/4 provisório, saio.
+    if(state.capacidadeDefinida&&me>=capacidadeValida(state.capacidade)){
+      sairDaSala("Sala cheia: essa sala é pra "+capacidadeValida(state.capacidade)+" pessoas.");
+      return;
+    }
+    atualizarPresenca();
     pedirFotosFaltantes();
   }
 }
 setInterval(()=>{
-  if(!salaAtiva)return;
+  if(!salaAtiva||!state)return;
   enviar({kind:"ping"});
-  if(conn&&conn.open&&pendentesChat(state.chat,me).length)reenviarPendentes();
-  if(conn&&conn.open&&ultimoPing&&Date.now()-ultimoPing>30000){
-    const velha=conn;conn=null;try{velha.close();}catch(e){}
-    presenca("par sem sinal — reconectando…",false);agendarReconectar(true);
-  }else if(conn&&conn.open&&ultimoPing&&Date.now()-ultimoPing>12000){
-    presenca("par sem sinal…",false);
+  if(algumOnline()&&pendentesChat(state.chat,me).length)reenviarPendentes();
+  // Fecha conexões sem sinal e tenta completar a malha.
+  for(const [lugar,c] of [...conns.entries()]){
+    if(c&&c.open&&ultimoPingPorLugar[lugar]&&
+       Date.now()-ultimoPingPorLugar[lugar]>30000){
+      conns.delete(lugar);try{c.close();}catch(e){}
+    }
   }
+  atualizarPresenca();
+  conectarTodos();
 },3000);
 
 function novoPeer(id){
@@ -550,83 +637,101 @@ function agendarReconectar(imediato){
   const atraso=imediato?0:atrasoReconexao(tentativa++);
   timerReconectar=setTimeout(()=>{
     timerReconectar=null;
-    if(!salaAtiva||(conn&&conn.open))return;
+    if(!salaAtiva)return;
     if(!peer||peer.destroyed||peer.disconnected)criarPeerDoLugar();
-    else conectarPar();
+    else conectarTodos();
   },atraso);
 }
 function reconectarAgora(){
   if(!salaAtiva)return;
   tentativa=0;
   if(timerReconectar){clearTimeout(timerReconectar);timerReconectar=null;}
-  if(conn&&conn.open){
+  if(algumOnline()){
     enviar({kind:"voltou"});enviar({kind:"ping"});
-    presenca("par online ●",true);return;
+    atualizarPresenca();conectarTodos();return;
   }
   presenca("voltando pra sala…",false);
   if(!peer||peer.destroyed)criarPeerDoLugar();
   else if(peer.disconnected){
     try{peer.reconnect();}catch(e){criarPeerDoLugar();return;}
     setTimeout(()=>{if(salaAtiva&&peer&&peer.disconnected)criarPeerDoLugar();},2500);
-  }else conectarPar();
+  }else conectarTodos();
 }
-function conectarPar(){
-  if(!salaAtiva||!parConhecido||!peer||peer.destroyed||peer.disconnected||!peer.open)return;
-  if(conn&&(conn.open||conn._dmnPendente))return;
-  presenca("reconectando com seu par…",false);
-  ligarConexao(peer.connect(idLugarSala(state.code,1-me),{reliable:true}),"saida");
+function conectarTodos(){
+  if(!salaAtiva||!peer||peer.destroyed||peer.disconnected||!peer.open)return;
+  for(const lugar of lugaresSala()){
+    const atual=conns.get(lugar);
+    if(atual&&(atual.open||atual._dmnPendente))continue;
+    // Só o lugar menor chama o maior: evita conexão duplicada na malha.
+    // Quem entra depois é chamado por quem já está (tentativa periódica).
+    if(lugar<me&&entradaNova&&Date.now()-entradaInicio>20000&&!algumOnline()){
+      // Entrada nova sem ninguém: eu chamo os lugares menores pra achar a sala.
+    }else if(lugar<me)continue;
+    const agora=Date.now();
+    if(ultimaTentativaPorLugar[lugar]&&agora-ultimaTentativaPorLugar[lugar]<6000)continue;
+    ultimaTentativaPorLugar[lugar]=agora;
+    ligarConexao(peer.connect(idLugarSala(state.code,lugar),{reliable:true}),"saida");
+  }
 }
+function conectarPar(){conectarTodos();}
 function ligarConexao(c,origem){
   if(!c)return;
-  if(conn&&conn.open&&conn!==c){
-    const antigaSemSinal=!ultimoPing||Date.now()-ultimoPing>8000;
-    if(origem==="entrada"&&(me===1||antigaSemSinal))c._dmnCandidata=true;
-    else{try{c.close();}catch(e){}return;}
+  const de=lugarDoPeerId(c.peer);
+  if(de<0||de===me){try{c.close();}catch(e){}return;}
+  // Sala de 2: lugar 3/4 não entra (avisa e fecha).
+  if(state.capacidadeDefinida&&de>=capacidadeValida(state.capacidade)){
+    c.on("open",()=>{
+      try{c.send({kind:"salaCheia",capacidade:capacidadeValida(state.capacidade)});}catch(e){}
+      setTimeout(()=>{try{c.close();}catch(e){}},400);
+    });
+    return;
   }
-  if(conn&&conn._dmnPendente&&conn!==c){
-    const manterAtual=me===0&&conn._dmnOrigem==="saida";
-    if(manterAtual){try{c.close();}catch(e){}return;}
-    const velha=conn;conn=null;try{velha.close();}catch(e){}
+  const existente=conns.get(de);
+  if(existente&&existente!==c){
+    // Conexão nova vinda do lugar menor = ele reiniciou/reconectou:
+    // substitui a antiga (que pode estar morta sem avisar).
+    if(existente.open&&origem==="entrada"&&de<me){
+      try{existente.close();}catch(e){}
+    }else if(existente.open){try{c.close();}catch(e){}return;}
+    // Pendente antiga perde pra nova, exceto a minha de saída se sou menor.
+    if(me<de&&existente._dmnOrigem==="saida"&&origem==="entrada"){
+      try{c.close();}catch(e){}return;
+    }
+    try{existente.close();}catch(e){}
   }
-  if(!c._dmnCandidata)conn=c;
+  conns.set(de,c);
   c._dmnPendente=true;c._dmnOrigem=origem;
-  if(timerPendente)clearTimeout(timerPendente);
-  timerPendente=setTimeout(()=>{
-    if(c._dmnCandidata&&!c.open){try{c.close();}catch(e){}return;}
-    if(conn===c&&!c.open){
-      conn=null;try{c.close();}catch(e){}
-      if(salaAtiva){presenca("aguardando seu par voltar…",false);agendarReconectar(false);}
+  setTimeout(()=>{
+    if(conns.get(de)===c&&!c.open){
+      conns.delete(de);try{c.close();}catch(e){}
+      atualizarPresenca();
     }
   },9000);
   c.on("open",()=>{
-    if(c._dmnCandidata){
-      const velha=conn;conn=c;c._dmnCandidata=false;
-      if(velha&&velha!==c)try{velha.close();}catch(e){}
-    }
-    if(conn!==c){try{c.close();}catch(e){}return;}
-    c._dmnPendente=false;limparTimersConexao();
-    tentativa=0;entradaNova=false;travarBotoesSala(false);statusSala("");
-    ultimoPing=Date.now();parConhecido=true;
-    presenca("par online ●",true);mostrar("telaJogo");
-    enviar({kind:"ola",nome:meuNome,me});
-    enviarEstado();reenviarPendentes();enviar({kind:"pedirEstado"});pedirFotosFaltantes();
-    salvar();render();
+    if(conns.get(de)!==c){try{c.close();}catch(e){}return;}
+    c._dmnPendente=false;tentativa=0;entradaNova=false;
+    travarBotoesSala(false);statusSala("");
+    ultimoPingPorLugar[de]=Date.now();
+    mostrar("telaJogo");atualizarPresenca();
+    enviarPara(de,{kind:"ola",nome:meuNome,me});
+    enviarEstado();reenviarPendentes();
+    enviarPara(de,{kind:"pedirEstado"});pedirFotosFaltantes();
+    salvar();render();conectarTodos();
   });
-  c.on("data",msg=>{if(conn===c)receber(msg);});
+  c.on("data",msg=>{if(conns.get(de)===c)receber(msg,de);});
   const caiu=()=>{
-    if(conn!==c)return;
-    conn=null;if(!salaAtiva)return;
-    presenca(parConhecido?"par fora — aguardando voltar…":"aguardando seu par…",false);
-    agendarReconectar(false);
+    if(conns.get(de)!==c)return;
+    conns.delete(de);
+    if(salaAtiva)atualizarPresenca();
   };
   c.on("close",caiu);c.on("error",caiu);
   try{
     const pc=c.peerConnection;
     if(pc)pc.addEventListener("iceconnectionstatechange",()=>{
-      if(conn!==c)return;
+      if(conns.get(de)!==c)return;
       if(pc.iceConnectionState==="failed")caiu();
       if(pc.iceConnectionState==="disconnected")setTimeout(()=>{
-        if(conn===c&&pc.iceConnectionState==="disconnected")caiu();
+        if(conns.get(de)===c&&pc.iceConnectionState==="disconnected")caiu();
       },6000);
     });
   }catch(e){}
@@ -634,7 +739,8 @@ function ligarConexao(c,origem){
 function criarPeerDoLugar(){
   if(!salaAtiva||!state)return;
   const geracao=++geracaoConexao;
-  if(conn&&!conn.open){try{conn.close();}catch(e){}conn=null;}
+  for(const [lugar,c] of [...conns.entries()])
+    if(!c.open){try{c.close();}catch(e){}conns.delete(lugar);}
   if(peer)try{peer.destroy();}catch(e){}
   peer=novoPeer(idLugarSala(state.code,me));
   const meuPeer=peer;
@@ -647,10 +753,7 @@ function criarPeerDoLugar(){
   meuPeer.on("open",()=>{
     if(!atual())return;
     lugarJaAbriu=true;limparTimerConexao();travarBotoesSala(false);
-    if(conn&&conn.open)presenca("par online ●",true);
-    else if(parConhecido){presenca("voltando pra sala…",false);conectarPar();}
-    else presenca("aguardando seu par…",false);
-    render();
+    atualizarPresenca();conectarTodos();render();
   });
   meuPeer.on("connection",c=>{if(atual())ligarConexao(c,"entrada");});
   meuPeer.on("call",call=>{if(atual())atenderChamada(call);});
@@ -664,7 +767,7 @@ function criarPeerDoLugar(){
     if(!atual())return;
     const tipo=err&&err.type;
     if(tipo==="unavailable-id"){
-      if(entradaNova&&me===0&&!lugarJaAbriu&&!parConhecido){
+      if(entradaNova&&me===0&&!lugarJaAbriu){
         const novo=gerarCodigo();state.code=novo;
         state.fatias.forEach((f,i)=>{if(f.id.startsWith("slot-"))f.id="slot-"+novo+"-"+i;});
         statusSala("Esse código já estava em uso. Novo código da sala: "+novo);
@@ -673,10 +776,16 @@ function criarPeerDoLugar(){
         setTimeout(()=>{if(salaAtiva)criarPeerDoLugar();},600);
         return;
       }
-      if(entradaNova&&me===1&&!lugarAlternativoTentado&&Date.now()-entradaInicio>5000){
-        lugarAlternativoTentado=true;me=0;
-        statusSala("O outro lugar da sala estava ocupado. Retomando o lugar livre…");
-        salvar();setTimeout(()=>{if(salaAtiva)criarPeerDoLugar();},600);
+      // Entrando: lugar ocupado = tenta o próximo lugar livre (2, 3, 4).
+      if(entradaNova&&me>=1&&me<3){
+        me++;
+        statusSala("Lugar ocupado. Tentando o próximo lugar da sala ("+(me+1)+" de 4)…");
+        salvar();render();
+        setTimeout(()=>{if(salaAtiva)criarPeerDoLugar();},600);
+        return;
+      }
+      if(entradaNova&&me>=3){
+        sairDaSala("Sala cheia: os 4 lugares já estão ocupados.");
         return;
       }
       presenca("retomando seu lugar na sala…",false);
@@ -684,10 +793,10 @@ function criarPeerDoLugar(){
       return;
     }
     if(tipo==="peer-unavailable"){
-      presenca("aguardando seu par voltar…",false);
-      if(entradaNova&&Date.now()-entradaInicio>45000)
-        statusSala("Ainda não achei seu par. Confira o código; continuo tentando enquanto esta tela estiver aberta. Toque em Sair pra cancelar.");
-      agendarReconectar(false);return;
+      atualizarPresenca();
+      if(entradaNova&&Date.now()-entradaInicio>45000&&!algumOnline())
+        statusSala("Ainda não achei ninguém nessa sala. Confira o código; continuo tentando enquanto esta tela estiver aberta. Toque em Sair pra cancelar.");
+      return;
     }
     if(["network","socket-error","socket-closed","server-error"].includes(tipo)){
       presenca("reconectando ao servidor…",false);agendarReconectar(false);
@@ -695,33 +804,49 @@ function criarPeerDoLugar(){
   });
 }
 function iniciarSala(code,lugar,retomando){
-  me=lugar;salaAtiva=true;parConhecido=!!retomando||lugar===1;
-  tentativa=0;entradaInicio=Date.now();lugarAlternativoTentado=false;lugarJaAbriu=false;
+  me=lugar;salaAtiva=true;
+  tentativa=0;entradaInicio=Date.now();lugarJaAbriu=false;
+  state=migrarEstado(state);
   mostrar("telaJogo");
-  presenca(retomando?"voltando pra sala…":(lugar===0?"aguardando seu par…":"conectando…"),false);
+  presenca(retomando?"voltando pra sala…":"aguardando a sala…",false);
   manterSalaAndroid(true);manterTelaAcordada();salvar();render();criarPeerDoLugar();
 }
-function sairDaSala(){
+function sairDaSala(mensagem){
   enviar({kind:"saiu"});
-  salaAtiva=false;parConhecido=false;entradaNova=false;geracaoConexao++;
+  salaAtiva=false;entradaNova=false;geracaoConexao++;
   limparTimersConexao();
-  try{if(conn)conn.close();}catch(e){}
+  for(const c of conns.values())try{c.close();}catch(e){}
+  conns.clear();
   try{if(peer)peer.destroy();}catch(e){}
-  conn=null;peer=null;encerrarChamada(true);
+  peer=null;encerrarChamada(true);
   manterSalaAndroid(false);liberarTelaAcordada();
   try{localStorage.removeItem("dmn-session");}catch(e){}
-  presenca("desconectado",false);statusSala("Você saiu da sala.");mostrar("telaSala");
+  presenca("desconectado",false);
+  statusSala(mensagem||"Você saiu da sala.");
+  travarBotoesSala(false);
+  mostrar("telaSala");
 }
 $("btnSair").onclick=()=>{
   if(confirm("Sair da sala? A roleta guardada neste celular será esquecida."))sairDaSala();
 };
+let capacidadeEscolhida=2;
+document.querySelectorAll("[data-capacidade]").forEach(btn=>{
+  btn.onclick=()=>{
+    capacidadeEscolhida=Number(btn.dataset.capacidade)===4?4:2;
+    document.querySelectorAll("[data-capacidade]").forEach(x=>
+      x.classList.toggle("ativa",x===btn));
+  };
+});
 $("btnCriar").onclick=()=>{
   entradaNova=true;travarBotoesSala(true,"Criando sala…");
   const code=gerarCodigo();
-  state=estadoInicial(code,meuNome,true);
+  state=estadoInicial(code,meuNome,true,capacidadeEscolhida);
+  state.nomes[0]=meuNome;
   iniciarSala(code,0,false);
-  statusSala("Sala "+code+" criada. Compartilhe o convite com seu par.");
-  $("statusConvite").textContent="Sala criada. Toque em compartilhar convite e mande pra pessoa entrar.";
+  statusSala("Sala "+code+" criada pra "+capacidadeEscolhida+" pessoas. Compartilhe o convite.");
+  $("statusConvite").textContent=capacidadeEscolhida===4?
+    "Sala de 4 criada (2 casais). Compartilhe o convite com as outras 3 pessoas.":
+    "Sala criada. Toque em compartilhar convite e mande pra pessoa entrar.";
 };
 $("btnEntrar").onclick=()=>{
   const code=normalizarCodigo($("codigoEntrar").value);
@@ -732,8 +857,9 @@ $("btnEntrar").onclick=()=>{
     return;
   }
   entradaNova=true;travarBotoesSala(true,"Conectando…");
-  state=restaurar(code)||estadoInicial(code,"",false);
+  state=migrarEstado(restaurar(code))||estadoInicial(code,"",false,4);
   state.code=code;
+  if(!state.capacidadeDefinida)state.capacidade=4;
   iniciarSala(code,1,false);
   statusSala("Conectando na sala "+code+"…");
 };
@@ -1044,7 +1170,7 @@ function pararStreamGravacao(){
   if(timerGravacao){clearInterval(timerGravacao);timerGravacao=null;}
 }
 $("btnAudioGravar").onclick=async()=>{
-  if(chamada||chamadaPendente){
+  if(emChamada||chamadaPendente){
     $("statusFoto").textContent="Encerre a chamada pra gravar um áudio.";
     return;
   }
@@ -1226,8 +1352,13 @@ $("btnAudioEnviar").onclick=()=>{
     presenca("áudio guardado — envia ao reconectar",false);
 };
 
-// ---------- chamada ----------
-function nomeDoPar(){return (state&&state.nomes&&state.nomes[1-me])||"Seu par";}
+// ---------- chamada em grupo (2 ou 4 pessoas, malha) ----------
+const chamadas=new Map(); // lugar -> MediaConnection
+let emChamada=false, chamadaPendente=null, chamadaPendenteDe=-1;
+function nomeDoPar(){return nomesOutros()[0]||"Seu par";}
+function nomesOutros(){
+  return lugaresSala().map(i=>state.nomes[i]).filter(Boolean);
+}
 function formatarDuracao(seg){
   return String(Math.floor(seg/60)).padStart(2,"0")+":"+String(seg%60).padStart(2,"0");
 }
@@ -1243,9 +1374,9 @@ function iniciarDuracaoChamada(){
   tick();timerDuracaoChamada=setInterval(tick,1000);
 }
 function atualizarBotoesChamada(){
-  const ocupada=!!(chamada||chamadaPendente);
+  const ocupada=emChamada||!!chamadaPendente;
   $("inicioChamada").classList.toggle("escondido",ocupada);
-  $("controlesChamada").classList.toggle("escondido",!ocupada||!!chamadaPendente);
+  $("controlesChamada").classList.toggle("escondido",!emChamada);
   const audio=streamLocal&&streamLocal.getAudioTracks()[0];
   const video=streamLocal&&streamLocal.getVideoTracks()[0];
   $("btnMudo").classList.toggle("desligado",!!(audio&&!audio.enabled));
@@ -1259,14 +1390,34 @@ function atualizarBotoesChamada(){
 function atualizarPalcoChamada(estado,rotulo,status){
   estadoVisualChamada=estado;
   const palco=$("palcoChamada");
-  palco.className="palcoChamada estado-"+estado+
-    (palco.classList.contains("comVideoRemoto")&&estado==="ativa"?" comVideoRemoto":"");
-  const nome=nomeDoPar();
-  $("nomeParChamada").textContent=nome;
-  $("avatarPar").textContent=(nome.trim()[0]||"☾").toUpperCase();
+  const temVideo=[...document.querySelectorAll("#gradeChamada video")]
+    .some(v=>v.srcObject&&v.srcObject.getVideoTracks().length);
+  palco.className="palcoChamada estado-"+estado+(temVideo&&estado==="ativa"?" comVideoRemoto":"");
+  const nomes=nomesOutros();
+  $("nomeParChamada").textContent=nomes.length?nomes.join(" · "):"Aguardando a sala";
+  $("avatarPar").textContent=((nomes[0]||"☾").trim()[0]||"☾").toUpperCase();
   $("rotuloChamada").textContent=rotulo;
   if(status)$("statusChamada").textContent=status;
   atualizarBotoesChamada();
+}
+function tileChamada(lugar){
+  let tile=document.querySelector('[data-tile="'+lugar+'"]');
+  if(!tile){
+    tile=document.createElement("div");
+    tile.className="tileChamada";tile.dataset.tile=lugar;
+    tile.innerHTML='<video autoplay playsinline webkit-playsinline></video>'+
+      '<span class="tileNome"></span>';
+    $("gradeChamada").appendChild(tile);
+  }
+  tile.querySelector(".tileNome").textContent=state.nomes[lugar]||("Pessoa "+(lugar+1));
+  $("gradeChamada").classList.toggle("escondido",false);
+  return tile;
+}
+function removerTile(lugar){
+  const tile=document.querySelector('[data-tile="'+lugar+'"]');
+  if(tile){const v=tile.querySelector("video");if(v)v.srcObject=null;tile.remove();}
+  if(!document.querySelector("#gradeChamada .tileChamada"))
+    $("gradeChamada").classList.add("escondido");
 }
 const AUDIO_CHAMADA={echoCancellation:true,noiseSuppression:true,
   autoGainControl:true,channelCount:{ideal:1},sampleRate:{ideal:48000}};
@@ -1274,8 +1425,6 @@ async function pegarStream(comCamera){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
     throw new Error("sem-media");
   if(streamLocal)streamLocal.getTracks().forEach(t=>t.stop());
-  // HD primeiro; se o aparelho/rede não aguentar, desce um degrau por vez
-  // em vez de falhar a chamada inteira.
   const tentativas=comCamera?[
     {audio:AUDIO_CHAMADA,video:{facingMode:{ideal:"user"},
       width:{ideal:1280,max:1920},height:{ideal:720,max:1080},
@@ -1287,23 +1436,17 @@ async function pegarStream(comCamera){
   ]:[{audio:AUDIO_CHAMADA,video:false},{audio:true,video:false}];
   let ultimoErro=null;
   for(const constraints of tentativas){
-    try{
-      streamLocal=await navigator.mediaDevices.getUserMedia(constraints);
-      break;
-    }catch(e){
-      ultimoErro=e;
-      if(e&&(e.name==="NotAllowedError"||e.name==="SecurityError"))throw e;
-    }
+    try{streamLocal=await navigator.mediaDevices.getUserMedia(constraints);break;}
+    catch(e){ultimoErro=e;
+      if(e&&(e.name==="NotAllowedError"||e.name==="SecurityError"))throw e;}
   }
   if(!streamLocal)throw ultimoErro||new Error("sem-media");
   streamLocal.getAudioTracks().forEach(t=>{try{t.contentHint="speech";}catch(e){}});
   streamLocal.getVideoTracks().forEach(t=>{try{t.contentHint="motion";}catch(e){}});
   $("videoLocal").srcObject=streamLocal;tocarVideo($("videoLocal"));
   atualizarBotoesChamada();
+  if(streamLocal.getVideoTracks().length)await aplicarEfeitoCamera();
   return streamLocal;
-}
-function pcChamada(){
-  try{return chamada&&chamada.peerConnection;}catch(e){return null;}
 }
 async function aplicarBitrate(pc){
   if(!pc||!pc.getSenders)return;
@@ -1313,13 +1456,15 @@ async function aplicarBitrate(pc){
       const params=sender.getParameters();
       if(!params.encodings||!params.encodings.length)params.encodings=[{}];
       if(sender.track.kind==="video"){
-        params.encodings[0].maxBitrate=bitrateVideo;
+        // Em grupo divide o bitrate entre os pares.
+        const pares=Math.max(1,chamadas.size);
+        params.encodings[0].maxBitrate=Math.round(bitrateVideo/pares);
         params.encodings[0].maxFramerate=30;
         params.encodings[0].scaleResolutionDownBy=
           bitrateVideo<450000?2:bitrateVideo<800000?1.5:1;
         params.degradationPreference="balanced";
       }else if(sender.track.kind==="audio"){
-        params.encodings[0].maxBitrate=64000; // Opus limpo, sem estourar o 4G
+        params.encodings[0].maxBitrate=64000;
       }
       await sender.setParameters(params);
     }catch(e){}
@@ -1339,35 +1484,12 @@ function pararMonitorQualidade(){
   clearInterval(timerQualidade);timerQualidade=null;statsAnterior=null;
 }
 function monitorarQualidade(){
-  pararMonitorQualidade();
+  if(timerQualidade)return;
   bitrateVideo=1500000;mostrarQualidade();
   timerQualidade=setInterval(async()=>{
-    const pc=pcChamada();
-    if(!pc||!chamada){pararMonitorQualidade();return;}
-    await aplicarBitrate(pc);
-    try{
-      const stats=await pc.getStats();
-      let perda=0,rtt=0,disponivel=0;
-      stats.forEach(r=>{
-        if(r.type==="remote-inbound-rtp"&&r.kind==="video"){
-          rtt=r.roundTripTime||rtt;
-          if(statsAnterior&&statsAnterior.id===r.id){
-            const enviados=(r.packetsReceived||0)-(statsAnterior.recebidos||0);
-            const perdidos=(r.packetsLost||0)-(statsAnterior.perdidos||0);
-            if(enviados+perdidos>20)perda=Math.max(0,perdidos)/(enviados+perdidos);
-          }
-          statsAnterior={id:r.id,recebidos:r.packetsReceived||0,perdidos:r.packetsLost||0};
-        }
-        if(r.type==="candidate-pair"&&r.state==="succeeded"){
-          rtt=r.currentRoundTripTime||rtt;
-          disponivel=r.availableOutgoingBitrate||disponivel;
-        }
-      });
-      const novo=proximoBitrate(bitrateVideo,perda,rtt,disponivel);
-      if(Math.abs(novo-bitrateVideo)>60000){
-        bitrateVideo=novo;await aplicarBitrate(pc);mostrarQualidade();
-      }
-    }catch(e){}
+    if(!chamadas.size){pararMonitorQualidade();return;}
+    for(const call of chamadas.values())
+      try{await aplicarBitrate(call.peerConnection);}catch(e){}
   },3000);
 }
 function erroMidia(e){
@@ -1376,66 +1498,72 @@ function erroMidia(e){
     "Permissão negada: libere microfone/câmera nas configurações do app/navegador.":
     "Não consegui abrir microfone/câmera neste aparelho.");
 }
-async function ligar(comCamera,religando){
+function streamParaEnviar(){
+  if(streamEfeito&&streamLocal)
+    return new MediaStream(streamLocal.getAudioTracks()
+      .concat(streamEfeito.getVideoTracks()));
+  return streamLocal;
+}
+function ligarPara(lugar){
+  if(!emChamada||!streamLocal||!peer||peer.destroyed||peer.disconnected)return;
+  if(chamadas.has(lugar))return;
+  const call=peer.call(idLugarSala(state.code,lugar),streamParaEnviar(),
+    {metadata:{comCamera:chamadaComCamera,de:me}});
+  registrarChamada(lugar,call);
+}
+async function ligar(comCamera){
   if(!peer||peer.destroyed||peer.disconnected||!peer.open){
     atualizarPalcoChamada("idle","Aguardando conexão",
-      "Sala ainda reconectando. Espere o par ficar online e tente de novo.");
+      "Sala ainda reconectando. Espere alguém ficar online e tente de novo.");
     return;
   }
-  if(chamada||chamadaPendente){
-    atualizarPalcoChamada(estadoVisualChamada,"Chamada em andamento",
-      "Já existe uma chamada em andamento.");
-    return;
-  }
-  atualizarPalcoChamada("conectando",religando?"Reconectando":"Preparando",
-    religando?"A conexão caiu. Ligando de novo pra "+nomeDoPar()+"…":
+  if(emChamada||chamadaPendente)return;
+  atualizarPalcoChamada("conectando","Preparando",
     comCamera?"Abrindo a câmera…":"Abrindo o microfone…");
   try{
-    // Na re-chamada reaproveita o microfone/câmera já abertos.
-    const stream=religando&&streamLocal&&streamLocal.active?
-      streamLocal:await pegarStream(comCamera);
-    chamadaEuLiguei=true;chamadaComCamera=!!comCamera;
-    if(!religando)tentativasReligar=0;
-    chamada=peer.call(idLugarSala(state.code,1-me),stream,
-      {metadata:{comCamera,reconexao:!!religando}});
-    ligarEventosChamada();
+    await pegarStream(comCamera);
+    emChamada=true;chamadaComCamera=!!comCamera;chamadaEuLiguei=true;
+    enviar({kind:"chamadaEntrando",comCamera});
+    const alvos=onlineLugares();
+    alvos.forEach(ligarPara);
     atualizarPalcoChamada("chamando",
-      religando?"Reconectando a chamada":
       comCamera?"Chamando com câmera":"Chamando por voz",
-      religando?"Aguardando "+nomeDoPar()+" voltar…":
-      "Aguardando "+nomeDoPar()+" atender…");
+      alvos.length?"Chamando "+alvos.map(i=>state.nomes[i]||"pessoa").join(", ")+"…":
+      "Você entrou na chamada. Quem entrar na sala pode atender.");
     clearTimeout(timerChamada);
     timerChamada=setTimeout(()=>{
-      if(chamada&&!$("videoRemoto").srcObject){
-        encerrarChamada(true);
+      if(emChamada&&!chamadas.size){
+        encerrarChamada(false);
         atualizarPalcoChamada("idle","Sem resposta",
-          "Seu par não atendeu. Roleta e chat seguem na sala.");
+          "Ninguém atendeu. Roleta e chat seguem na sala.");
       }
     },45000);
-  }catch(e){erroMidia(e);}
+  }catch(e){emChamada=false;erroMidia(e);}
 }
 $("btnLigar").onclick=()=>ligar(false);
 $("btnLigarCam").onclick=()=>ligar(true);
 function atenderChamada(call){
-  if(chamada||chamadaPendente){try{call.close();}catch(e){}return;}
-  chamadaPendente=call;
-  // Re-chamada automática depois de uma queda: atende direto, sem tocar.
-  if(call.metadata&&call.metadata.reconexao&&
-     Date.now()-ultimaChamadaCaiuEm<60000){
-    document.querySelector('[data-aba="chamada"]').click();
-    aceitarChamada(chamadaComCamera);
+  const de=lugarDoPeerId(call.peer);
+  if(de<0||de===me){try{call.close();}catch(e){}return;}
+  if(chamadas.has(de)){try{call.close();}catch(e){}return;}
+  // Já estou na chamada em grupo: atende direto e entra na malha.
+  if(emChamada&&streamLocal){
+    registrarChamada(de,call);
+    try{call.answer(streamParaEnviar());}catch(e){}
     return;
   }
+  if(chamadaPendente){try{call.close();}catch(e){}return;}
+  chamadaPendente=call;chamadaPendenteDe=de;
   document.querySelector('[data-aba="chamada"]').click();
   $("chamadaRecebida").classList.remove("escondido");
   const comCamera=!!(call.metadata&&call.metadata.comCamera);
   atualizarPalcoChamada("recebida",comCamera?"Ligando com câmera":"Ligando por voz",
-    nomeDoPar()+" está chamando você.");
+    (state.nomes[de]||"Alguém")+" está chamando pra chamada da sala.");
   som(720,.5);
   clearTimeout(timerChamada);
   timerChamada=setTimeout(()=>{
     if(chamadaPendente===call){
-      chamadaPendente=null;
+      chamadaPendente=null;chamadaPendenteDe=-1;
       $("chamadaRecebida").classList.add("escondido");
       try{call.close();}catch(e){}
       atualizarPalcoChamada("idle","Chamada perdida","Você não atendeu a tempo.");
@@ -1443,26 +1571,28 @@ function atenderChamada(call){
   },45000);
   call.on("close",()=>{
     if(chamadaPendente===call){
-      chamadaPendente=null;
+      chamadaPendente=null;chamadaPendenteDe=-1;
       $("chamadaRecebida").classList.add("escondido");
-      atualizarPalcoChamada("idle","Chamada encerrada","Seu par desistiu da chamada.");
+      atualizarPalcoChamada("idle","Chamada encerrada","Quem chamou desistiu.");
     }
   });
 }
 async function aceitarChamada(comCamera){
   const call=chamadaPendente;if(!call)return;
+  const de=chamadaPendenteDe;
   ["btnAtenderVoz","btnAtenderCam","btnRecusar"].forEach(id=>{$(id).disabled=true;});
   atualizarPalcoChamada("conectando","Conectando",
     comCamera?"Abrindo a câmera…":"Abrindo o microfone…");
   try{
-    const temVideo=streamLocal&&streamLocal.getVideoTracks().length>0;
-    const stream=streamLocal&&streamLocal.active&&temVideo===!!comCamera?
-      streamLocal:await pegarStream(comCamera);
-    chamadaPendente=null;chamadaEuLiguei=false;chamadaComCamera=!!comCamera;
+    await pegarStream(comCamera);
+    chamadaPendente=null;chamadaPendenteDe=-1;
+    emChamada=true;chamadaComCamera=!!comCamera;chamadaEuLiguei=false;
     $("chamadaRecebida").classList.add("escondido");
-    chamada=call;call.answer(stream);ligarEventosChamada();
-    atualizarPalcoChamada("conectando","Conectando",
-      "Entrando na chamada com "+nomeDoPar()+"…");
+    registrarChamada(de,call);
+    call.answer(streamParaEnviar());
+    // Avisa a sala: quem já está na chamada me chama e completa a malha.
+    enviar({kind:"chamadaEntrando",comCamera});
+    atualizarPalcoChamada("conectando","Conectando","Entrando na chamada da sala…");
   }catch(e){erroMidia(e);}
   finally{
     ["btnAtenderVoz","btnAtenderCam","btnRecusar"].forEach(id=>{$(id).disabled=false;});
@@ -1472,101 +1602,81 @@ async function aceitarChamada(comCamera){
 $("btnAtenderVoz").onclick=()=>aceitarChamada(false);
 $("btnAtenderCam").onclick=()=>aceitarChamada(true);
 $("btnRecusar").onclick=()=>{
+  const de=chamadaPendenteDe;
   if(chamadaPendente)try{chamadaPendente.close();}catch(e){}
-  chamadaPendente=null;
+  chamadaPendente=null;chamadaPendenteDe=-1;
   $("chamadaRecebida").classList.add("escondido");
-  enviar({kind:"chamadaFim"});
+  if(de>=0)enviarPara(de,{kind:"chamadaRecusada"});
   atualizarPalcoChamada("idle","Chamada recusada",
     "Você recusou. Pode ligar de volta quando quiser.");
 };
-function ligarEventosChamada(){
-  if(!chamada)return;
-  const atual=chamada;
-  atual.on("stream",remoto=>{
-    if(chamada!==atual)return;
-    clearTimeout(timerChamada);tentativasReligar=0;
-    $("videoRemoto").srcObject=remoto;tocarVideo($("videoRemoto"));
-    $("palcoChamada").classList.toggle("comVideoRemoto",remoto.getVideoTracks().length>0);
+function aoEntrarNaChamada(de){
+  if(emChamada&&de>=0&&!chamadas.has(de))ligarPara(de);
+}
+function aoRecusaremChamada(de){
+  if(chamadas.has(de)){try{chamadas.get(de).close();}catch(e){}chamadas.delete(de);removerTile(de);}
+  if(emChamada)
+    atualizarPalcoChamada(chamadas.size?"ativa":"chamando",
+      chamadas.size?"Em chamada":"Chamando",
+      (state.nomes[de]||"Alguém")+" recusou a chamada.");
+}
+function aoSairDaChamada(de){
+  if(chamadas.has(de)){try{chamadas.get(de).close();}catch(e){}chamadas.delete(de);}
+  removerTile(de);
+  if(emChamada)
+    atualizarPalcoChamada(chamadas.size?"ativa":"idle",
+      chamadas.size?"Em chamada":"Chamada encerrada",
+      (state.nomes[de]||"Alguém")+" saiu da chamada."+
+      (chamadas.size?" Vocês continuam conectados.":""));
+}
+function registrarChamada(lugar,call){
+  chamadas.set(lugar,call);
+  call.on("stream",remoto=>{
+    if(chamadas.get(lugar)!==call)return;
+    clearTimeout(timerChamada);
+    const tile=tileChamada(lugar);
+    const video=tile.querySelector("video");
+    video.srcObject=remoto;tocarVideo(video);
+    tile.classList.toggle("semVideo",!remoto.getVideoTracks().length);
     iniciarDuracaoChamada();monitorarQualidade();
-    atualizarPalcoChamada("ativa",
-      remoto.getVideoTracks().length?"Em chamada com câmera":"Em chamada de voz",
+    const n=chamadas.size+1;
+    atualizarPalcoChamada("ativa","Em chamada · "+n+" pessoas",
       "Vocês estão conectados. Nada está sendo gravado.");
   });
-  atual.on("close",()=>{
-    if(chamada===atual){
-      encerrarChamada(true);
+  const caiu=()=>{
+    if(chamadas.get(lugar)!==call)return;
+    chamadas.delete(lugar);removerTile(lugar);
+    if(emChamada&&!chamadas.size)
       atualizarPalcoChamada("idle","Chamada encerrada","A chamada terminou.");
-    }
-  });
-  atual.on("error",()=>{
-    if(chamada===atual)quedaChamada(atual);
-  });
-  // ICE: primeiro tenta restartIce; se não voltar, quem ligou re-liga
-  // sozinho (e o par atende a re-chamada automaticamente).
+    else if(emChamada)atualizarPalcoChamada("ativa","Em chamada","Uma pessoa caiu da chamada.");
+  };
+  call.on("close",caiu);
+  call.on("error",caiu);
   try{
-    const pc=atual.peerConnection;
-    if(pc){
-      let timerIce=null;
-      pc.addEventListener("iceconnectionstatechange",()=>{
-        if(chamada!==atual)return;
-        const estado=pc.iceConnectionState;
-        if(estado==="connected"||estado==="completed"){
-          clearTimeout(timerIce);timerIce=null;return;
-        }
-        if(estado==="disconnected"){
-          atualizarPalcoChamada("conectando","Conexão instável",
-            "Tentando segurar a chamada…");
-          try{if(pc.restartIce)pc.restartIce();}catch(e){}
-          clearTimeout(timerIce);
-          timerIce=setTimeout(()=>{
-            if(chamada===atual&&pc.iceConnectionState!=="connected"&&
-               pc.iceConnectionState!=="completed")quedaChamada(atual);
-          },7000);
-        }
-        if(estado==="failed")quedaChamada(atual);
-      });
-    }
+    const pc=call.peerConnection;
+    if(pc)pc.addEventListener("iceconnectionstatechange",()=>{
+      if(chamadas.get(lugar)!==call)return;
+      if(pc.iceConnectionState==="failed")caiu();
+      if(pc.iceConnectionState==="disconnected")setTimeout(()=>{
+        if(chamadas.get(lugar)===call&&pc.iceConnectionState==="disconnected")caiu();
+      },7000);
+    });
   }catch(e){}
 }
-function quedaChamada(atual){
-  if(chamada!==atual)return;
-  ultimaChamadaCaiuEm=Date.now();
-  const euLiguei=chamadaEuLiguei, comCamera=chamadaComCamera;
-  pararMonitorQualidade();clearTimeout(timerChamada);
-  try{atual.close();}catch(e){}
-  chamada=null;
-  $("videoRemoto").srcObject=null;
-  $("palcoChamada").classList.remove("comVideoRemoto");
-  if(euLiguei&&tentativasReligar<3&&salaAtiva){
-    tentativasReligar++;
-    atualizarPalcoChamada("conectando","Reconectando a chamada",
-      "A conexão caiu. Ligando de novo… ("+tentativasReligar+" de 3)");
-    clearTimeout(timerReligar);
-    timerReligar=setTimeout(()=>{
-      if(!chamada&&!chamadaPendente)ligar(comCamera,true);
-    },1200*tentativasReligar);
-  }else{
-    pararDuracaoChamada();
-    if(streamLocal)streamLocal.getTracks().forEach(t=>t.stop());
-    streamLocal=null;$("videoLocal").srcObject=null;
-    atualizarPalcoChamada("erro","Chamada caiu",
-      euLiguei?"Não consegui reconectar. Tente ligar de novo — roleta e chat seguem.":
-      "A conexão caiu. Aguarde a re-chamada ou ligue de volta.");
-  }
-}
 function encerrarChamada(silencioso){
-  clearTimeout(timerChamada);clearTimeout(timerReligar);
+  clearTimeout(timerChamada);
   pararDuracaoChamada();pararMonitorQualidade();
-  tentativasReligar=0;chamadaEuLiguei=false;
-  if(chamada)ultimaChamadaCaiuEm=Date.now();
-  if(!silencioso)enviar({kind:"chamadaFim"});
-  if(chamada)try{chamada.close();}catch(e){}
+  if(emChamada&&!silencioso)enviar({kind:"chamadaFim"});
+  emChamada=false;chamadaEuLiguei=false;
+  for(const call of chamadas.values())try{call.close();}catch(e){}
+  chamadas.clear();
   if(chamadaPendente)try{chamadaPendente.close();}catch(e){}
-  chamada=null;chamadaPendente=null;
+  chamadaPendente=null;chamadaPendenteDe=-1;
+  pararEfeitoCamera();
   if(streamLocal)streamLocal.getTracks().forEach(t=>t.stop());
   streamLocal=null;
-  if($("videoRemoto"))$("videoRemoto").srcObject=null;
   if($("videoLocal"))$("videoLocal").srcObject=null;
+  if($("gradeChamada")){$("gradeChamada").innerHTML="";$("gradeChamada").classList.add("escondido");}
   if($("palcoChamada"))$("palcoChamada").classList.remove("comVideoRemoto");
   if($("chamadaRecebida"))$("chamadaRecebida").classList.add("escondido");
   if($("palcoChamada"))atualizarPalcoChamada("idle","Pronto para ligar",
@@ -1594,6 +1704,127 @@ $("btnCamera").onclick=()=>{
   atualizarBotoesChamada();
 };
 
+// ---------- efeitos de câmera (vídeo enviado, não só preview) ----------
+const EFEITOS_CAMERA=[
+  {id:"normal",nome:"Normal",filtro:"none"},
+  {id:"suave",nome:"Suave",filtro:"brightness(1.12) contrast(.94) saturate(1.15) blur(.6px)"},
+  {id:"rosa",nome:"Rosa",filtro:"sepia(.35) hue-rotate(-18deg) saturate(1.5) brightness(1.08)"},
+  {id:"neon",nome:"Neon roxo",filtro:"hue-rotate(38deg) saturate(1.9) contrast(1.15)"},
+  {id:"pb",nome:"Preto e branco",filtro:"grayscale(1) contrast(1.12)"},
+  {id:"vintage",nome:"Vintage",filtro:"sepia(.65) contrast(1.05) brightness(.96) saturate(.85)"},
+  {id:"coracoes",nome:"Corações",filtro:"brightness(1.08) saturate(1.3)",overlay:"coracoes"},
+  {id:"brilho",nome:"Brilho",filtro:"brightness(1.15) saturate(1.35) contrast(1.05)",overlay:"brilho"}
+];
+let efeitoCamera=localStorage.getItem("dmn-efeito")||"normal";
+if(!EFEITOS_CAMERA.some(e=>e.id===efeitoCamera))efeitoCamera="normal";
+let canvasEfeito=null,videoFonteEfeito=null,streamEfeito=null,rafEfeito=null;
+function efeitoAtual(){return EFEITOS_CAMERA.find(e=>e.id===efeitoCamera)||EFEITOS_CAMERA[0];}
+function desenharOverlay(ctx,tipo,w,h,agora){
+  ctx.save();
+  for(let i=0;i<14;i++){
+    const velocidade=0.018+(i%5)*0.006;
+    const x=((i*97+((agora*velocidade*(i%2?1:-1))%w)+w)%w);
+    const y=h-((agora*(0.02+(i%4)*0.008)+i*61)%(h+60))+30;
+    const tam=10+(i%4)*6;
+    ctx.globalAlpha=0.55+0.35*Math.sin(agora/300+i);
+    if(tipo==="coracoes"){
+      ctx.fillStyle=i%2?"#f9a8c9":"#e11d48";
+      ctx.font=tam*1.7+"px serif";
+      ctx.fillText("♥",x,y);
+    }else{
+      ctx.fillStyle=i%2?"#fde68a":"#fff";
+      ctx.beginPath();
+      ctx.moveTo(x,y-tam);ctx.lineTo(x+tam*.28,y-tam*.28);
+      ctx.lineTo(x+tam,y);ctx.lineTo(x+tam*.28,y+tam*.28);
+      ctx.lineTo(x,y+tam);ctx.lineTo(x-tam*.28,y+tam*.28);
+      ctx.lineTo(x-tam,y);ctx.lineTo(x-tam*.28,y-tam*.28);
+      ctx.closePath();ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+function pararEfeitoCamera(){
+  if(rafEfeito)cancelAnimationFrame(rafEfeito);
+  rafEfeito=null;
+  if(streamEfeito)streamEfeito.getTracks().forEach(t=>{try{t.stop();}catch(e){}});
+  streamEfeito=null;
+  if(videoFonteEfeito)videoFonteEfeito.srcObject=null;
+}
+async function aplicarEfeitoCamera(){
+  document.querySelectorAll("[data-efeito]").forEach(b=>
+    b.classList.toggle("ativa",b.dataset.efeito===efeitoCamera));
+  const faixaCrua=streamLocal&&streamLocal.getVideoTracks()[0];
+  if(!faixaCrua){
+    pararEfeitoCamera();
+    return;
+  }
+  let faixaEnviar=faixaCrua;
+  if(efeitoCamera!=="normal"){
+    try{
+      if(!canvasEfeito){
+        canvasEfeito=document.createElement("canvas");
+        videoFonteEfeito=document.createElement("video");
+        videoFonteEfeito.muted=true;videoFonteEfeito.playsInline=true;
+      }
+      const conf=faixaCrua.getSettings?faixaCrua.getSettings():{};
+      const largura=Math.min(854,conf.width||640);
+      const altura=Math.round(largura*((conf.height||480)/(conf.width||640)));
+      canvasEfeito.width=largura;canvasEfeito.height=altura;
+      videoFonteEfeito.srcObject=new MediaStream([faixaCrua]);
+      tocarVideo(videoFonteEfeito);
+      if(streamEfeito)streamEfeito.getTracks().forEach(t=>{try{t.stop();}catch(e){}});
+      streamEfeito=canvasEfeito.captureStream(24);
+      faixaEnviar=streamEfeito.getVideoTracks()[0];
+      const ctx=canvasEfeito.getContext("2d");
+      if(rafEfeito)cancelAnimationFrame(rafEfeito);
+      const desenhar=()=>{
+        if(!streamEfeito)return;
+        const efeito=efeitoAtual();
+        ctx.save();
+        // Espelho de selfie, igual ao preview que a pessoa espera.
+        ctx.translate(largura,0);ctx.scale(-1,1);
+        ctx.filter=efeito.filtro;
+        if(faixaCrua.enabled&&videoFonteEfeito.readyState>=2)
+          ctx.drawImage(videoFonteEfeito,0,0,largura,altura);
+        else{ctx.fillStyle="#16081f";ctx.fillRect(0,0,largura,altura);}
+        ctx.restore();
+        if(efeito.overlay)desenharOverlay(ctx,efeito.overlay,largura,altura,Date.now());
+        rafEfeito=requestAnimationFrame(desenhar);
+      };
+      desenhar();
+    }catch(e){
+      pararEfeitoCamera();faixaEnviar=faixaCrua;
+      $("statusChamada").textContent="Este aparelho não aguentou o efeito; câmera normal ligada.";
+    }
+  }else pararEfeitoCamera();
+  // Troca a faixa em todas as chamadas da malha e no preview local.
+  for(const call of chamadas.values()){
+    try{
+      const pc=call.peerConnection;
+      const sender=pc&&pc.getSenders().find(s=>s.track&&s.track.kind==="video");
+      if(sender&&sender.track!==faixaEnviar)await sender.replaceTrack(faixaEnviar);
+    }catch(e){}
+  }
+  const preview=new MediaStream(streamLocal.getAudioTracks().concat([faixaEnviar]));
+  $("videoLocal").srcObject=preview;tocarVideo($("videoLocal"));
+  atualizarBotoesChamada();
+}
+document.querySelectorAll("[data-efeito]").forEach(btn=>{
+  btn.onclick=async()=>{
+    efeitoCamera=btn.dataset.efeito;
+    try{localStorage.setItem("dmn-efeito",efeitoCamera);}catch(e){}
+    if(!streamLocal||!streamLocal.getVideoTracks().length){
+      document.querySelectorAll("[data-efeito]").forEach(b=>
+        b.classList.toggle("ativa",b.dataset.efeito===efeitoCamera));
+      $("statusChamada").textContent=
+        "Efeito "+efeitoAtual().nome+" escolhido. Ligue com câmera pra ver.";
+      return;
+    }
+    await aplicarEfeitoCamera();
+    $("statusChamada").textContent="Efeito de câmera: "+efeitoAtual().nome+".";
+  };
+});
+
 // ---------- jogos sincronizados ----------
 const PPT_NOME={pedra:"✊ Pedra",papel:"✋ Papel",tesoura:"✌️ Tesoura"};
 document.querySelectorAll("[data-ppt]").forEach(btn=>{
@@ -1602,6 +1833,10 @@ document.querySelectorAll("[data-ppt]").forEach(btn=>{
     if(jogos.ppt.escolhas[me])return; // já escolheu nesta rodada
     mutar(s=>{
       const j=garantirJogos(s);
+      if(!j.ppt.participantes.length)
+        j.ppt.participantes=[0,1,2,3].filter(i=>
+          i<capacidadeValida(s.capacidade)&&s.nomes[i]);
+      if(!j.ppt.participantes.includes(me))j.ppt.participantes.push(me);
       j.ppt.escolhas[me]=btn.dataset.ppt;
       j.ppt.updatedAt=Date.now();
       fecharRodadaPPT(j.ppt);
@@ -1618,60 +1853,78 @@ $("btnVelhaNova").onclick=()=>{
   });
   som(440,.18);
 };
+function minhaEquipe(){return capacidadeValida(state.capacidade)===2?me:(me<2?0:1);}
 function jogarVelha(i){
   const jogos=garantirJogos(state);
   if(vencedorVelha(jogos.velha.tabuleiro))return;
   if(jogos.velha.tabuleiro[i]!==null&&jogos.velha.tabuleiro[i]!==undefined)return;
-  if(vezVelha(jogos.velha)!==me)return;
+  if(vezVelha(jogos.velha)!==minhaEquipe())return;
   mutar(s=>{
     const j=garantirJogos(s);
-    if(vencedorVelha(j.velha.tabuleiro)||vezVelha(j.velha)!==me)return;
+    if(vencedorVelha(j.velha.tabuleiro)||vezVelha(j.velha)!==minhaEquipe())return;
     if(j.velha.tabuleiro[i]!==null&&j.velha.tabuleiro[i]!==undefined)return;
-    j.velha.tabuleiro[i]=me;
+    j.velha.tabuleiro[i]=minhaEquipe();
     j.velha.updatedAt=Date.now();
     fecharPartidaVelha(j.velha);
   });
   som(620,.15);
 }
-function nomeJogador(i){return (state.nomes&&state.nomes[i])||(i===me?"Você":"Seu par");}
+function nomeJogador(i){return (state.nomes&&state.nomes[i])||(i===me?"Você":"Pessoa "+(i+1));}
+function nomeEquipe(e){
+  const cap=capacidadeValida(state.capacidade);
+  const membros=(cap===2?[e]:(e===0?[0,1]:[2,3])).filter(i=>
+    i<cap&&state.nomes[i]);
+  return membros.length?membros.map(nomeJogador).join(" + "):
+    (e===0?"Casal 1":"Casal 2");
+}
 function renderJogos(){
   const jogos=garantirJogos(state);
-  // Pedra-papel-tesoura: a escolha do par fica escondida até os dois jogarem.
+  const cap=capacidadeValida(state.capacidade);
+  // Pedra-papel-tesoura: escolhas escondidas até todos da rodada jogarem.
   const ppt=jogos.ppt, placarPPT=placarDeHistorico(ppt.historico);
-  $("pptPlacar").textContent=nomeJogador(0)+" "+placarPPT[0]+" × "+placarPPT[1]+" "+nomeJogador(1);
-  const minha=ppt.escolhas[me], dele=ppt.escolhas[1-me];
+  $("pptPlacar").textContent=[0,1,2,3].filter(i=>i<cap&&state.nomes[i])
+    .map(i=>nomeJogador(i)+" "+placarPPT[i]).join(" · ")||"0 × 0";
+  const participantes=ppt.participantes.length?ppt.participantes:
+    [0,1,2,3].filter(i=>i<cap&&state.nomes[i]);
+  const minha=ppt.escolhas[me];
+  const faltam=participantes.filter(i=>!ppt.escolhas[i]);
   $("pptStatus").textContent=!minha?
-    "Rodada "+ppt.rodada+": escolha a sua. "+(dele?"Seu par já escolheu 👀":"Seu par ainda não escolheu."):
+    "Rodada "+ppt.rodada+" ("+participantes.length+" jogadores): escolha a sua."+
+    (participantes.some(i=>i!==me&&ppt.escolhas[i])?" Alguém já escolheu 👀":""):
     "Você escolheu "+PPT_NOME[minha]+". "+
-    (dele?"Revelando…":"Aguardando seu par escolher…");
+    (faltam.length?"Aguardando "+faltam.map(nomeJogador).join(", ")+"…":"Revelando…");
   document.querySelectorAll("[data-ppt]").forEach(btn=>{
     btn.disabled=!!minha;
     btn.classList.toggle("escolhido",btn.dataset.ppt===minha);
   });
   const ultimo=ppt.historico[ppt.historico.length-1];
   $("pptUltimo").textContent=ultimo?
-    "Rodada "+ultimo.rodada+": "+nomeJogador(0)+" "+PPT_NOME[ultimo.escolhas[0]]+
-    " × "+PPT_NOME[ultimo.escolhas[1]]+" "+nomeJogador(1)+" — "+
-    (ultimo.vencedor===-1?"empate!":nomeJogador(ultimo.vencedor)+" venceu 🎉"):"";
-  // Jogo da velha
+    "Rodada "+ultimo.rodada+": "+
+    (ultimo.participantes||[0,1]).map(i=>
+      nomeJogador(i)+" "+PPT_NOME[ultimo.escolhas[i]]).join(" × ")+" — "+
+    ((ultimo.vencedores&&ultimo.vencedores.length)?
+      ultimo.vencedores.map(nomeJogador).join(" e ")+" venceu 🎉":"empate!"):"";
+  // Jogo da velha em equipes: casal 1 (✕) × casal 2 (○); a 2, cada um é uma equipe.
   const velha=jogos.velha, placarVelha=placarDeHistorico(velha.historico);
-  $("velhaPlacar").textContent=nomeJogador(0)+" "+placarVelha[0]+" × "+placarVelha[1]+" "+nomeJogador(1);
+  $("velhaPlacar").textContent=nomeEquipe(0)+" "+placarVelha[0]+" × "+
+    placarVelha[1]+" "+nomeEquipe(1);
   const fim=vencedorVelha(velha.tabuleiro);
-  const meuSimbolo=me===0?"✕":"○", simboloPar=me===0?"○":"✕";
+  const equipe=minhaEquipe();
+  const meuSimbolo=equipe===0?"✕":"○";
   $("velhaStatus").textContent=fim?
     (fim.vencedor===-1?"Empate! Toque em Nova partida.":
-     fim.vencedor===me?"Você venceu 🎉 Toque em Nova partida.":
-     nomeJogador(fim.vencedor)+" venceu. Toque em Nova partida."):
-    vezVelha(velha)===me?
-      "Sua vez ("+meuSimbolo+"). Toque numa casa vazia.":
-      "Vez de "+nomeJogador(1-me)+" ("+simboloPar+")…";
+     fim.vencedor===equipe?"Sua equipe venceu 🎉 Toque em Nova partida.":
+     nomeEquipe(fim.vencedor)+" venceu. Toque em Nova partida."):
+    vezVelha(velha)===equipe?
+      "Vez da sua equipe ("+meuSimbolo+"). Toque numa casa vazia.":
+      "Vez de "+nomeEquipe(1-equipe)+"…";
   const grade=$("velhaGrade");grade.innerHTML="";
   velha.tabuleiro.forEach((casa,i)=>{
     const btn=document.createElement("button");
     btn.className="velhaCasa"+(casa===0?" x":casa===1?" o":"")+
       (fim&&fim.linha.includes(i)?" venceu":"");
     btn.textContent=casa===0?"✕":casa===1?"○":"";
-    btn.disabled=!!fim||casa!==null&&casa!==undefined||vezVelha(velha)!==me;
+    btn.disabled=!!fim||casa!==null&&casa!==undefined||vezVelha(velha)!==equipe;
     btn.setAttribute("aria-label","Casa "+(i+1)+
       (casa===0?", X":casa===1?", O":", vazia"));
     btn.onclick=()=>jogarVelha(i);
@@ -1684,9 +1937,11 @@ function renderJogos(){
 function render(){
   if(!state)return;
   $("codigoSala").textContent=state.code;
-  const n0=state.nomes[0]||"Jogador 1",n1=state.nomes[1]||"aguardando par…";
-  $("nomesSala").textContent=n0+"  ·  "+n1;
-  if(!chamada&&!chamadaPendente)
+  const cap=capacidadeValida(state.capacidade);
+  $("nomesSala").textContent=[0,1,2,3].filter(i=>i<cap).map(i=>
+    state.nomes[i]||("aguardando pessoa "+(i+1)+"…")).join("  ·  ")+
+    (cap===4?"  (2 casais)":"");
+  if(!emChamada&&!chamadaPendente)
     atualizarPalcoChamada(estadoVisualChamada==="erro"?"erro":"idle",
       estadoVisualChamada==="erro"?$("rotuloChamada").textContent:"Pronto para ligar",
       $("statusChamada").textContent||"Escolha voz ou câmera.");
@@ -1695,10 +1950,10 @@ function render(){
   $("btnGirar").disabled=emGiro||ativas.length<2||ativas.length>MAX_ATIVAS;
   $("btnGirar").textContent=emGiro?"Roleta girando…":"Girar a roleta";
   $("statusRoleta").textContent=emGiro?
-    (state.giro.por===me?"Você girou. Seu par está vendo a mesma roleta.":
-      (state.nomes[state.giro.por]||"Seu par")+" girou. Você está vendo a mesma roleta."):
+    (state.giro.por===me?"Você girou. Todo mundo está vendo a mesma roleta.":
+      (state.nomes[state.giro.por]||"Alguém")+" girou. Você está vendo a mesma roleta."):
     ativas.length<2?"Escrevam e marquem pelo menos 2 fatias pra girar.":
-    ativas.length+" fatias prontas. Qualquer um dos dois pode girar.";
+    ativas.length+" fatias prontas. Qualquer pessoa da sala pode girar.";
   if(state.resultado&&!emGiro){
     $("resultado").classList.remove("escondido");
     $("resultadoTexto").textContent=state.resultado.texto;
@@ -1744,7 +1999,7 @@ function render(){
   const sessao=lerSessao();if(!sessao)return;
   if(salaUrl&&normalizarCodigo(salaUrl)!==sessao.code)return;
   meuNome=sessao.nome;$("nome").value=meuNome;
-  state=sessao.state;entradaNova=false;
+  state=migrarEstado(sessao.state);entradaNova=false;
   iniciarSala(sessao.code,sessao.me,true);
 })();
 }

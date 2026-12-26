@@ -21,7 +21,7 @@
 </header>
 
 <section id="tela18" class="tela">
-  <p class="kicker">Dark romance · só vocês dois</p>
+  <p class="kicker">Dark romance · 2 ou 4 pessoas</p>
   <h1>Depois da<br><em>Meia-Noite</em></h1>
   <div class="card aviso"><strong>Somente para maiores de 18 anos.</strong></div>
   <label>Seu nome
@@ -32,8 +32,12 @@
 </section>
 
 <section id="telaSala" class="tela escondido">
-  <p class="kicker">Convide seu par</p>
+  <p class="kicker">Convide quem você quiser</p>
   <h2>Sala <em>privada</em></h2>
+  <div class="capacidade" role="group" aria-label="Tamanho da sala">
+    <button data-capacidade="2" class="capBtn ativa">2 pessoas<small>só o casal</small></button>
+    <button data-capacidade="4" class="capBtn">4 pessoas<small>2 casais</small></button>
+  </div>
   <button id="btnCriar" class="grande primario">Criar sala</button>
   <div class="ou">ou entrar com o código que você recebeu</div>
   <label>Código da sala
@@ -41,7 +45,7 @@
   </label>
   <button id="btnEntrar" class="grande">Entrar na sala</button>
   <p id="statusSala" class="status" role="status" aria-live="polite"></p>
-  <p class="mini">Versão 2.2.0</p>
+  <p class="mini">Versão 2.3.0 · sala pra 2 ou 4 pessoas</p>
 </section>
 
 <section id="telaJogo" class="tela escondido">
@@ -90,7 +94,7 @@
       </div>
       <span id="contadorFatias" class="contador"></span>
     </div>
-    <p class="sub">Criem, editem, apaguem e marquem quais textos entram na roleta. Tudo aparece pros dois e fica salvo nesta sala.</p>
+    <p class="sub">Criem, editem, apaguem e marquem quais textos entram na roleta. Tudo aparece pra todo mundo da sala e fica salvo nela.</p>
     <div id="listaFatias"></div>
     <button id="btnAdicionar" class="grande">+ Adicionar fatia</button>
     <p class="mini">Mínimo de 2 e máximo de 12 fatias marcadas para girar.</p>
@@ -98,8 +102,8 @@
   </div>
 
   <div id="aba-jogos" class="painel escondido">
-    <p class="kicker">Só vocês dois · sincronizado</p>
-    <h2>Jogos <em>a dois</em></h2>
+    <p class="kicker">Todo mundo da sala · sincronizado</p>
+    <h2>Jogos <em>da sala</em></h2>
 
     <section class="jogoCard">
       <div class="jogoTopo">
@@ -123,13 +127,13 @@
       <p id="velhaStatus" class="statusJogo" role="status" aria-live="polite"></p>
       <div id="velhaGrade" class="velhaGrade" aria-label="Tabuleiro do jogo da velha"></div>
       <button id="btnVelhaNova" class="grande">Nova partida</button>
-      <p class="mini">Quem começa alterna a cada partida. O placar fica salvo na sala.</p>
+      <p class="mini">A 4, é casal contra casal: qualquer um da equipe joga na vez dela. Quem começa alterna. O placar fica salvo na sala.</p>
     </section>
   </div>
 
   <div id="aba-chat" class="painel escondido">
-    <p class="kicker">Só vocês dois</p>
-    <h2>Chat <em>privado</em></h2>
+    <p class="kicker">Todo mundo da sala</p>
+    <h2>Chat <em>da sala</em></h2>
     <div id="chatMsgs" class="chatMsgs"></div>
     <div id="fotoPreview" class="fotoPreview escondido">
       <div id="fotoPreviewImgs" class="fotoPreviewImgs"></div>
@@ -157,19 +161,19 @@
       <input id="audioArquivo" type="file" accept="audio/*" class="escondido">
     </div>
     <div class="chatEnviar">
-      <input id="chatInput" maxlength="500" placeholder="Mensagem pro seu par..." autocomplete="off">
+      <input id="chatInput" maxlength="500" placeholder="Mensagem pra sala..." autocomplete="off">
       <button id="btnChat" class="primario">Enviar</button>
     </div>
   </div>
 
   <div id="aba-chamada" class="painel chamadaPainel escondido">
     <div class="chamadaTitulo">
-      <p class="kicker">Só vocês dois</p>
-      <h2>Chamada <em>privada</em></h2>
-      <p class="sub">Voz ou câmera, direto entre vocês. Nada é gravado.</p>
+      <p class="kicker">Todo mundo da sala</p>
+      <h2>Chamada <em>em grupo</em></h2>
+      <p class="sub">Voz ou câmera com todo mundo da sala (2 ou 4 pessoas), direto entre vocês. Nada é gravado.</p>
     </div>
     <section id="palcoChamada" class="palcoChamada estado-idle" aria-label="Tela da chamada">
-      <video id="videoRemoto" autoplay playsinline webkit-playsinline></video>
+      <div id="gradeChamada" class="gradeChamada escondido"></div>
       <div class="palcoVelo"></div>
       <div class="palcoTopo">
         <span class="seloPrivado"><i></i> Privada · não gravada</span>
@@ -179,7 +183,7 @@
       <div class="identidadeChamada">
         <div class="anelAvatar"><div id="avatarPar" class="avatarPar">☾</div></div>
         <p id="rotuloChamada" class="rotuloChamada">Pronto para ligar</p>
-        <h3 id="nomeParChamada">Seu par</h3>
+        <h3 id="nomeParChamada">Aguardando a sala</h3>
         <div class="ondasVoz" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <p id="statusChamada" class="statusChamada" role="status" aria-live="polite">Escolha voz ou câmera.</p>
       </div>
@@ -198,8 +202,21 @@
       </div>
     </section>
     <div id="inicioChamada" class="inicioChamada">
-      <button id="btnLigar" class="opcaoLigar primaria"><span class="opcaoIcone">☎</span><span><strong>Ligar por voz</strong><small>Só a voz de vocês</small></span><b>›</b></button>
-      <button id="btnLigarCam" class="opcaoLigar"><span class="opcaoIcone">◉</span><span><strong>Ligar com câmera</strong><small>Vocês se veem na chamada</small></span><b>›</b></button>
+      <button id="btnLigar" class="opcaoLigar primaria"><span class="opcaoIcone">☎</span><span><strong>Ligar por voz</strong><small>Voz de todo mundo da sala</small></span><b>›</b></button>
+      <button id="btnLigarCam" class="opcaoLigar"><span class="opcaoIcone">◉</span><span><strong>Ligar com câmera</strong><small>Todo mundo se vê na chamada</small></span><b>›</b></button>
+    </div>
+    <div class="efeitosCamera" aria-label="Efeitos de câmera">
+      <p class="efeitosTitulo">Efeitos de câmera</p>
+      <div class="efeitosGrade">
+        <button data-efeito="normal" class="efeitoBtn ativa">Normal</button>
+        <button data-efeito="suave" class="efeitoBtn">Suave</button>
+        <button data-efeito="rosa" class="efeitoBtn">Rosa</button>
+        <button data-efeito="neon" class="efeitoBtn">Neon roxo</button>
+        <button data-efeito="pb" class="efeitoBtn">Preto e branco</button>
+        <button data-efeito="vintage" class="efeitoBtn">Vintage</button>
+        <button data-efeito="coracoes" class="efeitoBtn">♥ Corações</button>
+        <button data-efeito="brilho" class="efeitoBtn">✦ Brilho</button>
+      </div>
     </div>
     <div id="controlesChamada" class="controlesChamada escondido" aria-label="Controles da chamada">
       <button id="btnMudo" class="controleChamada" aria-pressed="false"><span class="iconeChamada">🎙</span><small id="rotuloMudo">Mutar</small></button>
