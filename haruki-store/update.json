@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 59,
-  "versionName": "4.44.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.44.0.apk.b64",
-  "sha256": "65d6a0149589d884fadac09d598362067928e5f8102cc7184b1895e76e11d7af",
-  "notes": "Buddy: o autor so faz versao 64-bit, nao instala no Redmi A3 32-bit. Card avisando e a loja nao baixa a toa neste aparelho; em celular 64-bit instala normal."
+  "versionCode": 60,
+  "versionName": "4.45.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.45.0.apk.b64",
+  "sha256": "8e98c67c57664bbb23cb4f894b5cfe025801b6c065cee49b503e586a11167805",
+  "notes": "Entrou Haruki Zangi 1.0.0 nos Apps do Haruki-SC: mensageiro sem numero de celular, conta por @usuario, amigos, grupos, audio, foto, arquivo e chamada de audio/video HD. Gratis, icone real e descricao em portugues."
 }
