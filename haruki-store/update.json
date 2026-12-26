@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 58,
-  "versionName": "4.43.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.43.0.apk.b64",
-  "sha256": "26ff0a656f00cef32585788c44d27195a4384b532e1b0efa18160f0157a7a0dc",
-  "notes": "Os 10 apps open source do video: Shelter e K-9 Mail ja estavam; entraram Buddy, NekoChat, FUTO Notes, Tally, Vynody, Liseur, LightCraft e Screen Time, gratis com explicacao em portugues."
+  "versionCode": 59,
+  "versionName": "4.44.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.44.0.apk.b64",
+  "sha256": "65d6a0149589d884fadac09d598362067928e5f8102cc7184b1895e76e11d7af",
+  "notes": "Buddy: o autor so faz versao 64-bit, nao instala no Redmi A3 32-bit. Card avisando e a loja nao baixa a toa neste aparelho; em celular 64-bit instala normal."
 }
