@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 57,
-  "versionName": "4.42.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.42.0.apk.b64",
-  "sha256": "f50e06d8c5f5c1b53b995676696d05dbd1288278985cf944b2991acb4b10ad36",
-  "notes": "Apps open source do F-Droid que faltavam: Image Toolbox, Loop Habit Tracker, Feeder, FairScan, Openreads e Voice. Tudo gratis, baixa direto."
+  "versionCode": 58,
+  "versionName": "4.43.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.43.0.apk.b64",
+  "sha256": "26ff0a656f00cef32585788c44d27195a4384b532e1b0efa18160f0157a7a0dc",
+  "notes": "Os 10 apps open source do video: Shelter e K-9 Mail ja estavam; entraram Buddy, NekoChat, FUTO Notes, Tally, Vynody, Liseur, LightCraft e Screen Time, gratis com explicacao em portugues."
 }
