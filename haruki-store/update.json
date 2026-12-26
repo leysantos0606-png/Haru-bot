@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 54,
-  "versionName": "4.39.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.39.0.apk.b64",
-  "sha256": "ff4b0cae2091f86a5cd5381fdb9f6b996ac013dc64c876adeef53be910a789b8",
-  "notes": "Haruki Music 2.0.0: letra certa em PT (titulo E artista tem que casar, sem espanhol de outra musica no geek) e geek oficial explica offline/segundo plano no app."
+  "versionCode": 55,
+  "versionName": "4.40.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.40.0.apk.b64",
+  "sha256": "fc4b8f913450cc5bec4a56793c3ecb8d3a48eee15b7cc11fd907d43891ad173c",
+  "notes": "Susu-serve 1.0.0 entrou na loja: inspirado no Discord rosa/preto, creditos da Suki, servidores/canais/voz/privada/figurinhas e bonequinha IA Susu."
 }
