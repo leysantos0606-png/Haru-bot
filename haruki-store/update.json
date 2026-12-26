@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 55,
-  "versionName": "4.40.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.40.0.apk.b64",
-  "sha256": "fc4b8f913450cc5bec4a56793c3ecb8d3a48eee15b7cc11fd907d43891ad173c",
-  "notes": "Susu-serve 1.0.0 entrou na loja: inspirado no Discord rosa/preto, creditos da Suki, servidores/canais/voz/privada/figurinhas e bonequinha IA Susu."
+  "versionCode": 56,
+  "versionName": "4.41.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.41.0.apk.b64",
+  "sha256": "b6de191ea7e7b11b56c487796f2aa108c1fe5e42be7f0e7db977e7aa0d394dea",
+  "notes": "Susu-serve removido da loja a pedido do Lucas."
 }
