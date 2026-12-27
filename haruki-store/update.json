@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 60,
-  "versionName": "4.45.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.45.0.apk.b64",
-  "sha256": "8e98c67c57664bbb23cb4f894b5cfe025801b6c065cee49b503e586a11167805",
-  "notes": "Entrou Haruki Zangi 1.0.0 nos Apps do Haruki-SC: mensageiro sem numero de celular, conta por @usuario, amigos, grupos, audio, foto, arquivo e chamada de audio/video HD. Gratis, icone real e descricao em portugues."
+  "versionCode": 61,
+  "versionName": "4.46.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.46.0.apk.b64",
+  "sha256": "53cdd066930b3a4eb73ddedf514b4efc2254ecfdc2da1f67fe2a39401a1c4fbd",
+  "notes": "Correcao: Haruki Zangi 1.0.0 agora baixa do arquivo publico permanente no GitHub, sem link temporario que expirava em 28/12. Nada mais mudou no catalogo."
 }
