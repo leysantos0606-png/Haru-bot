@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 62,
-  "versionName": "4.47.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.47.0.apk.b64",
-  "sha256": "9748ade993833cc8ee93c65bd1660358b24c53c6e242180555965a442f35630d",
-  "notes": "Novidades uteis: Street Wheelie Brasil, Meowdoku e Super Bear Adventure (top jogos gratis do Brasil). Trava contra wrapper falso do Aptoide: baixa o oficial. Tudo gratis, baixa direto."
+  "versionCode": 63,
+  "versionName": "4.48.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.48.0.apk.b64",
+  "sha256": "0a6fd49c26c6c9f3e5814400ee6e473c9c532b787eddcb2963c1a787d1a664a3",
+  "notes": "Correcao: o banner 'pronto pra instalar' nao fica mais pedindo pra atualizar depois que a versao ja instalou. Ele some sozinho, sem precisar tocar no X."
 }
