@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 66,
-  "versionName": "4.51.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.51.0.apk.b64",
-  "sha256": "75c5ebbb9ba8a6b517f934b03b1e00f08e2fd3535967c20cdd72f1b50c956a0a",
-  "notes": "Haruki Zangi atualizado na loja pra 2.6.2: camera da conversa abre de verdade (pede a permissao na hora, sem o aviso 'nao achei app de camera'), mantendo Haru IA, figurinhas, perfil Discord com capa, papel de parede pros dois, visualizacao unica, ligacao HD fora do app com janelinha, efeitos e sons tipo Discord. Baixa direto de arquivo permanente."
+  "versionCode": 67,
+  "versionName": "4.52.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.52.0.apk.b64",
+  "sha256": "412c595de2d74c75bc650c3e78ece14f419fa9f0e803d96868238c064fbd8ecd",
+  "notes": "Haruki Zangi atualizado na loja pra 2.6.3: online/offline de verdade (app aberto ou em ligacao = online, minimizou/fechou = offline com visto por ultimo certo), mantendo Haru IA, figurinhas, perfil Discord com capa, papel de parede pros dois, visualizacao unica, camera abrindo de verdade, ligacao HD fora do app com janelinha, efeitos e sons tipo Discord. Baixa direto de arquivo permanente."
 }
