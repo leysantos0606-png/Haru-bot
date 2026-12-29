@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 67,
-  "versionName": "4.52.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.52.0.apk.b64",
-  "sha256": "412c595de2d74c75bc650c3e78ece14f419fa9f0e803d96868238c064fbd8ecd",
-  "notes": "Haruki Zangi atualizado na loja pra 2.6.3: online/offline de verdade (app aberto ou em ligacao = online, minimizou/fechou = offline com visto por ultimo certo), mantendo Haru IA, figurinhas, perfil Discord com capa, papel de parede pros dois, visualizacao unica, camera abrindo de verdade, ligacao HD fora do app com janelinha, efeitos e sons tipo Discord. Baixa direto de arquivo permanente."
+  "versionCode": 68,
+  "versionName": "4.53.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.53.0.apk.b64",
+  "sha256": "75080ad9a9e189a1f27759588e2c5f5447bc3a6d985b271ca62b156aeb4563aa",
+  "notes": "Jogos 32 bits do Tessella: os 49 jogos classicos do video do DFD na loja (FIFA, Modern Combat, N.O.V.A., Asphalt, Gangstar, Homem-Aranha, Batman, Dead Space, Dungeon Hunter e mais) + Tessella oficial pra baixar. Tessella so roda em celular 64-bit (ARM64, Android 10+), nao roda no Redmi A3; importa tua copia de cada jogo dentro dele. Tudo gratis, baixa direto."
 }
