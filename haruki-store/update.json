@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 64,
-  "versionName": "4.49.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.49.0.apk.b64",
-  "sha256": "d6b885646953af5f2f1eff6537d45218b8e93d34ba9a3cbc027cffa0cbc9a5e7",
-  "notes": "Todos os apps do Haruki-SC atualizados na loja: Nocterva GBA 7.2, Depois da Meia-Noite 2.3.0, Haruki Zangi 1.0.2 (nome com fonte/numero), Haruki Code 2.0.0, Haruki Nuvem 1.4.0, Haruki Music 2.0.0, Cinema Haruki TV 1.7.0, Haruki-SC 1.5, Haruki-SC Multi 2.1 e Olho de Deus 5.0.0 — todos baixando direto de arquivo permanente, sem link que expira."
+  "versionCode": 65,
+  "versionName": "4.50.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.50.0.apk.b64",
+  "sha256": "629758773401b42eecb1aa3c456361d07ebaa1f8672b70f0ae1e5d62491d2fb2",
+  "notes": "Haruki Zangi atualizado na loja pra 2.6.1: Haru IA, figurinhas, perfil Discord com capa, papel de parede pros dois, visualizacao unica, ligacao HD igual WhatsApp com efeitos, tela compartilhada, sons tipo Discord e ligacao fora do app com janelinha. Baixa direto de arquivo permanente."
 }
