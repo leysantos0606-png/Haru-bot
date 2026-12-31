@@ -226,13 +226,32 @@ function jogosIniciais() {
   return {
     ppt:{rodada:1,escolhas:[null,null,null,null],participantes:[],historico:[],updatedAt:0},
     velha:{partida:1,tabuleiro:[null,null,null,null,null,null,null,null,null],
-      historico:[],updatedAt:0}
+      historico:[],updatedAt:0},
+    memoria:memoriaInicial(),
+    moeda:moedaInicial(),
+    bombas:bombasInicial()
   };
 }
 function garantirJogos(state) {
   if (!state.jogos) state.jogos=jogosIniciais();
   if (!state.jogos.ppt) state.jogos.ppt=jogosIniciais().ppt;
   if (!state.jogos.velha) state.jogos.velha=jogosIniciais().velha;
+  if (!state.jogos.memoria) state.jogos.memoria=memoriaInicial();
+  if (!state.jogos.moeda) state.jogos.moeda=moedaInicial();
+  if (!state.jogos.bombas) state.jogos.bombas=bombasInicial();
+  const mem=state.jogos.memoria;
+  if(!Array.isArray(mem.cartas))mem.cartas=[];
+  if(!mem.pares||typeof mem.pares!=="object")mem.pares={};
+  if(!Array.isArray(mem.viradas))mem.viradas=[];
+  if(!Array.isArray(mem.participantes))mem.participantes=[];
+  if(!Array.isArray(mem.historico))mem.historico=[];
+  if(!Array.isArray(state.jogos.moeda.historico))state.jogos.moeda.historico=[];
+  const bom=state.jogos.bombas;
+  if(!Array.isArray(bom.colocacoes))bom.colocacoes=[{},{}];
+  bom.colocacoes=[0,1].map(t=>(bom.colocacoes[t]&&typeof bom.colocacoes[t]==="object")?bom.colocacoes[t]:{});
+  if(!Array.isArray(bom.reveladas))bom.reveladas=[[],[]];
+  bom.reveladas=[0,1].map(t=>Array.isArray(bom.reveladas[t])?bom.reveladas[t]:[]);
+  if(!Array.isArray(bom.historico))bom.historico=[];
   const ppt=state.jogos.ppt;
   ppt.escolhas=[0,1,2,3].map(i=>(ppt.escolhas||[])[i]||null);
   if(!Array.isArray(ppt.participantes))ppt.participantes=[];
@@ -349,9 +368,157 @@ function mesclarVelha(a,b) {
   fecharPartidaVelha(velha);
   return velha;
 }
+function uniaoHistorico(a,b,chave) {
+  const por={};
+  (a||[]).concat(b||[]).forEach(h=>{
+    if (!por[h[chave]]||JSON.stringify(h)<JSON.stringify(por[h[chave]])) por[h[chave]]=h;
+  });
+  return Object.values(por).sort((x,y)=>x[chave]-y[chave]);
+}
+
+// ---------- memória: pares de cartas, turno de cada um ----------
+const MEMORIA_SIMBOLOS=["🌙","⭐","💜","🔥","🌹","🍓","🎧","🦋"];
+function embaralharMemoria(rnd) {
+  rnd=rnd||Math.random;
+  const cartas=MEMORIA_SIMBOLOS.concat(MEMORIA_SIMBOLOS);
+  for (let i=cartas.length-1;i>0;i--) {
+    const j=Math.floor(rnd()*(i+1));
+    const t=cartas[i]; cartas[i]=cartas[j]; cartas[j]=t;
+  }
+  return cartas;
+}
+function memoriaInicial() {
+  return {partida:0,cartas:[],pares:{},viradas:[],resolveEm:0,vez:0,
+    participantes:[],historico:[],updatedAt:0};
+}
+function placarMemoria(mem) {
+  const p=[0,0,0,0];
+  Object.values(mem.pares||{}).forEach(d=>{if(d>=0&&d<4)p[d]++;});
+  return p.map(n=>n/2); // pares guarda as 2 cartas de cada par
+}
+function fecharPartidaMemoria(mem) {
+  if (!mem.partida||Object.keys(mem.pares||{}).length<16) return false;
+  if (mem.historico.some(h=>h.partida===mem.partida)) return false;
+  const placar=placarMemoria(mem), maior=Math.max.apply(null,placar);
+  mem.historico.push({partida:mem.partida,placar,
+    vencedores:placar.map((n,i)=>n===maior&&n>0?i:-1).filter(i=>i>=0)});
+  mem.historico.sort((a,b)=>a.partida-b.partida);
+  return true;
+}
+function mesclarMemoria(a,b) {
+  a=a||memoriaInicial(); b=b||memoriaInicial();
+  const historico=uniaoHistorico(a.historico,b.historico,"partida");
+  const partida=Math.max(a.partida||0,b.partida||0);
+  const novo=(b.updatedAt||0)>(a.updatedAt||0)?b:a;
+  const base=novo.partida===partida?novo:(a.partida===partida?a:b);
+  const pares={};
+  [a,b].forEach(m=>{
+    if (m.partida===partida)
+      Object.entries(m.pares||{}).forEach(([k,v])=>{if(!(k in pares))pares[k]=v;});
+  });
+  const mem={partida,cartas:(base.cartas||[]).slice(),pares,
+    viradas:(base.viradas||[]).slice(),resolveEm:base.resolveEm||0,
+    vez:base.vez||0,participantes:(base.participantes||[]).slice(),
+    historico,updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0)};
+  fecharPartidaMemoria(mem);
+  return mem;
+}
+
+// ---------- cara ou coroa: mesma moeda girando pra todo mundo ----------
+function moedaInicial() { return {rodada:1,giro:null,historico:[],updatedAt:0}; }
+function fecharMoeda(moeda,agora) {
+  const g=moeda.giro;
+  if (!g||(agora||Date.now())<g.inicio+g.duracao) return false;
+  if (moeda.historico.some(h=>h.rodada===g.rodada)) return false;
+  moeda.historico.push({rodada:g.rodada,resultado:g.resultado,por:g.por});
+  moeda.historico.sort((a,b)=>a.rodada-b.rodada);
+  return true;
+}
+function placarMoeda(historico) {
+  const p={cara:0,coroa:0};
+  (historico||[]).forEach(h=>{if(p[h.resultado]!==undefined)p[h.resultado]++;});
+  return p;
+}
+function mesclarMoeda(a,b) {
+  a=a||moedaInicial(); b=b||moedaInicial();
+  const historico=uniaoHistorico(a.historico,b.historico,"rodada");
+  const giro=[a.giro,b.giro].filter(Boolean)
+    .sort((x,y)=>y.inicio-x.inicio)[0]||null;
+  const moeda={rodada:Math.max(a.rodada||1,b.rodada||1,giro?giro.rodada:1),
+    giro,historico,updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0)};
+  fecharMoeda(moeda);
+  return moeda;
+}
+
+// ---------- bombas: 3 escondidas por equipe; clicou nas 3 do outro, perdeu ----------
+// A 2, cada pessoa é uma equipe; a 4, casal contra casal (igual à velha).
+const BOMBAS_CASAS=16, BOMBAS_POR_EQUIPE=3;
+function bombasInicial() {
+  return {partida:1,colocacoes:[{},{}],reveladas:[[],[]],historico:[],updatedAt:0};
+}
+function bombasDe(jogo,equipe) {
+  const col=(jogo.colocacoes||[])[equipe]||{};
+  return Object.keys(col).filter(k=>col[k]&&col[k].bomba)
+    .sort((x,y)=>(col[x].em||0)-(col[y].em||0))
+    .slice(0,BOMBAS_POR_EQUIPE).map(Number);
+}
+function bombasProntas(jogo) {
+  return bombasDe(jogo,0).length>=BOMBAS_POR_EQUIPE&&
+    bombasDe(jogo,1).length>=BOMBAS_POR_EQUIPE;
+}
+function bombasAchadas(jogo,tabuleiro) {
+  const bombas=bombasDe(jogo,tabuleiro);
+  return (jogo.reveladas[tabuleiro]||[]).filter(i=>bombas.includes(i)).length;
+}
+function vencedorBombas(jogo) {
+  // Quem clicou nas 3 bombas do tabuleiro do outro perde: vence o dono dele.
+  if (bombasAchadas(jogo,0)>=BOMBAS_POR_EQUIPE) return 0;
+  if (bombasAchadas(jogo,1)>=BOMBAS_POR_EQUIPE) return 1;
+  return null;
+}
+function vezBombas(jogo) {
+  const starter=((jogo.partida||1)-1)%2;
+  const cliques=(jogo.reveladas[0]||[]).length+(jogo.reveladas[1]||[]).length;
+  return (starter+cliques)%2;
+}
+function fecharPartidaBombas(jogo) {
+  const v=vencedorBombas(jogo);
+  if (v===null||jogo.historico.some(h=>h.partida===jogo.partida)) return false;
+  jogo.historico.push({partida:jogo.partida,vencedor:v});
+  jogo.historico.sort((a,b)=>a.partida-b.partida);
+  return true;
+}
+function mesclarBombas(a,b) {
+  a=a||bombasInicial(); b=b||bombasInicial();
+  const historico=uniaoHistorico(a.historico,b.historico,"partida");
+  const partida=Math.max(a.partida||1,b.partida||1);
+  const colocacoes=[0,1].map(equipe=>{
+    const col={};
+    [a,b].forEach(jogo=>{
+      if (jogo.partida!==partida) return;
+      Object.entries((jogo.colocacoes||[])[equipe]||{}).forEach(([k,v])=>{
+        if (!col[k]||(v.em||0)>(col[k].em||0)||
+            ((v.em||0)===(col[k].em||0)&&JSON.stringify(v)>JSON.stringify(col[k])))
+          col[k]=v;
+      });
+    });
+    return col;
+  });
+  const reveladas=[0,1].map(t=>[...new Set([]
+    .concat(a.partida===partida?(a.reveladas[t]||[]):[])
+    .concat(b.partida===partida?(b.reveladas[t]||[]):[]))]
+    .sort((x,y)=>x-y).slice(0,BOMBAS_CASAS));
+  const jogo={partida,colocacoes,reveladas,historico,
+    updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0)};
+  fecharPartidaBombas(jogo);
+  return jogo;
+}
 function mesclarJogos(a,b) {
   a=a||jogosIniciais(); b=b||jogosIniciais();
-  return {ppt:mesclarPPT(a.ppt,b.ppt),velha:mesclarVelha(a.velha,b.velha)};
+  return {ppt:mesclarPPT(a.ppt,b.ppt),velha:mesclarVelha(a.velha,b.velha),
+    memoria:mesclarMemoria(a.memoria,b.memoria),
+    moeda:mesclarMoeda(a.moeda,b.moeda),
+    bombas:mesclarBombas(a.bombas,b.bombas)};
 }
 
 if (typeof module!=="undefined" && typeof document==="undefined") {
@@ -362,7 +529,12 @@ if (typeof module!=="undefined" && typeof document==="undefined") {
     dimensionarFoto,proximoBitrate,audioValido,mimeAudioPreferido,
     formatarTempoAudio,MAX_AUDIO_SEG,jogosIniciais,garantirJogos,
     vencedorPPT,placarDeHistorico,fecharRodadaPPT,mesclarPPT,
-    vencedorVelha,vezVelha,fecharPartidaVelha,mesclarVelha,mesclarJogos};
+    vencedorVelha,vezVelha,fecharPartidaVelha,mesclarVelha,mesclarJogos,
+    MEMORIA_SIMBOLOS,embaralharMemoria,memoriaInicial,placarMemoria,
+    fecharPartidaMemoria,mesclarMemoria,moedaInicial,fecharMoeda,placarMoeda,
+    mesclarMoeda,BOMBAS_CASAS,BOMBAS_POR_EQUIPE,bombasInicial,bombasDe,
+    bombasProntas,bombasAchadas,vencedorBombas,vezBombas,fecharPartidaBombas,
+    mesclarBombas};
 }
 
 if (typeof document!=="undefined") {
@@ -408,10 +580,33 @@ $("btn18").onclick=()=>{
   meuNome=$("nome").value.trim()||"Jogador";
   localStorage.setItem("dmn-nome",meuNome);
   mostrar("telaSala");
+  verificarServidor();
 };
 function presenca(txt,on){
   $("presenca").textContent=txt;
   $("presenca").classList.toggle("on",!!on);
+}
+let verificacaoServidor=0;
+function verificarServidor(){
+  if(salaAtiva)return;
+  const minha=++verificacaoServidor;
+  if(typeof fetch!=="function"){presenca("pronto pra conectar",true);return;}
+  presenca("verificando conexão…",false);
+  const ctrl=("AbortController" in window)?new AbortController():null;
+  const limite=ctrl?setTimeout(()=>ctrl.abort(),8000):null;
+  fetch("https://0.peerjs.com/peerjs/id",{cache:"no-store",
+    signal:ctrl?ctrl.signal:undefined})
+    .then(r=>{
+      if(limite)clearTimeout(limite);
+      if(salaAtiva||minha!==verificacaoServidor)return;
+      if(r.ok)presenca("servidor online ●",true);
+      else presenca("servidor fora do ar — tente de novo",false);
+    })
+    .catch(()=>{
+      if(limite)clearTimeout(limite);
+      if(salaAtiva||minha!==verificacaoServidor)return;
+      presenca("sem conexão — confira a internet",false);
+    });
 }
 function statusSala(txt){$("statusSala").textContent=txt||"";}
 function travarBotoesSala(travar,rotulo){
@@ -485,7 +680,7 @@ function onlineLugares(){
 }
 function algumOnline(){return onlineLugares().length>0;}
 function atualizarPresenca(){
-  if(!salaAtiva){presenca("desconectado",false);return;}
+  if(!salaAtiva)return;
   const cap=state&&state.capacidadeDefinida?capacidadeValida(state.capacidade):4;
   const online=1+onlineLugares().length;
   presenca(online+" de "+cap+" online"+(online>1?" ●":" — aguardando…"),online>1);
@@ -580,7 +775,7 @@ function receber(msg,de){
   if(msg.kind==="state"){
     if(!msg.state||![3,4].includes(msg.state.v)){
       presenca("alguém precisa atualizar o app",false);
-      $("statusConvite").textContent="Alguém está numa versão antiga. Peça pra atualizar pra v2.3.0 e entrar de novo.";
+      $("statusConvite").textContent="Alguém está numa versão antiga. Peça pra atualizar pra v2.3.3 e entrar de novo.";
       return;
     }
     const antes=state, aplicado=aplicarEstado(state,msg.state);
@@ -638,7 +833,7 @@ function agendarReconectar(imediato){
   timerReconectar=setTimeout(()=>{
     timerReconectar=null;
     if(!salaAtiva)return;
-    if(!peer||peer.destroyed||peer.disconnected)criarPeerDoLugar();
+    if(!peer||peer.destroyed||peer.disconnected||!peer.open)criarPeerDoLugar();
     else conectarTodos();
   },atraso);
 }
@@ -655,7 +850,8 @@ function reconectarAgora(){
   else if(peer.disconnected){
     try{peer.reconnect();}catch(e){criarPeerDoLugar();return;}
     setTimeout(()=>{if(salaAtiva&&peer&&peer.disconnected)criarPeerDoLugar();},2500);
-  }else conectarTodos();
+  }else if(!peer.open)criarPeerDoLugar();
+  else conectarTodos();
 }
 function conectarTodos(){
   if(!salaAtiva||!peer||peer.destroyed||peer.disconnected||!peer.open)return;
@@ -742,7 +938,15 @@ function criarPeerDoLugar(){
   for(const [lugar,c] of [...conns.entries()])
     if(!c.open){try{c.close();}catch(e){}conns.delete(lugar);}
   if(peer)try{peer.destroy();}catch(e){}
-  peer=novoPeer(idLugarSala(state.code,me));
+  try{
+    peer=novoPeer(idLugarSala(state.code,me));
+  }catch(e){
+    peer=null;travarBotoesSala(false);
+    presenca("reconectando ao servidor…",false);
+    statusSala("Não consegui abrir a conexão. Confira a internet; continuo tentando.");
+    agendarReconectar(false);
+    return;
+  }
   const meuPeer=peer;
   const atual=()=>salaAtiva&&geracao===geracaoConexao&&peer===meuPeer;
   limparTimerConexao();
@@ -821,8 +1025,8 @@ function sairDaSala(mensagem){
   peer=null;encerrarChamada(true);
   manterSalaAndroid(false);liberarTelaAcordada();
   try{localStorage.removeItem("dmn-session");}catch(e){}
-  presenca("desconectado",false);
   statusSala(mensagem||"Você saiu da sala.");
+  verificarServidor();
   travarBotoesSala(false);
   mostrar("telaSala");
 }
@@ -873,7 +1077,7 @@ document.addEventListener("visibilitychange",()=>{
 });
 window.addEventListener("pagehide",aoEsconder);
 window.addEventListener("pageshow",aoVoltar);
-window.addEventListener("online",aoVoltar);
+window.addEventListener("online",()=>{aoVoltar();verificarServidor();});
 window.addEventListener("focus",aoVoltar);
 window.__dmnSaiu=aoEsconder;window.__dmnVoltou=aoVoltar;
 
@@ -1869,6 +2073,147 @@ function jogarVelha(i){
   });
   som(620,.15);
 }
+
+// Memória: virar 2 cartas na sua vez; par fica e joga de novo, erro passa a vez.
+let timerMemoria=null, chaveTimerMemoria="";
+$("btnMemoriaNova").onclick=()=>{
+  mutar(s=>{
+    const j=garantirJogos(s);
+    fecharPartidaMemoria(j.memoria);
+    const participantes=[0,1,2,3].filter(i=>
+      i<capacidadeValida(s.capacidade)&&s.nomes[i]);
+    const partida=(j.memoria.partida||0)+1;
+    j.memoria={partida,cartas:embaralharMemoria(),pares:{},viradas:[],
+      resolveEm:0,
+      vez:participantes.length?participantes[(partida-1)%participantes.length]:me,
+      participantes:participantes.length?participantes:[me],
+      historico:j.memoria.historico,updatedAt:Date.now()};
+  });
+  som(440,.18);
+};
+function virarCarta(i){
+  const mem=garantirJogos(state).memoria;
+  if(!mem.partida||mem.vez!==me||mem.pares[i]!==undefined||
+     mem.viradas.includes(i)||mem.viradas.length>=2)return;
+  let achouPar=false;
+  mutar(s=>{
+    const m=garantirJogos(s).memoria;
+    if(m.vez!==me||m.pares[i]!==undefined||m.viradas.includes(i)||
+       m.viradas.length>=2)return;
+    m.viradas.push(i);
+    m.updatedAt=Date.now();
+    if(m.viradas.length===2){
+      const x=m.viradas[0], y=m.viradas[1];
+      if(m.cartas[x]===m.cartas[y]){
+        m.pares[x]=me; m.pares[y]=me; m.viradas=[]; m.resolveEm=0;
+        achouPar=true;
+        fecharPartidaMemoria(m);
+      }else m.resolveEm=Date.now()+1400;
+    }
+  });
+  som(achouPar?880:600,.15);
+}
+function agendarResolverMemoria(mem){
+  if(mem.viradas.length!==2||!mem.resolveEm)return;
+  const chave=mem.partida+"|"+mem.viradas.join(",")+"|"+mem.resolveEm;
+  if(chaveTimerMemoria===chave)return;
+  chaveTimerMemoria=chave;
+  clearTimeout(timerMemoria);
+  timerMemoria=setTimeout(()=>{
+    const atual=garantirJogos(state).memoria;
+    if(atual.partida!==mem.partida||atual.viradas.length!==2||
+       Date.now()<atual.resolveEm)return;
+    mutar(s=>{
+      const m=garantirJogos(s).memoria;
+      if(m.partida!==mem.partida||m.viradas.length!==2||
+         Date.now()<m.resolveEm)return;
+      m.viradas=[]; m.resolveEm=0;
+      const lista=m.participantes.length?m.participantes:[me];
+      const pos=lista.indexOf(m.vez);
+      m.vez=lista[(pos+1)%lista.length];
+      m.updatedAt=Date.now();
+    });
+  },Math.max(0,mem.resolveEm-Date.now())+30);
+}
+
+// Cara ou coroa: qualquer pessoa joga, todo mundo vê a mesma moeda.
+let timerMoeda=null, chaveTimerMoeda="";
+$("btnMoeda").onclick=()=>{
+  const moeda=garantirJogos(state).moeda;
+  if(moeda.giro&&Date.now()<moeda.giro.inicio+moeda.giro.duracao)return;
+  mutar(s=>{
+    const m=garantirJogos(s).moeda;
+    fecharMoeda(m);
+    m.giro={rodada:m.rodada,
+      resultado:Math.random()<.5?"cara":"coroa",
+      inicio:Date.now(),duracao:2400,por:me};
+    m.rodada++;
+    m.updatedAt=Date.now();
+  });
+  som(700,.15);
+};
+function agendarFecharMoeda(moeda){
+  const g=moeda.giro;
+  if(!g||moeda.historico.some(h=>h.rodada===g.rodada))return;
+  const chave=g.rodada+"|"+g.inicio;
+  if(chaveTimerMoeda===chave)return;
+  chaveTimerMoeda=chave;
+  clearTimeout(timerMoeda);
+  timerMoeda=setTimeout(()=>{
+    const atual=garantirJogos(state).moeda;
+    if(!atual.giro||atual.giro.rodada!==g.rodada||
+       Date.now()<atual.giro.inicio+atual.giro.duracao)return;
+    mutar(s=>{
+      const m=garantirJogos(s).moeda;
+      if(fecharMoeda(m))m.updatedAt=Date.now();
+    });
+    som(880,.2);
+  },Math.max(0,g.inicio+g.duracao-Date.now())+30);
+}
+
+// Bombas: cada equipe esconde 3 no próprio tabuleiro e clica no do outro.
+$("btnBombasNova").onclick=()=>{
+  mutar(s=>{
+    const j=garantirJogos(s);
+    fecharPartidaBombas(j.bombas);
+    j.bombas={partida:(j.bombas.partida||1)+1,colocacoes:[{},{}],
+      reveladas:[[],[]],historico:j.bombas.historico,updatedAt:Date.now()};
+  });
+  som(440,.18);
+};
+function clicarBombas(tabuleiro,i){
+  const jogo=garantirJogos(state).bombas;
+  const equipe=minhaEquipe();
+  if(vencedorBombas(jogo)!==null)return;
+  if(tabuleiro===equipe){
+    if(bombasProntas(jogo))return; // já começou: bomba escondida não muda
+    const tem=bombasDe(jogo,equipe).includes(i);
+    if(!tem&&bombasDe(jogo,equipe).length>=BOMBAS_POR_EQUIPE)return;
+    mutar(s=>{
+      const b=garantirJogos(s).bombas;
+      if(bombasProntas(b)||vencedorBombas(b)!==null)return;
+      const temAgora=bombasDe(b,equipe).includes(i);
+      if(!temAgora&&bombasDe(b,equipe).length>=BOMBAS_POR_EQUIPE)return;
+      b.colocacoes[equipe][i]={bomba:!temAgora,em:Date.now()};
+      b.updatedAt=Date.now();
+    });
+    som(520,.15);
+    return;
+  }
+  if(!bombasProntas(jogo)||vezBombas(jogo)!==equipe||
+     jogo.reveladas[tabuleiro].includes(i))return;
+  let explodiu=false;
+  mutar(s=>{
+    const b=garantirJogos(s).bombas;
+    if(!bombasProntas(b)||vezBombas(b)!==equipe||
+       vencedorBombas(b)!==null||b.reveladas[tabuleiro].includes(i))return;
+    b.reveladas[tabuleiro].push(i);
+    b.updatedAt=Date.now();
+    explodiu=bombasDe(b,tabuleiro).includes(i);
+    fecharPartidaBombas(b);
+  });
+  som(explodiu?180:620,.2);
+}
 function nomeJogador(i){return (state.nomes&&state.nomes[i])||(i===me?"Você":"Pessoa "+(i+1));}
 function nomeEquipe(e){
   const cap=capacidadeValida(state.capacidade);
@@ -1931,6 +2276,131 @@ function renderJogos(){
     grade.appendChild(btn);
   });
   $("btnVelhaNova").textContent=fim?"Nova partida":"Reiniciar partida";
+
+  // Memória: pares, turno de cada um, placar da partida e de vitórias.
+  const mem=jogos.memoria, placarMem=placarMemoria(mem);
+  const vitoriasMem=placarDeHistorico(mem.historico);
+  $("memoriaPlacar").textContent=[0,1,2,3]
+    .filter(i=>i<cap&&state.nomes[i])
+    .map(i=>nomeJogador(i)+" "+placarMem[i]+" par(es) · "+vitoriasMem[i]+" vit.")
+    .join("  ·  ")||"0 × 0";
+  const memFim=mem.partida>0&&Object.keys(mem.pares).length>=16;
+  $("memoriaStatus").textContent=!mem.partida?
+    "Toque em Começar: 8 pares escondidos, cada um vira 2 cartas na sua vez.":
+    memFim?
+      "Fim da partida "+mem.partida+": "+
+      (mem.historico.filter(h=>h.partida===mem.partida)[0]||{vencedores:[]})
+        .vencedores.map(nomeJogador).join(" e ")+" venceu 🎉 Toque em Nova partida.":
+    mem.vez===me?
+      (mem.viradas.length===1?"Sua vez: vire mais uma carta.":
+       mem.viradas.length===2?"Não foi par… a vez passa.":
+       "Sua vez: vire 2 cartas. Achou par, joga de novo."):
+      "Vez de "+nomeJogador(mem.vez)+"…";
+  const gradeMem=$("memoriaGrade"); gradeMem.innerHTML="";
+  (mem.partida?mem.cartas:[]).forEach((simbolo,i)=>{
+    const btn=document.createElement("button");
+    const par=mem.pares[i]!==undefined, virada=par||mem.viradas.includes(i);
+    btn.className="memoriaCasa"+(par?" par":virada?" virada":"");
+    btn.textContent=virada?simbolo:"🌙";
+    btn.disabled=memFim||par||mem.viradas.includes(i)||
+      mem.vez!==me||mem.viradas.length>=2;
+    btn.setAttribute("aria-label","Carta "+(i+1)+
+      (par?", par de "+nomeJogador(mem.pares[i]):
+       virada?", "+simbolo:", virada pra baixo"));
+    btn.onclick=()=>virarCarta(i);
+    gradeMem.appendChild(btn);
+  });
+  gradeMem.classList.toggle("escondido",!mem.partida);
+  $("btnMemoriaNova").textContent=!mem.partida?"Começar a memória":
+    memFim?"Nova partida":"Reiniciar partida";
+  agendarResolverMemoria(mem);
+
+  // Cara ou coroa: mesma moeda, mesmo resultado, pra sala toda.
+  const moeda=jogos.moeda, placarMo=placarMoeda(moeda.historico);
+  $("moedaPlacar").textContent="🌙 Cara "+placarMo.cara+
+    " × "+placarMo.coroa+" Coroa 👑";
+  const giroMoeda=moeda.giro;
+  const moedaGirando=!!giroMoeda&&
+    Date.now()<giroMoeda.inicio+giroMoeda.duracao;
+  const elMoeda=$("moeda");
+  const chaveAnimMoeda=giroMoeda?
+    giroMoeda.rodada+"|"+giroMoeda.inicio+"|"+(moedaGirando?"g":"p"):"";
+  if(elMoeda.dataset.anim!==chaveAnimMoeda){
+    elMoeda.dataset.anim=chaveAnimMoeda;
+    elMoeda.className="moeda"+(giroMoeda?
+      (moedaGirando?" girando-"+giroMoeda.resultado:
+       " parada-"+giroMoeda.resultado):"");
+    if(moedaGirando){
+      elMoeda.style.animationDuration=giroMoeda.duracao+"ms";
+      elMoeda.style.animationDelay=
+        (-(Date.now()-giroMoeda.inicio))+"ms";
+    }else{
+      elMoeda.style.animationDuration="";
+      elMoeda.style.animationDelay="";
+    }
+  }
+  $("moedaStatus").textContent=moedaGirando?
+    nomeJogador(giroMoeda.por)+" jogou a moeda… todo mundo vendo a mesma. 🎲":
+    giroMoeda?
+      "Deu "+(giroMoeda.resultado==="cara"?"CARA 🌙":"COROA 👑")+
+      " (jogada de "+nomeJogador(giroMoeda.por)+"). Qualquer pessoa pode jogar de novo.":
+      "Qualquer pessoa joga a moeda e todo mundo vê o mesmo resultado.";
+  $("btnMoeda").disabled=moedaGirando;
+  $("btnMoeda").textContent=moedaGirando?"Moeda no ar…":"Jogar a moeda";
+  agendarFecharMoeda(moeda);
+
+  // Bombas: 3 escondidas por equipe; clicou nas 3 do outro, perdeu.
+  const bombas=jogos.bombas, placarBom=placarDeHistorico(bombas.historico);
+  const prontas=bombasProntas(bombas), vencedorBom=vencedorBombas(bombas);
+  const outraEquipe=1-equipe;
+  $("bombasPlacar").textContent=nomeEquipe(0)+" "+placarBom[0]+" × "+
+    placarBom[1]+" "+nomeEquipe(1);
+  $("bombasStatus").textContent=vencedorBom!==null?
+    (vencedorBom===equipe?
+      nomeEquipe(outraEquipe)+" clicou nas suas 3 bombas e perdeu. Sua equipe venceu 🎉":
+      "Sua equipe clicou nas 3 bombas de "+nomeEquipe(outraEquipe)+
+      " e perdeu. "+nomeEquipe(outraEquipe)+" venceu.")+
+    " Toque em Nova partida.":
+    !prontas?
+      "Esconda suas 3 bombas no seu tabuleiro ("+
+      bombasDe(bombas,equipe).length+"/3). "+
+      nomeEquipe(outraEquipe)+" já escondeu "+
+      bombasDe(bombas,outraEquipe).length+"/3 — você não vê onde.":
+    vezBombas(bombas)===equipe?
+      "Sua vez: clique numa casa do tabuleiro de "+nomeEquipe(outraEquipe)+
+      ". Já achou "+bombasAchadas(bombas,outraEquipe)+
+      " bomba(s) — se clicar nas 3, perde!":
+      "Vez de "+nomeEquipe(outraEquipe)+" clicar no seu tabuleiro… "+
+      "já achou "+bombasAchadas(bombas,equipe)+" das suas bombas.";
+  $("bombasMeuTitulo").textContent="Seu tabuleiro · "+nomeEquipe(equipe);
+  $("bombasOutroTitulo").textContent="Tabuleiro de "+nomeEquipe(outraEquipe);
+  [[equipe,$("bombasMeuGrade")],[outraEquipe,$("bombasOutroGrade")]]
+  .forEach(([tabuleiro,grade])=>{
+    grade.innerHTML="";
+    const minhas=bombasDe(bombas,tabuleiro);
+    for(let i=0;i<BOMBAS_CASAS;i++){
+      const btn=document.createElement("button");
+      const revelada=bombas.reveladas[tabuleiro].includes(i);
+      const ehBomba=minhas.includes(i);
+      const mostrarBomba=tabuleiro===equipe||vencedorBom!==null;
+      btn.className="bombaCasa"+
+        (revelada?(ehBomba?" explodiu":" segura"):
+         mostrarBomba&&ehBomba?" bomba":"");
+      btn.textContent=revelada?(ehBomba?"💥":"✓"):
+        mostrarBomba&&ehBomba?"💣":"";
+      btn.disabled=vencedorBom!==null||
+        (tabuleiro===equipe?prontas:
+          !prontas||vezBombas(bombas)!==equipe||revelada);
+      btn.setAttribute("aria-label","Casa "+(i+1)+" do tabuleiro de "+
+        nomeEquipe(tabuleiro)+
+        (revelada?(ehBomba?", bomba encontrada":", casa segura"):
+         mostrarBomba&&ehBomba?", sua bomba escondida":", escondida"));
+      btn.onclick=()=>clicarBombas(tabuleiro,i);
+      grade.appendChild(btn);
+    }
+  });
+  $("btnBombasNova").textContent=vencedorBom!==null?
+    "Nova partida":"Reiniciar partida";
 }
 
 // ---------- render ----------
@@ -2002,4 +2472,5 @@ function render(){
   state=migrarEstado(sessao.state);entradaNova=false;
   iniciarSala(sessao.code,sessao.me,true);
 })();
+if(!salaAtiva)verificarServidor();
 }

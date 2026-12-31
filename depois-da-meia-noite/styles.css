@@ -181,10 +181,10 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000;
 .jogoTopo h3{margin:0}
 .jogoTopo .contador{margin-top:4px;white-space:normal;text-align:center}
 .statusJogo{color:var(--rose);line-height:1.5;min-height:24px;margin:12px 0}
-.pptOpcoes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.pptBtn{min-height:96px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;letter-spacing:.1em;background:linear-gradient(160deg,#2b1438,#16081f)}
+.pptOpcoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pptBtn{min-height:96px;min-width:0;padding:12px 2px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;letter-spacing:.06em;background:linear-gradient(160deg,#2b1438,#16081f)}
 .pptBtn span{font-size:40px;line-height:1}
-.pptBtn small{font-size:11px;color:var(--mut)}
+.pptBtn small{font-size:11px;color:var(--mut);max-width:100%}
 .pptBtn.escolhido{border-color:var(--gold);background:linear-gradient(160deg,#7f1236,#3b0f4f);box-shadow:0 0 0 2px #c9a35c66,0 14px 30px #0008}
 .pptBtn:disabled{opacity:.55}
 .pptBtn.escolhido:disabled{opacity:1}
@@ -216,3 +216,32 @@ video{width:100%;border-radius:8px;border:1px solid var(--line);background:#000;
 .efeitoBtn{min-height:48px;padding:8px 4px;border-radius:14px;font-size:10px;letter-spacing:.06em;text-transform:none}
 .efeitoBtn.ativa{border-color:var(--gold);background:linear-gradient(160deg,#7f1236,#3b0f4f);box-shadow:0 0 0 2px #c9a35c66}
 @media (max-width:420px){.efeitosGrade{grid-template-columns:repeat(3,1fr)}}
+
+
+/* v2.3.2 — memória, cara ou coroa e bombas */
+.memoriaGrade{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:340px;margin:14px auto}
+.memoriaCasa{aspect-ratio:1;min-height:0;border-radius:16px;font-size:34px;line-height:1;padding:0;background:linear-gradient(160deg,#2b1438,#16081f);color:var(--mut)}
+.memoriaCasa.virada{border-color:var(--rose);background:linear-gradient(160deg,#4a1030,#24102f)}
+.memoriaCasa.par{border-color:var(--gold);background:linear-gradient(160deg,#7f1236,#3b0f4f);box-shadow:0 0 0 2px #c9a35c66}
+.memoriaCasa:disabled{opacity:1}
+.memoriaCasa:disabled:not(.virada):not(.par){opacity:.75}
+.moedaPalco{display:flex;justify-content:center;padding:18px 0 6px;perspective:700px}
+.moeda{position:relative;width:124px;height:124px;transform-style:preserve-3d}
+.moedaFace{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:radial-gradient(circle at 35% 30%,#f3d489,#c9a35c 55%,#8a6a2f);border:3px solid #f3d489;box-shadow:0 14px 30px #0009,inset 0 0 0 6px #00000022;color:#3a2405}
+.moedaFace span{font-size:46px;line-height:1}
+.moedaFace small{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.moedaCoroa{transform:rotateY(180deg)}
+.moeda.parada-coroa{transform:rotateY(180deg)}
+@keyframes moedaGiroCara{from{transform:rotateY(0)}to{transform:rotateY(1800deg)}}
+@keyframes moedaGiroCoroa{from{transform:rotateY(0)}to{transform:rotateY(1980deg)}}
+.moeda.girando-cara{animation:moedaGiroCara 2.4s cubic-bezier(.15,.6,.25,1) forwards}
+.moeda.girando-coroa{animation:moedaGiroCoroa 2.4s cubic-bezier(.15,.6,.25,1) forwards}
+@media (prefers-reduced-motion:reduce){.moeda.girando-cara,.moeda.girando-coroa{animation-duration:.01s!important}}
+.bombasTitulo{margin:16px 0 8px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;text-align:center}
+.bombasGrade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:300px;margin:0 auto}
+.bombaCasa{aspect-ratio:1;min-height:0;border-radius:14px;font-size:28px;line-height:1;padding:0;background:linear-gradient(160deg,#2b1438,#16081f)}
+.bombaCasa.bomba{border-color:var(--rose);background:linear-gradient(160deg,#4a1030,#24102f)}
+.bombaCasa.explodiu{border-color:#ff2e4d;background:linear-gradient(160deg,#7f1236,#3b0f4f);box-shadow:0 0 0 2px #ff2e4d66}
+.bombaCasa.segura{color:#7ee2a8}
+.bombaCasa:disabled{opacity:1}
+.bombaCasa:empty:disabled{opacity:.55}

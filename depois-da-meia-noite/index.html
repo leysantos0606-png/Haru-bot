@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#12060f">
 <title>Depois da Meia-Noite</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meia-Noite">
 <meta name="format-detection" content="telephone=no">
@@ -17,7 +18,7 @@
 <body>
 <header>
   <div class="logo"><span class="lua">☾</span><span>Depois da<br><em>Meia-Noite</em></span></div>
-  <div id="presenca" class="presenca">desconectado</div>
+  <div id="presenca" class="presenca">verificando conexão…</div>
 </header>
 
 <section id="tela18" class="tela">
@@ -25,7 +26,7 @@
   <h1>Depois da<br><em>Meia-Noite</em></h1>
   <div class="card aviso"><strong>Somente para maiores de 18 anos.</strong></div>
   <label>Seu nome
-    <input id="nome" maxlength="20" placeholder="Ex.: Haruki" autocomplete="off">
+    <input id="nome" maxlength="20" placeholder="Ex.: Lucas" autocomplete="off">
   </label>
   <button id="btn18" class="grande primario">Tenho 18+ e quero jogar</button>
   <p class="mini" id="dicaInstalar"></p>
@@ -45,7 +46,7 @@
   </label>
   <button id="btnEntrar" class="grande">Entrar na sala</button>
   <p id="statusSala" class="status" role="status" aria-live="polite"></p>
-  <p class="mini">Versão 2.3.0 · sala pra 2 ou 4 pessoas</p>
+  <p class="mini">Versão 2.3.3 · sala pra 2 ou 4 pessoas</p>
 </section>
 
 <section id="telaJogo" class="tela escondido">
@@ -128,6 +129,47 @@
       <div id="velhaGrade" class="velhaGrade" aria-label="Tabuleiro do jogo da velha"></div>
       <button id="btnVelhaNova" class="grande">Nova partida</button>
       <p class="mini">A 4, é casal contra casal: qualquer um da equipe joga na vez dela. Quem começa alterna. O placar fica salvo na sala.</p>
+    </section>
+
+    <section class="jogoCard">
+      <div class="jogoTopo">
+        <h3>Jogo <em>da memória</em></h3>
+        <span id="memoriaPlacar" class="contador">0 × 0</span>
+      </div>
+      <p id="memoriaStatus" class="statusJogo" role="status" aria-live="polite"></p>
+      <div id="memoriaGrade" class="memoriaGrade escondido" aria-label="Cartas do jogo da memória"></div>
+      <button id="btnMemoriaNova" class="grande">Começar a memória</button>
+      <p class="mini">8 pares escondidos. Na sua vez, vire 2 cartas: achou par, o par é seu e você joga de novo; errou, a vez passa. Todo mundo da sala joga, um de cada vez.</p>
+    </section>
+
+    <section class="jogoCard">
+      <div class="jogoTopo">
+        <h3>Cara <em>ou coroa</em></h3>
+        <span id="moedaPlacar" class="contador">🌙 Cara 0 × 0 Coroa 👑</span>
+      </div>
+      <p id="moedaStatus" class="statusJogo" role="status" aria-live="polite"></p>
+      <div class="moedaPalco" aria-hidden="true">
+        <div id="moeda" class="moeda">
+          <div class="moedaFace moedaCara"><span>🌙</span><small>Cara</small></div>
+          <div class="moedaFace moedaCoroa"><span>👑</span><small>Coroa</small></div>
+        </div>
+      </div>
+      <button id="btnMoeda" class="grande">Jogar a moeda</button>
+      <p class="mini">Qualquer pessoa joga e todo mundo vê a mesma moeda girando, com o mesmo resultado.</p>
+    </section>
+
+    <section class="jogoCard">
+      <div class="jogoTopo">
+        <h3>Jogo <em>das bombas</em></h3>
+        <span id="bombasPlacar" class="contador">0 × 0</span>
+      </div>
+      <p id="bombasStatus" class="statusJogo" role="status" aria-live="polite"></p>
+      <p id="bombasMeuTitulo" class="bombasTitulo"></p>
+      <div id="bombasMeuGrade" class="bombasGrade" aria-label="Seu tabuleiro de bombas"></div>
+      <p id="bombasOutroTitulo" class="bombasTitulo"></p>
+      <div id="bombasOutroGrade" class="bombasGrade" aria-label="Tabuleiro de bombas do outro lado"></div>
+      <button id="btnBombasNova" class="grande">Reiniciar partida</button>
+      <p class="mini">Cada lado esconde 3 bombas no próprio tabuleiro, sem o outro ver onde. Depois, um de cada vez, clique nas casas do tabuleiro do outro: quem clicar nas 3 bombas perde. A 4, é casal contra casal.</p>
     </section>
   </div>
 
