@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 77,
-  "versionName": "4.62.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.62.0.apk.b64",
-  "sha256": "e87d92f5a3535a49bea9b009ef4473cbebb25241e892c39153d7c8f87c57fac0",
-  "notes": "Familia Haruki 2.4.1: correcao do teclado. Deteccao em camadas (janela do teclado, altura, janela do app encolhida), configuracao do servico tambem por codigo e diagnostico ao vivo em Permissoes (servico conectado, teclado aberto/fechado e altura). Se aparecer ligado mas nao conectado, desligue e ligue o Sair do teclado uma vez."
+  "versionCode": 78,
+  "versionName": "4.63.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.63.0.apk.b64",
+  "sha256": "6b878b83eea46bc7f202d1f734cbb34bf0afc1abfcf2005432bbc721a968dd8a",
+  "notes": "Familia Haruki 2.4.2: correcao de verdade do teclado. A causa era canRetrieveWindowContent=false no servico de acessibilidade: o Android ignorava a flag de janelas e getWindows() voltava 0, por isso eles ficavam em cima das teclas mesmo com a permissao ligada. Agora a configuracao esta certa, sem reescrita em codigo, com diagnostico mostrando janelas vistas e flags. Abrir o teclado no WhatsApp: nenhum em cima das teclas; fechar: voltam."
 }
