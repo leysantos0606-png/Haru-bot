@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 76,
-  "versionName": "4.61.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.61.0.apk.b64",
-  "sha256": "211cf8537450753a3e68c00bff3083d304cca6d4853d267a0b0ed186069f1935",
-  "notes": "Familia Haruki 2.4.0: mais 15 animacoes pra cada um (skate, balao, telescopio, camera, varinha magica, karate, yoga, vassoura, regar plantinha, bateria, videogame, fone, detetive, peso, bambole) = 59 por bonequinho. Fila sem repeticao: sempre uma animacao nova, so repete depois de usar todas; interacoes tambem nao repetem ate usar todas."
+  "versionCode": 77,
+  "versionName": "4.62.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.62.0.apk.b64",
+  "sha256": "e87d92f5a3535a49bea9b009ef4473cbebb25241e892c39153d7c8f87c57fac0",
+  "notes": "Familia Haruki 2.4.1: correcao do teclado. Deteccao em camadas (janela do teclado, altura, janela do app encolhida), configuracao do servico tambem por codigo e diagnostico ao vivo em Permissoes (servico conectado, teclado aberto/fechado e altura). Se aparecer ligado mas nao conectado, desligue e ligue o Sair do teclado uma vez."
 }
