@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 68,
-  "versionName": "4.53.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.53.0.apk.b64",
-  "sha256": "75080ad9a9e189a1f27759588e2c5f5447bc3a6d985b271ca62b156aeb4563aa",
-  "notes": "Jogos 32 bits do Tessella: os 49 jogos classicos do video do DFD na loja (FIFA, Modern Combat, N.O.V.A., Asphalt, Gangstar, Homem-Aranha, Batman, Dead Space, Dungeon Hunter e mais) + Tessella oficial pra baixar. Tessella so roda em celular 64-bit (ARM64, Android 10+), nao roda no Redmi A3; importa tua copia de cada jogo dentro dele. Tudo gratis, baixa direto."
+  "versionCode": 69,
+  "versionName": "4.54.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.54.0.apk.b64",
+  "sha256": "0e5dcf7018db43cadf90e385f45f4ea5e021fb697a2cc0c5fb98072ea5ce7918",
+  "notes": "Novo na loja: Familia Haruki 1.3.0, os bonequinhos do Meliodas, da Sants e do Haru andando pela tela do celular, por cima do WhatsApp e dos outros apps. Escolhe quantos de cada um quer na tela (0 a 3), menu util tocando neles (WhatsApp, lanterna, timer, anotacao, camera), visual neon RGB e eles somem sozinhos no YouTube, Google, jogos e apps bloqueados. Gratis, baixa direto aqui na loja."
 }
