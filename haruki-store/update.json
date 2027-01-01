@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 71,
-  "versionName": "4.56.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.56.0.apk.b64",
-  "sha256": "3937207bf501e80e427bcaac01b5524fcbb7b1ffacee2a49bc275930d32bcd1b",
-  "notes": "Aviso de atualizacao dos teus apps: liga em Atualizacoes ou Ajustes e a loja confere em segundo plano os apps instalados do catalogo (6h, 12h ou 24h) e avisa com notificacao quando sair versao nova - uma vez por app, sem repetir. Toque na notificacao abre direto o card pra atualizar dentro da loja."
+  "versionCode": 72,
+  "versionName": "4.57.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.57.0.apk.b64",
+  "sha256": "d25305e13bde3312a3cfda0bbe6b005b63976e490805afbd1545592fbd5c6201",
+  "notes": "Familia Haruki 2.2.0: escalam de frente pra parede (nada de costas/deitado), pendurados pelas maos, escorregam de costas na parede; ritmo calmo, uma acao a cada ~10s quietinhos; fogem do teclado quando ele abre e voltam quando fecha; 16 animacoes novas (bocejar, espirrar, solucar, careta, piscar, cocar cabeca, relogio, guarda-chuva, pescar, pintar, violao, bola, coracao, girar capa, cair de sono, acordar)."
 }
