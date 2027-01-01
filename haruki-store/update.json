@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 72,
-  "versionName": "4.57.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.57.0.apk.b64",
-  "sha256": "d25305e13bde3312a3cfda0bbe6b005b63976e490805afbd1545592fbd5c6201",
-  "notes": "Familia Haruki 2.2.0: escalam de frente pra parede (nada de costas/deitado), pendurados pelas maos, escorregam de costas na parede; ritmo calmo, uma acao a cada ~10s quietinhos; fogem do teclado quando ele abre e voltam quando fecha; 16 animacoes novas (bocejar, espirrar, solucar, careta, piscar, cocar cabeca, relogio, guarda-chuva, pescar, pintar, violao, bola, coracao, girar capa, cair de sono, acordar)."
+  "versionCode": 73,
+  "versionName": "4.58.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.58.0.apk.b64",
+  "sha256": "5c47df94e198a307a42d838c4c5555f653540f77cc64bde64011980fd90570c4",
+  "notes": "Familia Haruki 2.2.1: corpo inteiro visivel nas bordas, sem cortar ao escalar/pendurar/espiar/andar. Escala de frente pra parede, ritmo calmo 1 acao a cada ~10s, foge do teclado, 16 animacoes novas."
 }
