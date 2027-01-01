@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 70,
-  "versionName": "4.55.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.55.0.apk.b64",
-  "sha256": "c02d50a6a9d0633dd08fb81cbd3be83cb3bbdb8247d68ad6f94a0cafa655a08b",
-  "notes": "Familia Haruki 2.0.0: os bonequinhos ganharam muitas animacoes e interacoes - pulam corda, dancam, leem, comem, tropecam, escalam as laterais da tela, atravessam pendurados no topo, batem na borda (toc toc), brigam e fazem as pazes, brincam de bola, falam em baloes e reagem ao trocar de app. Toque reage, dois toques abrem o menu, da pra arremessar eles. Atualiza o card na loja, baixa direto aqui."
+  "versionCode": 71,
+  "versionName": "4.56.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.56.0.apk.b64",
+  "sha256": "3937207bf501e80e427bcaac01b5524fcbb7b1ffacee2a49bc275930d32bcd1b",
+  "notes": "Aviso de atualizacao dos teus apps: liga em Atualizacoes ou Ajustes e a loja confere em segundo plano os apps instalados do catalogo (6h, 12h ou 24h) e avisa com notificacao quando sair versao nova - uma vez por app, sem repetir. Toque na notificacao abre direto o card pra atualizar dentro da loja."
 }
