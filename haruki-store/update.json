@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 75,
-  "versionName": "4.60.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.60.0.apk.b64",
-  "sha256": "853a32a2b9eb3acfa5dfd72b7a91fee7a8e084d902b0a7d4a7bed57a6f3e9a50",
-  "notes": "Familia Haruki 2.3.1: teclado corrigido de verdade (vigia de acessibilidade, nenhum em cima das teclas; ligar uma vez em Permissoes > Sair do teclado) e ritmo novo: andando o tempo todo, animacao/interacao a cada 10 segundos, dessincronizados."
+  "versionCode": 76,
+  "versionName": "4.61.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.61.0.apk.b64",
+  "sha256": "211cf8537450753a3e68c00bff3083d304cca6d4853d267a0b0ed186069f1935",
+  "notes": "Familia Haruki 2.4.0: mais 15 animacoes pra cada um (skate, balao, telescopio, camera, varinha magica, karate, yoga, vassoura, regar plantinha, bateria, videogame, fone, detetive, peso, bambole) = 59 por bonequinho. Fila sem repeticao: sempre uma animacao nova, so repete depois de usar todas; interacoes tambem nao repetem ate usar todas."
 }
