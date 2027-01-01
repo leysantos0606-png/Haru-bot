@@ -1,8 +1,8 @@
 {
   "package": "com.haruki.store",
-  "versionCode": 73,
-  "versionName": "4.58.0",
-  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.58.0.apk.b64",
-  "sha256": "5c47df94e198a307a42d838c4c5555f653540f77cc64bde64011980fd90570c4",
-  "notes": "Familia Haruki 2.2.1: corpo inteiro visivel nas bordas, sem cortar ao escalar/pendurar/espiar/andar. Escala de frente pra parede, ritmo calmo 1 acao a cada ~10s, foge do teclado, 16 animacoes novas."
+  "versionCode": 74,
+  "versionName": "4.59.0",
+  "apkB64Url": "https://raw.githubusercontent.com/leysantos0606-png/Haru-bot/haruki-store/haruki-store/Haruki-Store-4.59.0.apk.b64",
+  "sha256": "da453813081ae4e25a501c33ab44f3fb2799b6cabd2f145c4263d6edf5ce28f0",
+  "notes": "Familia Haruki 2.3.0: correcao de verdade do teclado — vigia de acessibilidade enxerga a janela do teclado, eles sobem pra cima dele e nenhum fica em cima das teclas (ligar uma vez em Permissoes > Sair do teclado). Sem altura confiavel, somem ate fechar."
 }
